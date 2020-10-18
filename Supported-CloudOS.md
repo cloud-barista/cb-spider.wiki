@@ -4,13 +4,13 @@
 
   | Provider, CloudOS       | CloudOS Constant          | 비    고 |
   |:-------------:|:-------------:|:-------------|
-  | Alibaba | ALIBABA      |    |
-  | Amazon      | AWS | |
-  | Azure      | AZURE |  |
-  | Innogrid Cloudit | CLOUDIT      |   |
-  | Docker | DOCKER      |   |
-  | GCP      | GCP      |   |
-  | OpenStack | OPENSTACK     |   |
+  | Alibaba Cloud | ALIBABA      |    |
+  | Amazon Web Services | AWS |     |
+  | Microsoft Azure | AZURE |     |
+  | Innogrid Cloudit | CLOUDIT |     |
+  | Docker Platform | DOCKER      | Container Machine  |
+  | Google Cloud Platform      | GCP      |   |
+  | OpenStack Platform | OPENSTACK     |   |
 
   - 최신목록: https://github.com/cloud-barista/cb-spider/blob/master/conf/cloudos.yaml
 
