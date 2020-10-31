@@ -17,7 +17,7 @@
 - Locking
 - logger: cb-log(Cloud-Barista logger) 활용
 
-### Spider Cloud Driver
+### Cloud Drivers
 - Go Interface-Driver 개념 이해
 - CSP별 Go Client Pkg
 - plugin with Go shared library
