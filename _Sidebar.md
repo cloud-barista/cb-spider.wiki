@@ -1,6 +1,7 @@
 ## Table of contents
 * [Overview](https://github.com/cloud-barista/cb-spider/wiki/Home)
 * [Supported-CloudOS](https://github.com/cloud-barista/cb-spider/wiki/Supported-CloudOS)
+* [Quick Start Guide](https://github.com/cloud-barista/cb-spider/wiki/Quick-Start-Guide)
 * [Installation Guide(until Cappuccino)](https://github.com/cloud-barista/cb-spider/wiki/Installation-Guide(until-Cappuccino))
 * ...
 * [Development reference and Contributor WANTED!!](https://github.com/cloud-barista/cb-spider/wiki/Development-reference-and-Contributor-WANTED!!)
