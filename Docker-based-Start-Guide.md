@@ -1,7 +1,6 @@
 - **CB-Spider Docker Image Registry**
   - https://hub.docker.com/r/cloudbaristaorg/cb-spider/tags
 
-
 - **start CB-Spider Server**
 
   ```
@@ -19,7 +18,6 @@
   cloudbaristaorg/cb-spider:v0.2.2
   ```
 
-
 - **check CB-Spider Server**
   ```
   <Browser> http://{server}:1024/spider/adminweb
@@ -32,4 +30,10 @@
 - **stop CB-Spider Server**
   ```
   Ctl + C
+  ```
+
+- **참고: 메타 정보 초기화 방법**
+  ```
+  - cb-spider/cloud-driver-libs/.ssh-*/* 파일 삭제
+  - cb-spider/meta_db 경로 삭제 후 서버 재가동
   ```
