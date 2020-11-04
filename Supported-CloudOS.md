@@ -1,6 +1,6 @@
-- 연동 자원: Compute Infrastructures
+- Supported Compute Infrastructure Resources
   - VM Image, VM Spec, VPC/Subnet, SecurityGroup, VM KeyPair, VM, etc.
-- 연동 대상:
+- Supported CloudOS:
 
   | Provider, CloudOS       | CloudOS Constant          | 비    고 |
   |:-------------:|:-------------:|:-------------|
@@ -12,5 +12,5 @@
   | Google Cloud Platform      | GCP      |   |
   | OpenStack Platform | OPENSTACK     |   |
 
-  - 최신목록: https://github.com/cloud-barista/cb-spider/blob/master/conf/cloudos.yaml
+  - Latest list: https://github.com/cloud-barista/cb-spider/blob/master/conf/cloudos.yaml
 
