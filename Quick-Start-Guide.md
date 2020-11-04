@@ -37,3 +37,9 @@
   ```
   Ctl + C
   ```
+
+- **참고: 메타 정보 초기화 방법**
+  ```
+  - cb-spider/cloud-driver-libs/.ssh-*/* 파일 삭제
+  - cb-spider/meta_db 경로 삭제 후 서버 재가동
+  ```
