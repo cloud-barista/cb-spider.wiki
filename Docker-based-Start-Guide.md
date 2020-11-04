@@ -1,0 +1,35 @@
+- **CB-Spider Docker Image Registry**
+  - https://hub.docker.com/r/cloudbaristaorg/cb-spider/tags
+
+
+- **start CB-Spider Server**
+
+  ```
+  $ sudo docker run --rm -p 1024:1024 \
+  -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
+  --name cb-spider \
+  cloudbaristaorg/cb-spider
+  ```
+
+- **start CB-Spider Server with the specific Tag Version**
+  ```
+  $ sudo docker run --rm -p 1024:1024 \
+  -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
+  --name cb-spider \
+  cloudbaristaorg/cb-spider:v0.2.2
+  ```
+
+
+- **check CB-Spider Server**
+  ```
+  <Browser> http://{server}:1024/spider/adminweb
+         or
+  <Browser> http://{server}:1024/spider
+         or
+  $ curl -sX GET http://{server}:1024/spider/cloudos |json_pp
+  ```
+
+- **stop CB-Spider Server**
+  ```
+  Ctl + C
+  ```
