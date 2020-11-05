@@ -21,15 +21,17 @@
 - **check CB-Spider Server**
   ```
   <Browser> http://{server}:1024/spider/adminweb
-         or
+      or
   <Browser> http://{server}:1024/spider
-         or
+      or
   $ curl -sX GET http://{server}:1024/spider/cloudos |json_pp
   ```
 
 - **stop CB-Spider Server**
   ```
   Ctl + C
+     or
+  $ sudo docker stop cb-spider
   ```
 
 - **참고: 메타 정보 초기화 방법**
