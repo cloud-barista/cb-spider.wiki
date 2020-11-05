@@ -21,6 +21,8 @@
 - Examples source를 쭉 한번 살펴 보겠습니다. 
   ```
   $ vi $CBSPIDER_ROOT/interface/api-examples/create_examples.go
+    or
+  <Browser> https://github.com/cloud-barista/cb-spider/blob/master/interface/api-examples/create_examples.go
   ```
   - 연결 상태 등을 위해서 가장 간단한 API를 이용하여 CloudOS 목록을 가져와 봅니다. 
   - 그리고, AWS와 GCP에 대한 연결설정(driver/credential/region, connection config) 시험을 합니다. 
