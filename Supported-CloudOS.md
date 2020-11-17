@@ -14,3 +14,7 @@
 
   - Latest list: https://github.com/cloud-barista/cb-spider/blob/master/conf/cloudos.yaml
 
+- Supported Emulator:
+  - Mock Driver: used for testing and getting started guides.
+  - Cloud-Twin Driver: The Cloud-Twin used for monitoring test and performance testing(now, private).
+
