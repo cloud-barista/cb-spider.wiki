@@ -15,6 +15,7 @@
 
 - **start CB-Spider Server**
   ```
+  $ cd go/src/github.com/cloud-barista/cb-spider
   $ source setup.env
   $ cd api-runtime
   $ go run apiserver.go
