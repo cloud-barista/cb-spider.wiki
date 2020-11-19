@@ -15,8 +15,8 @@
 
 - **start CB-Spider Server**
   ```
-  $ cd api-runtime
   $ source setup.env
+  $ cd api-runtime
   $ go run apiserver.go
     <CB-Spider> Multi-Cloud Infrastructure Federation Framework
        - AdminWeb: http://{server}:1024/spider/adminweb
