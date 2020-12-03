@@ -1,3 +1,5 @@
+- #### [Target Spider] https://github.com/cloud-barista/cb-spider/releases/tag/v0.2.8
+
 - #### [Target CSP] AWS, Azure, GCP, Alibaba, OpenStack, Cloudit, Docker
 
 - #### [Target Resources] VPC/Subnet, SecurityGroup, KeyPair, VM, Image(list, get), Spec(list, get)
