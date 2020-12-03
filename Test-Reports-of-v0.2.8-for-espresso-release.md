@@ -35,7 +35,7 @@
   - Cloudit
     - VPC: Single VPC supported
     - KeyPair: not supported
-    - VM: VM start test was successful, but VM lifecycle test failed.
+    - VM: All PASS except GetVM()
 
   - Docker
     - Only Images and VMs are supported
