@@ -3,6 +3,9 @@
 - #### [Target Resources] VPC/Subnet, SecurityGroup, KeyPair, VM, Image(list, get), Spec(list, get)
 
 - #### [Test Tools] Test Scripts with REST API 
+  - ##### VPC/SG/KeyPair/VM test: https://github.com/cloud-barista/cb-spider/tree/master/api-runtime/rest-runtime/test/full-test
+  - ##### image test: https://github.com/cloud-barista/cb-spider/tree/master/api-runtime/rest-runtime/test/image-test
+  - ##### spec test: https://github.com/cloud-barista/cb-spider/tree/master/api-runtime/rest-runtime/test/spec-test
 
 - #### [Tester/Date] powerkimhub / Dec.3. 2020.
 
