@@ -14,6 +14,7 @@
 * [How to test CB Spider with Mock Driver](https://github.com/cloud-barista/cb-spider/wiki/How-to-test-CB-Spider-with-Mock-Driver)
 * Test Reports
   * [v0.2.8-for-espresso-release](https://github.com/cloud-barista/cb-spider/wiki/Test-Reports-of-v0.2.8-for-espresso-release)
+  * [v0.3.0-espresso-release](https://github.com/cloud-barista/cb-spider/wiki/Test-Reports-of-v0.3.0-espresso)
 * How to ...
   * ...
 * Roadmap
