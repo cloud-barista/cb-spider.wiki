@@ -1,4 +1,3 @@
-------------------------------- In my case: AWS: Seoul Region (2020/12/04)
 
 *** 
 
@@ -9,6 +8,8 @@
 5. [CB-Spider Test with OpenStack](#5-CB-Spider-Test-with-OpenStack)
 
 ***
+
+------------------------------- In my case: AWS: Seoul Region (2020/12/04)
 
 ### [1] Create a VM <AWS: Seoul> 
 		Ubuntu Server 20.04 LTS (HVM), SSD Volume Type - ami-007b7745d0725de95
