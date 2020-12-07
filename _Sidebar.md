@@ -1,9 +1,10 @@
 ## Table of contents
 * [Overview](https://github.com/cloud-barista/cb-spider/wiki/Home)
 * [Supported-CloudOS](https://github.com/cloud-barista/cb-spider/wiki/Supported-CloudOS)
-* [Quick Start Guide](https://github.com/cloud-barista/cb-spider/wiki/Quick-Start-Guide)
-* [Docker-based Start Guide](https://github.com/cloud-barista/cb-spider/wiki/Docker-based-Start-Guide)
-* [Old Installation Guide(until Cappuccino)](https://github.com/cloud-barista/cb-spider/wiki/Old-Installation-Guide(until-Cappuccino))
+* Install & Start Guide
+  * [Quick Start Guide](https://github.com/cloud-barista/cb-spider/wiki/Quick-Start-Guide)
+  * [Docker-based Start Guide](https://github.com/cloud-barista/cb-spider/wiki/Docker-based-Start-Guide)
+  * [Old Installation Guide(until Cappuccino)](https://github.com/cloud-barista/cb-spider/wiki/Old-Installation-Guide(until-Cappuccino))
 * Usage
   * ...
 * AdminWeb Guide
