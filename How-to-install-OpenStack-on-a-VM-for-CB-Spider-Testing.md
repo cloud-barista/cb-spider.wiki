@@ -8,7 +8,7 @@
 4. [Install CB-Spider on VM](#Install-CB-Spider-on-VM)
 5. [CB-Spider Test with OpenStack](#CB-Spider-Test-with-OpenStack)
 
-7. [관련 정보 보기](#관련 정보 보기)
+7. [관련 정보 보기](#7관련 정보 보기)
 
 ***
 
@@ -120,4 +120,4 @@
     - gituhb issue: https://github.com/cloud-barista/cb-spider/issues
     - slack channel: https://cloud-barista.slack.com/archives/CLFCLNFTJ
 
-### [7] 관련 정보 보기
+### [7]관련 정보 보기
