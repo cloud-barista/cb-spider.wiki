@@ -120,4 +120,4 @@
     - gituhb issue: https://github.com/cloud-barista/cb-spider/issues
     - slack channel: https://cloud-barista.slack.com/archives/CLFCLNFTJ
 
-### [관련 정보 보기]
+### [7.관련 정보 보기]
