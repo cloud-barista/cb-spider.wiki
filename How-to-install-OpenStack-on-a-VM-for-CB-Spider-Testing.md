@@ -1,5 +1,16 @@
 ------------------------------- In my case: AWS: Seoul Region (2020/12/04)
-### 1. create a VM <AWS: Seoul> 
+
+*** 
+
+1. [Create VM](#Create-a-VM)
+2. [Login VM](#Log-in-to-the-VM)
+3. [Install OpenStack](#Install-OpenStack)
+4. [Install CB-Spider on VM](#Install-CB-Spider-on-VM)
+5. [CB-Spider Test with OpenStack](#CB-Spider-Test-with-OpenStack)
+
+***
+
+### 1. [Create a VM] <AWS: Seoul> 
 		Ubuntu Server 20.04 LTS (HVM), SSD Volume Type - ami-007b7745d0725de95
 		Spec: t2.2xlarge
 		storage: 50GB
@@ -7,10 +18,10 @@
 	
 	        => In my case: public-IP: 13.125.xxx.xxx
 
-### 2. log in to the VM (in my case)
+### 2. [Log in to the VM] (in my case)
 		$ ssh -i powerkim.pem ubuntu@13.125.xxx.xxx
 
-### 3. OpenStack 설치 <in VM, with devstack>
+### 3. [Install OpenStack] <in VM, with devstack>
 #### (1) slack 계정 추가 (위치: /opt/stack, All Privilege)
 		$ sudo useradd -s /bin/bash -d /opt/stack -m stack
 		$ echo "stack ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/stack 
@@ -59,7 +70,7 @@
     - (대안) instance 생성 시 '새로운 볼륨 생성' '아니오' 선택. 
             Spider Test에서는 volume 생성은 사용하지 않아서 무시하고 진행.
                  
-### 4. Install CB-Spider on VM
+### 4. [Install CB-Spider on VM]
 #### (1) CB-Spider 설치 및 서버 가동
   - Quick Guide 참고: https://github.com/cloud-barista/cb-spider/wiki/Quick-Start-Guide
 
@@ -70,7 +81,7 @@
     - (추정) OpenStack 라이브러리 내부에서 VM으로 부터 얻은 서버 정보(private IP)로 접속 시도 중에 timeout 나는 것으로 보임.
     - (대안) 환경 문제이므로 회피^^
 
-### 5. CB-Spider Test with OpenStack
+### 5. [CB-Spider Test with OpenStack]
 
 #### (1) 가동 중인 CB-Spider 서버에 OpenStack 연동 정보 등록
   - 연동 정보 등록 스크립트 위치
