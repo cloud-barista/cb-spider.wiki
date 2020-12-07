@@ -8,6 +8,8 @@
 4. [Install CB-Spider on VM](#Install-CB-Spider-on-VM)
 5. [CB-Spider Test with OpenStack](#CB-Spider-Test-with-OpenStack)
 
+7. [관련 정보](#관련-정보)
+
 ***
 
 ### 1. [Create a VM] <AWS: Seoul> 
@@ -117,3 +119,5 @@
   - 오류 발생시: 문의처
     - gituhb issue: https://github.com/cloud-barista/cb-spider/issues
     - slack channel: https://cloud-barista.slack.com/archives/CLFCLNFTJ
+
+#### [관련 정보]
