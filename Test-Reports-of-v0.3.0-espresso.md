@@ -1,5 +1,7 @@
 - #### [Target Spider] https://github.com/cloud-barista/cb-spider/tree/8cc1ca53f517beb7d94359d09b46fb4e3052d0d7
 
+- #### [Spider Env.] MetaInfo-storetype: ETCD, PLUGIN_SW=ON
+
 - #### [Target CSP] AWS, Azure, GCP, Alibaba, OpenStack, Cloudit, Docker
 
 - #### [Target Resources] VPC/Subnet, SecurityGroup, KeyPair, VM, Image(list, get), Spec(list, get)
@@ -9,7 +11,7 @@
   - ##### image test: https://github.com/cloud-barista/cb-spider/tree/master/api-runtime/rest-runtime/test/image-test
   - ##### spec test: https://github.com/cloud-barista/cb-spider/tree/master/api-runtime/rest-runtime/test/spec-test
 
-- #### [Tester/Date] powerkimhub / Dec.4. 2020.
+- #### [Tester/Date] powerkimhub / Dec.9. 2020.
 
 - #### [Test Results] 
 
