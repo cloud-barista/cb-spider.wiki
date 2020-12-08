@@ -1,4 +1,4 @@
-- #### [Target Spider] https://github.com/cloud-barista/cb-spider/tree/8cc1ca53f517beb7d94359d09b46fb4e3052d0d7
+- #### [Target Spider] https://github.com/cloud-barista/cb-spider/releases/tag/v0.2.9
 
 - #### [Spider Env.] MetaInfo-storetype: ETCD, PLUGIN_SW=ON
 
