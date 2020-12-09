@@ -17,9 +17,7 @@
   * [v0.3.0-espresso-release](https://github.com/cloud-barista/cb-spider/wiki/Test-Reports-of-v0.3.0-espresso)
 * How to ...
   * [How to test CB Spider with Mock Driver](https://github.com/cloud-barista/cb-spider/wiki/How-to-test-CB-Spider-with-Mock-Driver)
-  * [How to install OpenStack on a VM for CB Spider Testing
-EditNew Page
-](https://github.com/cloud-barista/cb-spider/wiki/How-to-install-OpenStack-on-a-VM-for-CB-Spider-Testing)
+  * [How to install OpenStack on a VM for CB Spider Testing](https://github.com/cloud-barista/cb-spider/wiki/How-to-install-OpenStack-on-a-VM-for-CB-Spider-Testing)
   * ...
 * Roadmap
 * [Development reference and Contributor WANTED!!](https://github.com/cloud-barista/cb-spider/wiki/Development-reference-and-Contributor-WANTED!!)
