@@ -12,7 +12,7 @@
 ------------------------------- In my case: AWS: Seoul Region (2020/12/04)
 
 ### [1] Create a VM <AWS: Seoul> 
-		Ubuntu Server 20.04 LTS (HVM), SSD Volume Type - ami-007b7745d0725de95
+		Image: Ubuntu Server 20.04 LTS (HVM), SSD Volume Type - ami-007b7745d0725de95
 		Spec: t2.2xlarge
 		storage: 50GB
 		SecurityGroup: powerkim-openstack (22, openstack dashboard: 80, Spider: 1024, 2048, 4096) 
