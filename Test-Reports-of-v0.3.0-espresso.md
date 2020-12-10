@@ -1,4 +1,4 @@
-- #### [Target Spider] https://github.com/cloud-barista/cb-spider/releases/tag/v0.2.9
+- #### [Target Spider] https://github.com/cloud-barista/cb-spider/releases/tag/v0.3.0-espresso
 
 - #### [Spider Env.] MetaInfo-storetype: ETCD, PLUGIN_SW=ON
 
