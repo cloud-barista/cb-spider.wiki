@@ -20,5 +20,6 @@
   * [How to install OpenStack on a VM for CB Spider Testing](https://github.com/cloud-barista/cb-spider/wiki/How-to-install-OpenStack-on-a-VM-for-CB-Spider-Testing)
   * ...
 * Roadmap
-* [Development reference and Contributor WANTED!!](https://github.com/cloud-barista/cb-spider/wiki/Development-reference-and-Contributor-WANTED!!)
+* Developer Guide
+  * [Development reference and Contributor WANTED!!](https://github.com/cloud-barista/cb-spider/wiki/Development-reference-and-Contributor-WANTED!!)
 
