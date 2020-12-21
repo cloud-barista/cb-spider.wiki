@@ -2,9 +2,9 @@
 --------------
 CB-Spider는 서버의 운영 루트 경로 및 운영 방법 등의 설정을 위하여 환경변수를 사용하며, 세부 설정 방법은 다음과 같다.
 
-### 1. 설정파일: ./setup.env
-### 2. 적용방법: source ./setup.env (실행 후 서버 가동)
-### 3. 설정정보 
+### 1. 설정 파일: ./setup.env
+### 2. 적용 방법: $ source ./setup.env (실행 후 서버 가동)
+### 3. 설정 정보 
 
   | Environment Variables   | Descriptions          | Default |
   |:-------------:|:--------------|:-------------|
@@ -15,9 +15,11 @@ CB-Spider는 서버의 운영 루트 경로 및 운영 방법 등의 설정을 �
   | CBSTORE_ROOT | 메타정보 관리를 위한 [cb-store](https://github.com/cloud-barista/cb-store) 의 Root 경로 설정, cb-store가 설정 파일 위치 검색 등에 활용   | CBSTORE_ROOT=$CBSPIDER_ROOT |
   | CBLOG_ROOT | 로그 출력을 위한 [cb-log](https://github.com/cloud-barista/cb-log) 의 Root 경로 설정, cb-log가 설정 파일 위치 검색 등에 활용 | CBSTORE_ROOT=$CBSPIDER_ROOT |
 
-### 4. 설정예시 (default)
+### 4. 설정 예시 (default)
 
 ```
+$ vi ./setup.env
+
 #!/bin/bash
 
 # root path of cb-spider
