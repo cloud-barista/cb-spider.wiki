@@ -39,8 +39,13 @@
   Ctl + C
   ```
 
-- **참고: 메타 정보 초기화 방법**
+- **Server Configurations**
+  - [Configurations (Korean)](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-%EC%84%9C%EB%B2%84-%EC%9A%B4%EC%98%81-%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95-%EB%B0%A9%EB%B2%95-(Korean))
+
+- **Initialize Meta Info**
   ```
-  - cb-spider/cloud-driver-libs/.ssh-*/* 파일 삭제
-  - cb-spider/meta_db 경로 삭제 후 서버 재가동
+  - stop Server
+  - $ rm -rf cb-spider/cloud-driver-libs/.ssh-*
+  - $ rm -rf cb-spider/meta_db/*
+  - start Server
   ```
