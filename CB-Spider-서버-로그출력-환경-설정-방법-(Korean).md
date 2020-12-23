@@ -1,5 +1,5 @@
 ### CB-Spider 서버 로그출력 환경 설정 방법
--------------
+--------------
 CB-Spider 로그출력은 [cb-log](https://github.com/cloud-barista/cb-log) (Cloud-Barista 공통 로그 관리 라이브러리) 를 활용하고 있으며, 세부 설정 방법은 다음과 같다. 
 
 ### 1. 설정 파일: $CBLOG_ROOT/conf/log_conf.yaml
