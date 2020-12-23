@@ -2,7 +2,7 @@
 -------------
 CB-Spider 로그출력은 [cb-log](https://github.com/cloud-barista/cb-log) (Cloud-Barista 공통 로그 관리 라이브러리) 를 활용하고 있으며, 세부 설정 방법은 다음과 같다. 
 
-### 1. 설정 파일: ./conf/log_conf.yaml
+### 1. 설정 파일: $CBLOG_ROOT/conf/log_conf.yaml
 ### 2. 적용 방법: 서버 재가동 또는 자동 반영(loopcheck=true 설정시)
 ### 3. 설정 정보:
 
@@ -20,7 +20,7 @@ CB-Spider 로그출력은 [cb-log](https://github.com/cloud-barista/cb-log) (Clo
 ### 4. 설정 예시
 
 ```
-$ vi ./conf/log_conf.yaml
+$ vi $CBLOG_ROOT/conf/log_conf.yaml
 
 #### Config for CB-Log Lib. ####
 
