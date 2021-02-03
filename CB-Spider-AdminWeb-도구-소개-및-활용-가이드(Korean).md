@@ -11,7 +11,7 @@
 #### 망가진 자원 맵핑 관리 기능 제공
 - Before: Spider와 각 CSP간의 맵핑 정보 오류 시, Spider 메타정보 초기화 및 CSP 웹콘솔을 활용한 복잡한 삭제 및 관리 필요
 - After: 별도의 CSP 콘솔이나 전용 도구 활용 없이 맵핑 정보 관리 가능
-- 자원 맵핑 관리 가이드 참고: [`Dangling Resource Management Guide(Korean)`](https://github.com/cloud-barista/cb-spider/wiki/Dangling-Resource-Management-Guide(Korean))
+- 자원 맵핑 관리 가이드 참고: [`Dangling Resource Management Guide`](https://github.com/cloud-barista/cb-spider/wiki/Dangling-Resource-Management-Guide)
 ---------------
 ### 참고
 ---------------
