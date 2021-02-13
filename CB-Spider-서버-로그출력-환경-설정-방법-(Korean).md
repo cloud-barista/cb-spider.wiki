@@ -28,7 +28,7 @@ cblog:
   ## true | false
   loopcheck: false # This temp method for development is busy wait. cf) cblogger.go:levelSetupLoop().
 
-  ## debug | info | warn | error
+  ## trace | debug | info | warn/warning | error | fatal | panic
   loglevel: error # If loopcheck is true, You can set this online.
 
   ## true | false
