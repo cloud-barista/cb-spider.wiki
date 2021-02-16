@@ -23,7 +23,7 @@
 		$ ssh -i powerkim.pem ubuntu@13.125.xxx.xxx
 
 ### [3] Install OpenStack <in VM, with devstack>
-#### (1) slack 계정 추가 (위치: /opt/stack, All Privilege)
+#### (1) stack 계정 추가 (위치: /opt/stack, All Privilege)
 		$ sudo useradd -s /bin/bash -d /opt/stack -m stack
 		$ echo "stack ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/stack 
 		$ sudo su - stack
@@ -33,7 +33,7 @@
 		
 #### (3) OpenStack 비밀번호 설정
 		$ cd devstack
-		$ cp ./sample/local.conf ./
+		$ cp ./samples/local.conf ./
 		$ vi local.conf
 			ADMIN_PASSWORD=****
 			DATABASE_PASSWORD=$ADMIN_PASSWORD
@@ -41,7 +41,7 @@
 			SERVICE_PASSWORD=$ADMIN_PASSWORD
 
 #### (4) install OpenStack
-		$ ./slack.sh
+		$ ./stack.sh
 
 		=========== 설치 완료 후 출력 메시지
 		This is your host IP address: 172.31.30.48
