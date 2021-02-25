@@ -36,3 +36,4 @@
 ### Step 3. control of Mock Driver with GUI AdminWeb
 - Browser: use the AdminWeb(or Spider-CLI, API)
   - <Browser> http://{server}:1024/spider/adminweb
+- cf) [CB Spider AdminWeb 도구 소개 및 활용 가이드(Korean)](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean))
