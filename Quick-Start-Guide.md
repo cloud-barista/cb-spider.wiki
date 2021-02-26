@@ -3,13 +3,15 @@
 - **install Go dev-env.**
 
   ```
-  $ sudo apt update; sudo apt install -y make gcc
+  $ sudo apt update
+  $ sudo apt install -y make gcc
   $ sudo snap install go --classic
   ```
 
 - **install CB-Spider Source**
   ```
-  $ mkdir -p ~/go/src/github.com/cloud-barista; cd ~/go/src/github.com/cloud-barista
+  $ mkdir -p ~/go/src/github.com/cloud-barista
+  $ cd ~/go/src/github.com/cloud-barista
   $ git clone https://github.com/cloud-barista/cb-spider.git
   ```
 
