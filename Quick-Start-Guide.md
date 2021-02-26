@@ -3,19 +3,19 @@
 - **install Go dev-env.**
 
   ```
-  $ sudo apt update
-  $ sudo apt install -y make gcc
+  $ sudo apt update; sudo apt install -y make gcc
   $ sudo snap install go --classic
   ```
 
-- **install CB-Spider**
+- **install CB-Spider Source**
   ```
-  $ go get -u -v github.com/cloud-barista/cb-spider
+  $ mkdir -p ~/go/src/github.com/cloud-barista; cd ~/go/src/github.com/cloud-barista
+  $ git clone https://github.com/cloud-barista/cb-spider.git
   ```
 
 - **start CB-Spider Server**
   ```
-  $ cd go/src/github.com/cloud-barista/cb-spider
+  $ cd cb-spider
   $ source setup.env
   $ cd api-runtime
   $ go run apiserver.go
