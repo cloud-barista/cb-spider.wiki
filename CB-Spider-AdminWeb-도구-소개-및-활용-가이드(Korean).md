@@ -83,7 +83,7 @@
   - #### `연결설정 선택` => `VPC/Subnet 생성`
   - #### `연결설정 선택` => `VPC/Subnet 선택` => `Security Group 생성`
   - #### `연결설정 선택` => `VM KeyPair 생성`
-  - #### `연결설정 선택` => `VM Image 선택, VM Spec 선택, VPC/Subnet 선택, Security Group 선택, VM KeyPair 선택` => `VM 생성`
+  - #### `연결설정 선택` => `VM Image, VM Spec, VPC/Subnet, Security Group 및 VM KeyPair 선택` => `VM 생성`
 
 ![image](https://user-images.githubusercontent.com/46367962/106743577-f0a2e400-6661-11eb-9e7a-96d1e5a06dc5.png)
 
