@@ -55,7 +55,7 @@
   ```
 
 - CB-Spider의 AdminWeb GUI 도구를 통해서 자원 생성 현황을 보실 수 있습니다.
-  - AdminWeb Use Guide는 추후 추가 예정
+  - 참고: [CB Spider AdminWeb 도구 소개 및 활용 가이드](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-AdminWeb-도구-소개-및-활용-가이드(Korean))
  
 #### [주의사항]
 - 현재 CB-Spider는 코어 기능 위주의 개발에 치중하고 있습니다. 
