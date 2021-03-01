@@ -1,5 +1,4 @@
-### AdminWeb Tool 개발 주안점 및 특징
----------------
+### [AdminWeb Tool 개발 주안점 및 특징]
 #### CSP별 입력 정보 샘플 제공
 - Before: Spider 처음 활용시 API별 입력 정보 설정이 어려움
 - After: 자원별/CSP별 샘플 정보 자동 제공으로 사용자/개발자 고민 해결
@@ -12,35 +11,88 @@
 - Before: Spider와 각 CSP간의 맵핑 정보 오류 시, Spider 메타정보 초기화 및 CSP 웹콘솔을 활용한 복잡한 삭제 및 관리 필요
 - After: 별도의 CSP 콘솔이나 전용 도구 활용 없이 맵핑 정보 관리 가능
 - 자원 맵핑 관리 가이드 참고: [`Dangling Resource Management Guide`](https://github.com/cloud-barista/cb-spider/wiki/Dangling-Resource-Management-Guide)
----------------
-### 참고
----------------
-#### 시험된 브라우저: Chrome, Safari
-#### 주의사항: 
-- 처리 시간이 길어도 Progress bar를 제공하지 않음
-- 자원 삭제 요청시 경고 없이 바로 삭제됨
----------------
-### CB-Spider AdminWeb 도구 활용 가이드
+
+#### 참고
+- 시험된 브라우저: Chrome, Safari
+- 주의사항: 
+  - 처리 시간이 길어도 Progress bar를 제공하지 않음
+  - 자원 삭제 요청시 경고 없이 바로 삭제됨
 ---------------
 
+# [CB-Spider AdminWeb 도구 활용 가이드]
+## 웹 접속 주소 및 웹 화면 개요
 ![image](https://user-images.githubusercontent.com/46367962/106743175-60649f00-6661-11eb-8286-94701c9fc998.png)
 
 ---------------
+
+## 클라우드 연결 설정 정보 관리
+- #### 단계1: 클라우드 연동에 필요한 연동 대상 드라이버 정보, Credential 정보 및 Region/Zone 정보를 등록하고,
+- #### 단계2: 단계1에서 등록한 정보들의 조합을 이용하여 간편한 클라우드 연결 설정 정보의 등록 및 관리
+- #### `1.driver` : 연동 대상 클라우드 드라이버 정보 관리
+  - `Provider Name` : 연동 대상 클라우드 이름
+    - 참고: [제공 CloudOS](https://github.com/cloud-barista/cb-spider/blob/master/conf/cloudos.yaml)
+  - `Driver Library Name` : 대상 CloudOS를 위한 클라우드 연동 드라이버 이름
+    - 클라우드 연동 드라이버: 클라우드 공통 인터페이스를 구현한 공유 라이브러리
+    - 클라우드 연동 드라이버 공유 라이브러리 위치: $CBSPIDER_ROOT/cloud-driver-libs/*
+    - 참고: [클라우드 공통 인터페이스](https://github.com/cloud-barista/cb-spider/tree/master/cloud-control-manager/cloud-driver/interfaces)
+  - `Driver Name` : 등록하는 드라이버 정보를 대표하는 이름
+  - Note: CB-Spider Server 설정이 PLUGIN_SW=ON일 경우에 적용되지만, 현재 PLUGIN_SW=OFF 환경에서도 동일하게 등록이 필요
+    - 참고: [서버 설정 정보](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-서버-환경변수-설정-방법-(Korean)#3-설정-정보) 
+- #### `1.credential` : 연동 대상 클라우드 Credential 정보 관리
+  - `Provider Name` : 연동 대상 클라우드 이름
+    - 참고: [제공 CloudOS](https://github.com/cloud-barista/cb-spider/blob/master/conf/cloudos.yaml)
+  - `Credential Info` : 연동 대상 클라우드별 적합한 Credential 정보
+    - 연동 대상 클라우드 선택시 적합한 Credential 정보 규격 제공
+  - `Credential Name` : 등록하는 Credential 정보를 대표하는 이름
+- #### `1.region` : 연동 대상 클라우드의 Region/Zone 정보 관리
+  - `Provider Name` : 연동 대상 클라우드 이름
+    - 참고: [제공 CloudOS](https://github.com/cloud-barista/cb-spider/blob/master/conf/cloudos.yaml)
+  - `Region Info` : 연동 대상 클라우드별 적합한 Region 정보
+    - 연동 대상 클라우드 선택시 적합한 Region/Zone 정보 규격 제공
+  - `Region Name` : 등록하는 Region/Zone 정보를 대표하는 이름
+- #### `2.CONNECTION` : 연동 대상 클라우드의 드라이버 정보, Credential 정보 및 Region/Zone 정보를 대표하는 연결 설정 정보 관리
+  - 연동 대상 클라우드에 대해 사전에 등록한 드라이버 이름, Credential 이름 및 Region 이름들의 조합으로 클라우드 연결 설정 정보를 등록 및 관리
+  - `Provider Name` : 연동 대상 클라우드 이름
+  - `Driver Name` : 등록한 드라이버 정보 이름
+  - `Credential Name` : 등록한 Credential 정보 이름
+  - `Region Name` : 등록한 Region 정보 이름
+  - `Connection Config Name` : 등록하는 연결설정 정보를 대표하는 이름
+
 ![image](https://user-images.githubusercontent.com/46367962/106743343-99047880-6661-11eb-84ca-2c19899fd879.png)
 
 ---------------
+
+## 대상 클라우드 VM 이미지 및 VM 스펙 정보 제공
+- #### 단계1: 등록한 클라우드 연결 설정 정보를 선택하여 대상 클라우드 선택
+- #### 단계2: 선택한 대상 클라우드 VM 이미지 또는 VM 스펙 정보 확인
+- #### 확인 정보는 대상 클라우드에 VM 생성 요청시 입력 정보로 활용
+
 ![image](https://user-images.githubusercontent.com/46367962/106743390-ab7eb200-6661-11eb-9395-d26abe61d7ff.png)
 
 ---------------
+
 ![image](https://user-images.githubusercontent.com/46367962/106743538-e08b0480-6661-11eb-81f3-33f91c4f0e33.png)
 
 ---------------
+
+## 대상 클라우드 자원 및 VM 관리
+- #### 단계1: 등록한 클라우드 연결 설정 정보를 선택하여 대상 클라우드 선택
+- #### 단계2: 선택한 대상 클라우드 자원 생성 및 관리 (클라우드 자원: VPC/Subnet, Security Group, VM KeyPair)
+- #### 단계3: 확인된 VM 이미지, VM 스펙 정보 및 생성한 클라우드 자원을 이용한 VM 생성 및 관리
+- #### 자원 생성 흐름 및 의존 관계
+  - #### `연결설정 선택` => `VPC/Subnet 생성`
+  - #### `연결설정 선택` => `VPC/Subnet 선택` => `Security Group 생성`
+  - #### `연결설정 선택` => `VM KeyPair 생성`
+  - #### `연결설정 선택` => `VM Image 선택, VM Spec 선택, VPC/Subnet 선택, Security Group 선택, VM KeyPair 선택` => `VM 생성`
+
 ![image](https://user-images.githubusercontent.com/46367962/106743577-f0a2e400-6661-11eb-9e7a-96d1e5a06dc5.png)
 
 ---------------
+
 ![image](https://user-images.githubusercontent.com/46367962/106743610-fbf60f80-6661-11eb-8f52-5a7b323dc82f.png)
 
 ---------------
+
 ![image](https://user-images.githubusercontent.com/46367962/106743661-087a6800-6662-11eb-8899-346299f30195.png)
 
 ---------------
