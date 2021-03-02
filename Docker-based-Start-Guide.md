@@ -15,7 +15,7 @@
   $ sudo docker run --rm -p 1024:1024 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
   --name cb-spider \
-  cloudbaristaorg/cb-spider:v0.2.2
+  cloudbaristaorg/cb-spider:v0.3.2
   ```
 
 - **check CB-Spider Server**
