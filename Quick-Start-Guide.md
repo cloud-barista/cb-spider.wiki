@@ -7,6 +7,7 @@
   $ sudo apt install -y make gcc
   $ sudo snap install go --classic
   ```
+  `sudo apt update; sudo apt install -y make gcc; sudo snap install go --classic`
 
 - **install CB-Spider Source**
   ```
@@ -14,6 +15,7 @@
   $ cd ~/go/src/github.com/cloud-barista
   $ git clone https://github.com/cloud-barista/cb-spider.git
   ```
+  `mkdir -p ~/go/src/github.com/cloud-barista; cd ~/go/src/github.com/cloud-barista; git clone https://github.com/cloud-barista/cb-spider.git`
 
 - **start CB-Spider Server**
   ```
@@ -26,6 +28,7 @@
        - REST API: http://{server}:1024/spider
        - grpc://{server}:2048
   ```
+  `cd cb-spider; source setup.env; cd api-runtime; go run apiserver.go`
 
 - **check CB-Spider Server**
   ```
