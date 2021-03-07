@@ -3,7 +3,7 @@
 - Supported CloudOS:
 
   | Provider, CloudOS       | CloudOS Constant          | 비    고 |
-  |:-------------:|:-------------:|:-------------|
+  |:-------------:|:-------------:|:-------------:|
   | Alibaba Cloud | ALIBABA      |    |
   | Amazon Web Services | AWS |     |
   | Microsoft Azure | AZURE |     |
