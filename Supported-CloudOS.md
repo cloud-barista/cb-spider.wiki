@@ -2,7 +2,7 @@
   - VM Image, VM Spec, VPC/Subnet, SecurityGroup, VM KeyPair, VM, etc.
 - Supported CloudOS:
 
-  | Provider, CloudOS       | CloudOS Constant          | 비    고 |
+  | Provider, CloudOS       | CloudOS Constant          | Etc |
   |:-------------:|:-------------:|:-------------:|
   | Alibaba Cloud | ALIBABA      |    |
   | Amazon Web Services | AWS |     |
