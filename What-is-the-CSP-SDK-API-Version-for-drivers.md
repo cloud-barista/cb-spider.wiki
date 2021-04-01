@@ -4,10 +4,10 @@
 
   | Driver Names   | SDK Language  | Used SDK Version | Latest SDK Version | Etc |
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
-  | ALIBABA | Go      | vxx.xx   | vxx.xx   | just examples |
-  | AWS | |     |
+  | ALIBABA | Go      | v1.61.920   | vxx.xx   | just examples |
+  | AWS | Go | v1.37.10    |
   | AZURE | Go     | v37.2.0 | v52.6.0 |
   | CLOUDIT | - | -   | -   | W/ REST API |
   | DOCKER |      |   |
-  | GCP      |      |   |
+  | GCP      | Go     | v0.15.0   |
   | OPENSTACK | Go    | v1.0.1  | v1.0.1  |
