@@ -6,8 +6,8 @@
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
   | ALIBABA | Go      | vxx.xx   | vxx.xx   | just examples |
   | AWS | |     |
-  | AZURE | |     |
-  | CLOUDIT | |     |
+  | AZURE | Go     | v37.2.0 | v52.6.0 |
+  | CLOUDIT | Go | -   | -   | (None) |
   | DOCKER |      |   |
   | GCP      |      |   |
-  | OPENSTACK |     |   |
+  | OPENSTACK | Go    | v1.0.1  | v1.0.1  |
