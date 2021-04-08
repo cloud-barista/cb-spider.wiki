@@ -46,8 +46,8 @@
 
 - **Initialize Meta Info**
   ```
-  - stop Server
-  - $ rm -rf cb-spider/cloud-driver-libs/.ssh-*
-  - $ rm -rf cb-spider/meta_db/*
-  - start Server
+  - stop CB-Spider Server
+  - $ rm -rf $HOME/go/src/github.com/cloud-barista/cb-spider/cloud-driver-libs/.ssh-*
+  - $ rm -rf $HOME/go/src/github.com/cloud-barista/cb-spider/meta_db/*
+  - start CB-Spider Server
   ```
