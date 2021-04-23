@@ -9,8 +9,8 @@
   | Azure      | ||CSP API 활용/OSProfile|적용완료|
   | GCP      | |||적용완료|
   | Alibaba | root |CSP 고정|||
-  | OpenStack | ubuntu 등|Image에 의존|||
-  | Cloudit | root |sshkey 제공 안함|||
+  | OpenStack | ubuntu 등|Image에 의존|Launch시/userdata/cloud-init||
+  | Cloudit | root |sshkey 제공 안함|Launch후/shell|WIP(기능테스트 진행중)|
   | NCP | ||||
 
     - 관련이슈:https://github.com/cloud-barista/cb-spider/issues/230
