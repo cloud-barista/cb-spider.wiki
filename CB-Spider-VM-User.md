@@ -5,12 +5,12 @@
 
   | CSP        | VM 기본 사용자          | 비고 | 적용 방법 | 비고 |
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
-  | AWS      | ubuntu 또는 ec2-user 등 | Image에 의존적 | Launch시/userdata/cloud-init | 작성 예시임 |
-  | Azure      | ||CSP API 활용/OSProfile|작성 예시임|
-  | GCP      | ||||
-  | Alibaba | ||||
-  | OpenStack |||||
-  | Cloudit | ||||
+  | AWS      | ubuntu 또는 ec2-user 등 | Image에 의존 | Launch시/userdata/cloud-init | WIP(작성 예시임) |
+  | Azure      | ||CSP API 활용/OSProfile|적용완료|
+  | GCP      | |||적용완료|
+  | Alibaba | root |CSP 고정|||
+  | OpenStack | ubuntu 등|Image에 의존|||
+  | Cloudit | root |sshkey 제공 안함|||
   | NCP | ||||
 
     - 관련이슈:https://github.com/cloud-barista/cb-spider/issues/230
