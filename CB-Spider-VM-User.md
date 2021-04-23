@@ -16,6 +16,8 @@
     - 관련이슈:https://github.com/cloud-barista/cb-spider/issues/230
 
 ---
+## Driver 개발 가이드
+
 ### Cloud Driver 적용 방법 우선순위
 1. CSP API 활용(ex. Azure OSProfile)
 2. Launch시 적용(ex. AWS userdata) <br>
@@ -25,7 +27,24 @@
   (1) cloud-init directive 활용 <br>
   (2) shell scripts 활용
 
+### cb-user Key관련
+- StartVM() 인자로 넘겨 받은 Key Name 활용
+  - Key Name: KeyPairHandler로 사용자가 생성한 Key 이름
+  - Key 자체는 CSP로부터 받아서 처리 또는 Driver에서 관리 중인 Key 활용한 처리
+
+### Error Handling Guide
+- Error handling
+  - 에러 메시지 출력
+    - cblog.error("{CSP}-{VM-Name}:" + "Error adding cb-User to new VM" + ": {CSP 제공 오류 메시지}")
+  - return error
+  - Driver: 생성한 VM은 별도 처리하지 않음
+    - Driver별로 적용 방법 및 CSP에 따라 VM이 생성되어 있을 수도 있고 생성되지 않았을 수도 있음
+  - Spider Server: Driver로부터 오류를 리턴 받으면, 대상 VM 삭제 요청 후 오류 메시지 반환 (@todo)
+
+
 ---
+#### 참고: cloud-init 지원 CloudOS(CSP) 및 Linux 현황
+https://cloudinit.readthedocs.io/en/latest/topics/availability.html <br>
 
 #### 참고: AWS
 https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html <br>
