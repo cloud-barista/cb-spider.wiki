@@ -18,7 +18,7 @@
 ---
 ## Driver 개발 가이드
 
-### Cloud Driver 적용 방법 우선순위
+### Cloud Driver 적용 방법 우선순위(order:높은순)
 1. CSP API 활용(ex. Azure OSProfile)
 2. Launch시 적용(ex. AWS userdata) <br>
   (1) cloud-init directive 활용 <br>
