@@ -14,7 +14,7 @@
   | NCP | root |CSP 고정 |Launch후/shell script|cb-user 생성/key 적용/sudo 가능하게 완료|
   | KT Cloud | root |CSP 고정 |Launch후/shell script|Driver 개발 후 적용 예정|
 
-    - 관련이슈:https://github.com/cloud-barista/cb-spider/issues/230
+    - 관련이슈 : https://github.com/cloud-barista/cb-spider/issues/230
 
 ---
 ## Driver 개발 가이드
