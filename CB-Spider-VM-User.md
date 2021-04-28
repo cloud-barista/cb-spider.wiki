@@ -10,7 +10,7 @@
   | GCP      | |||적용완료|
   | Alibaba | root |CSP 고정|||
   | OpenStack | ubuntu 등|Image에 의존|Launch시/userdata/cloud-init|WIP(기능테스트 진행중)|
-  | Cloudit | root |sshkey 제공 안함|Launch후/shell|적용 완료|
+  | Cloudit | root |sshkey 제공 안함|Launch후/shell script|적용 완료|
   | NCP | root |CSP 고정 |Launch후/shell script|cb-user 생성/key 적용/sudo 가능하게 완료|
   | KT Cloud | root |CSP 고정 |Launch후/shell script|(Driver 개발 후 적용 예정)|
 
