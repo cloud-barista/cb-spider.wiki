@@ -5,10 +5,10 @@
 
   | CSP        | VM 기본 사용자          | 비고 | 적용 방법 | 비고 |
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
-  | AWS      | ubuntu 또는 ec2-user 등 | Image에 의존 | Launch시/userdata/cloud-init | WIP(작성 예시임) |
+  | AWS      | ubuntu 또는 ec2-user 등 | Image에 의존 | Launch시/userdata/cloud-init | 적용완료 |
   | Azure      | ||CSP API 활용/OSProfile|적용 완료|
   | GCP      | |||적용 완료|
-  | Alibaba | root |CSP 고정|||
+  | Alibaba | root |CSP 고정| Launch시/userdata/cloud-init | 적용완료 |
   | OpenStack | ubuntu 등|Image에 의존|Launch시/userdata/cloud-init|테스트중|
   | Cloudit | root |sshkey 제공 안함|Launch후/shell script|적용 완료|
   | NCP | root |CSP 고정 |Launch후/shell script|적용 완료|
