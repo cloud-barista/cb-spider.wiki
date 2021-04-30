@@ -17,7 +17,7 @@
 
 - #### [Tester/Date] powerkimhub / April.30. 2021.
 
-- #### [Test Results] 
+- #### [시험 결과] 
   - 개선한 CB-Spider v0.3.8 대상으로 시험
 
   - AdminWeb 사용한 manual test
