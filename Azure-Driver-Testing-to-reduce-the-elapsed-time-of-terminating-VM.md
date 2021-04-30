@@ -1,4 +1,4 @@
-- #### [Test Goals] elapsed time of Terminating VM (reported by Tumblebug)
+- #### [Test Goals] Reduce elapsed time of Terminating VM (reported by Tumblebug)
 
 - #### [Target Spider] https://github.com/cloud-barista/cb-spider/releases/tag/v0.3.8 (TerminateVM 일부 개선)
 
