@@ -6,7 +6,7 @@
   | CSP        | VM 기본 사용자          | 비고 | 적용 방법 | 비고 |
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
   | AWS      | ubuntu 또는 ec2-user 등 | Image에 의존 | Launch시/userdata/cloud-init | 적용완료 |
-  | Azure      | ||CSP API 활용/OSProfile|적용 완료|
+  | Azure      | azureuser |설정 가능|CSP API 활용/OSProfile|적용 완료|
   | GCP      | ||CSP API 활용|적용 완료|
   | Alibaba | root |CSP 고정| Launch시/userdata/cloud-init | 적용완료 |
   | OpenStack | ubuntu 등|Image에 의존|Launch시/userdata/cloud-init|테스트중|
