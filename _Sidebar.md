@@ -17,6 +17,7 @@
 * Test Reports
   * [v0.2.8-for-espresso-release](https://github.com/cloud-barista/cb-spider/wiki/Test-Reports-of-v0.2.8-for-espresso-release)
   * [v0.3.0-espresso-release](https://github.com/cloud-barista/cb-spider/wiki/Test-Reports-of-v0.3.0-espresso)
+  * [Azure:Terminating VM](https://github.com/cloud-barista/cb-spider/wiki/Azure-Driver-Testing-to-reduce-the-elapsed-time-of-terminating-VM)
 * How to ...
   * [How to test CB Spider with Mock Driver](https://github.com/cloud-barista/cb-spider/wiki/How-to-test-CB-Spider-with-Mock-Driver)
   * [How to install OpenStack on a VM for CB Spider Testing](https://github.com/cloud-barista/cb-spider/wiki/How-to-install-OpenStack-on-a-VM-for-CB-Spider-Testing)
