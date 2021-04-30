@@ -3,7 +3,7 @@
 - ### CB-Spider VM user : cb-user
 - CSP별 VM 기본 사용자 및 cb-user 적용 방법
 
-  | CSP        | VM 기본 사용자          | 비고 | 적용 방법 | 비고 |
+  | CSP        | VM 기본 사용자          | 비고 | Spider 적용 방법 | 비고 |
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
   | AWS      | ubuntu 또는 ec2-user 등 | Image에 의존 | Launch시/userdata/cloud-init | 적용완료 |
   | Azure      | azureuser |설정 가능|CSP API 활용/OSProfile|적용 완료|
