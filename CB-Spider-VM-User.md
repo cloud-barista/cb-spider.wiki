@@ -7,7 +7,7 @@
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
   | AWS      | ubuntu 또는 ec2-user 등 | Image에 의존 | Launch시/userdata/cloud-init | 적용완료 |
   | Azure      | azureuser |설정 가능|CSP API 활용/OSProfile|적용 완료|
-  | GCP      | ||공개키에 cb-user 고정|적용 완료|
+  | GCP      | ssh 공개키 | 공개키에 계정 추가|공개키에 cb-user 고정|적용 완료|
   | Alibaba | root |CSP 고정| Launch시/userdata/cloud-init | 적용완료 |
   | OpenStack | ubuntu 등|Image에 의존|Launch시/userdata/cloud-init|테스트중|
   | Cloudit | root |sshkey 제공 안함|Launch후/shell script|적용 완료|
