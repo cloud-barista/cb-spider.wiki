@@ -12,6 +12,10 @@
   | OpenStack | ubuntu 등|Image에 의존|Launch시/userdata/cloud-init|테스트중|
   | Cloudit | root |sshkey 제공 안함|Launch후/shell script|적용 완료|
   | NCP | root |CSP 고정 |Launch후/shell script|적용 완료|
+
+- WIP
+  | CSP        | VM 기본 사용자          | 비고 | Spider 적용 방법 | 비고 |
+  |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
   | KT Cloud | root |CSP 고정<BR>(기본:Port forwarding log-in) |Launch후/shell script|개발 예정|
 
     - 관련이슈 : https://github.com/cloud-barista/cb-spider/issues/230
