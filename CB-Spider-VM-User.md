@@ -59,6 +59,7 @@ https://docs.microsoft.com/en-us/azure/virtual-machines/linux/run-command <br>
 https://docs.microsoft.com/en-us/azure/virtual-machines/linux/using-cloud-init <br>
 
 #### 참고: GCP
+https://cloud.google.com/compute/docs/instances/access-overview?hl=ko <br>
 #### 참고: Alibaba
 #### 참고: OpenStack
 #### 참고: Cloudit
