@@ -1,17 +1,17 @@
-## WIP
+## CB-Spider VM user : cb-user
 
-- ### CB-Spider VM user : cb-user
-- CSP별 VM 기본 사용자 및 cb-user 적용 방법
 
-  | CSP        | VM 기본 사용자          | 비고 | Spider 적용 방법 | 비고 |
-  |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
-  | AWS      | ubuntu 또는 ec2-user 등 | Image에 의존 | Launch시/userdata/cloud-init |  |
-  | Azure      | azureuser |설정 가능|CSP API 활용/OSProfile| |
-  | GCP      | ssh 공개키 | 공개키에 계정 추가|공개키에 cb-user 고정| |
-  | Alibaba | root |CSP 고정| Launch시/userdata/cloud-init | |
-  | OpenStack | ubuntu 등|Image에 의존|Launch시/userdata/cloud-init| |
-  | Cloudit | root |sshkey 제공 안함|Launch후/shell script| |
-  | NCP | root |CSP 고정 |Launch후/shell script| |
+- ### CSP별 VM 기본 사용자 및 cb-user 적용 방법
+
+  | CSP        | VM 기본 사용자          | Driver별 적용 방법 | 비고 |
+  |:-------------:|-------------|-------------|-------------|
+  | AWS      | ubuntu, ec2-user 등 Image에 의존 | cloud-init(Launch시/userdata) |  |
+  | Azure      | azureuser 또는 설정 가능| API 설정(OSProfile) | |
+  | GCP      | VM KeyPair 생성시 user 설정 가능|VM KeyPair cb-user 설정| |
+  | Alibaba | root 고정| cloud-init(Launch시/userdata) | |
+  | OpenStack | ubuntu 등 Image에 의존| cloud-init(Launch시/userdata) | |
+  | Cloudit | root (VM KeyPair 미지원)| shell script(Launch후 설정) | |
+  | NCP | root 고정 | shell script(Launch후 설정)| |
 
 - WIP
   | CSP        | VM 기본 사용자          | 비고 | Spider 적용 방법 | 비고 |
