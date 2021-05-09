@@ -39,13 +39,15 @@
 
 ### Error Handling Guide
 - Error handling
-  - 에러 메시지 출력
+  - 에러 반환 및 메시지 출력
     - cblog.error("{CSP}-{VM-Name}:" + "Error adding cb-User to new VM" + ": {CSP 제공 오류 메시지}")
   - return error
   - Driver: 생성한 VM은 별도 처리하지 않음
     - Driver별로 적용 방법 및 CSP에 따라 VM이 생성되어 있을 수도 있고 생성되지 않았을 수도 있음
   - Spider Server: Driver로부터 오류를 리턴 받으면, 대상 VM 삭제 요청 후 오류 메시지 반환 (@todo)
-
+- 구현 현황 (2021.05.09)
+  - cloudit: 반영됨.
+  - cloud-init 활용 드라이버들(AWS, Alibaba, OpenStack): cloud-init log가 VM 내부에 기록되고 있어, 추가 분석 필요
 
 ---
 #### 참고: cloud-init 지원 CloudOS(CSP) 및 Linux 현황
