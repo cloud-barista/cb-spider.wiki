@@ -8,7 +8,7 @@
   | AWS      | ubuntu, ec2-user 등 Image에 의존 | cloud-init(Launch시/userdata) |  |
   | Azure      | azureuser 또는 설정 가능| API 설정(OSProfile) | |
   | GCP      | VM KeyPair 생성시 user 설정 가능|VM KeyPair cb-user 설정| |
-  | Alibaba | root 고정| cloud-init(Launch시/userdata) | |
+  | Alibaba | root 고정| cloud-init(Launch시/userdata) | group 등록 보류 [(cf)](https://github.com/cloud-barista/cb-spider/issues/230#issuecomment-835732884)|
   | OpenStack | ubuntu 등 Image에 의존| cloud-init(Launch시/userdata) | |
   | Cloudit | root (VM KeyPair 미지원)| shell script(Launch후 설정) | |
   | NCP | root 고정 | shell script(Launch후 설정)| |
