@@ -3,6 +3,7 @@
   - sudo 실행 권한부여
   - cb-user group 정보: CSP별 VM별 다를 수 있음.
     - [시험 결과 참고](https://github.com/cloud-barista/cb-spider/wiki/login-to-VM-and-remote-sudo-command-test-with-cb-user#%EC%8B%9C%ED%97%98-%EA%B2%B0%EA%B3%BC)
+  - 드라이버 단에서 cb-user 계정 생성 처리 중 오류 발생시 CSP별 VM별 결과 상태가 다를 수 있음.
 
 ---
 ## Driver 개발 가이드
