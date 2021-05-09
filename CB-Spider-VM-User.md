@@ -1,5 +1,8 @@
 ## CB-Spider VM user : cb-user
-
+  - ### ssh login 가능
+  - ### sudo 실행 권한부여
+  - ### cb-user group 정보: CSP별 VM별 다를 수 있음.
+    - [시험 결과 참고](https://github.com/cloud-barista/cb-spider/wiki/login-to-VM-and-remote-sudo-command-test-with-cb-user#%EC%8B%9C%ED%97%98-%EA%B2%B0%EA%B3%BC)
 
 - ### CSP별 VM 기본 사용자 및 cb-user 적용 방법
 
