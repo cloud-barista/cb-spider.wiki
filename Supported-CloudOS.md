@@ -11,6 +11,7 @@
   | Docker Platform | DOCKER      | Container Machine  |
   | Google Cloud Platform      | GCP      |   |
   | OpenStack Platform | OPENSTACK     |   |
+  | Naver Cloud Platform | NCP     | Private Driver  |
 
   - Latest list: https://github.com/cloud-barista/cb-spider/blob/master/conf/cloudos.yaml
 
