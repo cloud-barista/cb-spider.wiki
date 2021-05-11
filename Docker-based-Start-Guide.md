@@ -4,7 +4,7 @@
 - **start CB-Spider Server**
 
   ```
-  $ sudo docker run --rm -p 1024:1024 \
+  $ sudo docker run --rm -p 1024:1024 -p 2048:2048 -p 4096:4096 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
   --name cb-spider \
   cloudbaristaorg/cb-spider
@@ -12,7 +12,7 @@
 
 - **start CB-Spider Server with the specific Tag Version**
   ```
-  $ sudo docker run --rm -p 1024:1024 \
+  $ sudo docker run --rm -p 1024:1024 -p 2048:2048 -p 4096:4096 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
   --name cb-spider \
   cloudbaristaorg/cb-spider:v0.3.2
