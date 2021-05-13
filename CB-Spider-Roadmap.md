@@ -1,6 +1,6 @@
 <br>
 
-- ### CB-Spider Roadmap
+- ### Planning
 
 <br>
 <br>
@@ -11,7 +11,7 @@
 <br>
 
 ----
-- ### CB-Spider Long-Term Roadmap
+- ### Long-Term Roadmap
 
 <br>
 <br>
