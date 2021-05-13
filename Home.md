@@ -10,7 +10,7 @@ Welcome to the CB-Spider wiki!
 
 <br>
 
-![image](https://user-images.githubusercontent.com/46367962/118127349-881f8c00-b434-11eb-968e-8eb9f21757d6.png)
+![image](https://user-images.githubusercontent.com/46367962/118127615-e8163280-b434-11eb-8b36-debc8c0d074c.png)
 
 ## Getting Started
  1. Source-based: https://github.com/cloud-barista/cb-spider/wiki/Quick-Start-Guide
