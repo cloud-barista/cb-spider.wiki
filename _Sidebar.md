@@ -26,6 +26,5 @@
 * Roadmap
 * Developer Guide
   * [Development reference and Contributor WANTED!!](https://github.com/cloud-barista/cb-spider/wiki/Development-reference-and-Contributor-WANTED!!)
-
-* WIP
   * [What is the CSP SDK API Version for drivers](What-is-the-CSP-SDK-API-Version-for-drivers)
+  * [What happens when call StartVM() for each Cloud Driver](https://github.com/cloud-barista/cb-spider/wiki/What-happens-when-call-StartVM()-for-each-Cloud-Driver)
