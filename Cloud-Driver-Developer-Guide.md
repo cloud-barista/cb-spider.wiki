@@ -12,6 +12,11 @@
     - CB-Spider API를 이용하여 Server에 등록 및 활용
     - Server On-Line 시 신규 Driver 추가 및 업데이트 가능
 
+- 개발 방법
+  - Go Interface 
+  - Go Dynamic Plugin
+    - ref) https://tip.golang.org/pkg/plugin/
+
 - 개발 언어 및 CSP API
   - Cloud Driver: Go 언어
   - CSP API: 
