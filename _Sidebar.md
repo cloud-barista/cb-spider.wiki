@@ -1,5 +1,6 @@
 ## Table of contents
 * [Overview](https://github.com/cloud-barista/cb-spider/wiki/Home)
+* [Supported Resources](https://github.com/cloud-barista/cb-spider/wiki/Supported-Compute-Infrastructure-Resources)
 * [Supported-CloudOS](https://github.com/cloud-barista/cb-spider/wiki/Supported-CloudOS)
 * [CB-Spider VM Uesr](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-VM-User)
 * Install & Start Guide
