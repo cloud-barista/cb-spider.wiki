@@ -27,7 +27,7 @@
   ```
   `<One line cmd> $ cd $HOME/go/src/github.com/cloud-barista/cb-spider; source setup.env; cd api-runtime; go run apiserver.go `
 
-- **check CB-Spider Server**
+- **check the health of CB-Spider Server**
   ```
   <Browser> http://{server}:1024/spider/adminweb
          or
