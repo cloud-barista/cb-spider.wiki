@@ -24,6 +24,8 @@
   * [How to test CB Spider with Mock Driver](https://github.com/cloud-barista/cb-spider/wiki/How-to-test-CB-Spider-with-Mock-Driver)
   * [How to install OpenStack on a VM for CB Spider Testing](https://github.com/cloud-barista/cb-spider/wiki/How-to-install-OpenStack-on-a-VM-for-CB-Spider-Testing)
   * ...
+* History
+  * [CB-Spider History](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-History)
 * Roadmap
 * Cloud Driver Developer Guide
   * [Cloud Driver Developer Guide](https://github.com/cloud-barista/cb-spider/wiki/Cloud-Driver-Developer-Guide)
