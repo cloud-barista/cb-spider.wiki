@@ -3,6 +3,18 @@
 ## Cloud Driver Developer Guide
 
 ### Overview
+- Cloud Driver common interface 기반의 Cloud Driver plugin 구조
+- 신규 클라우드 드라이버 연동 방법
+  - Cloud common interface를 준수하는 Cloud Driver 개발
+    - CSP 전용 API를 사용한 개발
+  - Cloud Driver 등록 및 활용
+
+<br>
+
+![image](https://user-images.githubusercontent.com/46367962/118135672-4398ee00-b43e-11eb-979d-8df05abcbf67.png)
+
+<br>
+
 - Cloud Driver Type
   - Static Driver
     - CB-Spider Server build시에 함께 build
@@ -12,9 +24,8 @@
     - CB-Spider API를 이용하여 Server에 등록 및 활용
     - Server On-Line 시 신규 Driver 추가 및 업데이트 가능
 
-- 개발 방법
-  - Go Interface 
-  - Go Dynamic Plugin
+- Cloud Driver 개발 방법
+  - Go Interface 및 Dynamic Plugin
     - ref) https://tip.golang.org/pkg/plugin/
 
 - 개발 언어 및 CSP API
