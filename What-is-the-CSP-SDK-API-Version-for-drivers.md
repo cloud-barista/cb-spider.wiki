@@ -1,13 +1,12 @@
-## **[WIP]**
 
 - Drivers and SDK Infomation:
 
   | Driver Names   | SDK Language  | Used SDK Version | Latest SDK Version | Etc |
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
-  | ALIBABA | Go      | v1.61.920   | v1.61.1016   |  |
-  | AWS | Go | v1.37.10    | v1.38.36
-  | AZURE | Go     | v37.2.0 | v52.6.0 |
-  | CLOUDIT | Go (REST Standard) | REST API v1.0   | REST API v1.0   |  |
-  | DOCKER |      |   |
-  | GCP      | Go     | v0.15.0   |
-  | OPENSTACK | Go    | v1.0.1  | v1.0.1  |
+  | ALIBABA | Go      | v1.61.920   | v1.61.1073   | github.com/aliyun/alibaba-cloud-sdk-go |
+  | AWS | Go | v1.37.10    | v1.38.36 | github.com/aws/aws-sdk-go |
+  | AZURE | Go     | v51.2.0 | v54.1.0 | github.com/Azure/azure-sdk-for-go |
+  | CLOUDIT | Go (REST Standard) | REST API v1.0   | REST API v1.0   | |
+  | GCP      | Go     | v0.15.0   | v0.46.0 | google.golang.org/api |
+  | OPENSTACK | Go    | v1.0.1  | v1.0.1  | github.com/rackspace/gophercloud |
+  | DOCKER | Go     | v19.03.8  |v20.10.6 | github.com/docker/docker, [issue](https://github.com/cloud-barista/cb-spider/issues/216)|
