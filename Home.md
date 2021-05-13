@@ -8,6 +8,10 @@ Welcome to the CB-Spider wiki!
 
   The CB-Spider Mission is to connect all the clouds with a single interface.
 
+<br>
+
+![image](https://user-images.githubusercontent.com/46367962/118127349-881f8c00-b434-11eb-968e-8eb9f21757d6.png)
+
 ## Getting Started
  1. Source-based: https://github.com/cloud-barista/cb-spider/wiki/Quick-Start-Guide
  2. Container-based: https://github.com/cloud-barista/cb-spider/wiki/Docker-based-Start-Guide
