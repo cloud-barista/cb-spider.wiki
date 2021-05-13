@@ -24,6 +24,8 @@
   * [How to install OpenStack on a VM for CB Spider Testing](https://github.com/cloud-barista/cb-spider/wiki/How-to-install-OpenStack-on-a-VM-for-CB-Spider-Testing)
   * ...
 * Roadmap
+* Cloud Driver Developer Guide
+  * [Cloud Driver Developer Guide](https://github.com/cloud-barista/cb-spider/wiki/Cloud-Driver-Developer-Guide)
 * Developer Guide
   * [Development reference and Contributor WANTED!!](https://github.com/cloud-barista/cb-spider/wiki/Development-reference-and-Contributor-WANTED!!)
   * [What is the CSP SDK API Version of drivers](What-is-the-CSP-SDK-API-Version-of-drivers)
