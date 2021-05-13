@@ -25,7 +25,7 @@
   * [How to install OpenStack on a VM for CB Spider Testing](https://github.com/cloud-barista/cb-spider/wiki/How-to-install-OpenStack-on-a-VM-for-CB-Spider-Testing)
   * ...
 * [History](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-History)
-* Roadmap
+* [Roadmap](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-Roadmap)
 * Cloud Driver Developer Guide
   * [Cloud Driver Developer Guide](https://github.com/cloud-barista/cb-spider/wiki/Cloud-Driver-Developer-Guide)
 * Developer Guide
