@@ -11,3 +11,4 @@
   | OPENSTACK | Go    | v1.0.1  | v1.0.1  | github.com/rackspace/gophercloud |
   | DOCKER | Go     | v19.03.8  |v20.10.6 | github.com/docker/docker, [issue](https://github.com/cloud-barista/cb-spider/issues/216)|
   | NCP | Go    | v1.1.7  | v1.1.7  | github.com/NaverCloudPlatform/ncloud-sdk-go-v2 |
+  | KT-Cloud | -    | -  | -  | Python SDK만 지원 |
