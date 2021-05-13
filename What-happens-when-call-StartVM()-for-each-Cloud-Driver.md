@@ -14,7 +14,7 @@
   |:-------------:|:-------------|:-------------|
   | ALIBABA | StartTime <br> &nbsp; RunInstances() <br> EndTime <br> &nbsp; Loop-30sec(getStatus('Running') <br> return GetVMInfo() | CallLog 추가 필요 |
   | AWS | StartTime <br> &nbsp; RunInstances() <br> EndTime <br> &nbsp; WaitUntilInstanceRunning() <br> return GetVMInfo() |
-  | AZURE| StartTime <br> &nbsp; CreateOrUpdate() <br> &nbsp; WaitForCompletionRef() <br> EndTime <br> return GetVMInfo()|  WaitForCompletionRef(): running 상태까지 기다림, <br> WaitForCompletionRef() 호출 직후 Get(vmID) 호출 <br> EndTime을 CreateOrUpdate() 다음으로 이동 필요 |
+  | AZURE| StartTime <br> &nbsp; CreateOrUpdate() <br> EndTime <br> &nbsp; WaitForCompletionRef() <br> return GetVMInfo()|  WaitForCompletionRef(): VM running 상태까지 기다림|
   | CLOUDIT| StartTime <br> &nbsp; Rest.Post(ACE, servers) <br> EndTime <br> &nbsp; Loop(get(PrivateIP) <br> &nbsp; Loop(echo)) <br> return GetVMInfo() | 
   | GCP| StartTime <br> &nbsp; Instances.Insert.Do() <br> EndTime <br> &nbsp; Loop-30sec(getStatus('Running') <br> return GetVMInfo() | 
   | OPENSTACK | StartTime <br> &nbsp; Instances.Insert.Do() <br> EndTime <br> &nbsp; Loop(getStatus('active') <br> &nbsp; AssociatePublicIP() <br> return GetVMInfo() | 
