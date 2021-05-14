@@ -15,4 +15,4 @@
 - WIP
   | Driver Names   | SDK Language  | Used SDK Version | Latest SDK Version | Etc |
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
-  | KT-Cloud | -    | -  | -  | Python SDK만 지원 |
+  | KT-Cloud | Python    | -  | -  | TBD |
