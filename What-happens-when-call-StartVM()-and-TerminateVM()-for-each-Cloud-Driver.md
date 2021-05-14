@@ -18,7 +18,7 @@
   | AWS | GetKey() <br> SetUser('cb-user') <br> StartTime <br> &nbsp; RunInstances() <br> EndTime <br> &nbsp; WaitUntilInstanceRunning() <br> return GetVMInfo() |
   | AZURE| CheckVM() <br> CreatePublicIP() <br> CreateVNic() <br> GetPublicKey() <br> StartTime <br> &nbsp; CreateOrUpdate() <br> EndTime <br> &nbsp; WaitForCompletionRef() <br> return GetVMInfo()| |
   | CLOUDIT| StartTime <br> &nbsp; Rest.Post(ACE, servers) <br> EndTime <br> &nbsp; Loop(get(PrivateIP): sleep 1) <br> &nbsp; Loop(echo: sleep 2s) <br> CreateUser('cb-user') <br> Restart(sshd) <br> return GetVMInfo() | 
-  | GCP| GetKey() <br> StartTime <br> &nbsp; Instances.Insert.Do() <br> EndTime <br> &nbsp; Loop-30sec(getStatus('Running')) <br> return GetVMInfo() | 
+  | GCP| GetKey() <br> StartTime <br> &nbsp; Instances.Insert.Do() <br> EndTime <br> &nbsp; Loop-30sec(getStatus('Running'): sleep 1s) <br> return GetVMInfo() | 
   | OPENSTACK | CheckVM() <br> setUser('cb-user') <br> StartTime <br> &nbsp; servers.Create() <br> EndTime <br> &nbsp; Loop(getStatus('active'): sleep 5s) <br> &nbsp; AssociatePublicIP() <br> return GetVMInfo() | 
 
 
