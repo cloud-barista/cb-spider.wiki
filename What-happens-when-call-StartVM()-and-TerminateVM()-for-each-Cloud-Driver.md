@@ -6,7 +6,7 @@
 - Focusing on CallLog and Waiting Loop
 - Waiting Loop: VM 정보 제공을 위해서 VM 정보가 생성될 때까지(=running status) 기다리는 작업
   - StartVM 규격 참고: StartVM(vmReqInfo VMReqInfo) (VMInfo, error)
-- 함수 이름은 실제 이름과 다를 수 있음
+- Flow에서 함수 이름은 실제 이름과 다를 수 있음
 
 <br>
 
@@ -18,3 +18,24 @@
   | CLOUDIT| StartTime <br> &nbsp; Rest.Post(ACE, servers) <br> EndTime <br> &nbsp; Loop(get(PrivateIP) <br> &nbsp; Loop(echo)) <br> return GetVMInfo() | 
   | GCP| StartTime <br> &nbsp; Instances.Insert.Do() <br> EndTime <br> &nbsp; Loop-30sec(getStatus('Running')) <br> return GetVMInfo() | 
   | OPENSTACK | StartTime <br> &nbsp; Instances.Insert.Do() <br> EndTime <br> &nbsp; Loop(getStatus('active') <br> &nbsp; AssociatePublicIP() <br> return GetVMInfo() | 
+
+
+---
+
+### [TerminateVM main flow]
+
+- Focusing on CallLog and Waiting Loop
+- Waiting Loop: VM이 원하는 상태로 될 때까지 기다리는 작업
+  - TerminateVM 규격 참고: TerminateVM(vmIID IID) (VMStatus, error)
+- Flow에서 함수 이름은 실제 이름과 다를 수 있음
+
+<br>
+
+  | Driver Names   | TerminateVM Flow  | Etc |
+  |:-------------:|:-------------|:-------------|
+  | ALIBABA | SuspendVM() <br> &nbsp; Loop-10sec(getStatus('Suspended'): sleep 1s) <br> Starttime <br> &nbsp; DeleteInstance() <br> EndTime <br> return 'Terminating' <br> | CallLog 추가 필요 |
+  | AWS | StartTime <br> &nbsp; TerminateInstances() <br> EndTime <br> return 'Terminating' |
+  | AZURE| GetVM() <br> StartTime <br> &nbsp; Delete() <br> EndTime <br> &nbsp; WaitForCompletionRef() <br> DeleteVNic() <br> DeletePublicIP() <br> DeleteVMDisk() <br> return irs.NotExist| |
+  | CLOUDIT| GetVM() <br> DisassociatePublicIP() <br> StartTime <br> &nbsp; Terminate() <br> EndTime <br> return irs.Terminating | 
+  | GCP| StartTime <br> &nbsp; Delete() <br> EndTime <br> return 'Terminating' | 
+  | OPENSTACK | GetVM() <br> floatingip.Delete() <br> StartTime <br> &nbsp; Delete() <br> EndTime <br> return irs.Terminating | 
