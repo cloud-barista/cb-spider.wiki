@@ -14,7 +14,7 @@
 
   | Driver Names   | StartVM Flow  | Etc |
   |:-------------:|:-------------|:-------------|
-  | ALIBABA | GetKey() <br> SetUser('cb-user') <br> StartTime <br> &nbsp; RunInstances() <br> EndTime <br> &nbsp; Loop-30sec(getStatus('Running'): sleep 1s) <br> return GetVMInfo() | CallLog 추가 필요 |
+  | ALIBABA | GetKey() <br> SetUser('cb-user') <br> StartTime <br> &nbsp; RunInstances() <br> EndTime <br> &nbsp; Loop-30sec(getStatus('Running'): sleep 1s) <br> return GetVMInfo() | |
   | AWS | GetKey() <br> SetUser('cb-user') <br> StartTime <br> &nbsp; RunInstances() <br> EndTime <br> &nbsp; WaitUntilInstanceRunning() <br> return GetVMInfo() |
   | AZURE| CheckVM() <br> CreatePublicIP() <br> CreateVNic() <br> GetPublicKey() <br> StartTime <br> &nbsp; CreateOrUpdate() <br> EndTime <br> &nbsp; WaitForCompletionRef() <br> return GetVMInfo()| |
   | CLOUDIT| StartTime <br> &nbsp; Rest.Post(ACE, servers) <br> EndTime <br> &nbsp; Loop(get(PrivateIP): sleep 1s) <br> &nbsp; Loop(echo: sleep 2s) <br> CreateUser('cb-user') <br> Restart(sshd) <br> return GetVMInfo() | Loop 일치 필요 <br> Get()을 통한 SystemID 얻는 방법 확인 필요, 입력 인자 활용 가능성 확인 |
@@ -35,7 +35,7 @@
 
   | Driver Names   | TerminateVM Flow  | Etc |
   |:-------------:|:-------------|:-------------|
-  | ALIBABA | SuspendVM() <br> &nbsp; Loop-10sec(getStatus('Suspended'): sleep 1s) <br> Starttime <br> &nbsp; DeleteInstance() <br> EndTime <br> return 'Terminating' <br> | CallLog 추가 필요 |
+  | ALIBABA | SuspendVM() <br> &nbsp; Loop-10sec(getStatus('Suspended'): sleep 1s) <br> Starttime <br> &nbsp; DeleteInstance() <br> EndTime <br> return 'Terminating' <br> |  |
   | AWS | StartTime <br> &nbsp; TerminateInstances() <br> EndTime <br> return 'Terminating' |
   | AZURE| GetVM() <br> StartTime <br> &nbsp; Delete() <br> EndTime <br> &nbsp; WaitForCompletionRef() <br> DeleteVNic() <br> DeletePublicIP() <br> DeleteVMDisk() <br> return irs.NotExist| |
   | CLOUDIT| GetVM() <br> DisassociatePublicIP() <br> StartTime <br> &nbsp; Terminate() <br> EndTime <br> return irs.Terminating | 
