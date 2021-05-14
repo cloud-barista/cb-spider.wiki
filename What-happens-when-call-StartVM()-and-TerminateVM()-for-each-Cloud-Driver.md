@@ -7,6 +7,8 @@
 - Waiting Loop: VM 정보 제공을 위해서 VM 정보가 생성될 때까지(=running status) 기다리는 작업
   - StartVM 규격 참고: StartVM(vmReqInfo VMReqInfo) (VMInfo, error)
 - Flow에서 함수 이름은 실제 이름과 다를 수 있음
+  - SetUser('cb-user'): cloud-init 데이터 설정
+  - CreateUser('cb-user'): runSSH into VM
 
 <br>
 
@@ -14,10 +16,10 @@
   |:-------------:|:-------------|:-------------|
   | ALIBABA | GetKey() <br> SetUser('cb-user') <br> StartTime <br> &nbsp; RunInstances() <br> EndTime <br> &nbsp; Loop-30sec(getStatus('Running')) <br> return GetVMInfo() | CallLog 추가 필요 |
   | AWS | GetKey() <br> SetUser('cb-user') <br> StartTime <br> &nbsp; RunInstances() <br> EndTime <br> &nbsp; WaitUntilInstanceRunning() <br> return GetVMInfo() |
-  | AZURE| CheckVM() <br> CreatePublicIP() <br> CreateVNic() <br> GetPublicKey() <br> StartTime <br> &nbsp; CreateOrUpdate() <br> EndTime <br> &nbsp; WaitForCompletionRef() <br> return GetVMInfo()|  WaitForCompletionRef(): VM running 상태까지 기다림|
-  | CLOUDIT| StartTime <br> &nbsp; Rest.Post(ACE, servers) <br> EndTime <br> &nbsp; Loop(get(PrivateIP) <br> &nbsp; Loop(echo: sleep 2s) <br> SetUser('cb-user') <br> Restart(sshd) <br> return GetVMInfo() | 
+  | AZURE| CheckVM() <br> CreatePublicIP() <br> CreateVNic() <br> GetPublicKey() <br> StartTime <br> &nbsp; CreateOrUpdate() <br> EndTime <br> &nbsp; WaitForCompletionRef() <br> return GetVMInfo()| |
+  | CLOUDIT| StartTime <br> &nbsp; Rest.Post(ACE, servers) <br> EndTime <br> &nbsp; Loop(get(PrivateIP) <br> &nbsp; Loop(echo: sleep 2s) <br> CreateUser('cb-user') <br> Restart(sshd) <br> return GetVMInfo() | 
   | GCP| GetKey() <br> StartTime <br> &nbsp; Instances.Insert.Do() <br> EndTime <br> &nbsp; Loop-30sec(getStatus('Running')) <br> return GetVMInfo() | 
-  | OPENSTACK | CheckVM() <br> StartTime <br> &nbsp; Instances.Insert.Do() <br> EndTime <br> &nbsp; Loop(getStatus('active') <br> &nbsp; AssociatePublicIP() <br> return GetVMInfo() | 
+  | OPENSTACK | CheckVM() <br> setUser('cb-user') <br> StartTime <br> &nbsp; servers.Create() <br> EndTime <br> &nbsp; Loop(getStatus('active'): sleep 5s) <br> &nbsp; AssociatePublicIP() <br> return GetVMInfo() | 
 
 
 ---
