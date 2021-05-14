@@ -24,11 +24,11 @@
   * [How to test CB Spider with Mock Driver](How-to-test-CB-Spider-with-Mock-Driver)
   * [How to install OpenStack on a VM for CB Spider Testing](How-to-install-OpenStack-on-a-VM-for-CB-Spider-Testing)
   * ...
-* [History](CB-Spider-History)
-* [Roadmap](CB-Spider-Roadmap)
 * Developer Guide
   * [Development reference and Contributor WANTED!!](Development-reference-and-Contributor-WANTED!!)
 * Cloud Driver Developer Guide
   * [Cloud Driver Developer Guide](Cloud-Driver-Developer-Guide)
   * [What is the CSP SDK API Version of drivers](What-is-the-CSP-SDK-API-Version-of-drivers)
   * [StartVM and TerminateVM Main Flow for each Cloud Driver](StartVM-and-TerminateVM-Main-Flow-of-each-Cloud-Driver)
+* [Roadmap](CB-Spider-Roadmap)
+* [History](CB-Spider-History)
