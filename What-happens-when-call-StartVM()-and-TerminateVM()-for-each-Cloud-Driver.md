@@ -12,12 +12,12 @@
 
   | Driver Names   | StartVM Flow  | Etc |
   |:-------------:|:-------------|:-------------|
-  | ALIBABA | StartTime <br> &nbsp; RunInstances() <br> EndTime <br> &nbsp; Loop-30sec(getStatus('Running')) <br> return GetVMInfo() | CallLog 추가 필요 |
-  | AWS | StartTime <br> &nbsp; RunInstances() <br> EndTime <br> &nbsp; WaitUntilInstanceRunning() <br> return GetVMInfo() |
-  | AZURE| StartTime <br> &nbsp; CreateOrUpdate() <br> EndTime <br> &nbsp; WaitForCompletionRef() <br> return GetVMInfo()|  WaitForCompletionRef(): VM running 상태까지 기다림|
-  | CLOUDIT| StartTime <br> &nbsp; Rest.Post(ACE, servers) <br> EndTime <br> &nbsp; Loop(get(PrivateIP) <br> &nbsp; Loop(echo)) <br> return GetVMInfo() | 
-  | GCP| StartTime <br> &nbsp; Instances.Insert.Do() <br> EndTime <br> &nbsp; Loop-30sec(getStatus('Running')) <br> return GetVMInfo() | 
-  | OPENSTACK | StartTime <br> &nbsp; Instances.Insert.Do() <br> EndTime <br> &nbsp; Loop(getStatus('active') <br> &nbsp; AssociatePublicIP() <br> return GetVMInfo() | 
+  | ALIBABA | GetKey() <br> SetUser('cb-user') <br> StartTime <br> &nbsp; RunInstances() <br> EndTime <br> &nbsp; Loop-30sec(getStatus('Running')) <br> return GetVMInfo() | CallLog 추가 필요 |
+  | AWS | GetKey() <br> SetUser('cb-user') <br> StartTime <br> &nbsp; RunInstances() <br> EndTime <br> &nbsp; WaitUntilInstanceRunning() <br> return GetVMInfo() |
+  | AZURE| CheckVM() <br> CreatePublicIP() <br> CreateVNic() <br> GetPublicKey() <br> StartTime <br> &nbsp; CreateOrUpdate() <br> EndTime <br> &nbsp; WaitForCompletionRef() <br> return GetVMInfo()|  WaitForCompletionRef(): VM running 상태까지 기다림|
+  | CLOUDIT| StartTime <br> &nbsp; Rest.Post(ACE, servers) <br> EndTime <br> &nbsp; Loop(get(PrivateIP) <br> &nbsp; Loop(echo: sleep 2s) <br> SetUser('cb-user') <br> Restart(sshd) <br> return GetVMInfo() | 
+  | GCP| GetKey() <br> StartTime <br> &nbsp; Instances.Insert.Do() <br> EndTime <br> &nbsp; Loop-30sec(getStatus('Running')) <br> return GetVMInfo() | 
+  | OPENSTACK | CheckVM() <br> StartTime <br> &nbsp; Instances.Insert.Do() <br> EndTime <br> &nbsp; Loop(getStatus('active') <br> &nbsp; AssociatePublicIP() <br> return GetVMInfo() | 
 
 
 ---
