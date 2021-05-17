@@ -8,7 +8,7 @@
   | AZURE | Go     | v51.2.0 | v54.1.0 | github.com/Azure/azure-sdk-for-go |
   | CLOUDIT | Go (REST Standard) | REST API v1.0   | REST API v1.0   | |
   | GCP      | Go     | v0.15.0   | v0.46.0 | google.golang.org/api |
-  | OPENSTACK | Go    | v1.0.1  | v1.0.1  | github.com/rackspace/gophercloud |
+  | OPENSTACK | Go    | v0.17.0  | v0.17.0  | github.com/gophercloud/gophercloud |
   | DOCKER | Go     | v19.03.8  |v20.10.6 | github.com/docker/docker, [issue](https://github.com/cloud-barista/cb-spider/issues/216)|
   | NCP | Go    | v1.1.7  | v1.1.7  | github.com/NaverCloudPlatform/ncloud-sdk-go-v2 |
 
