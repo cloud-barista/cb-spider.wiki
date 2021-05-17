@@ -19,7 +19,7 @@
   | AZURE| CheckVM() <br> CreatePublicIP() <br> CreateVNic() <br> GetPublicKey() <br> StartTime <br> &nbsp; CreateOrUpdate() <br> EndTime <br> &nbsp; WaitForCompletionRef() <br> return GetVMInfo()| |
   | CLOUDIT| StartTime <br> &nbsp; Rest.Post(ACE, servers) <br> EndTime <br> &nbsp; Loop(get(PrivateIP): sleep 1s) <br> &nbsp; Loop(echo: sleep 2s) <br> CreateUser('cb-user') <br> Restart(sshd) <br> return GetVMInfo() | Loop 일치 필요 <br> Get()을 통한 SystemID 얻는 방법 확인 필요, 입력 인자 활용 가능성 확인 |
   | GCP| GetKey() <br> StartTime <br> &nbsp; Instances.Insert.Do() <br> EndTime <br> &nbsp; Loop-30sec(getStatus('Running'): sleep 1s) <br> return GetVMInfo() | 
-  | OPENSTACK | CheckVM() <br> setUser('cb-user') <br> StartTime <br> &nbsp; servers.Create() <br> EndTime <br> &nbsp; Loop(getStatus('active'): sleep 5s) <br> &nbsp; AssociatePublicIP() <br> return GetVMInfo() | Loop 일치 필요 |
+  | OPENSTACK | CheckVM() <br> setUser('cb-user') <br> StartTime <br> &nbsp; servers.Create() <br> EndTime <br> &nbsp; Loop-30sec(getStatus('active'): sleep 1s) <br> &nbsp; AssociatePublicIP() <br> return GetVMInfo() | |
 
 
 ---
