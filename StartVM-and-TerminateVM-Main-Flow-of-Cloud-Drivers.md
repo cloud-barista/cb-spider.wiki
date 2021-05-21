@@ -1,4 +1,11 @@
-### WIP
+#### StartVM()/TerminateVM() retry timeout 조정 이력
+[Init]
+- StartVM:     30s
+- TerminateVM: 10s
+
+[2021.05.21.]
+- StartVM:     120s
+- TerminateVM: 60s
 ---
 
 ### [StartVM main flow]
