@@ -48,7 +48,7 @@
 - ID Mapping
 - CallLog for HisCall
   - StartVM()
-    - CallLog time 측정 위치 참조: https://github.com/cloud-barista/cb-spider/wiki/What-happens-when-call-StartVM()-for-each-Cloud-Driver
+    - CallLog time 측정 위치 참조: https://github.com/cloud-barista/cb-spider/wiki/StartVM-and-TerminateVM-Main-Flow-of-Cloud-Drivers
   - TerminateVM()
 
 
