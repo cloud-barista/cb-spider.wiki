@@ -14,12 +14,12 @@
 
   | Driver Names   | StartVM Flow  | Etc |
   |:-------------:|:-------------|:-------------|
-  | ALIBABA | GetKey() <br> SetUser('cb-user') <br> StartTime <br> &nbsp; RunInstances() <br> EndTime <br> &nbsp; Loop-30sec(getStatus('Running'): sleep 1s) <br> return GetVMInfo() | |
+  | ALIBABA | GetKey() <br> SetUser('cb-user') <br> StartTime <br> &nbsp; RunInstances() <br> EndTime <br> &nbsp; Loop-120sec(getStatus('Running'): sleep 1s) <br> return GetVMInfo() | |
   | AWS | GetKey() <br> SetUser('cb-user') <br> StartTime <br> &nbsp; RunInstances() <br> EndTime <br> &nbsp; WaitUntilInstanceRunning() <br> return GetVMInfo() |
   | AZURE| CheckVM() <br> CreatePublicIP() <br> CreateVNic() <br> GetPublicKey() <br> StartTime <br> &nbsp; CreateOrUpdate() <br> EndTime <br> &nbsp; WaitForCompletionRef() <br> return GetVMInfo()| |
-  | CLOUDIT| StartTime <br> &nbsp; Rest.Post(ACE, servers) <br> EndTime <br> &nbsp; Loop-30sec(get(PrivateIP && Running): sleep 1s) <br> &nbsp; Loop-30sec(echo: sleep 1) <br> CreateUser('cb-user') <br> Restart(sshd) <br> return GetVMInfo() |  |
-  | GCP| GetKey() <br> StartTime <br> &nbsp; Instances.Insert.Do() <br> EndTime <br> &nbsp; Loop-30sec(getStatus('Running'): sleep 1s) <br> return GetVMInfo() | 
-  | OPENSTACK | CheckVM() <br> setUser('cb-user') <br> StartTime <br> &nbsp; servers.Create() <br> EndTime <br> &nbsp; Loop-30sec(getStatus('active'): sleep 1s) <br> &nbsp; AssociatePublicIP() <br> return GetVMInfo() | |
+  | CLOUDIT| StartTime <br> &nbsp; Rest.Post(ACE, servers) <br> EndTime <br> &nbsp; Loop-120sec(get(PrivateIP && Running): sleep 1s) <br> &nbsp; Loop-120sec(echo: sleep 1) <br> CreateUser('cb-user') <br> Restart(sshd) <br> return GetVMInfo() |  |
+  | GCP| GetKey() <br> StartTime <br> &nbsp; Instances.Insert.Do() <br> EndTime <br> &nbsp; Loop-120sec(getStatus('Running'): sleep 1s) <br> return GetVMInfo() | 
+  | OPENSTACK | CheckVM() <br> setUser('cb-user') <br> StartTime <br> &nbsp; servers.Create() <br> EndTime <br> &nbsp; Loop-120sec(getStatus('active'): sleep 1s) <br> &nbsp; AssociatePublicIP() <br> return GetVMInfo() | |
 
 
 ---
@@ -35,7 +35,7 @@
 
   | Driver Names   | TerminateVM Flow  | Etc |
   |:-------------:|:-------------|:-------------|
-  | ALIBABA | SuspendVM() <br> &nbsp; Loop-30sec(getStatus('Suspended'): sleep 1s) <br> Starttime <br> &nbsp; DeleteInstance() <br> EndTime <br> return 'Terminating' <br> |  |
+  | ALIBABA | SuspendVM() <br> &nbsp; Loop-60sec(getStatus('Suspended'): sleep 1s) <br> Starttime <br> &nbsp; DeleteInstance() <br> EndTime <br> return 'Terminating' <br> |  |
   | AWS | StartTime <br> &nbsp; TerminateInstances() <br> EndTime <br> return 'Terminating' |
   | AZURE| GetVM() <br> StartTime <br> &nbsp; Delete() <br> EndTime <br> &nbsp; WaitForCompletionRef() <br> DeleteVNic() <br> DeletePublicIP() <br> DeleteVMDisk() <br> return irs.NotExist| |
   | CLOUDIT| GetVM() <br> DisassociatePublicIP() sleep 5s <br> StartTime <br> &nbsp; Terminate() <br> EndTime <br> return irs.Terminating | 
