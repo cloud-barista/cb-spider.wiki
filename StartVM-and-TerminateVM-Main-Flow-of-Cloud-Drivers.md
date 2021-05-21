@@ -2,6 +2,9 @@
 [Init]
 - StartVM:     30s
 - TerminateVM: 10s
+- issues: 
+  - Alibaba TerminateVM 오류
+  - OpenStack StartVM 오류
 
 [2021.05.21.]
 - StartVM:     120s
