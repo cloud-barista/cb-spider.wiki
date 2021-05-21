@@ -38,6 +38,6 @@
   | ALIBABA | SuspendVM() <br> &nbsp; Loop-30sec(getStatus('Suspended'): sleep 1s) <br> Starttime <br> &nbsp; DeleteInstance() <br> EndTime <br> return 'Terminating' <br> |  |
   | AWS | StartTime <br> &nbsp; TerminateInstances() <br> EndTime <br> return 'Terminating' |
   | AZURE| GetVM() <br> StartTime <br> &nbsp; Delete() <br> EndTime <br> &nbsp; WaitForCompletionRef() <br> DeleteVNic() <br> DeletePublicIP() <br> DeleteVMDisk() <br> return irs.NotExist| |
-  | CLOUDIT| GetVM() <br> DisassociatePublicIP() <br> StartTime <br> &nbsp; Terminate() <br> EndTime <br> return irs.Terminating | 
+  | CLOUDIT| GetVM() <br> DisassociatePublicIP() sleep 5s <br> StartTime <br> &nbsp; Terminate() <br> EndTime <br> return irs.Terminating | 
   | GCP| StartTime <br> &nbsp; Delete() <br> EndTime <br> return 'Terminating' | 
   | OPENSTACK | GetVM() <br> floatingip.Delete() <br> StartTime <br> &nbsp; Delete() <br> EndTime <br> return irs.Terminating | 
