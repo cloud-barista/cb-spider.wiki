@@ -10,9 +10,10 @@
   | GCP      | Go     | v0.15.0   | v0.46.0 | google.golang.org/api |
   | OPENSTACK | Go    | v0.17.0  | v0.17.0  | github.com/gophercloud/gophercloud |
   | DOCKER | Go     | v19.03.8  |v20.10.6 | github.com/docker/docker, [issue](https://github.com/cloud-barista/cb-spider/issues/216)|
-  | NCP | Go    | v1.1.7  | v1.1.7  | github.com/NaverCloudPlatform/ncloud-sdk-go-v2 |
 
 - WIP
   | Driver Names   | SDK Language  | Used SDK Version | Latest SDK Version | Etc |
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
-  | KT-Cloud | Python    | -  | -  | TBD |
+  | IBM | Go   | No releases published  | v0.0.0-20210408042812-96aaa47da4cd  | Work in progress |
+  | Tencent | Go   | v1.0.150  | v1.0.167  | Work in progress |
+
