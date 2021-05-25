@@ -1,6 +1,7 @@
 
 ## [AS-IS]
 ### Basic
+- Go, Shell Script 등
 - struct, struct array, slice, map, strings
 - file io
 - reflect
