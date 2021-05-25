@@ -11,6 +11,8 @@
   | OPENSTACK | Go    | v0.17.0  | v0.17.0  | github.com/gophercloud/gophercloud |
   | DOCKER | Go     | v19.03.8  |v20.10.6 | github.com/docker/docker, [issue](https://github.com/cloud-barista/cb-spider/issues/216)|
 
+<br>
+
 - WIP
   | Driver Names   | SDK Language  | Used SDK Version | Latest SDK Version | Etc |
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
