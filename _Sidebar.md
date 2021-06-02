@@ -1,7 +1,7 @@
 ## Table of contents
 * [Overview](Home)
-* [Supported Resources](Supported-Compute-Infrastructure-Resources)
 * [Supported-CloudOS](Supported-CloudOS)
+* [Supported Resources](Supported-Compute-Infrastructure-Resources)
 * [CB-Spider VM Uesr](CB-Spider-VM-User)
 * Install & Start Guide
   * [Quick Start Guide](Quick-Start-Guide)
