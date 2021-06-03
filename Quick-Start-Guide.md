@@ -11,7 +11,7 @@
 
 - **install CB-Spider Source**
   ```
-  $ git clone https://github.com/cloud-barista/cb-spider.git $HOME/go/src/github.com/cloud-barista/cb-spider
+  git clone https://github.com/cloud-barista/cb-spider.git $HOME/go/src/github.com/cloud-barista/cb-spider
   ```
 
 - **start CB-Spider Server**
