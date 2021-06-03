@@ -17,15 +17,16 @@
 - **start CB-Spider Server**
   ```
   $ cd $HOME/go/src/github.com/cloud-barista/cb-spider
-  $ source setup.env
-  $ cd api-runtime
-  $ go run apiserver.go
+  $ source setup.env;source develop.env;
+  $ make
+  $ cd bin
+  $ ./start.sh
     <CB-Spider> Multi-Cloud Infrastructure Federation Framework
        - AdminWeb: http://{server}:1024/spider/adminweb
        - REST API: http://{server}:1024/spider
        - grpc://{server}:2048
   ```
-  `<One line cmd> $ cd $HOME/go/src/github.com/cloud-barista/cb-spider; source setup.env; cd api-runtime; go run apiserver.go `
+  `<One line cmd> $ cd $HOME/go/src/github.com/cloud-barista/cb-spider; source setup.env; source develop.env; make; cd bin; ./start.sh`
 
 - **check the health of CB-Spider Server**
   ```
@@ -37,6 +38,11 @@
   ```
 
 - **stop CB-Spider Server**
+  ```
+  $ cd bin;
+  $ ./stop.sh;
+  ```
+  or
   ```
   Ctl + C
   ```
