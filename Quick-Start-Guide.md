@@ -20,8 +20,11 @@
 
 - **start CB-Spider Server**
   ```
+  ```
+  ```
   $ cd $HOME/go/src/github.com/cloud-barista/cb-spider
-  $ source setup.env;source develop.env;
+  ## check the path of CBSPIDER_ROOT in setup.env
+  $ source setup.env; source develop.env;
   $ make
   $ cd bin
   $ ./start.sh
@@ -37,22 +40,25 @@
   ```
 
 - **check the health of CB-Spider Server**
+
+  [Browser]
   ```
-  <Browser> http://{server}:1024/spider/adminweb
-         or
-  <Browser> http://{server}:1024/spider
-         or
-  $ curl -sX GET http://{server}:1024/spider/cloudos |json_pp
+  http://{server}:1024/spider
+  ```
+  ```
+  http://{server}:1024/spider/adminweb
+  ```
+  [Terminal]
+  ```
+  cd $CBSPIDER_ROOT/bin; ./status.sh;
+  ```
+  ```
+  curl -sX GET http://{server}:1024/spider/cloudos |json_pp
   ```
 
 - **stop CB-Spider Server**
   ```
-  $ cd bin;
-  $ ./stop.sh;
-  ```
-  or
-  ```
-  Ctl + C
+  cd $CBSPIDER_ROOT/bin; ./stop.sh;
   ```
 
 - **Server Configurations**
@@ -61,7 +67,7 @@
 - **Initialize Meta Info**
   ```
   - stop CB-Spider Server
-  - $ rm -rf $HOME/go/src/github.com/cloud-barista/cb-spider/cloud-driver-libs/.ssh-*
-  - $ rm -rf $HOME/go/src/github.com/cloud-barista/cb-spider/meta_db/*
+  - $ rm -rf $CBSPIDER_ROOT/meta_db/*
+  - $ rm -rf $CBSPIDER_ROOT/cloud-driver-libs/.ssh-*
   - start CB-Spider Server
   ```
