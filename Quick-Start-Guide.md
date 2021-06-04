@@ -22,7 +22,7 @@
 
 - **setup CB-Spider**
   ```
-  $ source setup.env;
+  source setup.env;
   ```
 
 - **start CB-Spider Server**
