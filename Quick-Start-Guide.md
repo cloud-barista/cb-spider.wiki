@@ -22,7 +22,7 @@
 
 - **setup CB-Spider Run environment**
   ```
-  source ./setup.env; source ./develop;env;
+  source ./setup.env; source ./develop.env;
   ```
 
 - **start CB-Spider Server**
