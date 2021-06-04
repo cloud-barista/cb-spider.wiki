@@ -7,7 +7,10 @@
   $ sudo apt install -y make gcc
   $ sudo snap install go --classic
   ```
-  `<One line cmd> $ sudo apt update; sudo apt install -y make gcc; sudo snap install go --classic`
+  <One Line CMD>
+  ```
+  sudo apt update; sudo apt install -y make gcc; sudo snap install go --classic
+  ```
 
 - **install CB-Spider Source**
   ```
