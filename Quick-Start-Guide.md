@@ -7,7 +7,8 @@
   $ sudo apt install -y make gcc
   $ sudo snap install go --classic
   ```
-  <One Line CMD>
+  
+  → one line cmd
   ```
   sudo apt update; sudo apt install -y make gcc; sudo snap install go --classic
   ```
@@ -29,7 +30,11 @@
        - REST API: http://{server}:1024/spider
        - grpc://{server}:2048
   ```
-  `<One line cmd> $ cd $HOME/go/src/github.com/cloud-barista/cb-spider; source setup.env; source develop.env; make; cd bin; ./start.sh`
+
+  → one line cmd
+  ```
+  cd $HOME/go/src/github.com/cloud-barista/cb-spider; source setup.env; source develop.env; make; cd bin; ./start.sh
+  ```
 
 - **check the health of CB-Spider Server**
   ```
