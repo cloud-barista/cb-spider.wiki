@@ -3,51 +3,38 @@
 - **install Go dev-env.**
 
   ```
-  $ sudo apt update
-  $ sudo apt install -y make gcc
-  $ sudo snap install go --classic
-  ```
-  
-  → one line cmd
-  ```
-  sudo apt update; sudo apt install -y make gcc; sudo snap install go --classic
+  sudo apt update; sudo apt install -y make gcc; sudo snap install go --classic;
   ```
 
 - **install CB-Spider Source**
   ```
-  git clone https://github.com/cloud-barista/cb-spider.git $HOME/go/src/github.com/cloud-barista/cb-spider
+  git clone https://github.com/cloud-barista/cb-spider.git $HOME/go/src/github.com/cloud-barista/cb-spider;
+  ```
+
+- **build CB-Spider Source**
+  ```
+  cd $HOME/go/src/github.com/cloud-barista/cb-spider; make; 
+
+- check the path of CBSPIDER_ROOT in setup.env (when need)
+  ` vi $HOME/go/src/github.com/cloud-barista/cb-spider/setup.env`
+
+- **setup CB-Spider**
+  ```
+  $ source setup.env;
   ```
 
 - **start CB-Spider Server**
   ```
+  cd $CBSPIDER_ROOT/bin; ./start.sh;
   ```
-  ```
-  $ cd $HOME/go/src/github.com/cloud-barista/cb-spider
-  ## check the path of CBSPIDER_ROOT in setup.env
-  $ source setup.env; source develop.env;
-  $ make
-  $ cd bin
-  $ ./start.sh
+    ```
     <CB-Spider> Multi-Cloud Infrastructure Federation Framework
        - AdminWeb: http://{server}:1024/spider/adminweb
        - REST API: http://{server}:1024/spider
        - grpc://{server}:2048
-  ```
-
-  → one line cmd
-  ```
-  cd $HOME/go/src/github.com/cloud-barista/cb-spider; source setup.env; source develop.env; make; cd bin; ./start.sh
-  ```
-
+    ```
 - **check the health of CB-Spider Server**
 
-  [Browser]
-  ```
-  http://{server}:1024/spider
-  ```
-  ```
-  http://{server}:1024/spider/adminweb
-  ```
   [Terminal]
   ```
   cd $CBSPIDER_ROOT/bin; ./status.sh;
@@ -56,9 +43,22 @@
   curl -sX GET http://{server}:1024/spider/cloudos |json_pp
   ```
 
+  [Browser]
+  ```
+  http://{server}:1024/spider
+  ```
+  ```
+  http://{server}:1024/spider/adminweb
+  ```
+
 - **stop CB-Spider Server**
   ```
   cd $CBSPIDER_ROOT/bin; ./stop.sh;
+  ```
+
+- **start CB-Spider Server again**
+  ```
+  cd $CBSPIDER_ROOT/bin; ./start.sh;
   ```
 
 - **Server Configurations**
