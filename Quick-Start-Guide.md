@@ -14,6 +14,7 @@
 - **build CB-Spider Source**
   ```
   cd $HOME/go/src/github.com/cloud-barista/cb-spider; make; 
+  ```
 
 - check the path of CBSPIDER_ROOT in setup.env (when need)
   ` vi $HOME/go/src/github.com/cloud-barista/cb-spider/setup.env`
