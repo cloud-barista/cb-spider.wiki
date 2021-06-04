@@ -20,9 +20,9 @@
 
   ` vi $HOME/go/src/github.com/cloud-barista/cb-spider/setup.env`
 
-- **setup CB-Spider**
+- **setup CB-Spider Run environment**
   ```
-  source setup.env;
+  source setup.env; source develop;env;
   ```
 
 - **start CB-Spider Server**
