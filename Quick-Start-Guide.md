@@ -42,7 +42,7 @@
   cd $CBSPIDER_ROOT/bin; ./status.sh;
   ```
   ```
-  curl -sX GET http://{server}:1024/spider/cloudos |json_pp
+  curl -sX GET http://localhost:1024/spider/cloudos |json_pp
   ```
 
   [Browser]
