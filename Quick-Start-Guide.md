@@ -17,6 +17,7 @@
   ```
 
 - check the path of CBSPIDER_ROOT in setup.env (when need)
+
   ` vi $HOME/go/src/github.com/cloud-barista/cb-spider/setup.env`
 
 - **setup CB-Spider**
