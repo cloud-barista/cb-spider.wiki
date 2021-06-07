@@ -1,4 +1,4 @@
-### [AdminWeb: 이미지 정보 참조 방법]
+### [AdminWeb: VM Image 정보 참조 방법]
 
 #### 1. Connection ID 선택
   - 이미지 목록을 원하는 대상 클라우드 연결 설정을  선택한다. 
