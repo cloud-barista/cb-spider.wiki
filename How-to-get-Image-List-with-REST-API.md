@@ -18,7 +18,7 @@ curl -sX GET http://localhost:1024/spider/vmimage -H 'Content-Type: application/
 "'${CONN_CONFIG}'"}' |json_pp |grep NameId |grep ubuntu;
 ```
 
-- output 예시)
+- output 예시:
 
             ```
             "NameId" : "ubuntu_20_04_x64_20G_alibase_20210420.vhd"
