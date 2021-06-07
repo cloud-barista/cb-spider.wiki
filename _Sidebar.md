@@ -17,6 +17,7 @@
 * CLI Guide
   * [CLI Examples](CLI-Examples)
 * REST API Guide
+  * [REST API Specs](REST-API-Specs)
   * [REST API Examples](REST-API-Examples)
   * [How to get Image List](How-to-get-Image-List-with-REST-API)
 * Go API Guide
