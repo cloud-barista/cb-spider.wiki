@@ -49,8 +49,8 @@ Credential 정보를 얻는 방법 또한 CSP별로 상이하며, 주요 CSP의 
 
 #### Alibaba
 - Alibaba Web Console Login 
-  - 기존 계정 활용시: Enterprise(우측상단)) => Permission Management => Users(좌측메뉴) => 기존 User 선택 => Create AccessKey => Download CSV File
-  - 신규 계정 생성시: Enterprise(우측상단)) => Permission Management => Users(좌측메뉴) => 'Create User'(우측버튼) => user 생성 => Download CSV File
+  - 기존 계정 활용시: Enterprise(우측상단) => Permission Management => Users(좌측메뉴) => 기존 User 선택 => Create AccessKey => Download CSV File
+  - 신규 계정 생성시: Enterprise(우측상단) => Permission Management => Users(좌측메뉴) => 'Create User'(우측버튼) => user 생성 => Download CSV File
 
 #### OpenStack
 - OpenStack Web Console Login 
