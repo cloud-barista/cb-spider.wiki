@@ -23,7 +23,7 @@
     - https://github.com/cloud-barista/cb-spider/wiki/How-to-get-CSP-Credentials
 
 - ##### Terminal-1: 서버 실행
-  - CB-Spider 설치 및 실행 가이드 참고
+  - CB-Spider 설치 및 실행 가이드 참고하여 CB-Spider 서버 실행
     - 소스 기반 실행: https://github.com/cloud-barista/cb-spider/wiki/Quick-Start-Guide
 
 - ##### Terminal-1: CB-Spider cli인 spctl 패키지 묶음 생성
