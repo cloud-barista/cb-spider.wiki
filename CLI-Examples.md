@@ -94,7 +94,7 @@
     - 연동하고자 하는 대상 Cloud(CSP)에 맞는 Cloud Driver 정보를 등록한다.
     - 등록 예시
       ```
-      $CBSPIDER_ROOT/interface/spctl driver create --config $CBSPIDER_ROOT/interface/grpc_conf.yaml -i json -d \
+      $CBSPIDER_ROOT/spctl driver create -i json -d \
       '{
         "DriverName":"aws-driver01",
         "ProviderName":"AWS",
