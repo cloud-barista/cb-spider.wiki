@@ -96,9 +96,9 @@
       ```
       $CBSPIDER_ROOT/interface/spctl driver create --config $CBSPIDER_ROOT/interface/grpc_conf.yaml -i json -d \
       '{
-        "DriverName":"openstack-driver01",
-        "ProviderName":"OPENSTACK",
-        "DriverLibFileName":"openstack-driver-v1.0.so"
+        "DriverName":"aws-driver01",
+        "ProviderName":"AWS",
+        "DriverLibFileName":"aws-driver-v1.0.so"
       }'
       ```
 
