@@ -22,20 +22,20 @@
   - 연동 대상 CSP의 Credential 발급 가이드 참고하여 Credential 정보 준비
     - https://github.com/cloud-barista/cb-spider/wiki/How-to-get-CSP-Credentials
 
-- ##### Terminal-1: 서버 실행
+- ##### Terminal-1: CB-Spider 서버 실행 환경
   - CB-Spider 설치 및 실행 가이드 참고하여 CB-Spider 서버 실행
     - 소스 기반 실행: https://github.com/cloud-barista/cb-spider/wiki/Quick-Start-Guide
 
-- ##### Terminal-1: CB-Spider cli인 spctl 패키지 묶음 생성
-    ```
-    cd $CBSPIDER_ROOT; make cli-dist;
-    ```
-  - 실행 결과 다음과 같이 dist 경로에 spctl 패키지가 생성됨
-    ```
-    cd $CBSPIDER_ROOT/dist;ls;
-    ```
+  - ##### Terminal-1: CB-Spider cli인 spctl 패키지 묶음 실행
+      ```
+      cd $CBSPIDER_ROOT; make cli-dist;
+      ```
+    - 실행 결과 다음과 같이 dist 경로에 spctl 패키지 압축 파일(*.tar.gz)가 생성됨
+      ```
+      cd $CBSPIDER_ROOT/dist;ls;
+      ```
 
-- ##### Terminal-2: CB-Spider cli 실행 환경 준비
+- ##### Terminal-2: CB-Spider 클라이언트 실행 환경 
   - Terminal-1에서 생성한 spctl 패키지 묶음을 다운로드 후 압축 해제
   - 본 가이드에서는 $HOME/spider 경로에 복사 후 압축 해제
     ```
