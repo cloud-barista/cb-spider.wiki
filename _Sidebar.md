@@ -9,7 +9,7 @@
   * [Docker-based Start Guide](Docker-based-Start-Guide)
   * [Old Installation Guide(until Cappuccino)](Old-Installation-Guide(until-Cappuccino))
 * Usage
-  * [How to get CSP Credentials](https://github.com/cloud-barista/cb-spider/wiki/How-to-get-CSP-Credentials)
+  * [How to get CSP Credentials](How-to-get-CSP-Credentials)
   * [CB-Spider 서버 운영 환경 설정 (Korean)](CB-Spider-%EC%84%9C%EB%B2%84-%EC%9A%B4%EC%98%81-%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95-%EB%B0%A9%EB%B2%95-(Korean))
 * AdminWeb Guide
   * [CB Spider AdminWeb 도구 소개 및 활용 가이드(Korean)](CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean))
