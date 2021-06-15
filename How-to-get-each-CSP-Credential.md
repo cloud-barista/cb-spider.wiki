@@ -1,6 +1,14 @@
-#### CSP별 Credential 획득 가이드
+### [CB-Spider 활용 개요]
+***
+
+![image](https://user-images.githubusercontent.com/46367962/118132774-07b05980-b43b-11eb-9377-3b119c8ea777.png)
+
+***
+
+### [CSP별 Credential 획득 가이드]
 
 ```
+위 그림에서 보는 바와 같이,
 CB-Spider를 이용한 멀티클라우드 제어를 위해서는 가장 먼저 연동 대상 CSP의 Credential 정보를 준비해야 한다.
 Credential 정보를 얻는 방법 또한 CSP별로 상이하며, 주요 CSP의 Credential 정보를 획득하는 방법이 다음과 같다. 
 ```
