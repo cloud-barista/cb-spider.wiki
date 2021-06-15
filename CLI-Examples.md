@@ -102,9 +102,9 @@
       }'
       ```
 
-- (2) Cloud Credential 등록
-- (3) Cloud Region/Zone 등록
-- (4) Cloud Connection 등록 
+- (2) Cloud Credential 등록: WIP
+- (3) Cloud Region/Zone 등록: WIP
+- (4) Cloud Connection 등록: WIP
 
 #### [자원 생성]
 - WIP
