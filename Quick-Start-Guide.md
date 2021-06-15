@@ -29,6 +29,7 @@
   ```
   cd $CBSPIDER_ROOT/bin; ./start.sh;
   ```
+    output:
     ```
     <CB-Spider> Multi-Cloud Infrastructure Federation Framework
        - AdminWeb: http://{server}:1024/spider/adminweb
