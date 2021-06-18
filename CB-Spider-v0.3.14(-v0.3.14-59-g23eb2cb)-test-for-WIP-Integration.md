@@ -1,4 +1,5 @@
-- #### [Target Spider] https://github.com/cloud-barista/cb-spider/releases/tag/v0.3.14
+- #### [Target Spider] https://github.com/cloud-barista/cb-spider/releases/tag/v0.3.14 
+  - 보완 시험(CloudIt): v0.3.14-59-g23eb2cb
 
 - #### [Spider Env.] MetaInfo-storetype: NUTSDB, PLUGIN_SW=OFF
 
@@ -8,7 +9,7 @@
   - ##### Test Scripts with REST API:  
     - https://github.com/cloud-barista/cb-spider/tree/master/interface/cli-examples
 
-- #### [Tester/Date] powerkimhub / Jun.07. 2021.
+- #### [Tester/Date] powerkimhub / Jun.07. 2021.  + 보완 시험: Jun.18. 2021.
 
 - #### [시험 주안점] 
   - 생성된 VM에 cb-user 계정으로 로그인이 가능한가?
@@ -18,13 +19,16 @@
     FromPort:1, ToPort:65535, IPProtocol:tcp, Direction:inbound, CIDR:129.254.175.98/32
   ```
 
-- #### [시험 결과] 
-  - Pass: AWS, GCP, Azure, Alibaba, OpenStack, Mock(가능한 시험만) 
-  - Fail: CloudIt
-    - 증상: SG Inbound source CIDR 설정시, 
-      - 대상 VM에 `cb-user` 계정 설정을 위한 SSH 호출이 불가하여 실패하는 현상
-      - 세부 내용 참고: https://cloud-barista.slack.com/archives/CLFCLNFTJ/p1623068279092300?thread_ts=1623028381.083900&cid=CLFCLNFTJ
-    - 계획: 행사용 배포 이후 재시험
+- #### [보완 시험 결과] 
+  - Pass: AWS, GCP, Azure, Alibaba, OpenStack, Mock(가능한 시험만), CloudIt
+
+>- #### [시험 결과] 
+>  - Pass: AWS, GCP, Azure, Alibaba, OpenStack, Mock(가능한 시험만) 
+>  - Fail: CloudIt
+>    - 증상: SG Inbound source CIDR 설정시, 
+>      - 대상 VM에 `cb-user` 계정 설정을 위한 SSH 호출이 불가하여 실패하는 현상
+>      - 세부 내용 참고: https://cloud-barista.slack.com/archives/CLFCLNFTJ/p1623068279092300?thread_ts=1623028381.083900&cid=CLFCLNFTJ
+>    - 계획: 행사용 배포 이후 재시험
 
 - #### [상세 결과] 
 
@@ -103,9 +107,12 @@
 
   ##### [Cloudit]
 
-  - 이슈 발생
-    - 참고: https://cloud-barista.slack.com/archives/CLFCLNFTJ/p1623068279092300?thread_ts=1623028381.083900&cid=CLFCLNFTJ
-  - 일단, 행사용 배포 이후 재시험
-
-  
-
+  - SSH(129.254.175.98 => VM) : Pass (login)
+  - SSH(3.36.93.11=> VM) : Pass (login fail)
+  - CIDR 설정 없을 때:  Pass (default 설정: 0.0.0.0/0)
+  - 시험대상
+  ```
+  CONN_CONFIG=cloudit-config01
+  IMAGE_NAME=CentOS-7
+  SPEC_NAME=small-2
+  ```
