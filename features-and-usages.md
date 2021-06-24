@@ -23,7 +23,7 @@
 - 대상 클라우드(=CSP)에 연동을 위해 필요한 클라우드 정보 및 접속 정보 등을 등록하여 반복 활용한다. 
 - 이 등록 정보를 클라우드 연결 설정(Cloud Connection Configuration) 정보라 한다.
 - 클라우드 연결 설정 정보는 CB-Spider 인터페이스를 활용하여 등록/조회/삭제가 가능하다.
-- 등록된 ID를 이용한 재등록은 등록된 정보를 업데이트 한다.
+- 등록된 이름을 이용한 재등록은 등록된 기존 정보를 업데이트 한다.
 - 연결 설정 정보의 등록은 다음 순서로 진행할 수 있다.
   ```
   (1) Cloud Driver 정보 등록
@@ -36,19 +36,33 @@
 
 #### (1) Cloud Driver 정보 등록
 - CB-Spider는 동적 Plug-in이 가능한 Cloud Driver 기반으로 CSP 연동 대상을 확장 가능한 구조이다. 
-- 연동하고자 하는 대상 Cloud의 Cloud Driver 정보를 등록한다.
+- 연동하고자 하는 대상 Cloud를 위해서 개발된 Cloud Driver 정보를 등록한다.
+- Cloud Driver 정보는 CB-Spider 인터페이스를 활용하여 등록/조회/삭제가 가능하다.
+- 등록된 이름을 이용한 재등록은 등록된 기존 정보를 업데이트 한다.
 - 주요 등록 정보는 다음과 같다.
-  - 클라우드 드라이버 이름: 예시) "aws-driver01"
+  - Cloud Driver 이름: 예시) "aws-driver01"
   - 대상 클라우드 종류: 예시) "AWS" ([제공 CSP 참고](https://github.com/cloud-barista/cb-spider/wiki/Supported-CloudOS))
-  - 클라우드 드라이버 라이브러리 이름: "aws-driver-v1.0.so"
+  - Cloud Driver 라이브러리 이름: "aws-driver-v1.0.so"
 
 #### (2) Cloud Credential 정보 등록
 - 연동하고자 하는 대상 Cloud(CSP)의 Cloud Credential 정보를 등록한다.
+- Cloud Credential 정보는 CB-Spider 인터페이스를 활용하여 등록/조회/삭제가 가능하다.
+- Cloud Credential 정보 조회시 credential 정보 자체는 암호화되어 관리 및 제공된다.
 - 주요 등록 정보는 다음과 같다.
-  - 클라우드 크리덴셜 이름
+  - 클라우드 크리덴셜 이름: 예시) "aws-credential01"
   - 대상 클라우드 종류: 예시) "AWS" ([제공 CSP 참고](https://github.com/cloud-barista/cb-spider/wiki/Supported-CloudOS))
-  - 대상 클라우드 크리덴셜 정보: 
+  - 대상 클라우드 크리덴셜 정보: 예시) 
+    ```
+    [{"Key":"ClientId", "Value":"AKIAZH5OR4XXXXXXXXXX"}, {"Key":"ClientSecret", "Value":"QOumDIA46Hitrv3X6hPerHNXXXXXXXXXXXX"}]
+    ```
 
+#### (2) Cloud Region/Zone 정보 등록
+- 연동하고자 하는 대상 Cloud(CSP)의 Region 및 Zone 정보를 등록한다.
+- Cloud Region 및 Zone 정보는 CB-Spider 인터페이스를 활용하여 등록/조회/삭제가 가능하다.
+- 주요 등록 정보는 다음과 같다.
+  - 클라우드  이름: 예시) "aws-credential01"
+  - 대상 클라우드 종류: 예시) "AWS" ([제공 CSP 참고](https://github.com/cloud-barista/cb-spider/wiki/Supported-CloudOS))
+  - 대상 클라우드 크리덴셜 정보: 예시) 
 
 - 연결 ID(Connection ID)를 활용한다. 
  연동 대상 CSP(Cloud) 정보 및 연동을 위한 클라우드 연결 정보를 등록해야 한다.
