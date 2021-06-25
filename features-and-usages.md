@@ -43,11 +43,13 @@
   - Cloud Driver 이름: 예시) "aws-driver01"
   - 대상 클라우드 종류: 예시) "AWS" ([제공 CSP 참고](https://github.com/cloud-barista/cb-spider/wiki/Supported-CloudOS))
   - Cloud Driver 라이브러리 이름: "aws-driver-v1.0.so"
+- 인터페이스 활용 예시
 
 #### (2) Cloud Credential 정보 등록
 - 연동하고자 하는 대상 Cloud(CSP)의 Cloud Credential 정보를 등록한다.
 - Cloud Credential 정보는 CB-Spider 인터페이스를 활용하여 등록/조회/삭제가 가능하다.
 - Cloud Credential 정보 조회시 credential 정보 자체는 암호화되어 관리 및 제공된다.
+- 등록된 이름을 이용한 재등록은 등록된 기존 정보를 업데이트 한다.
 - 주요 등록 정보는 다음과 같다.
   - 클라우드 크리덴셜 이름: 예시) "aws-credential01"
   - 대상 클라우드 종류: 예시) "AWS" ([제공 CSP 참고](https://github.com/cloud-barista/cb-spider/wiki/Supported-CloudOS))
@@ -55,14 +57,33 @@
     ```
     [{"Key":"ClientId", "Value":"AKIAZH5OR4XXXXXXXXXX"}, {"Key":"ClientSecret", "Value":"QOumDIA46Hitrv3X6hPerHNXXXXXXXXXXXX"}]
     ```
+- 인터페이스 활용 예시
 
-#### (2) Cloud Region/Zone 정보 등록
-- 연동하고자 하는 대상 Cloud(CSP)의 Region 및 Zone 정보를 등록한다.
+#### (3) Cloud Region/Zone 정보 등록
+- 연동하고자 하는 대상 Cloud(CSP)가 제공하는 Region 및 Zone 정보를 등록한다.
 - Cloud Region 및 Zone 정보는 CB-Spider 인터페이스를 활용하여 등록/조회/삭제가 가능하다.
+- 등록된 이름을 이용한 재등록은 등록된 기존 정보를 업데이트 한다.
 - 주요 등록 정보는 다음과 같다.
-  - 클라우드  이름: 예시) "aws-credential01"
+  - 클라우드 리전 이름: 예시) "aws-ohio"
   - 대상 클라우드 종류: 예시) "AWS" ([제공 CSP 참고](https://github.com/cloud-barista/cb-spider/wiki/Supported-CloudOS))
-  - 대상 클라우드 크리덴셜 정보: 예시) 
+  - 대상 클라우드 Region/Zone 정보: 예시) 
+    ```
+    [{"Key":"Region", "Value":"us-east-2"}, {"Key":"Zone", "Value":"us-east-2a"}]
+    ```
+- 인터페이스 활용 예시
+
+#### (4) Cloud Connection Configuration 정보 등록
+- 연동하고자 하는 대상 Cloud(CSP)의 연결 설정 정보를 등록한다.
+- Cloud Connection Configuration 정보는 CB-Spider 인터페이스를 활용하여 등록/조회/삭제가 가능하다.
+- 등록된 이름을 이용한 재등록은 등록된 기존 정보를 업데이트 한다.
+- 주요 등록 정보는 다음과 같다.
+  - 클라우드 연결 설정 이름: 예시) "aws-ohio-config"
+  - 대상 클라우드 종류: 예시) "AWS" ([제공 CSP 참고](https://github.com/cloud-barista/cb-spider/wiki/Supported-CloudOS))
+  - 대상 클라우드를 위해 등록한 드라이버 이름: 예시) aws-driver01
+  - 대상 클라우드를 위해 등록한 크리덴셜 이름: 예시) aws-credential01
+  - 대상 클라우드를 위해 등록한 리전 이름:     예시) aws-ohio
+- 인터페이스 활용 예시
+
 
 - 연결 ID(Connection ID)를 활용한다. 
  연동 대상 CSP(Cloud) 정보 및 연동을 위한 클라우드 연결 정보를 등록해야 한다.
