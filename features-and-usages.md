@@ -7,9 +7,13 @@
 ***
 
 ```
-그림에서 보는 바와 같이, CB-Spider를 이용하여 멀티클라우드를 활용하는 주요 순서는 다음과 같다.
-연결 설정 등록 방법이 다음과 같다. 
+그림에서 보는 바와 같이, 
+CB-Spider를 이용하여 멀티클라우드를 주요 활용 순서는 다음과 같다.
+    1. 연동 대상 클라우드 연결 설정
+    2. VM 생성에 필요한 자원 생성
+    3. 생성한 자원을 활용한 VM 생성 및 라이프사이클 제어
 
+CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 아래와 같다. 
     1. 멀티클라우드 연결 설정 관리(Multi-Cloud Connection Configuration Management)
     2. 멀티클라우드 인프라 자원 제어(Multi-Cloud Infra Resource Control)
     3. 멀티클라우드 가상머신 라이프사이클 제어(Multi-Cloud VM Lifecycle Control)
