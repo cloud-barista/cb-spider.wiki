@@ -45,7 +45,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
 - 등록된 이름을 이용한 등록은 기존 정보를 업데이트 한다.
 - 주요 등록 정보는 다음과 같다.
   - Cloud Driver 이름: 예시) "aws-driver01"
-  - 대상 클라우드 종류: 예시) "AWS" ([제공 CSP 참고](https://github.com/cloud-barista/cb-spider/wiki/Supported-CloudOS))
+  - 대상 클라우드 종류: 예시) "AWS" ([제공 CSP 참고](Supported-CloudOS))
   - Cloud Driver 라이브러리 이름: "aws-driver-v1.0.so"
 - API 활용 예시
   - REST API: Register Cloud Driver Info
@@ -62,12 +62,13 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
 
 #### (2) Cloud Credential 정보 등록 및 관리
 - 연동하고자 하는 대상 Cloud(CSP)의 Cloud Credential 정보를 등록한다.
+  - [주요 CSP별 Credential 얻는 방법 참고](How-to-get-CSP-Credentials)
 - Cloud Credential 정보는 CB-Spider 인터페이스를 활용하여 등록/조회/삭제가 가능하다.
 - Cloud Credential 정보 조회시 credential 정보 자체는 암호화되어 관리 및 제공된다.
 - 등록된 이름을 이용한 등록은 기존 정보를 업데이트 한다.
 - 주요 등록 정보는 다음과 같다.
   - 클라우드 크리덴셜 이름: 예시) "aws-credential01"
-  - 대상 클라우드 종류: 예시) "AWS" ([제공 CSP 참고](https://github.com/cloud-barista/cb-spider/wiki/Supported-CloudOS))
+  - 대상 클라우드 종류: 예시) "AWS" ([제공 CSP 참고](Supported-CloudOS))
   - 대상 클라우드 크리덴셜 정보(Key-Value 형식, CSP별로 다름): 예시) [{"Key":"ClientId", "Value":"AKIAR4XXXXX"}, {"Key":"ClientSecret", "Value":"QOumDIA4XXXXXXXX"}]
 - API 활용 예시
   - REST API: Register Cloud Credential Info
@@ -97,7 +98,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
 - 등록된 이름을 이용한 등록은 기존 정보를 업데이트 한다.
 - 주요 등록 정보는 다음과 같다.
   - 클라우드 리전 이름: 예시) "aws-ohio"
-  - 대상 클라우드 종류: 예시) "AWS" ([제공 CSP 참고](https://github.com/cloud-barista/cb-spider/wiki/Supported-CloudOS))
+  - 대상 클라우드 종류: 예시) "AWS" ([제공 CSP 참고](Supported-CloudOS))
   - 대상 클라우드 Region/Zone 정보: 예시) 
     ```
     [{"Key":"Region", "Value":"us-east-2"}, {"Key":"Zone", "Value":"us-east-2a"}]
@@ -130,7 +131,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
 - 등록된 이름을 이용한 등록은 기존 정보를 업데이트 한다.
 - 주요 등록 정보는 다음과 같다.
   - 클라우드 연결 설정 이름: 예시) "aws-ohio-config"
-  - 대상 클라우드 종류: 예시) "AWS" ([제공 CSP 참고](https://github.com/cloud-barista/cb-spider/wiki/Supported-CloudOS))
+  - 대상 클라우드 종류: 예시) "AWS" ([제공 CSP 참고](Supported-CloudOS))
   - 대상 클라우드를 위해 등록한 드라이버 이름: 예시) aws-driver01
   - 대상 클라우드를 위해 등록한 크리덴셜 이름: 예시) aws-credential01
   - 대상 클라우드를 위해 등록한 리전 이름:     예시) aws-ohio
@@ -153,9 +154,9 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
 
 ### 2. 멀티클라우드 인프라 자원 제어(Multi-Cloud Infra Resource Control)
 - 멀티클라우드 컴퓨팅 인프라(VM:Virtual Machine) 운영을 위해서 필요한 클라우드 자원을 생성 및 제어 한다.
-  - [CB-Spider 통합 제어 가능한 자원 참고](https://github.com/cloud-barista/cb-spider/wiki/Supported-Compute-Infrastructure-Resources)
+  - [CB-Spider 통합 제어 가능한 자원 참고](Supported-Compute-Infrastructure-Resources)
 - 멀티클라우드 자원을 제어하기 위해서는 대상 클라우드의 연결 설정(Cloud Connection Configuration)의 사전 등록이 필요하다.
-- CB-Spider가 제공하는 멀티클라우드 자원은 다음과 같다. [제공 자원 참고](https://github.com/cloud-barista/cb-spider/wiki/Supported-Compute-Infrastructure-Resources)
+- CB-Spider가 제공하는 멀티클라우드 자원은 다음과 같다. [제공 자원 참고](Supported-Compute-Infrastructure-Resources)
   ```
   (1) VM Image 정보 제공
   (2) VM Spec 정보 제공
