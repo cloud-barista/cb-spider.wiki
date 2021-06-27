@@ -8,7 +8,7 @@
   * [Quick Start Guide](Quick-Start-Guide)
   * [Docker-based Start Guide](Docker-based-Start-Guide)
   * [Old Installation Guide(until Cappuccino)](Old-Installation-Guide(until-Cappuccino))
-* Usage
+* Features & Usage
   * [CB-Spider Features & Usages](features-and-usages)
   * [How to get CSP Credentials](How-to-get-CSP-Credentials)
   * [CB-Spider 서버 운영 환경 설정 (Korean)](CB-Spider-%EC%84%9C%EB%B2%84-%EC%9A%B4%EC%98%81-%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95-%EB%B0%A9%EB%B2%95-(Korean))
@@ -25,6 +25,18 @@
 * Go API Guide
   * [GO API Examples](Go-API-Examples)
   * ...
+* Design
+  * [CB-Spider Overview](CB-Spider-Overview)
+  * WIP...
+
+* Developer Guide
+  * [Development reference and Contributor WANTED!!](Development-reference-and-Contributor-WANTED!!)
+* Cloud Driver Developer Guide
+  * [Cloud Driver Developer Guide](Cloud-Driver-Developer-Guide)
+  * [What is the CSP SDK API Version of drivers](What-is-the-CSP-SDK-API-Version-of-drivers)
+  * [StartVM and TerminateVM Main Flow of drivers](StartVM-and-TerminateVM-Main-Flow-of-Cloud-Drivers)
+* [Roadmap](CB-Spider-Roadmap)
+
 * Test Reports
   * [v0.2.8-for-espresso-release](Test-Reports-of-v0.2.8-for-espresso-release)
   * [v0.3.0-espresso-release](Test-Reports-of-v0.3.0-espresso)
@@ -35,11 +47,5 @@
   * [How to test CB Spider with Mock Driver](How-to-test-CB-Spider-with-Mock-Driver)
   * [How to install OpenStack on a VM for CB Spider Testing](How-to-install-OpenStack-on-a-VM-for-CB-Spider-Testing)
   * ...
-* Developer Guide
-  * [Development reference and Contributor WANTED!!](Development-reference-and-Contributor-WANTED!!)
-* Cloud Driver Developer Guide
-  * [Cloud Driver Developer Guide](Cloud-Driver-Developer-Guide)
-  * [What is the CSP SDK API Version of drivers](What-is-the-CSP-SDK-API-Version-of-drivers)
-  * [StartVM and TerminateVM Main Flow of drivers](StartVM-and-TerminateVM-Main-Flow-of-Cloud-Drivers)
-* [Roadmap](CB-Spider-Roadmap)
+
 * [History](CB-Spider-History)
