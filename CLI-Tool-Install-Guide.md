@@ -1,8 +1,8 @@
-## CB-Spider CLI 도구(spctl) 설치 가이드
+## CB-Spider CLI 도구 spctl 설치 가이드
 ---------
 
 ```
-* 본 가이드는 CB-Spider CLI 도구(spctl)의 설치 방법을 제공한다.
+* 본 가이드는 CB-Spider CLI 도구인 spctl의 설치 방법을 제공한다.
 * 본 가이드는 Ubuntu 18.04.5 LTS 또는 Ubuntu 20.04.2 LTS 중심으로 시험 되었다.
 ```
 
