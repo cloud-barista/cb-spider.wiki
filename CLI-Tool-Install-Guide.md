@@ -80,16 +80,6 @@
         DriverName: alibaba-driver01
         CredentialName: alibaba-credential01
         RegionName: alibaba-singapore
-      - ConfigName: alibaba-tokyo-config
-        ProviderName: ALIBABA
-        DriverName: alibaba-driver01
-        CredentialName: alibaba-credential01
-        RegionName: alibaba-tokyo
-      - ConfigName: alibaba-ulanqab-config
-        ProviderName: ALIBABA
-        DriverName: alibaba-driver01
-        CredentialName: alibaba-credential01
-        RegionName: alibaba-ulanqab
       - ConfigName: aws-ohio-config
         ProviderName: AWS
         DriverName: aws-driver01
