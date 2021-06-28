@@ -29,6 +29,23 @@
     ```
 
 #### 2. CLI 설치
+##### 2.1 CB-Spider Server와 같은 노드에서 CLI를 실행할 경우
+- ##### Terminal-2: CB-Spider CLI 도구 실행 환경
+  - $CBSPIDER_ROOT 환경변수 설정
+    ```
+    cd $HOME/go/src/github.com/cloud-barista/cb-spider;source ./setup.env;
+    ```
+  - CB-Spider CLI 도구 위치로 이동
+    ```
+    cd $CBSPIDER_ROOT/interface;
+    ```
+  - spctl 설정 파일에 CB-Spider 서버 주소를 설정(설정파일:grpc_conf.yaml)
+    ```
+    cd $CBSPIDER_ROOT;
+    vi grpc_conf.yaml
+    ```
+
+##### 2.2 CB-Spider Server와 다른 노드에서 CLI를 실행할 경우
 - ##### Terminal-2: CB-Spider CLI 도구 설치 및 실행 환경 
   - Terminal-1에서 생성한 spctl 패키지 묶음을 다운로드 후 압축 해제
   - 본 가이드에서는 $HOME/spider 경로에 복사 후 압축 해제
