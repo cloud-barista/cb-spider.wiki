@@ -35,12 +35,14 @@
 
 ***
 
-### 이하 Terminal-2에서 실행
+```
+이하 Terminal-2에서 실행
+```
 
 ### 1. 멀티클라우드 연결 설정 관리
 #### (1) Cloud Driver 정보 등록 및 관리
 - CLI 활용 예시
-  - Register Cloud Driver Info
+  - *Register Cloud Driver Info*
     ```
     ./spctl driver create -i json -d \
     '{
@@ -49,7 +51,7 @@
       "DriverLibFileName":"aws-driver-v1.0.so"
     }'
     ```
-  - List Cloud Driver Info
+  - *List Cloud Driver Info*
     ```
     ./spctl driver list
     ```
@@ -79,7 +81,7 @@
         DriverLibFileName: mock-driver-v1.0.so
       ```
 
-  - Get Cloud Driver Info
+  - *Get Cloud Driver Info*
     ```
     ./spctl driver get -n azure-driver01
     ```
@@ -90,7 +92,7 @@
       DriverLibFileName: azure-driver-v1.0.so
       ```
 
-  - Delete Cloud Driver Info
+  - *Delete Cloud Driver Info*
     ```
     ./spctl driver delete -n azure-driver01
     ```
