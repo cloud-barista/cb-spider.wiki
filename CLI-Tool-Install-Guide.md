@@ -23,10 +23,10 @@
       ```
       cd $CBSPIDER_ROOT; make cli-dist;
       ```
-    - 실행 결과 다음과 같이 dist 경로에 spctl 패키지 압축 파일(예시:spctl-2021.06.17.08.tar.gz) 생성
-      ```
-      cd $CBSPIDER_ROOT/dist;ls;
-      ```
+  - 실행 결과 다음과 같이 dist 경로에 spctl 패키지 압축 파일(예시:spctl-2021.06.17.08.tar.gz) 생성
+    ```
+    cd $CBSPIDER_ROOT/dist;ls;
+    ```
 
 #### 2. CLI 설치
 - ##### Terminal-2: CB-Spider CLI 도구 설치 및 실행 환경 
