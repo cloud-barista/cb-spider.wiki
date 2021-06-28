@@ -53,7 +53,7 @@
     ```
     ./spctl -h
     ``` 
-  - 연동 대상 CSP 목록 출력
+  - 연동 가능한 CSP 목록 출력
     ```
     ./spctl os list
     ```
@@ -68,7 +68,7 @@
       - MOCK
       - OPENSTACK
       ```
-  - CB-Spider 서버가 제공하는 연동 대상 CSP 목록 출력
+  - 등록한 클라우드 연결 설정 목록 출력
     ```
     ./spctl connection list
     ```
