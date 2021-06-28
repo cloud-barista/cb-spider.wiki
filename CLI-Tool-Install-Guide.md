@@ -49,6 +49,8 @@
   
 #### 3. CLI 시험
 - ##### Terminal-2: CB-Spider CLI 도구 실행 환경 
+  - spctl 설치 위치로 이동
+
   - help 출력(-h, --help 또는 무옵션 가능)
     ```
     ./spctl -h
