@@ -17,6 +17,7 @@
   * [How to get Image List](How-to-get-Image-List-with-AdminWeb)
   * [Dangling Resource Management Guide](Dangling-Resource-Management-Guide)
 * CLI Tool Guide
+  * [CLI Tool Install Guide](CLI-Tool-Install-Guide)
   * [CLI Examples-WIP](CLI-Examples)
   * WIP...
 * REST API Guide
