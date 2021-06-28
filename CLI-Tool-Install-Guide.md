@@ -19,17 +19,17 @@
 - ##### Terminal-1: CB-Spider 서버 설치 환경, CLI 도구 빌드 환경
   - CB-Spider 설치 및 실행 가이드 참고하여 CB-Spider 소스를 설치 및 빌드
     - 소스 기반 실행: https://github.com/cloud-barista/cb-spider/wiki/Quick-Start-Guide
-  - ##### Terminal-1: spctl 패키지 묶음 실행
+  - spctl 배포를 위한 cli 빌드 및 묶음 실행
       ```
       cd $CBSPIDER_ROOT; make cli-dist;
       ```
-    - 실행 결과 다음과 같이 dist 경로에 spctl 패키지 압축 파일(예시:spctl-2021.06.17.08.tar.gz)이 생성됨
+    - 실행 결과 다음과 같이 dist 경로에 spctl 패키지 압축 파일(예시:spctl-2021.06.17.08.tar.gz) 생성
       ```
       cd $CBSPIDER_ROOT/dist;ls;
       ```
 
 #### 2. CLI 설치
-- ##### Terminal-2: CB-Spider CLI 도구 실행 환경 
+- ##### Terminal-2: CB-Spider CLI 도구 설치 및 실행 환경 
   - Terminal-1에서 생성한 spctl 패키지 묶음을 다운로드 후 압축 해제
   - 본 가이드에서는 $HOME/spider 경로에 복사 후 압축 해제
     ```
