@@ -49,9 +49,13 @@
   
 #### 3. CLI 시험
 - ##### Terminal-2: CB-Spider CLI 도구 실행 환경 
-  - help 출력
+  - help 출력(-h, --help 또는 무옵션 가능)
     ```
     ./spctl -h
+    ``` 
+  - 서브명령어 help 출력
+    ```
+    ./spctl vpc -h
     ``` 
   - 연동 가능한 CSP 목록 출력
     ```
