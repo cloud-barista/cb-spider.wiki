@@ -48,9 +48,10 @@
     ```
   
 #### 3. CLI 시험
+- ##### Terminal-2: CB-Spider CLI 도구 실행 환경 
   - help 출력
     ```
-    ./spctl
+    ./spctl -h
     ``` 
   - 연동 대상 CSP 목록 출력
     ```
