@@ -60,7 +60,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         "DriverLibFileName": "aws-driver-v1.0.so"
     }'
     ```
-- [인터페이스 규격 및 예시-TBD]()
+- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 #### (2) Cloud Credential 정보 등록 및 관리
 - 연동하고자 하는 대상 Cloud(CSP)의 Cloud Credential 정보를 등록한다.
@@ -92,7 +92,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         ]
     }'
     ```
-- [인터페이스 규격 및 예시-TBD]()
+- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 #### (3) Cloud Region/Zone 정보 등록 및 관리
 - 연동하고자 하는 대상 Cloud(CSP)가 제공하는 Region 및 Zone 정보를 등록한다.
@@ -125,7 +125,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         ]
     }'
     ```
-- [인터페이스 규격 및 예시-TBD]()
+- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 #### (4) Cloud Connection Configuration 정보 등록 및 관리
 - 연동하고자 하는 대상 Cloud(CSP)의 연결 설정 정보를 등록한다.
@@ -150,7 +150,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         "RegionName": "aws-ohio"
     }'
     ```
-- [인터페이스 규격 및 예시-TBD]()
+- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 ***
 
@@ -187,7 +187,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         "ConnectionName": "aws-ohio-config"
     }'
     ```
-- [인터페이스 규격 및 예시-TBD]()
+- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 #### (2) VM Spec 정보 제공
 - VM Spec은 연동 대상 클라우드(CSP Regin/Zone)에서 제공하는 VM 사양 목록 및 정보를 제공한다.  
@@ -210,8 +210,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         "ConnectionName": "aws-ohio-config"
     }'
     ```
-- [인터페이스 규격 및 예시-TBD]()
-
+- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 #### (3) VPC/Subnet 생성 및 제어
 - VPC/Subnet 자원은 연동 대상 클라우드(CSP Regin/Zone)에 사용자의 가상 네트워크 환경을 제공하기 위한 자원이다. 
@@ -243,7 +242,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         }
     }'
     ```
-- [인터페이스 규격 및 예시-TBD]()
+- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 
 #### (4) SecurityGroup 생성 및 제어
@@ -280,7 +279,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         }        
     }'
     ```
-- [인터페이스 규격 및 예시-TBD]()
+- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 
 #### (5) VM KeyPair 생성 및 제어
@@ -302,7 +301,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         }
     }'
     ```
-- [인터페이스 규격 및 예시-TBD]()
+- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 
 ***
@@ -366,7 +365,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         }
     }'
     ```
-- [인터페이스 규격 및 예시-TBD]()
+- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 
 ***
