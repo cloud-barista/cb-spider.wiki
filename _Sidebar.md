@@ -43,6 +43,7 @@
   * [Azure:Terminating VM](Azure-Driver-Testing-to-reduce-the-elapsed-time-of-terminating-VM)
   * [cb-user@VM: ssh login, sudo run](login-to-VM-and-remote-sudo-command-test-with-cb-user)
   * [v0.3.14 test for WIP Integration](CB-Spider-v0.3.14-test-for-WIP-Integration)
+  * [v0.4.0-cafemocha-release](Test-Reports-of-v0.4.0-cafemocha)
 * How to ...
   * [How to test CB Spider with Mock Driver](How-to-test-CB-Spider-with-Mock-Driver)
   * [How to install OpenStack on a VM for CB Spider Testing](How-to-install-OpenStack-on-a-VM-for-CB-Spider-Testing)
