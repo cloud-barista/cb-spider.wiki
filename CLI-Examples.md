@@ -51,6 +51,7 @@
       "DriverLibFileName":"aws-driver-v1.0.so"
     }'
     ```
+    ※ 등록된 이름 `aws-driver01`을 이용한 재등록은 기존 정보를 업데이트 한다.
   - *List Cloud Driver Info*
     ```
     ./spctl driver list
