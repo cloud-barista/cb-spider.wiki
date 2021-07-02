@@ -14,27 +14,15 @@
   - https://github.com/cloud-barista/cb-spider/issues/336
 * CB-Spider의 주요 Operation들과 Memory를 가장 많이 사용하는 Operation에 대한 Test Case를 정의하고 Memory Leak 위주의 분석을 실행함.
 * 대상 CB-Spider Server Version: v0.4.0-5-ga6b2ae9
-* Profiling 도구 및 방법 Ref: 
-  ```
-    - 주참고: Go pprof pkg - https://golang.org/pkg/net/http/pprof/
-    - 부참고: https://www.integralist.co.uk/posts/profiling-go/?hmsr=toutiao.io&utm_medium=toutiao.io&utm_source=toutiao.io
-    - 부참고: https://www.freecodecamp.org/news/how-i-investigated-memory-leaks-in-go-using-pprof-on-a-large-codebase-4bec4325e192/"												
-  ```
-  -  실행환경: Ubuntu 18.04
-  - 앱설치: Graph 출력에 필요(dot, gv) 
-    ```
-    sudo apt-get install -y graphviz gv
-    ```
-  - Browser 이용한 메모리 사용 현황 보는 방법 (아래 코드 반영 작업 선행 필요) 
-    - http://1.2.3.4:8282/debug/pprof/
-  - 메모리 생성 그래프 이미지 뽑는 방법 (아래 코드 반영 작업 선행 필요) 
-    ```
-    go tool pprof -png http://1.2.3.4:8282/debug/pprof/heap > data.png
-    ```
-### 2. 프로파일링 코드 적용 및 테스트 케이스
-* pprof 적용 대상 소스 및 적용
+* Go Profiling 방법 Reference 
+  - Go pprof pkg - https://golang.org/pkg/net/http/pprof/
+  - https://www.integralist.co.uk/posts/profiling-go/?hmsr=toutiao.io&utm_medium=toutiao.io&utm_source=toutiao.io
+  - https://www.freecodecamp.org/news/how-i-investigated-memory-leaks-in-go-using-pprof-on-a-large-codebase-4bec4325e192/"												
+  
+### 2. 프로파일링 테스트 케이스 및 방법
+* 프로파일링을 위한 pprof 코드 적용 필요
   - 적용 대상 소스: https://github.com/cloud-barista/cb-spider/blob/a6b2ae94c1a98ce578a26d337b1cc96e42b6a4ff/api-runtime/apiserver.go
-  - 임시 pprof 적용 코드
+  - 적용 코드 에시
 
 	```go
 	 11 import (
@@ -63,6 +51,27 @@
 	 45         wg.Wait()
 	 46 }
 	```
+
+<br>
+
+* 준비 환경
+  - 본 시험 환경: Ubuntu 18.04, go 1.16.5
+  - Graph 출력 지원 도구 dot, gv 설치
+    ```
+    sudo apt-get install -y graphviz gv
+    ```
+* 프로파일링 절차 
+  - pprof를 적용한 CB-Spider 서버 가동
+  - Test Case 실행으로 서버 메모리 상태 변화 유도
+  - Browser 이용한 메모리 사용 현황 참고
+    - http://1.2.3.4:8282/debug/pprof/
+  - 메모리 현황 snapshot 이미지 뽑는 방법 
+    ```
+    go tool pprof -png http://1.2.3.4:8282/debug/pprof/heap > data.png
+    ```
+
+<br>
+
 
 * 프로파일링 테스트 케이스
   - [1] Spider Server start 후 측정
