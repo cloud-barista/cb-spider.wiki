@@ -192,7 +192,7 @@ block: Stack traces that led to blocking on synchronization primitives
 
 ![image](https://user-images.githubusercontent.com/46367962/124213238-2e316d80-db2b-11eb-948f-13879122a749.png)
 
-### &nbsp;&nbsp;&nbsp; ... 중간 생략
+ &nbsp;&nbsp;&nbsp; ... 중간 생략
 
 ![image](https://user-images.githubusercontent.com/46367962/124213268-3db0b680-db2b-11eb-90d6-2e870a8b5737.png)
 
