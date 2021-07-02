@@ -14,7 +14,7 @@
   - https://github.com/cloud-barista/cb-spider/issues/336
 * CB-Spider의 주요 Operation들과 Memory를 가장 많이 사용하는 Operation에 대하여 <br>
   &nbsp;&nbsp;&nbsp;Test Case를 정의하고 Memory Leak 위주의 분석을 실행함.
-* 대상 CB-Spider Server Version: [v0.4.0-5-ga6b2ae9](https://github.com/cloud-barista/cb-spider/blob/a6b2ae94c1a98ce578a26d337b1cc96e42b6a4ff/api-runtime/apiserver.go)
+* 대상 CB-Spider  Version: [v0.4.0-5-ga6b2ae9](https://github.com/cloud-barista/cb-spider/blob/a6b2ae94c1a98ce578a26d337b1cc96e42b6a4ff/api-runtime/apiserver.go)
 * Go Profiling 방법 Reference 
   - [Go Package pprof](https://golang.org/pkg/net/http/pprof/)
   - [Profiling Go, Mark McDonnell, 2017.10.31.](https://www.integralist.co.uk/posts/profiling-go/?hmsr=toutiao.io&utm_medium=toutiao.io&utm_source=toutiao.io)
