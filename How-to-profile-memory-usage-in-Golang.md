@@ -110,18 +110,16 @@ trace | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
 <br>
 
 #### Profile Description: #
-```
-  allocs: A sampling of all past memory allocations
+  - allocs: A sampling of all past memory allocations
 block: Stack traces that led to blocking on synchronization primitives
-  cmdline: The command line invocation of the current program
-  goroutine: Stack traces of all current goroutines
-  heap: A sampling of memory allocations of live objects. You can specify the gc GET parameter to run GC before taking the heap sample.
-  mutex: Stack traces of holders of contended mutexes
-  profile: CPU profile. You can specify the duration in the seconds GET parameter. After you get the profile file, use the go tool pprof command to investigate the profile.
-  threadcreate: Stack traces that led to the creation of new OS threads
-  trace: A trace of execution of the current program. You can specify the duration in the seconds GET parameter. After you get the trace file, use the go 
-  tool trace command to investigate the trace.
-```
+  - cmdline: The command line invocation of the current program
+  - goroutine: Stack traces of all current goroutines
+  - heap: A sampling of memory allocations of live objects. You can specify the gc GET parameter to run GC before taking the heap sample.
+  - mutex: Stack traces of holders of contended mutexes
+  - profile: CPU profile. You can specify the duration in the seconds GET parameter. After you get the profile file, use the go tool pprof command to investigate the profile.
+  - threadcreate: Stack traces that led to the creation of new OS threads
+  - trace: A trace of execution of the current program. You can specify the duration in the seconds GET parameter. After you get the trace file, use the go tool trace command to investigate the trace.
+
 <br>
 
 ### 4. 참고:시험 케이스별 프로파일링 결과 Snapshot
@@ -204,6 +202,7 @@ block: Stack traces that led to blocking on synchronization primitives
    => 가장 메모리를 많이 활용하는 시나리오로 재현을 시도했지만, Critical한 메모리 누수는 재현되지 않음. 
    => 시기상 기능 개발/개선 우선, 추가 분석 진행하지 않고, 마무리함. 
    => 향후 연관 이슈 발생시 추가 상세 분석 및 개선 추진, 또는, 안정화 시점에 필요시 재분석
+
    ※ 참고: Go GC(Garbage Collector) 정책에 의해 메모리 상태는 유동적일 수 있으며, 
-      이로 인하여 1~8 sheet의 snapshot이 서버 메모리 상태를 대표할 수는 없음
+      이로 인하여 [1] ~ [8] 시험 후 snapshot이 각 시험 케이스의 서버 메모리 상태를 대표할 수는 없음
   ```
