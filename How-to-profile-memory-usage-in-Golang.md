@@ -1,7 +1,7 @@
 ### [목차]
 
 1. [프로파일링 개요](#1-프로파일링-개요)
-2. [프로파일링 코드 적용 및 테스트 케이스](#2-프로파일링-코드-적용-및-테스트-케이스)
+2. [프로파일링 프로파일링 테스트 케이스 및 방법](#2-프로파일링-테스트-케이스-및-방법)
 3. [프로파일링 결과 요약](#3-프로파일링-결과-요약)
 4. [참고:시험 케이스별 프로파일링 결과 Snapshot](#4-참고:시험-케이스별-프로파일링-결과-Snapshot)
 5. [프로파일링 분석 결과](#5-프로파일링-분석-결과)
@@ -12,16 +12,17 @@
 ### 1. 프로파일링 개요
 * CB-Spider가 메모리를 과하게 사용한다는 리포트가 있었음
   - https://github.com/cloud-barista/cb-spider/issues/336
-* CB-Spider의 주요 Operation들과 Memory를 가장 많이 사용하는 Operation에 대한 Test Case를 정의하고 Memory Leak 위주의 분석을 실행함.
-* 대상 CB-Spider Server Version: v0.4.0-5-ga6b2ae9
+* CB-Spider의 주요 Operation들과 Memory를 가장 많이 사용하는 Operation에 대하여 <br>
+  &nbsp;&nbsp;&nbsp;Test Case를 정의하고 Memory Leak 위주의 분석을 실행함.
+* 대상 CB-Spider Server Version: [v0.4.0-5-ga6b2ae9](https://github.com/cloud-barista/cb-spider/blob/a6b2ae94c1a98ce578a26d337b1cc96e42b6a4ff/api-runtime/apiserver.go)
 * Go Profiling 방법 Reference 
-  - Go Package pprof - https://golang.org/pkg/net/http/pprof/
+  - [Go Package pprof](https://golang.org/pkg/net/http/pprof/)
   - [Profiling Go, Mark McDonnell, 2017.10.31.](https://www.integralist.co.uk/posts/profiling-go/?hmsr=toutiao.io&utm_medium=toutiao.io&utm_source=toutiao.io)
   - [Investigate memory leaks in Go, 2019.04.11.](https://www.freecodecamp.org/news/how-i-investigated-memory-leaks-in-go-using-pprof-on-a-large-codebase-4bec4325e192/)
   
 ### 2. 프로파일링 테스트 케이스 및 방법
 * 프로파일링을 위한 pprof 코드 적용 필요
-  - 적용 대상 소스: https://github.com/cloud-barista/cb-spider/blob/a6b2ae94c1a98ce578a26d337b1cc96e42b6a4ff/api-runtime/apiserver.go
+  - 적용 대상 소스: [cb-spider/api-runtime/apiserver.go](https://github.com/cloud-barista/cb-spider/blob/a6b2ae94c1a98ce578a26d337b1cc96e42b6a4ff/api-runtime/apiserver.go)
   - 적용 코드 에시
 
 	```go
