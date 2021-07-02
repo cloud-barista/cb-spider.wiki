@@ -15,9 +15,9 @@
 * CB-Spider의 주요 Operation들과 Memory를 가장 많이 사용하는 Operation에 대한 Test Case를 정의하고 Memory Leak 위주의 분석을 실행함.
 * 대상 CB-Spider Server Version: v0.4.0-5-ga6b2ae9
 * Go Profiling 방법 Reference 
-  - Go pprof pkg - https://golang.org/pkg/net/http/pprof/
-  - https://www.integralist.co.uk/posts/profiling-go/?hmsr=toutiao.io&utm_medium=toutiao.io&utm_source=toutiao.io
-  - https://www.freecodecamp.org/news/how-i-investigated-memory-leaks-in-go-using-pprof-on-a-large-codebase-4bec4325e192/"												
+  - Go Package pprof - https://golang.org/pkg/net/http/pprof/
+  - [Profiling Go, Mark McDonnell, 2017.10.31.](https://www.integralist.co.uk/posts/profiling-go/?hmsr=toutiao.io&utm_medium=toutiao.io&utm_source=toutiao.io)
+  - [Investigate memory leaks in Go, 2019.04.11.](https://www.freecodecamp.org/news/how-i-investigated-memory-leaks-in-go-using-pprof-on-a-large-codebase-4bec4325e192/)
   
 ### 2. 프로파일링 테스트 케이스 및 방법
 * 프로파일링을 위한 pprof 코드 적용 필요
