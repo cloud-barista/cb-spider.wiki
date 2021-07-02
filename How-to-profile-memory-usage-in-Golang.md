@@ -92,7 +92,6 @@
 
 ### 3. 프로파일링 결과 요약
 
-
   | [1] | [2] | [3] | [4] | [5] | [6] | [7] | [8]
 -- | -- | -- | -- | -- | -- | -- | -- | --
 Mem Usages | 11.7MB | 13.416MB | 63MB | 37MB | 13MB | 38MB | 13.8MB | 13.8MB
@@ -108,6 +107,21 @@ profile | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
 threadcreate | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20
 trace | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
 
+<br>
+
+#### Profile Description: #
+```
+  allocs: A sampling of all past memory allocations
+block: Stack traces that led to blocking on synchronization primitives
+  cmdline: The command line invocation of the current program
+  goroutine: Stack traces of all current goroutines
+  heap: A sampling of memory allocations of live objects. You can specify the gc GET parameter to run GC before taking the heap sample.
+  mutex: Stack traces of holders of contended mutexes
+  profile: CPU profile. You can specify the duration in the seconds GET parameter. After you get the profile file, use the go tool pprof command to investigate the profile.
+  threadcreate: Stack traces that led to the creation of new OS threads
+  trace: A trace of execution of the current program. You can specify the duration in the seconds GET parameter. After you get the trace file, use the go 
+  tool trace command to investigate the trace.
+```
 <br>
 
 ### 4. 참고:시험 케이스별 프로파일링 결과 Snapshot
