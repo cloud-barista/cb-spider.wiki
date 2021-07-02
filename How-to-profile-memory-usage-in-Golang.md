@@ -87,6 +87,8 @@
   - [8] drop caches 후 측정
   - [9] Spider Server stop 후 측정
 
+  ※ [2], [7]: CB-Spider REST API(Echo-based) 활용
+  ※ [3] ~ [6]: CB-Spider Go API(gRPC-based) 활용
   ※ 위와 같은 순서로 시험 케이스 실행시 마다 메모리 사용 현황 프로파일링
 
 <br>
