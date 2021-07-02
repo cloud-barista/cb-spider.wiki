@@ -3,7 +3,7 @@
 1. [프로파일링 개요](#1-프로파일링-개요)
 2. [프로파일링 프로파일링 테스트 케이스 및 방법](#2-프로파일링-테스트-케이스-및-방법)
 3. [프로파일링 결과 요약](#3-프로파일링-결과-요약)
-4. [참고:시험 케이스별 프로파일링 결과 Snapshot](#4-참고:시험-케이스별-프로파일링-결과-Snapshot)
+4. [시험 케이스별 프로파일링 결과 Snapshot](#4-시험-케이스별-프로파일링-결과-Snapshot)
 5. [프로파일링 분석 결과](#5-프로파일링-분석-결과)
 6. [프로파일링 분석 결론 및 계획](#6-프로파일링-분석-결론-및-계획)
 
@@ -122,7 +122,7 @@ block: Stack traces that led to blocking on synchronization primitives
 
 <br>
 
-### 4. 참고:시험 케이스별 프로파일링 결과 Snapshot
+### 4. 시험 케이스별 프로파일링 결과 Snapshot
 - [1] Spider Server start 후 측정 <br>
 
 ![image](https://user-images.githubusercontent.com/46367962/124210748-f3c5d180-db26-11eb-86bc-f02e887abfd9.png)
@@ -197,7 +197,7 @@ block: Stack traces that led to blocking on synchronization primitives
 
 <br>
 
-### 6.프로파일링 분석 결론 및 계획
+### 6. 프로파일링 분석 결론 및 계획
   ```
    => 가장 메모리를 많이 활용하는 시나리오로 재현을 시도했지만, Critical한 메모리 누수는 재현되지 않음. 
    => 시기상 기능 개발/개선 우선, 추가 분석 진행하지 않고, 마무리함. 
