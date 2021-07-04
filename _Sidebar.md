@@ -31,7 +31,7 @@
 * Design
   * [CB-Spider Overview](CB-Spider-Overview)
   * [CB-Spider Architecture](CB-Spider-Architecture)
-  * WIP...
+  * [CB-Spider Features](CB-Spider-Features)
 * Developer Guide
   * [Development reference and Contributor WANTED!!](Development-reference-and-Contributor-WANTED!!)
 * Cloud Driver Developer Guide
