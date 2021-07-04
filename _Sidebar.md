@@ -30,6 +30,7 @@
   * WIP...
 * Design
   * [CB-Spider Overview](CB-Spider-Overview)
+  * [CB-Spider Architecture](CB-Spider-Architecture)
   * WIP...
 * Developer Guide
   * [Development reference and Contributor WANTED!!](Development-reference-and-Contributor-WANTED!!)
