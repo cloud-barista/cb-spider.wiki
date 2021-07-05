@@ -17,18 +17,17 @@
     * [AdminWeb Guide](CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean))
     * [How to get Image List](How-to-get-Image-List-with-AdminWeb)
     * [Dangling Resource Management Guide](Dangling-Resource-Management-Guide)
-* CLI Tool Guide
-  * [CLI Command Specs](CLI-Command-Specs)
-  * [CLI Tool Install Guide](CLI-Tool-Install-Guide)
-  * [CLI Examples-WIP](CLI-Examples)
-  * WIP...
-* REST API Guide
-  * [REST API Specs](REST-API-Specs)
-  * [REST API Examples-WIP](REST-API-Examples)
-  * [How to get Image List](How-to-get-Image-List-with-REST-API)
-* Go API Guide
-  * [GO API Examples-WIP](Go-API-Examples)
-  * WIP...
+  * CLI Tool Guide
+    * [CLI Command Specs](CLI-Command-Specs)
+    * [CLI Tool Install Guide](CLI-Tool-Install-Guide)
+    * [CLI Examples-WIP](CLI-Examples)
+  * REST API Guide
+    * [REST API Specs](REST-API-Specs)
+    * [REST API Examples-WIP](REST-API-Examples)
+    * [How to get Image List](How-to-get-Image-List-with-REST-API)
+  * Go API Guide
+    * [GO API Examples-WIP](Go-API-Examples)
+    * WIP...
 * Design
   * [CB-Spider Overview](CB-Spider-Overview)
   * [CB-Spider Architecture](CB-Spider-Architecture)
