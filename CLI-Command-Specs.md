@@ -72,6 +72,7 @@ command flags: get
 
 ***
 
+### Examples: help
 $ spctl vpc help
 ```
 This is a manageable command for vpc
