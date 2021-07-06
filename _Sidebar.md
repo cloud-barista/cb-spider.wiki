@@ -35,7 +35,8 @@
 * Developer Guide
   * [Development reference and Contributor WANTED!!](Development-reference-and-Contributor-WANTED!!)
 * Cloud Driver Developer Guide
-  * [Cloud Driver Developer Guide](Cloud-Driver-Developer-Guide)
+  * [Cloud Driver Developer Guide-WIP](Cloud-Driver-Developer-Guide)
+  * [VM User Development Guide](CB-Spider-VM-User-Guide)
   * [What is the CSP SDK API Version of drivers](What-is-the-CSP-SDK-API-Version-of-drivers)
   * [StartVM and TerminateVM Main Flow of drivers](StartVM-and-TerminateVM-Main-Flow-of-Cloud-Drivers)
 * [Roadmap](CB-Spider-Roadmap)
