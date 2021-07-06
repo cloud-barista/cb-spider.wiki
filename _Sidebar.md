@@ -32,6 +32,7 @@
   * [CB-Spider Overview](CB-Spider-Overview)
   * [CB-Spider Architecture](CB-Spider-Architecture)
   * [CB-Spider Features](CB-Spider-Features)
+* [Roadmap](CB-Spider-Roadmap)
 * Developer Guide
   * [Development reference and Contributor WANTED!!](Development-reference-and-Contributor-WANTED!!)
 * Cloud Driver Developer Guide
@@ -39,7 +40,6 @@
   * [VM User Development Guide](CB-Spider-VM-User-Guide)
   * [What is the CSP SDK API Version of drivers](What-is-the-CSP-SDK-API-Version-of-drivers)
   * [StartVM and TerminateVM Main Flow of drivers](StartVM-and-TerminateVM-Main-Flow-of-Cloud-Drivers)
-* [Roadmap](CB-Spider-Roadmap)
 * Test Reports
   * [v0.2.8-for-espresso-release](Test-Reports-of-v0.2.8-for-espresso-release)
   * [v0.3.0-espresso-release](Test-Reports-of-v0.3.0-espresso)
@@ -47,8 +47,9 @@
   * [cb-user@VM: ssh login, sudo run](login-to-VM-and-remote-sudo-command-test-with-cb-user)
   * [v0.3.14 test for WIP Integration](CB-Spider-v0.3.14-test-for-WIP-Integration)
   * [v0.4.0-cafemocha-release](Test-Reports-of-v0.4.0-cafemocha)
+* [History](CB-Spider-History)
+***
 * How to ...
   * [How to test CB Spider with Mock Driver](How-to-test-CB-Spider-with-Mock-Driver)
   * [How to install OpenStack on a VM for CB Spider Testing](How-to-install-OpenStack-on-a-VM-for-CB-Spider-Testing)
   * [How to profile memory usage in Golang](How-to-profile-memory-usage-in-Golang)
-* [History](CB-Spider-History)
