@@ -5,7 +5,7 @@
 <br>
 <br>
 
-![image](https://user-images.githubusercontent.com/46367962/118139177-11898b00-b442-11eb-9e0d-58b4f5bd4840.png)
+![image](https://user-images.githubusercontent.com/46367962/124527459-8e345680-de40-11eb-9375-50d7d788d8ca.png)
 
 <br>
 <br>
@@ -16,7 +16,7 @@
 <br>
 <br>
 
-![image](https://user-images.githubusercontent.com/46367962/118139637-865cc500-b442-11eb-953f-ded96179f0e9.png)
+![image](https://user-images.githubusercontent.com/46367962/124527509-aefcac00-de40-11eb-853c-8821d579c6ab.png)
 
 <br>
 <br>
