@@ -1,17 +1,24 @@
-### [CB-Spider 활용 개요]
-***
-
-![image](https://user-images.githubusercontent.com/46367962/118132774-07b05980-b43b-11eb-9377-3b119c8ea777.png)
+<br>
 
 ***
 
-### [CSP별 Credential 획득 가이드]
+<p align="center">
+<img src="https://user-images.githubusercontent.com/46367962/118132774-07b05980-b43b-11eb-9377-3b119c8ea777.png">
+<br>
+<b>CB-Spider 활용 개요도</b>
+</p>
+
+***
 
 ```
 위 그림에서 보는 바와 같이,
 CB-Spider를 이용한 멀티클라우드 제어를 위해서는 가장 먼저 연동 대상 CSP의 Credential 정보를 준비해야 한다.
 Credential 정보를 얻는 방법 또한 CSP별로 상이하며, 주요 CSP의 Credential 정보를 획득하는 방법이 다음과 같다. 
 ```
+
+
+### [요약 버전]
+
 
 #### AWS
 - AWS Guide 참고하여: https://docs.aws.amazon.com/ko_kr/sdk-for-go/v1/developer-guide/setting-up.html
@@ -55,3 +62,7 @@ Credential 정보를 얻는 방법 또한 CSP별로 상이하며, 주요 CSP의 
 #### OpenStack
 - OpenStack Web Console Login 
   - Project -> API Access -> View Credentials
+
+### [상세 버전]
+- [Step by Step Guide in cb-coffeehouse](https://github.com/cloud-barista/cb-coffeehouse/wiki/A-step-by-step-guide-to-creating-credentials-of-each-cloud-service-provider)
+
