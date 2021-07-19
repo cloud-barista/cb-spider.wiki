@@ -7,6 +7,7 @@
 * Install & Start Guide
   * [Quick Start Guide](Quick-Start-Guide)
   * [Docker-based Start Guide](Docker-based-Start-Guide)
+  * [Service Address Configuration](CB-Spider-Service-Address-Configuration)
   * [Old Installation Guide(until Cappuccino)](Old-Installation-Guide(until-Cappuccino))
 * Features & Usage
   * [Features & Usages](features-and-usages)
