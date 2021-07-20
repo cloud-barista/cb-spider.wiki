@@ -35,4 +35,20 @@
 
 <br>
 
-![image](https://user-images.githubusercontent.com/46367962/126093985-090faa20-87f7-40e6-9572-cf4c4d8c4f9f.png)
+### Public Network 환경 설정 예시
+- (1) Default Configuration: Public 망에 연결된 VM에서 CB-Spider 서버를 운영하고자 하는 경우
+- (2) Port Configuration: 특정 Port로 CB-Spider 서버를 운영하고자 하는 경우
+
+![image](https://user-images.githubusercontent.com/46367962/126249904-77533168-4fbc-4447-9366-df84b4db4a4e.png)
+
+
+### Private Network 환경 설정 예시
+- (3) Private Configuration: Private 망에 연결된 VM에서 CB-Spider 서버를 운영하고자 하는 경우
+- (4) Closed Configuration: 특정 노드 내부에서만 CB-Spider 서버를 운영하고자 하는 경우
+
+![image](https://user-images.githubusercontent.com/46367962/126249383-d196db18-005d-4cbc-85a6-e6ed25badbdb.png)
+
+### Dual Network 환경 설정 예시
+- (5) Dual Network Configuration: Docker Container 및 Kubernetes와 같은 이중 망에서 CB-Spider를 운영하고자 하는 경우
+
+![image](https://user-images.githubusercontent.com/46367962/126250190-ad5ac775-6844-4db0-a16f-904e7f667abc.png)
