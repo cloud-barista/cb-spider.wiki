@@ -12,10 +12,20 @@
 
 - **start CB-Spider Server with the specific Tag Version**
   ```
-  sudo docker run -e LOCALHOST=OFF --rm -p 1024:1024 -p 2048:2048 \
+  sudo docker run --rm -p 1024:1024 -p 2048:2048 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
   --name cb-spider \
   cloudbaristaorg/cb-spider:0.4.5
+  ```
+
+- **start CB-Spider Server with Service Address Configuration**
+  - cf) [Service Address Configuration](CB-Spider-Service-Address-Configuration)
+
+  ```
+  sudo docker run -e SERVICE_ADDRESS="1.2.3.4:1024" --rm -p 1024:1024 -p 2048:2048 \
+  -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
+  --name cb-spider \
+  cloudbaristaorg/cb-spider
   ```
 
 - **check CB-Spider Server**
