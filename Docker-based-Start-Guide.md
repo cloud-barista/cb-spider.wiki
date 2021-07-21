@@ -22,7 +22,7 @@
   - cf) [Service Address Configuration](CB-Spider-Service-Address-Configuration)
 
   ```
-  sudo docker run -e SERVICE_ADDRESS="1.2.3.4:1024" --rm -p 1024:1024 -p 2048:2048 \
+  sudo docker run -e SERVICE_ADDRESS="1.2.3.4:31024" --rm -p 31024:1024 -p 2048:2048 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
   --name cb-spider \
   cloudbaristaorg/cb-spider
