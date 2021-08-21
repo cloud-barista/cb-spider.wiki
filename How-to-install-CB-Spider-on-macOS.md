@@ -4,15 +4,14 @@
 - install Xcode (git, gcc 등 개발도구)
 	- 터미널에서 'xcode-select --install' 실행
 	- Big Sur에서는 터미널에서 git  엔터 등으로 자동 설치도 가능
-- install sublime (text editor)
-	- https://www.sublimetext.com/3
-- install iterm (terminal)
-	- https://iterm2.com/downloads.html
-	- 이후부터 iterm terminal에서 설치  진행
 
 - install go
 	- https://golang.org/dl/
 	- go version go1.17 darwin/amd64
+
+- install iterm (terminal)
+	- https://iterm2.com/downloads.html
+	- 이후부터 iterm terminal에서 설치  진행
 
 ***
 
@@ -24,6 +23,10 @@
 
 - [ ] 참고: prompt 호환 문제
 - develop.env에 포함된 prompt 설정이 맥에서 호환이 안됨
+- source develop.env 실행 후 prompt가 다음처럼 출력될 수 있음
+
+    `\[\e[36;1m\]\u@\[\e[32;1m\]\h:\[\e[31;1m\]\W# \[\e[0m\]`
+
 	- 거슬리면 다음처럼 PS1 설정을 comment 처리 후 terminal(iterm) 재실행
 	- `cd $CBSPIDER_ROOT; vi develop.env`
 
