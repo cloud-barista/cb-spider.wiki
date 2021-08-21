@@ -51,7 +51,8 @@
 * [History](CB-Spider-History)
 ***
 * How to ...
+  * [How to install CB Spider on macOS](How-to-install-CB-Spider-on-macOS)
   * [How to test CB Spider with Mock Driver](How-to-test-CB-Spider-with-Mock-Driver)
   * [How to install OpenStack on a VM for CB Spider Testing](How-to-install-OpenStack-on-a-VM-for-CB-Spider-Testing)
   * [How to profile memory usage in Golang](How-to-profile-memory-usage-in-Golang)
-  * [How to install protoc and plugins](https://github.com/cloud-barista/cb-spider/wiki/How-to-install-protoc-and-plugins)
+  * [How to install protoc and plugins](How-to-install-protoc-and-plugins)
