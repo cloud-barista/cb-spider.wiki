@@ -54,6 +54,8 @@
   http://{server}:1024/spider/adminweb
   ```
 
+  ※ 참고: [공유기/사설망 환경에서 AdminWeb 설정 방법](How-to-install-CB-Spider-on-WSL2's-Ubuntu-under-공유기(in-the-private-Network)#-아직은-adminweb으로는-접속이-안됨)
+
 - **stop CB-Spider Server**
   ```
   cd $CBSPIDER_ROOT/bin; ./stop.sh;
