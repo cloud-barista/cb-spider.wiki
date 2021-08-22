@@ -1,6 +1,6 @@
 ============== In this case: Big Sur 11.5.2
 
-- [ ] prerequisites
+- [ ] **prerequisites**
 - install Xcode (git, gcc 등 개발도구)
 	- 터미널에서 'xcode-select --install' 실행
 	- Big Sur에서는 터미널에서 git  엔터 등으로 자동 설치도 가능
@@ -15,13 +15,13 @@
 
 ***
 
-- [ ] install CB-Spider 
+- [ ] **install CB-Spider**
 - 다음 Quick Start Guide에서 'install CB-Spider Source'  부터 시작
 	- ref) https://github.com/cloud-barista/cb-spider/wiki/Quick-Start-Guide
 
 *** 
 
-- [ ] 참고: prompt 호환 문제
+- [ ] **참고: prompt 호환 문제**
 - develop.env에 포함된 prompt 설정이 맥에서 호환이 안됨
 - source develop.env 실행 후 prompt가 다음처럼 출력될 수 있음
 
