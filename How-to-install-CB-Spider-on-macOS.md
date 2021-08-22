@@ -24,6 +24,10 @@
 
 *** 
 
+- [ ] **참고: 공유기/사설망 환경에서 AdminWeb 설정 방법**
+  - 다음 가이드에서 `SERVICE_ADDRESS` 파트 참고
+  - [How to install CB Spider on WSL2 under 공유기/사설망](How-to-install-CB-Spider-on-WSL2's-Ubuntu-under-공유기(in-the-private-Network))
+
 - [ ] **참고: prompt 호환 문제**
 - develop.env에 포함된 prompt 설정이 맥에서 호환이 안됨
 - source develop.env 실행 후 prompt가 다음처럼 출력될 수 있음
