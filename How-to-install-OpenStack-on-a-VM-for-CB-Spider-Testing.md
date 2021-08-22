@@ -9,6 +9,12 @@
 
 ***
 
+<p align="center">
+<img src="https://user-images.githubusercontent.com/46367962/130342328-ca93f2f9-d1cf-4bf2-981b-c7af01a7c106.png">
+<br>
+</p>
+
+***
 ------------------------------- In my case: AWS: Seoul Region (2020/12/04)
 
 ### [1] Create a VM <AWS: Seoul> 
