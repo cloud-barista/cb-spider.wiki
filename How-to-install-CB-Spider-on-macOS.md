@@ -1,5 +1,8 @@
 ============== In this case: Big Sur 11.5.2
 
+- [ ] **basic reference**
+  - [Quick Start Guide](Quick-Start-Guide)
+
 - [ ] **prerequisites**
 - install Xcode (git, gcc 등 개발도구)
 	- 터미널에서 'xcode-select --install' 실행
