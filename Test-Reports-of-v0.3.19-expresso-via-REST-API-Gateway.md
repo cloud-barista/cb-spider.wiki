@@ -18,7 +18,7 @@
 
 - #### [Test Results] 
 
-  | Provider(CloudOS) | Cloud Connection | Image Get | Spec Get| VPC/Subnet | Security Group | Key Pair| VM   |
+  | Provider(CloudOS) | Cloud Connection | Image List/Get | Spec List/Get| VPC/Subnet | Security Group | Key Pair| VM   |
   |:-------------:|:-------------:|:-------------:|:-------------|:-------------|:-------------|:-------------|:-------------|
   | AWS           | PASS          | PASS          | PASS          | PASS          | PASS          | PASS          | PASS          |
 
