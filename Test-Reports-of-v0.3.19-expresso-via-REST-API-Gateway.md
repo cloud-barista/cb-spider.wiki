@@ -17,10 +17,17 @@
 - #### [Tester/Date] powerkimhub / Aug.24. 2021.
 
 - #### [Test Results] 
+  - Provider(CloudOS) : AWS 
 
-  | Provider(CloudOS) | Cloud Connection | Image List/Get | Spec List/Get| VPC/Subnet | Security Group | Key Pair| VM   |
-  |:-------------:|:-------------:|:-------------:|:-------------|:-------------|:-------------|:-------------|:-------------|
-  | AWS           | PASS          | PASS          | PASS          | PASS          | PASS          | PASS          | PASS          |
+  | Resources \ Features| Create | List | Get | Delete | Suspend | Resume | Reboot | List Status | Get Status |
+  |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
+  | VM Image | - | O | O | - | - | - | - | - | - |
+  | VM Spec | - | O | O | - | - | - | - | - | - |
+  | VPC/Subnet | O | O | O | O | - | - | - | - | - |
+  | SecurityGroup | O | O | O | O | - | - | - | - | - |
+  | VM KeyPair | O | O | O | O | - | - | - | - | - |
+  | VM | O | O | O | O | O | O | O | O | O |
+
 
 <br>
 
