@@ -48,6 +48,7 @@
   * [cb-user@VM: ssh login, sudo run](login-to-VM-and-remote-sudo-command-test-with-cb-user)
   * [v0.3.14 test for WIP Integration](CB-Spider-v0.3.14-test-for-WIP-Integration)
   * [v0.4.0-cafemocha-release](Test-Reports-of-v0.4.0-cafemocha)
+  * [Test via REST API Gateway](Test-Reports-of-v0.3.19-expresso-via-REST-API-Gateway)
 * [History](CB-Spider-History)
 ***
 * How to ...
