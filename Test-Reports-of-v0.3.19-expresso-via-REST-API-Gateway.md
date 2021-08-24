@@ -10,6 +10,8 @@
   - ##### Cloud Connection mgmt test: https://github.com/cloud-barista/cb-spider/blob/master/api-runtime/rest-runtime/test/connect-config/1.aws-conn-config-for-gateway.sh
   - #### Image List test: https://github.com/cloud-barista/cb-spider/blob/master/api-runtime/rest-runtime/test/image-test/1.aws-list-test-for-gateway.sh
   - #### Image Get test: https://github.com/cloud-barista/cb-spider/blob/master/api-runtime/rest-runtime/test/image-test/1.aws-list-test-for-gateway.sh
+  - #### VM Spec List test: https://github.com/cloud-barista/cb-spider/blob/master/api-runtime/rest-runtime/test/spec-test/1.aws-list-test-for-gateway.sh
+  - #### VM spec Get test: https://github.com/cloud-barista/cb-spider/blob/master/api-runtime/rest-runtime/test/spec-test/1.aws-list-test-for-gateway.sh
   - ##### VPC/Subnet/SG/KeyPair/VM mgmt test: https://github.com/cloud-barista/cb-spider/blob/master/api-runtime/rest-runtime/test/full-test/1.aws-test-gateway.sh
 
 - #### [Tester/Date] powerkimhub / Aug.24. 2021.
