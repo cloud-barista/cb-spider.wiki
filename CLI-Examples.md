@@ -106,6 +106,9 @@
 #### [이하] WIP
 
 #### (2) Cloud Credential 정보 등록 및 관리
+- CLI 활용 예시
+  - *Register Cloud Credential Info*
+
 #### (3) Cloud Region/Zone 정보 등록 및 관리
 #### (4) Cloud Connection Configuration 정보 등록 및 관리
 
