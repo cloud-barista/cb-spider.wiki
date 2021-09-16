@@ -48,7 +48,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
 - 주요 등록 정보는 다음과 같다.
   - Cloud Driver 이름: 예시) "aws-driver01"
   - 대상 클라우드 종류: 예시) "AWS" ([제공 CSP 참고](Supported-CloudOS))
-  - Cloud Driver 라이브러리 이름: "aws-driver-v1.0.so"
+  - Cloud Driver 라이브러리 이름: "aws-driver-v1.0.so" ([CSP 라이브러리 이름 참고](Supported-CloudOS))
 - API 활용 예시
   - REST API: Register Cloud Driver Info
     ```
