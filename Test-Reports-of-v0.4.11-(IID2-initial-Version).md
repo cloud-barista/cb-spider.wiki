@@ -1,19 +1,13 @@
-## WIP
-
 - #### [Target Spider] https://github.com/cloud-barista/cb-spider/releases/tag/v0.4.11
 
 - #### [Spider Env.] MetaInfo-storetype: NUTSDB, PLUGIN_SW=OFF
 
-- #### [Target CSP] Mock, AWS, GCP, Azure, Alibaba, CloudIt, OpenStack
+- #### [Target CSP] Mock, AWS, GCP, Azure, Alibaba, ~~CloudIt~~, OpenStack
 
 - #### [Target Resources] VPC/Subnet, SecurityGroup, KeyPair, VM
 
-- #### [Test Tools] Test Scripts with CLI(spctl) 
-  - ##### Create VPC/Subnet/SG/KeyPair test: https://github.com/cloud-barista/cb-spider/tree/master/interface/cli-examples/1.prepare-resources.sh
-  - ##### Create VM test: https://github.com/cloud-barista/cb-spider/tree/master/interface/cli-examples/3.vm-start.sh
-  - ##### VM Login with cb-user Test: ssh login with cb-user to the VM => $whoami => $pwd
-  - ##### Delete VM test: https://github.com/cloud-barista/cb-spider/tree/master/interface/cli-examples/7.vm-terminate.sh
-  - ##### Delete KeyPair/SG/KeyPair/VPC/Subnet test: https://github.com/cloud-barista/cb-spider/tree/master/interface/cli-examples/8.clear-resources.sh
+- #### [Test Tools] Test Scripts with curl(REST API) 
+  - ##### From Create to Delete VPC/SG/KeyPair/VM test: https://github.com/cloud-barista/cb-spider/tree/master/api-runtime/rest-runtime/test/full-test/*
 
 - #### [Tester/Date] powerkimhub / Sep.29. 2021.
 
@@ -26,8 +20,10 @@
   | GCP         | PASS          | PASS          | PASS          | PASS          | PASS          | PASS          |
   | Azure           | PASS          | PASS          | PASS          | PASS          | PASS          | PASS          |
   | Alibaba       | PASS          | PASS          | PASS          | PASS          | PASS          | PASS          |
-  | CloudIt     | PASS          | PASS          | PASS          | PASS          | PASS          | PASS          |
   | OpenStack       | PASS          | PASS          | PASS          | PASS          | PASS             | PASS          |
+
+  - CloudIt: Temporarily unavailable
+  - Find Bug(OpenStack): https://github.com/cloud-barista/cb-spider/issues/473
 
 <br>
 
@@ -68,16 +64,9 @@ IMAGE_NAME=ubuntu_18_04_x64_20G_alibase_20200220.vhd
 SPEC_NAME=ecs.t5-lc1m2.small
 ```
 
-- #### CloudIt
-```
-CONN_CONFIG=cloudit-config01
-IMAGE_NAME=CentOS-7
-SPEC_NAME=small-2
-```
-
-- #### OpenStack/Public 
+- #### OpenStack (Public)
 ```
 CONN_CONFIG=openstack-config01
-IMAGE_NAME=Ubuntu18.04_app
-SPEC_NAME=m1
+IMAGE_NAME=ubuntu18.04
+SPEC_NAME=DS-Demo
 ```
