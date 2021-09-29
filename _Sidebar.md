@@ -36,6 +36,7 @@
 * [Roadmap](CB-Spider-Roadmap)
 * Developer Guide
   * [Development reference and Contributor WANTED!!](Development-reference-and-Contributor-WANTED!!)
+  * [(IID2-Design) Why and how to upgrade Spider Integrated ID Manager](Why-and-how-to-upgrade-Spider-Integrated-ID-Manager(IID2-Design))
 * Cloud Driver Developer Guide
   * [Cloud Driver Developer Guide-WIP](Cloud-Driver-Developer-Guide)
   * [VM User Development Guide](CB-Spider-VM-User-Guide)
@@ -49,6 +50,7 @@
   * [v0.3.14 test for WIP Integration](CB-Spider-v0.3.14-test-for-WIP-Integration)
   * [v0.4.0-cafemocha-release](Test-Reports-of-v0.4.0-cafemocha)
   * [Test via REST API Gateway](Test-Reports-of-v0.3.19-expresso-via-REST-API-Gateway)
+  * [Test Reports of v0.4.11 (IID2 initial Version)](Test-Reports-of-v0.4.11-(IID2-initial-Version))
 * [History](CB-Spider-History)
 ***
 * How to ...
