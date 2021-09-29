@@ -15,12 +15,12 @@
 
   | Provider(CloudOS) | Image Get | Spec Get| VPC/Subnet | Security Group | Key Pair| VM   |
   |:-------------:|:-------------:|:-------------|:-------------|:-------------|:-------------|:-------------|
-  | MOCK | PASS          | PASS          | PASS          | PASS          | PASS             | PASS          |
-  | AWS           | PASS          | PASS          | PASS          | PASS          | PASS          | PASS          |
-  | GCP         | PASS          | PASS          | PASS          | PASS          | PASS          | PASS          |
-  | Azure           | PASS          | PASS          | PASS          | PASS          | PASS          | PASS          |
-  | Alibaba       | PASS          | PASS          | PASS          | PASS          | PASS          | PASS          |
-  | OpenStack       | PASS          | PASS          | PASS          | PASS          | PASS             | PASS          |
+  | MOCK | - | -| PASS          | PASS          | PASS             | PASS          |
+  | AWS           | -| -| PASS          | PASS          | PASS          | PASS          |
+  | GCP         | -| -| PASS          | PASS          | PASS          | PASS          |
+  | Azure           | -| -| PASS          | PASS          | PASS          | PASS          |
+  | Alibaba       | -| -| PASS          | PASS          | PASS          | PASS          |
+  | OpenStack       | -| -| PASS          | PASS          | PASS             | PASS          |
 
   - CloudIt: Temporarily unavailable
   - Find Bug(OpenStack): https://github.com/cloud-barista/cb-spider/issues/473
