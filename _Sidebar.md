@@ -35,8 +35,8 @@
   * [CB-Spider Features](CB-Spider-Features)
 * [Roadmap](CB-Spider-Roadmap)
 * Developer Guide
-  * [Development reference and Contributor WANTED!!](Development-reference-and-Contributor-WANTED!!)
   * [(IID2-Design) Why and how to upgrade Spider Integrated ID Manager](Why-and-how-to-upgrade-Spider-Integrated-ID-Manager(IID2-Design))
+  * [Development reference and Contributor WANTED!!](Development-reference-and-Contributor-WANTED!!)
 * Cloud Driver Developer Guide
   * [Cloud Driver Developer Guide-WIP](Cloud-Driver-Developer-Guide)
   * [VM User Development Guide](CB-Spider-VM-User-Guide)
