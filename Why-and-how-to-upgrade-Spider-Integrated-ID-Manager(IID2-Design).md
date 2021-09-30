@@ -9,18 +9,23 @@
 * Spider가 생성한 ID(SP-XID)는  특정 CSP의 짧은 길이 ID(NCP=30자)에 저장이 되면서, Identity를 제공면서, 부분적으로 읽혀질 수 있는 ID 구조이다. 
   * Thanks, [XID](https://github.com/rs/xid)
 
-<br>
-
-### v0.4.11부터 IID2 적용
+#### v0.4.11부터 적용
 - https://github.com/cloud-barista/cb-spider/releases/tag/v0.4.11
 
-### IID2 적용시 User ID 예시 및 Long Length ID 시험 참고
+#### User ID 예시 및 Long Length ID 시험
 - [(IID2)-User-ID-Sample-and-Long-length-Test-(3,200)]((IID2)-User-ID-Sample-and-Long-length-Test-(3,200))
+
 ---
+
+## 이하 세부내용
+
+---
+
 ### 이슈: CSP별 ID 관리 타입 차이
 ![image](https://user-images.githubusercontent.com/46367962/135269531-675e08f4-79fc-4c9e-8610-0858912e2585.png)
 
 ---
+
 ### 방안: IID 데이터 구조 및 운영 방식 도입
 ![image](https://user-images.githubusercontent.com/46367962/135269801-7114faaf-81d0-4a71-9e6c-dda5d47535bc.png)
 
@@ -66,6 +71,4 @@
 
 ---
 ### Thank You~~!
-![image](https://user-images.githubusercontent.com/46367962/135272190-a47de8a0-6e58-426d-b264-6ee3f0005bc6.png)
-
 --- 
