@@ -14,6 +14,8 @@
 ### v0.4.11부터 IID2 적용
 - https://github.com/cloud-barista/cb-spider/releases/tag/v0.4.11
 
+### IID2 적용시 User ID 예시 및 Long Length ID 시험 참고
+- [(IID2)-User-ID-Sample-and-Long-length-Test-(3,200)]((IID2)-User-ID-Sample-and-Long-length-Test-(3,200))
 ---
 ### 이슈: CSP별 ID 관리 타입 차이
 ![image](https://user-images.githubusercontent.com/46367962/135269531-675e08f4-79fc-4c9e-8610-0858912e2585.png)
