@@ -1,5 +1,5 @@
 ## User ID Sample for Test
-- 사용 문자: a-z, A-Z, 0-9, '+', '-', '_', '.', '*'
+- 사용 문자: **[a-z, A-Z, 0-9, '+', '-', '_', '.', '*']**
   - 특수문자: encoding 처리 없이 HTML URL 사용 가능 문자로 구성
     - escape 처리가 필요한 문자를 포함하는 경우 Create은 성공하지만,
     - REST API의 경우 Get과 Delete에서 찾기 실패함. 
