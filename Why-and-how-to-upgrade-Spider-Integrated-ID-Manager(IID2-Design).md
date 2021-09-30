@@ -13,6 +13,7 @@
 - https://github.com/cloud-barista/cb-spider/releases/tag/v0.4.11
 
 #### User ID 예시 및 Long Length ID 시험
+- 무려 3,200자 ID 시험, 이 정도 길이의 ID를 사용할 일은 없겠지만, 제약 없음에 대한 상징적인 시험
 - [(IID2)-User-ID-Sample-and-Long-length-Test-(3,200)]((IID2)-User-ID-Sample-and-Long-length-Test-(3,200))
 
 ---
