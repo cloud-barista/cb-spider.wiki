@@ -11,7 +11,7 @@
   * Thanks, [XID](https://github.com/rs/xid)
 
 ## 결론
-* 사용자는 연동 대상 CSP 무관하게 자유로운 User ID를 사용 가능
+* 사용자는 연동 대상 CSP 무관하게 자유로운 User ID를 사용 가능 (3,200자 이상)
 * v0.4.11부터 적용
   - https://github.com/cloud-barista/cb-spider/releases/tag/v0.4.11
 
