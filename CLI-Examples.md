@@ -250,7 +250,7 @@
       ```
       Result: true
       ```
-
+  
 #### (4) Cloud Connection Configuration 정보 등록 및 관리
 - CLI 활용 예시
   - *Register Cloud Connection Configuration Info*
@@ -440,6 +440,8 @@
       - NameId: ""
         SystemId: ""
     ```
+  - **참고사항**
+    - 한 region 당 생성할 수 있는 VPC 갯수의 제한이 존재(AWS 기준 5개?)
 
   - **WIP**
     - *deletecsp VPC/Subnet*
