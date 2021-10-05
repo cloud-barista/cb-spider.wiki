@@ -1,4 +1,3 @@
-## WIP
 ## CB-Spider CLI 도구 spctl 활용 예시
 ---------
 
@@ -103,7 +102,6 @@
       ```    
 
 
-#### [이하] WIP
 
 #### (2) Cloud Credential 정보 등록 및 관리
 - CLI 활용 예시
@@ -430,11 +428,6 @@
 
   - **참고사항**
     - 한 region 당 생성할 수 있는 VPC 갯수의 제한이 존재(AWS 기준 5개?)
-
-  - **WIP**
-    - *add-subnet VPC/Subnet*
-    - *remove-subnet VPC/Subnet*
-    - *removecsp-subnet VPC/Subnet*
 
 #### (4) SecurityGroup 생성 및 제어
 - CLI 활용 예시
