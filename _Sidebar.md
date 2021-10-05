@@ -21,7 +21,7 @@
   * CLI Tool Guide
     * [CLI Command Specs](CLI-Command-Specs)
     * [CLI Tool Install Guide](CLI-Tool-Install-Guide)
-    * [CLI Examples-WIP](CLI-Examples)
+    * [CLI Examples](CLI-Examples)
   * REST API Guide
     * [REST API Specs](REST-API-Specs)
     * [REST API Examples-WIP](REST-API-Examples)
