@@ -323,6 +323,9 @@
     ```
     CSP의 사용할 수 있는 vm image 리스트를 보여준다.
     ```
+  - *Create Cloud VM Image(To Be Defined)*
+  - *Delete Cloud Vm Image(To Be Defined)*
+
 #### (2) VM Spec 정보 제공
 - CLI 활용 예시
   - *List Cloud VM Spec Info*
@@ -425,26 +428,10 @@
       Result: true
       ```
 
-  - *Listall VPC/Subnet*
-    ```
-    ./spctl vpc listall --cname aws-us-east-2-connection-01
-    ```
-
-    output
-    ```
-    MappedList:
-      - NameId: ""
-        SystemId: ""
-      OnlySpiderList: ""
-      OnlyCSPList:
-      - NameId: ""
-        SystemId: ""
-    ```
   - **참고사항**
     - 한 region 당 생성할 수 있는 VPC 갯수의 제한이 존재(AWS 기준 5개?)
 
   - **WIP**
-    - *deletecsp VPC/Subnet*
     - *add-subnet VPC/Subnet*
     - *remove-subnet VPC/Subnet*
     - *removecsp-subnet VPC/Subnet*
@@ -556,25 +543,6 @@
       Result: true
       ```
 
-  - *Listall SecurityGroup*
-    ```
-    ./spctl security listall --cname aws-us-east-2-connection-01
-    ```
-
-    output
-    ```
-    MappedList:
-      - NameId: ""
-        SystemId: ""
-      OnlySpiderList: ""
-      OnlyCSPList:
-      - NameId: ""
-        SystemId: ""
-    ```
-
-- **WIP**
-    - *deletecsp SecurityGroup*
-
 #### (5) VM KeyPair 생성 및 제어
 - CLI 활용 예시
   - *Register Cloud VM KeyPair Info*
@@ -634,16 +602,6 @@
   - *Delete VM KeyPair Info*
     ```
     ./spctl keypair delete --cname aws-us-east-2-connection-01 -n keypair-1
-    ```
-
-    output
-    ```
-    Result: true
-    ```
-
-  - *Delete CSP VM KeyPair Info*
-    ```
-    ./spctl keypair deletecsp --cname aws-us-east-2-connection-01 --id keypair-1
     ```
 
     output
