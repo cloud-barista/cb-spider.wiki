@@ -1,7 +1,8 @@
 ### [주요 개선 예정 항목]
 
 ---
-- Ref: [클라우드 연동 드라이버 개선 대상 항목 및 작업 일정-v0.4-210910.pptx](https://github.com/cloud-barista/cb-spider/files/7342206/-v0.4-210910.pptx)
+- Ref: [[클라우드 연동 드라이버 개선 대상 항목 및 작업 일정-v0.4-210910.pptx](https://github.com/cloud-barista/cb-spider/files/7342206/-v0.4-210910.pptx)]
+- cf:  [[주요 개선 예정 항목 개발 계획](Plan-for-Bulk-Issues)]
 ---
 
 - (A) 연결 설정 정보 등록 개선
