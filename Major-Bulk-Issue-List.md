@@ -40,7 +40,7 @@
   - 드라이버 수준 error message 예시
     - “Failed to Create the VM. The VM name ‘cb-vm-03’ already exists.”
 
-- (G) VM life cycle 제어시(Suspend 등)
+- (G) VM life cycle 제어시(Suspend 등) 선행 check 일괄 적용
   - 이슈: 선행 체크 없는 경우 다른 종류 에러 메시지 반환 가능
   - VM 존재 여부 및 적용 가능한 지 VM Status 선행 체크
     - 적용 불가시, 드라이버 수준 error message 예시: (J) 참고 
