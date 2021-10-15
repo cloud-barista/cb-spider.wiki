@@ -7,61 +7,61 @@
 ---
 
 **[AWS]**
-- 관련 API 제공: Yes
+- 관련 API 제공: Yes(미확인, 예시임)
 - 관련 콘솔 화면: ![image](https://user-images.githubusercontent.com/46367962/137442730-3138053b-edbc-4953-be8a-8d7008bf81d6.png)
 
 <br>
 
 **[Azure]**
-- 관련 API 제공: Yes
+- 관련 API 제공: Yes(미확인, 예시임)
 - 관련 콘솔 화면: ![image](https://user-images.githubusercontent.com/46367962/137443390-ed3e519f-81b4-4d8b-9f6f-8522eb5814e7.png)
 
 <br>
 
 **[GCP]**
-- 관련 API 제공: Yes
+- 관련 API 제공:
 - 관련 콘솔 화면: 
 
 <br>
 
 **[Alibaba]**
-- 관련 API 제공: Yes
+- 관련 API 제공:
 - 관련 콘솔 화면: 
 
 <br>
 
 **[IBM]**
-- 관련 API 제공: Yes
+- 관련 API 제공:
 - 관련 콘솔 화면: 
 
 <br>
 
 **[Tencent]**
-- 관련 API 제공: Yes
+- 관련 API 제공:
 - 관련 콘솔 화면: 
 
 <br>
 
 **[OpenStack]**
-- 관련 API 제공: Yes
+- 관련 API 제공:
 - 관련 콘솔 화면: 
 
 <br>
 
 **[CloudIt]**
-- 관련 API 제공: Yes
-- 관련 콘솔 화면: 
+- 관련 API 제공:
+- 관련 콘솔 화면:  
 
 <br>
 
 **[NCP]**
-- 관련 API 제공: Yes
+- 관련 API 제공: 
 - 관련 콘솔 화면: 
 
 <br>
 
 **[KT]**
-- 관련 API 제공: Yes
+- 관련 API 제공: 
 - 관련 콘솔 화면: 
 
 <br>
