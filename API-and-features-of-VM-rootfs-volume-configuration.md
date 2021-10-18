@@ -13,8 +13,9 @@
 <br>
 
 **[Azure]**
-- 관련 API 제공: Yes(미확인, 예시임)
-- 관련 콘솔 화면: ![image](https://user-images.githubusercontent.com/46367962/137443390-ed3e519f-81b4-4d8b-9f6f-8522eb5814e7.png)
+- 관련 API 제공: No(image에서 제공되는 Size로 제공)
+- 관련 콘솔 화면: <br>
+![image](https://user-images.githubusercontent.com/46367962/137443390-ed3e519f-81b4-4d8b-9f6f-8522eb5814e7.png)
 
 <br>
 
@@ -31,9 +32,9 @@
 <br>
 
 **[IBM]**
-- 관련 API 제공:
-- 관련 콘솔 화면: 
-
+- 관련 API 제공: No(기본 100GB 제공, 사용자 지정 이미지 사용시 10GB~250GB 제공가능)
+- 관련 콘솔 화면: <br>
+![image](https://user-images.githubusercontent.com/69338107/137661593-ff8cb8ce-5c87-436b-a1cc-a76c8aa1d85c.png)
 <br>
 
 **[Tencent]**
@@ -43,15 +44,16 @@
 <br>
 
 **[OpenStack]**
-- 관련 API 제공:
-- 관련 콘솔 화면: 
+- 관련 API 제공: Yes
+- 관련 콘솔 화면: <br>
+![ops](https://user-images.githubusercontent.com/69338107/137664793-0949b5d5-a8ec-4581-9fbd-71a9f3d1c4c5.png)
 
 <br>
 
 **[CloudIt]**
-- 관련 API 제공:
-- 관련 콘솔 화면:  
-
+- 관련 API 제공: Yes(spec을 정의하여 기능 제공)
+- 관련 콘솔 화면: <br>
+![image](https://user-images.githubusercontent.com/69338107/137664277-a6b5fe64-afb4-4ce0-a95c-00732c01a8d8.png)
 <br>
 
 **[NCP]**
