@@ -77,7 +77,8 @@
 <br>
 
 **[KT]**
-- 관련 API 제공: 
-- 관련 콘솔 화면: 
-
+- 관련 API 제공: No(기본적으로 Linux 계열은 20GB, Windows는 50GB 제공)
+    단, API로 VM 생성 request시 diskofferingid 값(고정되어있음)을 지정하면, 추가 volume으로서 Linux 계열은 80GB, Windows는 50GB 제공(root volume은 아님)
+- 관련 콘솔 화면: Console에서는 VM 생성 완료 후 Suspended 된 상태에서 root volume 크기를 변경할 수 있음.(동일 기능을 API는 미지원) 
+   
 <br>
