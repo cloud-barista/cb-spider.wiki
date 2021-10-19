@@ -41,11 +41,11 @@
 - 관련 API 제공: Yes
   **SystemDisk를 생성해서 추가**하면 됨.
   사이즈 조정을 위해 SystemDisk를 명시적으로 생성해야하기 때문에 사용할 디스크 정보를 전달 받아야 함.
-  LOCAL_BASIC: local disk
-  LOCAL_SSD: local SSD disk
-  CLOUD_BASIC: HDD cloud disk
-  CLOUD_SSD: SSD
-  CLOUD_PREMIUM: Premium Cloud Storage
+`  LOCAL_BASIC: local disk`
+  `LOCAL_SSD: local SSD disk`
+  `CLOUD_BASIC: HDD cloud disk`
+  `CLOUD_SSD: SSD`
+  `CLOUD_PREMIUM: Premium Cloud Storage`
 
 - 관련 콘솔 화면: 
 
