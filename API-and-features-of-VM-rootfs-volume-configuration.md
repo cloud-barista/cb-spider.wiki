@@ -47,6 +47,12 @@
   `CLOUD_SSD: SSD`
   `CLOUD_PREMIUM: Premium Cloud Storage`
 
+`request.SystemDisk = &cvm.SystemDisk {`
+    `DiskType: common.StringPtr("LOCAL_SSD"),`
+    `DiskSize: common.Int64Ptr(123),`
+`}`
+
+
 - 관련 콘솔 화면:<br>![Tencent01](https://user-images.githubusercontent.com/8984372/137868881-fde3ea13-375b-4bdf-aba4-04bf7f876bdc.jpg)
 
 <br>
