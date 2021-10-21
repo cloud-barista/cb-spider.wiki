@@ -54,6 +54,7 @@
   * [v0.4.0-cafemocha-release](Test-Reports-of-v0.4.0-cafemocha)
   * [Test via REST API Gateway](Test-Reports-of-v0.3.19-expresso-via-REST-API-Gateway)
   * [Test Reports of v0.4.11 (IID2 initial Version)](Test-Reports-of-v0.4.11-(IID2-initial-Version))
+  * [Test Reports of v0.4.12 (Register & Unregister existing Resources)](Test-Reports-of-v0.4.12-(Register-&-Unregister-existing-Resources))
 * [History](CB-Spider-History)
 ***
 * How to ...
