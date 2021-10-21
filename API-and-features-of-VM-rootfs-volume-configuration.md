@@ -8,7 +8,8 @@
 
 **[AWS]**
 - 관련 API 제공: Yes<br>
-  BlockDeviceMapping 정보를 이용해서 생성 가능할 듯
+  BlockDeviceMapping 정보를 이용해서 생성 가능할 듯<br>
+  https://docs.aws.amazon.com/sdk-for-go/api/service/ec2/#BlockDeviceMapping
 
 - 관련 콘솔 화면: <br>
 ![01](https://user-images.githubusercontent.com/8984372/138251503-5465809f-3a94-4dab-8033-764caa2fc13e.jpg)
