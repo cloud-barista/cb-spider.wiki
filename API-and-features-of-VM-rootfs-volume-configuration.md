@@ -8,7 +8,8 @@
 
 **[AWS]**
 - 관련 API 제공: Yes(미확인, 예시임)
-- 관련 콘솔 화면: ![image](https://user-images.githubusercontent.com/46367962/137442730-3138053b-edbc-4953-be8a-8d7008bf81d6.png)
+- 관련 콘솔 화면: <br>
+![01](https://user-images.githubusercontent.com/8984372/138251503-5465809f-3a94-4dab-8033-764caa2fc13e.jpg)
 
 <br>
 
