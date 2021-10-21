@@ -25,7 +25,9 @@
 
 **[GCP]**
 - 관련 API 제공:
-- 관련 콘솔 화면: 
+- 관련 콘솔 화면: <BR>
+![01](https://user-images.githubusercontent.com/8984372/138255839-d893e668-26d8-4a4e-9b76-7d3a262237a1.jpg)
+
 
 <br>
 
