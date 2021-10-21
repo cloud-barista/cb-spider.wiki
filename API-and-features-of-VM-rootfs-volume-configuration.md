@@ -26,8 +26,11 @@
 <br>
 
 **[Alibaba]**
-- 관련 API 제공:
-- 관련 콘솔 화면: 
+- 관련 API 제공: Yes
+  **SystemDiskSize와 SystemDiskCategory를 설정**하면 됨.
+
+- 관련 콘솔 화면: <br>
+![01](https://user-images.githubusercontent.com/8984372/138249021-d7eb385f-4925-4f87-892e-48ea5b036740.jpg)
 
 <br>
 
