@@ -27,7 +27,8 @@
     * [REST API Examples-WIP](REST-API-Examples)
     * [How to get Image List](How-to-get-Image-List-with-REST-API)
   * Go API Guide
-    * [GO API Examples-WIP](Go-API-Examples)
+    * [Go API Specs](Go-API-Specs)
+    * [Go API Examples-WIP](Go-API-Examples)
     * WIP...
 * Design
   * [CB-Spider Overview](CB-Spider-Overview)
