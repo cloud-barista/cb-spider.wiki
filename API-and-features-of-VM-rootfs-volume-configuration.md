@@ -21,8 +21,8 @@
   | Tencent       | Premium/SSD(별도추가가능) | Yes | Yes        | 500GB(default)     | 추가시 옵션: LOCAL_BASIC/LOCAL_SSD/ <br> CLOUD_BASIC/CLOUD_SSD/CLOUD_PREMIUM  |
   | OpenStack     | default Type | Yes    | Yes          | -       | 'Source:Volume Size' 설정은 <br> 'Flavor:Root Disk' 설정을 업데이트함      |
   | CloudIt       | -     | No      | No          | -      | VMSpec 추가로 가능    |
-  | NCP       | 확인중 | -| -          | -          | -             |
-  | KT       | default Type | No(suspended:Yes) | No          | -          | Suspended 상태에서 조절: API는 제공하지 않음       |
+  | NCP       | default Type | No | No          | -          | -             |
+  | KT Cloud  | default Type | No(suspended:Yes) | No          | -          | Suspended 상태에서 조절: API는 제공하지 않음       |
 
 <br>
 
@@ -113,10 +113,11 @@
   . Storage 추가 가능 여부 : HDD, SSD 모두 추가 가능(Console, API 모두 지원)<br> 
   . Storage 크기 변경 가능 여부 : 기본 disk가 아닌 추가된 storage에 한해 변경 가능<br>
     (VM이 suspended된 상태에서 변경)(Console, API 모두 지원)<br>
-- 관련 콘솔 화면: 
+- 관련 콘솔 화면: <br>
+![image](https://user-images.githubusercontent.com/51111668/138393730-d5586c34-e549-4f06-9f5e-aba91ad6e5e2.PNG)
 <br>
 
-**[KT]**
+**[KT Cloud]**
 - 관련 API 제공: No(기본적으로 Linux 계열은 20GB, Windows는 50GB 제공)<br>
     단, API로 VM 생성 request시 diskofferingid 값(고정되어있음)을 지정하면, 추가 volume으로서 Linux 계열은 80GB, Windows는 50GB가 VM 생성시 함께 생성되어 제공됨(root volume은 아님)
 - 관련 콘솔 화면: Console에서는 VM 생성 완료 후 suspended 된 상태에서 root volume 크기를 변경할 수 있음.<br>
