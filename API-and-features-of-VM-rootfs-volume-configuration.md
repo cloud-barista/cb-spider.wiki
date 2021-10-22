@@ -19,7 +19,7 @@
   | Alibaba       | Ultra/SSD/Enhanced SSD/Basic | Yes| Yes          | -          | https://www.alibabacloud.com/help/doc-detail/63440.htm|
   | IBM           | default Type | No | No           | -          | Depends on Image             |
   | Tencent       | Premium/SSD(별도추가가능) | Yes | Yes        | 500GB(default)     | 추가시 옵션: LOCAL_BASIC/LOCAL_SSD/ <br> CLOUD_BASIC/CLOUD_SSD/CLOUD_PREMIUM  |
-  | OpenStack     | 재 확인중 | -    | -          | -       | -             |
+  | OpenStack     | default Type | Yes    | Yes          | -       | 'Source:Volume Size' 설정은 'Flavor:Root Disk' 설정을 업데이트함      |
   | CloudIt       | -     | No      | No          | -      | VMSpec 추가로 가능    |
   | NCP       | 확인중 | -| -          | -          | -             |
   | KT       | default Type | No(suspended:Yes) | No          | -          | Suspended 상태에서 조절: API는 제공하지 않음       |
