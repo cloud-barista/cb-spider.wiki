@@ -10,6 +10,7 @@
 
 ## 요약
 - #### 세부내용: 하단 참고
+  - Root Disk 및 Linux GuestOS 기준
 
   | Provider(CloudOS) | Disk Type | Size Controllable | Control API | Max Size | etc |
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|:-------------|
@@ -21,8 +22,8 @@
   | Tencent       | Premium/SSD(별도추가가능) | Yes | Yes        | 500GB(default)     | 추가시 옵션: LOCAL_BASIC/LOCAL_SSD/ <br> CLOUD_BASIC/CLOUD_SSD/CLOUD_PREMIUM  |
   | OpenStack     | Default Type | Yes    | Yes          | -       | 'Source:Volume Size' 설정은 <br> 'Flavor:Root Disk' 설정을 업데이트함      |
   | CloudIt       | -     | No      | No          | -      | VMSpec 추가로 가능    |
-  | NCP       | Default Type | No   | No          | -          | Root volume이 아닌 추가 volume만 Console, API로 지원 |
-  | KT Cloud  | Default Type | No<BR>(suspended:Yes) | No          | -          | Suspended 상태에서 조절: API는 제공하지 않음<BR> VM 생성시 diskofferingid 값을 지정하면 KT Cloud ProductType이 변경되어 추가 volume이 생성됨.(root 아님)|
+  | NCP       | Default Type | No   | No          | -          | 50GB 고정 |
+  | KT Cloud  | Default Type | No<BR>(suspended:Yes) | No          | -          | Suspended 상태에서 조절: API는 제공하지 않음 |
 
 <br>
 
