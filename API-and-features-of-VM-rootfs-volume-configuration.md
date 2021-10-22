@@ -1,10 +1,32 @@
-## CSP별 rootfs volume 설정 기능 및 API 지원 현황
+# WIP
+
+## CSP별 rootfs volume(boot volume, system disk) 설정 기능 및 API 지원 현황
 
 - 목적: [(E) Rootfs size 설정 제공](https://github.com/cloud-barista/cb-spider/wiki/Major-Bulk-Issue-List)을 위한 공통 API 규격 정의 
 - 이슈: https://github.com/cloud-barista/cb-spider/issues/348
-
-
+- #### Spider 공식 명칭: Root Disk
+- #### Spider 관리: VM 생성시 Size 조절 / VM 삭제시 Root Disk 자동 삭제 (Disk Type 선택 제공은 미정)
 ---
+
+## 요약
+- #### 세부내용: 하단 참고
+
+  | Provider(CloudOS) | Disk Type | Size Controllable | Control API | Max Size | etc |
+  |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|:-------------|
+  | AWS           | SSD(gp2)/SSD(gp3)/SSD(io1)/ <br> SSD(io2)/Magnetic(standard)| Yes | Yes          | -          | -          |
+  | GCP           | Balanced/Extreme/SSD/Standard| Yes | Yes        | 64 TB <br> (SSD:375 GB)        | https://cloud.google.com/compute/docs/disks          |
+  | Azure         | Premium SSD/Standard SSD/Standard HHD | No    | No          | -          | Depends on Image  |
+  | Alibaba       | Ultra/SSD/Enhanced SSD/Basic | Yes| Yes          | -          | https://www.alibabacloud.com/help/doc-detail/63440.htm|
+  | IBM           | default Type | No | No           | -          | Depends on Image             |
+  | Tencent       | Premium/SSD(별도추가가능) | Yes | Yes        | 500GB(default)     | 추가시 옵션: LOCAL_BASIC/LOCAL_SSD/ <br> CLOUD_BASIC/CLOUD_SSD/CLOUD_PREMIUM  |
+  | OpenStack     | 재 확인중 | -    | -          | -       | -             |
+  | CloudIt       | -     | No      | No          | -      | VMSpec 추가로 가능    |
+  | NCP       | 확인중 | -| -          | -          | -             |
+  | KT       | default Type | No(suspended:Yes) | No          | -          | Suspended 상태에서 조절: API는 제공하지 않음       |
+
+<br>
+
+## 세부
 
 **[AWS]**
 - 관련 API 제공: Yes<br>
