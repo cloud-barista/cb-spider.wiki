@@ -22,7 +22,7 @@
   | OpenStack     | Default Type | Yes    | Yes          | -       | 'Source:Volume Size' 설정은 <br> 'Flavor:Root Disk' 설정을 업데이트함      |
   | CloudIt       | -     | No      | No          | -      | VMSpec 추가로 가능    |
   | NCP       | Default Type | No | No          | -          | -             |
-  | KT Cloud  | Default Type | No<BR>(suspended:Yes) | No          | -          | Suspended 상태에서 조절: API는 제공하지 않음<BR> VM 생성시 diskofferingid 값을 지정하면 KT Cloud ProductType이 변경되어 root가 아닌 추가 volume이 생성됨.|
+  | KT Cloud  | Default Type | No<BR>(suspended:Yes) | No          | -          | Suspended 상태에서 조절: API는 제공하지 않음<BR> VM 생성시 diskofferingid 값을 지정하면 KT Cloud ProductType이 변경되어 추가 volume이 생성됨.(root 아님)|
 
 <br>
 
