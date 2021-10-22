@@ -22,7 +22,7 @@
   | OpenStack     | default Type | Yes    | Yes          | -       | 'Source:Volume Size' 설정은 <br> 'Flavor:Root Disk' 설정을 업데이트함      |
   | CloudIt       | -     | No      | No          | -      | VMSpec 추가로 가능    |
   | NCP       | default Type | No | No          | -          | -             |
-  | KT Cloud  | default Type | No(suspended:Yes) | No          | -          | Suspended 상태에서 조절: API는 제공하지 않음       |
+  | KT Cloud  | default Type | No<BR>(suspended:Yes) | No          | -          | Suspended 상태에서 조절: API는 제공하지 않음       |
 
 <br>
 
