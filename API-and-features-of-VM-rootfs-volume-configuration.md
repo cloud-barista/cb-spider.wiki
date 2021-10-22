@@ -109,7 +109,7 @@
 - 관련 API 제공: No(기본적으로 Linux 계열 : 50GB, Windows 서버 : 100GB 제공)<br>
   . Root disk 크기 변경 가능 여부 : 불가(Console, API 모두 미지원)<br>
     <br>
-   (참고)
+   (참고)<br>
   . Storage 추가 가능 여부 : HDD, SSD 모두 추가 가능(Console, API 모두 지원)<br> 
   . Storage 크기 변경 가능 여부 : 기본 disk가 아닌 추가된 storage에 한해 변경 가능<br>
     (VM이 suspended된 상태에서 변경)(Console, API 모두 지원)<br>
