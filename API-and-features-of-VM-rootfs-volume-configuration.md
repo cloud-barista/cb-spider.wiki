@@ -5,7 +5,7 @@
 - 목적: [(E) Rootfs size 설정 제공](https://github.com/cloud-barista/cb-spider/wiki/Major-Bulk-Issue-List)을 위한 공통 API 규격 정의 
 - 이슈: https://github.com/cloud-barista/cb-spider/issues/348
 - #### Spider 공식 명칭: Root Disk
-- #### Spider 관리: VM 생성시 Size 조절 / VM 삭제시 Root Disk 자동 삭제 (Disk Type 선택 제공은 미정)
+- #### Spider 관리(계획): VM 생성시 Size 조절 / VM 삭제시 Root Disk 자동 삭제 (Disk Type 선택 제공은 미정)
 ---
 
 ## 요약
