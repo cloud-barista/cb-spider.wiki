@@ -16,7 +16,7 @@
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|:-------------|
   | AWS           | SSD(gp2)/SSD(gp3)/SSD(io1)/ <br> SSD(io2)/Magnetic(standard)| Yes | Yes          | -          | -          |
   | GCP           | Balanced/Extreme/SSD/Standard| Yes | Yes        | 64 TB <br> (SSD:375 GB)        | https://cloud.google.com/compute/docs/disks          |
-  | Azure         | Premium SSD/Standard SSD/Standard HHD | No    | No          | -          | Depends on Image  |
+  | Azure         | Premium SSD/Standard SSD/Standard HDD | No    | No          | -          | Depends on Image  |
   | Alibaba       | Ultra/SSD/Enhanced SSD/Basic | Yes| Yes          | -          | https://www.alibabacloud.com/help/doc-detail/63440.htm|
   | IBM           | Default Type | No | No           | -          | Depends on Image             |
   | Tencent       | Premium/SSD(별도추가가능) | Yes | Yes        | 500GB(default)     | 추가시 옵션: LOCAL_BASIC/LOCAL_SSD/ <br> CLOUD_BASIC/CLOUD_SSD/CLOUD_PREMIUM  |
