@@ -1,4 +1,3 @@
-# WIP
 
 ## CSP별 rootfs volume(boot volume, system disk) 설정 기능 및 API 지원 현황
 
