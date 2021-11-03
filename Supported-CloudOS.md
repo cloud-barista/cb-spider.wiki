@@ -13,7 +13,7 @@
   | Google Cloud Platform      | GCP      | gcp-driver-v1.0.so   | |
   | OpenStack Platform | OPENSTACK     | openstack-driver-v1.0.so  | |
 
-  - Latest list: https://github.com/cloud-barista/cb-spider/blob/master/conf/cloudos.yaml
+  - Latest list: https://github.com/cloud-barista/cb-spider/blob/master/cloud-driver-libs/cloudos.yaml
 
 - Supported Emulator and Drivers:
   - Mock Driver: used for testing and getting started guides.
