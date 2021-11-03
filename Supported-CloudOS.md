@@ -24,7 +24,7 @@
 - WIP CloudOS:
   | Provider, CloudOS       | CloudOS Constant          | Etc |
   |:-------------:|:-------------:|:-------------:|
-  | IBM Cloud | IBM|    |
+  | IBM VPC Cloud | IBM|    |
   | Tencent Cloud | TENCENT |    |
 
 
