@@ -49,7 +49,7 @@
 - (H) 반환되는 자원 정보에 누락 정보 점검
   - 이슈: 반환된 정보에 누락된 정보가 있는 경우가 있음
 
-- (I) VMSpec 관련 API에서 Region Input 인자 제거
+- (I) ~~VMSpec 관련 API에서 Region Input 인자 제거~~
   - 이슈: ListVMSpec(Region stirng) 등에서 Region Name은 불필요 
   - 연결설정 정보에 매달린 region/zone 정보 활용 가능
   - 관련 Issue: [#417](https://github.com/cloud-barista/cb-spider/issues/417)
