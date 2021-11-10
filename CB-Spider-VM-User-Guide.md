@@ -9,7 +9,7 @@
   | GCP      | VM KeyPair 생성시 user 설정 가능|VM KeyPair cb-user 설정| |
   | Alibaba | root 고정| cloud-init(Launch시/userdata) | 공통 cloud-init 사용 <br> Group 등록 보류 [(cf)](https://github.com/cloud-barista/cb-spider/issues/230#issuecomment-835732884)|
   | Tencent| -| cloud-init(Launch시/userdata) | 별도 cloud-init 사용 |
-  | IBM | -| cloud-init(Launch시/userdata) | 별도 cloud-init 사용 |
+  | IBM | root 등 Image에 의존 | cloud-init(Launch시/userdata) | 별도 cloud-init 사용 |
   | OpenStack | ubuntu 등 Image에 의존| cloud-init(Launch시/userdata) | 별도 cloud-init 사용 |
   | Cloudit | root (VM KeyPair 미지원)| shell script(Launch후 설정) | |
 
