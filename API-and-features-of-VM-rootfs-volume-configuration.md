@@ -99,6 +99,19 @@
 
 <br>
 
+- [Root Disk Size 설정 방식]
+  - Size 조절시 Volume Creation 옵션으로만 가능
+  - Volume 생성 후 Root Disk로 마운트
+  - Spec에 기술된 내용은 적용되지 않음
+
+  - ![image](https://user-images.githubusercontent.com/46367962/142332531-897673f5-7ebc-41b2-9cb3-5b42c3550360.png)
+
+- [Volume Creation 여부에 따른 VM 생성 시간 차이] 
+  - 단, Farm 환경에 따라 생성 시간 차이가 큼(1분 미만 vs 2~4분)
+  - ![image](https://user-images.githubusercontent.com/46367962/142332641-20aa0cb7-ee1e-4eaa-a3ca-328e155dc649.png)
+
+<br>
+
 **[CloudIt]**
 - 관련 API 제공: Yes(spec을 정의하여 기능 제공)
 - 관련 콘솔 화면: <br>
