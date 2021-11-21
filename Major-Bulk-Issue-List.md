@@ -5,7 +5,7 @@
 - cf:  [[추진 계획](Plan-for-Bulk-Issues)]
 ---
 
-- (A) 연결 설정 정보 등록 개선
+- (A) ~~연결 설정 정보 등록 개선~~
   - 이슈: 주로 첫 사용자가 활용시 실수 유발
   - Tumblebug 등 기존 활용이 많으므로 API 변경 자제 예정
   - User 입력 Key-Value validation 방식 개선 예정 
