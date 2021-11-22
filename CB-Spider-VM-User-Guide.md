@@ -12,16 +12,9 @@
   | IBM | ubuntu 등 Image에 의존 | cloud-init(Launch시/userdata) | 별도 cloud-init 사용 |
   | OpenStack | ubuntu 등 Image에 의존| cloud-init(Launch시/userdata) | 별도 cloud-init 사용 |
   | Cloudit | root (VM KeyPair 미지원)| shell script(Launch후 설정) | |
+  | KT Cloud | root 고정 | cloud-init(Launch시/userdata) | 별도 cloud-init 사용 |
 
 <br>
-
-- WIP
-  | CSP        | VM 기본 사용자          | 비고 | Spider 적용 방법 | 비고 |
-  |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
-  | KT Cloud | root |CSP 고정<BR>(기본:Port forwarding log-in) |Launch후/shell script|개발 예정|
-
-    - 관련이슈 : https://github.com/cloud-barista/cb-spider/issues/230
-
 
 ### Cloud Driver 적용 방법 우선순위(order:높은순)
 1. CSP API 활용(ex. Azure OSProfile)
