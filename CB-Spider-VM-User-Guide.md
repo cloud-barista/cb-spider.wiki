@@ -11,7 +11,7 @@
   | Tencent| ubuntu, root 등 Image에 의존 | cloud-init(Launch시/userdata) | 별도 cloud-init 사용 |
   | IBM | ubuntu 등 Image에 의존 | cloud-init(Launch시/userdata) | 별도 cloud-init 사용 |
   | OpenStack | ubuntu 등 Image에 의존| cloud-init(Launch시/userdata) | 별도 cloud-init 사용 |
-  | Cloudit | root (VM KeyPair 미지원)| shell script(Launch후 설정) | |
+  | Cloudit | root (VM KeyPair 미지원)| shell script(Launch 후 설정) | |
   | KT Cloud | root 고정 | cloud-init(Launch시/userdata) | 별도 cloud-init 사용 |
 
 <br>
