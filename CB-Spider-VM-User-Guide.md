@@ -13,7 +13,7 @@
   | OpenStack | ubuntu 등 Image에 의존| cloud-init(Launch시/userdata) | 별도 cloud-init 사용 |
   | Cloudit | root (VM KeyPair 미지원)| shell script(Launch 후 설정) | |
   | KT Cloud | root 고정 | cloud-init(Launch시/userdata) | 별도 cloud-init 사용 |
-  | NCP | root 고정, Passwd 방식만 지원 | cloud-init(Launch시/userdata) | 별도 cloud-init 사용 |
+  | NCP | root 고정, Passwd 방식만 지원 | cloud-init(Launch시/userdata) | 별도 cloud-init 사용<BR> Key로 로그인 불가해서 VM 밖의 public key 활용 |
 
 <br>
 
