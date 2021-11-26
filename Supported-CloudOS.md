@@ -29,7 +29,7 @@
   | Provider, CloudOS       | CloudOS Constant          | Etc |
   |:-------------:|:-------------:|:-------------:|
   | NCP Cloud | NCP |    |
-  | KT Cloud | KT|    |
+  | KT Cloud | KTCLOUD |    |
 
 
 
