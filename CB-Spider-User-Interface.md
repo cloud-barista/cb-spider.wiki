@@ -19,7 +19,7 @@
 - ### CB-Spider User Interface and Examples
   | Version | REST API | GO API| CLI Tool | AdminWeb Tool | Release Date |
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
-  | v0.4.12           | [[CCIM Spec]](https://documenter.getpostman.com/view/9027676/UV5ZBcCw) &nbsp;&nbsp;[[CCTM Spec]](https://documenter.getpostman.com/view/9027676/UV5ZBcCz) | - | - | -  | Oct 2021          |
+  | v0.5.0           | [[CCIM Spec]](https://documenter.getpostman.com/view/9027676/UV5ZBcCw) &nbsp;&nbsp;[[CCTM Spec]](https://documenter.getpostman.com/view/9027676/UV5ZBcCz) |[[Examples]](https://github.com/cloud-barista/cb-spider/wiki/Go-API-Examples)          | [[CLI Spec]](CLI-Command-Specs) &nbsp;&nbsp;[[Examples]](https://github.com/cloud-barista/cb-spider/wiki/CLI-Examples)          | [[Guide]](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean))          | Dec 2021          |
   | v0.4.0           | [[CCIM Spec]](https://cloud-barista.github.io/rest-api/v0.4.0/spider/ccim/) &nbsp;&nbsp;[[CCTM Spec]](https://cloud-barista.github.io/rest-api/v0.4.0/spider/cctm/) &nbsp;&nbsp;[[Examples]](https://github.com/cloud-barista/cb-spider/wiki/REST-API-Examples)          | [[Examples]](https://github.com/cloud-barista/cb-spider/wiki/Go-API-Examples)          | [[CLI Spec]](CLI-Command-Specs) &nbsp;&nbsp;[[Examples]](https://github.com/cloud-barista/cb-spider/wiki/CLI-Examples)          | [[Guide]](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean))          | Jun 2021          |
   | v0.3.0         | [[CCIM Spec]](https://cloud-barista.github.io/rest-api/v0.3.0/spider/ccim/) &nbsp;&nbsp;[[CCTM Spec]](https://cloud-barista.github.io/rest-api/v0.3.0/spider/cctm/)          | [[Examples]](https://github.com/cloud-barista/cb-spider/wiki/Go-API-Examples)          |  -         |  [[Guide]](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean))         | Dec 2020          |
   | v0.2.0           | [[CCIM Spec]](https://cloud-barista.github.io/rest-api/v0.2.0/spider/ccim/) &nbsp;&nbsp;[[CCTM Spec]](https://cloud-barista.github.io/rest-api/v0.2.0/spider/cctm/)          | -          | -          | -          | Jun 2020          |          |
@@ -33,4 +33,3 @@
 
 - ### 참고: CB-Spider 사용자 기능 및 활용 가이드
   - https://github.com/cloud-barista/cb-spider/wiki/features-and-usages
-
