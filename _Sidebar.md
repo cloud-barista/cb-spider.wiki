@@ -42,6 +42,7 @@
     * [Plan for Bulk Issues](Plan-for-Bulk-Issues)
 * Cloud Driver Developer Guide
   * [Cloud Driver Developer Guide-WIP](Cloud-Driver-Developer-Guide)
+  * [VM SSH Key Development Guide-WIP](VM-SSH-Key-Development-Guide)
   * [VM User Development Guide](CB-Spider-VM-User-Guide)
   * [What is the CSP SDK API Version of drivers](What-is-the-CSP-SDK-API-Version-of-drivers)
   * [StartVM and TerminateVM Main Flow of drivers](StartVM-and-TerminateVM-Main-Flow-of-Cloud-Drivers)
