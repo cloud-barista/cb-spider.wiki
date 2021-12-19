@@ -1,6 +1,6 @@
 ## Table of contents
 * [Overview](Home)
-* [Supported-CloudOS](Supported-CloudOS)
+* [Supported CloudOS](Supported-CloudOS)
 * [Supported Resources](Supported-Compute-Infrastructure-Resources)
 * [CB-Spider VM User](CB-Spider-VM-User)
 * [Tutorials](https://github.com/cloud-barista/cb-spider/wiki/Tutorials)
