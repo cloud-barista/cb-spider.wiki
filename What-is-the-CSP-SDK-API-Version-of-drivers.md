@@ -10,7 +10,7 @@
   | Tencent | Go   | v1.0.150  | v1.0.167  |  |
   | IBM | Go   | No releases published  | v0.0.0-20210408042812-96aaa47da4cd  |  |
   | OPENSTACK | Go    | v0.17.0  | v0.18.0 [(check)](https://github.com/gophercloud/gophercloud/releases/latest) | github.com/gophercloud/gophercloud <br> * Tested Openstack: Queens, Stein, Train |
-  | CLOUDIT | REST Standard | REST API v1.0   | REST API v1.0   | [API Docs](https://drive.google.com/file/d/1PFAwnwQ15sWb6xIEcFCpnM9_EOTbr-v9/view?usp=sharing) |
+  | CLOUDIT | REST Standard | REST API v5.0   | REST API v5.0   | [API Docs](https://drive.google.com/file/d/1PFAwnwQ15sWb6xIEcFCpnM9_EOTbr-v9/view?usp=sharing) |
   | DOCKER | Go     | v20.10.7  |v20.10.7 [(check)](https://github.com/docker/docker/releases/latest)| github.com/docker/docker |
 
 <br>
