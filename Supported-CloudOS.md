@@ -30,6 +30,7 @@
   |:-------------:|:-------------:|:-------------:|
   | NCP Cloud | NCP |    |
   | KT Cloud | KTCLOUD |    |
+  | NHN Toast Cloud | NHNCLOUD |    |
 
 
 
