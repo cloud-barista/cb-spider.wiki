@@ -13,7 +13,7 @@
   | IBM VPC Cloud | IBM| ibmvpc-driver-v1.0.so   | |
   | OpenStack Platform | OPENSTACK     | openstack-driver-v1.0.so  | |
   | Innogrid Cloudit | CLOUDIT | cloudit-driver-v1.0.so    | |
-  | Docker Platform | DOCKER      | docker-driver-v1.0.so | Container Machine  |
+  | Docker Platform | DOCKER      | docker-driver-v1.0.so | Container Machine / PoC Level  |
 
 
 
