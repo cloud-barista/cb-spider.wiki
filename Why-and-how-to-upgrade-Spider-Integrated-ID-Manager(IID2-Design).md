@@ -81,8 +81,8 @@
 ![image](https://user-images.githubusercontent.com/46367962/135271746-2e0c27f2-21c9-40ca-aebe-0478d03bdc26.png)
 
 ---
-## SP-XIP 개선 계획
-![image](https://user-images.githubusercontent.com/46367962/135271978-689748de-8b8e-40c6-8e8e-db33fbf0ad11.png)
+## SP-XIP 개선
+- https://github.com/cloud-barista/cb-spider/issues/561
 
 ---
 ## Thank You~~!
