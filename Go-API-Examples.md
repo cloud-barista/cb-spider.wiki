@@ -10,7 +10,7 @@
   $ tree
   .
   |-- conf
-  |   |-- grpc_conf.yaml
+  |   |-- server.conf
   |   `-- log_conf.yaml
   |-- create_examples.go
   |-- go.mod
@@ -44,7 +44,7 @@
 
 - CB-Spider gRPC 서버 가동 위치를 확인합니다.
   ```
-  $ vi conf/grpc_conf.yaml
+  $ vi conf/server.conf
   server_addr: 127.0.0.1:2048
   ```
 
