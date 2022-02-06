@@ -39,10 +39,10 @@
     ```
     cd $CBSPIDER_ROOT/interface;
     ```
-  - spctl 설정 파일에 CB-Spider 서버 주소를 설정(설정파일:grpc_conf.yaml)
+  - 필요시 spctl 설정 파일에 CB-Spider 서버 주소를 설정(설정파일:spctl.conf)
     ```
-    cd $CBSPIDER_ROOT;
-    vi grpc_conf.yaml
+    cd $CBSPIDER_ROOT/interface;
+    vi spctl.conf
     ```
 
 ##### 2.2 CB-Spider Server와 다른 노드에서 CLI를 실행할 경우
@@ -58,10 +58,10 @@
     ```
     export CBSPIDER_ROOT=$HOME/spider
     ```
-  - spctl 설정 파일에 CB-Spider 서버 주소를 설정(설정파일:grpc_conf.yaml)
+  - spctl 설정 파일에 CB-Spider 서버 주소를 설정(설정파일:spctl.conf)
     ```
     cd $CBSPIDER_ROOT;
-    vi grpc_conf.yaml
+    vi spctl.conf
     ```
   
 #### 3. CLI 시험
