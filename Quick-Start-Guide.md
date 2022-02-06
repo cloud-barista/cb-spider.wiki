@@ -8,17 +8,19 @@
 
 - **install CB-Spider Source**
   ```
-  git clone https://github.com/cloud-barista/cb-spider.git $HOME/go/src/github.com/cloud-barista/cb-spider;
+  git clone https://github.com/cloud-barista/cb-spider.git $HOME/cb-spider;
   ```
 
 - **build CB-Spider Source**
   ```
-  cd $HOME/go/src/github.com/cloud-barista/cb-spider; make; 
+  cd $HOME/cb-spider; make; 
   ```
 
-- check the path of CBSPIDER_ROOT in setup.env (when need)
+- check configurations in setup.env (when need)
 
-  ` vi $HOME/go/src/github.com/cloud-barista/cb-spider/setup.env`
+  ```
+  vi $HOME/cb-spider/setup.env
+  ```
 
 - **setup CB-Spider Run environment**
   ```
