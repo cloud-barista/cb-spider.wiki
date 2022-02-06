@@ -44,6 +44,11 @@
   ```
   cd $CBSPIDER_ROOT/bin; ./status.sh;
   ```
+
+  ```
+  cd $CBSPIDER_ROOT/interface; ./spctl os list;
+  ```
+
   ```
   curl -sX GET http://localhost:1024/spider/cloudos |json_pp
   ```
