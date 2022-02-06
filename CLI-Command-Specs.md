@@ -6,7 +6,7 @@
 
 &nbsp;&nbsp;&nbsp; global flags:
   ```
-    -c, --config string  config file (default "./grpc_conf.yaml")
+    -c, --config string  config file (default "./spctl.conf")
     -h, --help               help for spctl
     -i, --input string     input format (json/yaml) (default "yaml")
     -o, --output string  output format (json/yaml) (default "yaml")
@@ -95,7 +95,7 @@ Flags:
   -h, --help   help for vpc
 
 Global Flags:
-  -c, --config string   config file (default "./grpc_conf.yaml")
+  -c, --config string   config file (default "./spctl.conf")
   -i, --input string    input format (json/yaml) (default "yaml")
   -o, --output string   output format (json/yaml) (default "yaml")
 ```
