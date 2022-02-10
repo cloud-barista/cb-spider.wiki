@@ -51,4 +51,15 @@
     - CallLog time 측정 위치 참조: https://github.com/cloud-barista/cb-spider/wiki/StartVM-and-TerminateVM-Main-Flow-of-Cloud-Drivers
   - TerminateVM()
 
-
+- VPC 생성 주요 흐름 
+  - VPCHandler.CreateVPC() interface를 구현
+    - https://github.com/cloud-barista/cb-spider/blob/f1d805b2b2ddbce7324af724e546e2e760b97b4f/cloud-control-manager/cloud-driver/interfaces/resources/VPCHandler.go#L37
+  - CSP API 이용한 VPC 생성 요청
+  - 필요시 VPC 내외부 통신이 가능하도록 설정
+    - CSP별로 추가적인 자원을 생성해야 할수도 있음
+    - 예시) AWS IGW(Internet Gateway) 생성
+  - CSP API 이용한 생성된 VPC에 바인딩 된 subnet 생성 요청
+  - 반환 정보 객체 VPCInfo 생성 및 반환
+  - 특이사항: VPC를 제공하지 않는 CSP 경우가 존재함
+    - 기본적으로 VPC 모델을 제공하며,
+    - 단일 VPC 개념으로 가상으로 내부 처리하여 타 CSP와 동일한 API flow를 제공
