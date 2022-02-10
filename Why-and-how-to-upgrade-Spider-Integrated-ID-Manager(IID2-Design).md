@@ -82,7 +82,8 @@
 
 ---
 ## SP-XIP 개선
-- https://github.com/cloud-barista/cb-spider/issues/561
+- CSP별, 자원별 ID Max Length 반영하여 SP-XID 가변 길이로 생성
+  - 참고: https://github.com/cloud-barista/cb-spider/issues/561
 
 ---
 ## Thank You~~!
