@@ -24,9 +24,7 @@
 - plugin with Go shared library
 - Go Unit Test framework 
 - Current drivers: 
-  - Global Public: AWS, GCP, Azure, Alibaba, IBM(WIP), Tencent(WIP)
-  - Local Public: Cloudit, WIP
-  - Private: OpenStack, Docker
+  - [Supported CloudOS](https://github.com/cloud-barista/cb-spider/wiki/Supported-CloudOS)
 
 ### Spider Client
 - REST API
