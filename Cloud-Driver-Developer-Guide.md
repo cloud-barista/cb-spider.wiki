@@ -45,11 +45,11 @@
 - cf) [Implemented Drivers and used SDK](https://github.com/cloud-barista/cb-spider/wiki/What-is-the-CSP-SDK-API-Version-of-drivers)
 
 ### Develop Guide
-- ID Mapping
-- CallLog for HisCall
-  - StartVM()
-    - CallLog time 측정 위치 참조: https://github.com/cloud-barista/cb-spider/wiki/StartVM-and-TerminateVM-Main-Flow-of-Cloud-Drivers
-  - TerminateVM()
+- CSP별 메타 정보 설정
+
+- ID Mapping: Spider ID <-> CSP ID
+  - 개요/설계 참고: https://github.com/cloud-barista/cb-spider/wiki/Why-and-how-to-upgrade-Spider-Integrated-ID-Manager(IID2-Design)
+  - 개선 참고: https://github.com/cloud-barista/cb-spider/issues/561
 
 - VPC 생성 주요 흐름 
   - VPCHandler.CreateVPC() interface를 구현
@@ -63,3 +63,30 @@
   - 특이사항: VPC를 제공하지 않는 CSP 경우가 존재함
     - 기본적으로 VPC 모델을 제공하며,
     - 단일 VPC 개념으로 가상으로 내부 처리하여 타 CSP와 동일한 API flow를 제공
+
+- Security Group 제어 주요 고려 사항
+  - 설정 규칙 규격 변환: Spider rule spec <-> CSP rule spec
+
+- KeyPair 제어 주요 고려 사항
+  - KeyPair를 제공하지 않는 경우: driver 수준에서 관리
+    - Key 생성 및 VM launch시 VM에 Public Key 삽입 등
+    - 이를 위한 local public key 관리는 cb-store 활용하는 공통 함수 활용
+      - 참고: https://github.com/cloud-barista/cb-spider/issues/548
+  - 참고
+    - https://github.com/cloud-barista/cb-spider/issues/560
+    - https://github.com/cloud-barista/cb-spider/wiki/VM-SSH-Key-Development-Guide
+
+- VM 제어 주요 고려 사항
+  - VM 사용자: cb-user
+    - cloud-init 또는 shell script를 이용한 cb-user 계정 생성 및 설정
+    - KeyPair 관리에서 생성한 public key 활용
+    - 참고: https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-VM-User-Guide
+  - Root Disk Type 및 Size 증가 설정 제공
+    - CSP별 제공 현황 및 개요 참고: https://github.com/cloud-barista/cb-spider/wiki/API-and-features-of-VM-rootfs-volume-configuration
+    - 설계 참고: https://github.com/cloud-barista/cb-spider/files/7509505/CB-Spider.VM.Root.Disk.-2021.11.04.pptx
+    - 개발 현황 참고: https://github.com/cloud-barista/cb-spider/issues/348
+
+- CallLog for HisCall
+  - StartVM()
+    - CallLog time 측정 위치 참조: https://github.com/cloud-barista/cb-spider/wiki/StartVM-and-TerminateVM-Main-Flow-of-Cloud-Drivers
+  - TerminateVM()
