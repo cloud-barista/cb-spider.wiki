@@ -42,7 +42,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
 
 #### (1) Cloud Driver 정보 등록 및 관리
 - CB-Spider는 동적 Plug-in이 가능한 Cloud Driver 기반으로 CSP 연동 대상을 확장 가능한 구조이다. 
-  - 참고: 운영 중인 Driver 동적 패치 관련(https://github.com/cloud-barista/cb-spider/issues/544#issuecomment-1056506732)
+  - [참고: 운영 중인 Driver 동적 패치 관련](https://github.com/cloud-barista/cb-spider/issues/544#issuecomment-1056506732)
 - 연동하고자 하는 대상 Cloud를 위해서 개발된 Cloud Driver 정보를 등록한다.
 - Cloud Driver 정보는 CB-Spider 인터페이스를 활용하여 등록/조회/삭제가 가능하다.
 - 등록된 이름을 이용한 등록은 기존 정보를 업데이트 한다.
