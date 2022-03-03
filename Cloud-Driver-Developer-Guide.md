@@ -84,7 +84,8 @@
   - Root Disk Type 및 Size 증가 설정 제공
     - CSP별 제공 현황 및 개요 참고: https://github.com/cloud-barista/cb-spider/wiki/API-and-features-of-VM-rootfs-volume-configuration
     - 설계 참고: https://github.com/cloud-barista/cb-spider/files/7509505/CB-Spider.VM.Root.Disk.-2021.11.04.pptx
-    - 개발 현황 참고: https://github.com/cloud-barista/cb-spider/issues/348
+    - [개발 가이드 참고](https://github.com/cloud-barista/cb-spider/issues/536#issuecomment-1057574563) 
+    - 개발 현황 참고: [#348](https://github.com/cloud-barista/cb-spider/issues/348), [#536](https://github.com/cloud-barista/cb-spider/issues/536)
 
 - CallLog for HisCall
   - StartVM()
