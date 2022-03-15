@@ -13,7 +13,7 @@
 - 자원 맵핑 관리 가이드 참고: [`Dangling Resource Management Guide`](https://github.com/cloud-barista/cb-spider/wiki/Dangling-Resource-Management-Guide)
 
 #### 참고
-- 시험된 브라우저: Chrome, Safari
+- 시험된 브라우저: Chrome 
 - 주의사항: 
   - 처리 시간이 길어도 Progress bar를 제공하지 않음
   - 자원 삭제 요청시 경고 없이 바로 삭제됨
