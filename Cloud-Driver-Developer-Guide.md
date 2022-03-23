@@ -86,6 +86,7 @@
     - 설계 참고: https://github.com/cloud-barista/cb-spider/files/7509505/CB-Spider.VM.Root.Disk.-2021.11.04.pptx
     - [개발 가이드 참고](https://github.com/cloud-barista/cb-spider/issues/536#issuecomment-1057574563) 
     - 개발 현황 참고: [#348](https://github.com/cloud-barista/cb-spider/issues/348), [#536](https://github.com/cloud-barista/cb-spider/issues/536)
+    - [Test Case 및 시험 결과](https://github.com/cloud-barista/cb-spider/issues/536#issuecomment-1075632273)
 
 - CallLog for HisCall
   - StartVM()
