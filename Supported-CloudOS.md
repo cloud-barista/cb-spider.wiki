@@ -29,6 +29,7 @@
   | Provider, CloudOS       | CloudOS Constant          | Etc |
   |:-------------:|:-------------:|:-------------:|
   | NCP Cloud | NCP |    |
+  | NCP VPC Cloud | NCPVPC |    |
   | KT Cloud | KTCLOUD |    |
   | NHN Toast Cloud | NHNCLOUD |    |
 
