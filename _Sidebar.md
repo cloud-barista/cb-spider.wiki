@@ -22,7 +22,7 @@
     * [CLI Command Specs](CLI-Command-Specs)
     * [CLI Tool Install Guide](CLI-Tool-Install-Guide)
     * [CLI Examples](CLI-Examples)
-    * [CLI Test](HCLI-Test)
+    * [CLI Test](CLI-Test)
   * REST API Guide
     * [REST API Specs](REST-API-Specs)
     * [REST API Examples-WIP](REST-API-Examples)
