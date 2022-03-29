@@ -1,4 +1,4 @@
-#### [CB-Spider CLI(spctl) 및 Go API 주요 기능 시험 방법]
+### [CB-Spider CLI(spctl) 및 Go API 주요 기능 시험 방법]
 - CLI는 Go API 기반으로 구현
 - Go API 시험은 CLI 시험으로 대체 가능
 
