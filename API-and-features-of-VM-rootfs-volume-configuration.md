@@ -1,10 +1,13 @@
 
 ## CSP별 rootfs volume(boot volume, system disk) 설정 기능 및 API 지원 현황
 
-- 목적: [(E) Rootfs size 설정 제공](https://github.com/cloud-barista/cb-spider/wiki/Major-Bulk-Issue-List)을 위한 공통 API 규격 정의 
-- 이슈: https://github.com/cloud-barista/cb-spider/issues/348
+- #### 목적: [(E) Rootfs size 설정 제공](https://github.com/cloud-barista/cb-spider/wiki/Major-Bulk-Issue-List)을 위한 공통 API 규격 정의 
+- #### 관련 이슈
+  - https://github.com/cloud-barista/cb-spider/issues/348
+  - https://github.com/cloud-barista/cb-spider/issues/536
 - #### Spider 공식 명칭: Root Disk
-- #### Spider 관리(계획): VM 생성시 Size 조절 / VM 삭제시 Root Disk 자동 삭제
+- #### Spider 기능: VM 생성시 Root Disk 선택 및 Size 조절(증가만 가능) / VM 삭제시 Root Disk 자동 삭제
+- #### [Rook Disk 시험 참고](https://github.com/cloud-barista/cb-spider/issues/536#issuecomment-1075632273)
 ---
 
 ## 요약
