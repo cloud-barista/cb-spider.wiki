@@ -28,7 +28,7 @@
 
   - [CSP별 현황 및 세부 내용 참고](https://docs.google.com/spreadsheets/d/1m2xih9QedxiQ3pHY6_5F9YLoQYJRIkPe/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 
-### 2. API Enhancement: add/delete rule
+### 2. API Enhancement: add/remove rule
 
 
 ### 3. Test Cases
