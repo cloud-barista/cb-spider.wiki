@@ -32,7 +32,81 @@ outbound rule: ALL -1 -1 0.0.0.0/0
   - [CSP별 현황 및 세부 내용 참고](https://docs.google.com/spreadsheets/d/1m2xih9QedxiQ3pHY6_5F9YLoQYJRIkPe/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 
 ### 2. API Enhancement: add/remove rule
+#### 2.1. AS-IS
+```go
+type SecurityReqInfo struct {
+        IId IID // {NameId, SystemId}
 
+        VpcIID        IID    // {NameId, SystemId}
+        Direction     string // To be deprecated
+        SecurityRules *[]SecurityRuleInfo
+}
+
+// @definitionAlias cres.SecurityRuleInfo
+type SecurityRuleInfo struct {
+        Direction  string
+        IPProtocol string
+        FromPort   string
+        ToPort     string
+        CIDR       string
+}
+
+type SecurityInfo struct {
+        IId IID // {NameId, SystemId}
+
+        VpcIID        IID    // {NameId, SystemId}
+        Direction     string // To be deprecated
+        SecurityRules *[]SecurityRuleInfo
+
+        KeyValueList []KeyValue
+}
+
+type SecurityHandler interface {
+        CreateSecurity(securityReqInfo SecurityReqInfo) (SecurityInfo, error)
+        ListSecurity() ([]*SecurityInfo, error)
+        GetSecurity(securityIID IID) (SecurityInfo, error)
+        DeleteSecurity(securityIID IID) (bool, error)
+}
+```
+#### 2.2. TO-BE
+```
+type SecurityReqInfo struct {
+        IId IID // {NameId, SystemId}
+
+        VpcIID        IID    // {NameId, SystemId}
+        //Direction     string // To be deprecated                                              <=== Deleted
+        SecurityRules *[]SecurityRuleInfo
+}
+
+// @definitionAlias cres.SecurityRuleInfo
+type SecurityRuleInfo struct {
+        Direction  string
+        IPProtocol string
+        FromPort   string
+        ToPort     string
+        CIDR       string
+}
+
+type SecurityInfo struct {
+        IId IID // {NameId, SystemId}
+
+        VpcIID        IID    // {NameId, SystemId}
+        //Direction     string // To be deprecated                                              <=== Deleted
+        SecurityRules *[]SecurityRuleInfo
+
+        KeyValueList []KeyValue
+}
+
+type SecurityHandler interface {
+        CreateSecurity(securityReqInfo SecurityReqInfo) (SecurityInfo, error)
+        ListSecurity() ([]*SecurityInfo, error)
+        GetSecurity(securityIID IID) (SecurityInfo, error)
+        DeleteSecurity(securityIID IID) (bool, error)
+
+        AddRules(sgIID IID, securityRulesInfos *[]SecurityRulesInfo) (VPCInfo, error)                 <==== Added
+        RemoveRules(sgIID IID, []...IID IID) (bool, error)                                            <==== Added
+}
+```
 
 ### 3. Test Cases
 
