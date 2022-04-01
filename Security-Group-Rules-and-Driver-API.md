@@ -4,9 +4,6 @@
 ## WIP
 
 ---
-default rule 설정
-inbound rule:  TCP 22 22 0.0.0.0/0
-outbound rule: ALL -1 -1 0.0.0.0/0
 
 ### 1. CB-Spider Security Group Rules
 - Data Structure
@@ -31,7 +28,13 @@ outbound rule: ALL -1 -1 0.0.0.0/0
 
   - [CSP별 현황 및 세부 내용 참고](https://docs.google.com/spreadsheets/d/1m2xih9QedxiQ3pHY6_5F9YLoQYJRIkPe/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 
-### 2. API Enhancement: add/remove rule
+- default rule: Security Group 생성시 사용자가 설정하지 않아도 자동 설정
+  - inbound default rule:  no
+  - outbound default rule: ALL -1 -1 0.0.0.0/0 (All traffic)
+  - 
+
+### 2. Cloud Driver API Enhancement: add/remove rules
+
 #### 2.1. AS-IS
 ```go
 type SecurityReqInfo struct {
@@ -67,6 +70,7 @@ type SecurityHandler interface {
         DeleteSecurity(securityIID IID) (bool, error)
 }
 ```
+
 #### 2.2. TO-BE
 ```
 type SecurityReqInfo struct {
@@ -106,7 +110,22 @@ type SecurityHandler interface {
 }
 ```
 
-### 3. Test Cases
+#### 2.3. 주의 사항
+- `SecurityReqInfo.Direction`과 `SecurityInfo.Direction` 삭제 예정
+  - AdminWeb, Test, Driver/Test, Tumblebug/Test 등 반영 작업 전파 필요
+- 필요시 CSP의 'ALL', '-1'을 Spider 의미로 변환 필요
+
+- AddRules()/RemoveRules() Driver 구현시 고려 사항
+  - Spider Rules는 ID가 존재 하지 않음
+  - 대부분의 CSP Rule은 ID로 관리 되고 있음
+  - (1) Driver 내부에서 Rule's ID 생성 및 처리 필요                     <=========== (1)
+    - Rule ID's Max Length 초과하지 않도록 고려 필요
+  - (2) AddRules() 시 Rule 중복 체크                                   <=========== (2)
+    - CSP 포맷 또는 구조체로 변환 후 CSP에 던진 후 반환 결과로 확인
+  - (3) RemoveRules()시 대상 Rule 찾기                                 <=========== (3)
+    - CSP 포맷 또는 구조체로 변환 후 SecurityRuleInfo의 모든 속성 값을 비교
+
+### 3. Main Test Cases
 
 #### 3.1. Inbound Test Cases
 - 시험용 Security Group으로 생성된 대상 VM을 향한 Test
