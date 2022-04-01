@@ -126,13 +126,11 @@ type SecurityHandler interface {
   - (3) RemoveRules()시 대상 Rule 찾기                                 <=========== (3)
     - CSP 포맷 또는 구조체로 변환 후 SecurityRuleInfo의 모든 속성 값을 비교
 
-#### 2.4. 관련 이슈 및 참고 사항
-- AWS: CIDR 값 검증 관련 / GCP: Direction type별 SG(firewall) 정의 및 CIDR 이슈 관련 
+#### 2.4. SG 관련 이슈 및 참고 사항
+- GCP: SG(firewall) 정의시 2개 이상의 Rule 포함시 잠재적 오류 발생 가능
+  - https://github.com/cloud-barista/cb-spider/issues/595
+- AWS: CIDR 값 검증 관련 이슈 
   - https://github.com/cloud-barista/cb-spider/pull/381
-- GCP: SG(firewall) 정의시 inbound(ingress), outbound(egress) 중 하나의 type으로만 설정 가능
-  - https://github.com/cloud-barista/cb-spider/pull/384
-- GCP: VM 생성시 2개 SG 설정시 오류 발생
-  - https://cloud-barista.slack.com/archives/CLFCLNFTJ/p1624515176154500
 
 ### 3. 주요 Test Cases
 
@@ -148,7 +146,7 @@ type SecurityHandler interface {
     ```
     Connection to {$VM_IP} port [tcp/http] succeeded!
     ```
-
+- WIP
 
 #### 3.2. Outbound Test Cases
 
