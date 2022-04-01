@@ -4,6 +4,9 @@
 ## WIP
 
 ---
+default rule 설정
+inbound rule:  TCP 22 22 0.0.0.0/0
+outbound rule: ALL -1 -1 0.0.0.0/0
 
 ### 1. CB-Spider Security Group Rules
 - Data Structure
@@ -33,5 +36,42 @@
 
 ### 3. Test Cases
 
+#### 3.1. Inbound Test Cases
+
+#### 3.2. Outbound Test Cases
+
+- 이후 생성된 대상 VM에 로그인 후 Test
+
+- **CASE-1: default outbound test**
+  - Test Command
+    ```
+    nc -w 2 -zv 142.250.190.99 80
+    ```
+    - Expected Results
+    ```
+    Connection to 142.250.190.99 80 port [tcp/http] succeeded!
+    ```
+
+- **CASE-2: remove default outbound test**
+  - 설정: remove default rule (outbound TCP 80 80 0.0.0.0/0)
+  - Test Command
+    ```
+    nc -w 2 -zv 142.250.190.99 80
+    ```
+    - Expected Results
+    ```
+    nc: connect to 142.250.190.99 port 80 (tcp) timed out: Operation now in progress
+    ```
+
+- **CASE-3: add outbound 80 port test**
+  - 설정: add rule (outbound TCP 80 80 0.0.0.0/0)
+  - Test Command
+    ```
+    nc -w 2 -zv 142.250.190.99 80
+    ```
+    - Expected Results
+    ```
+    Connection to 142.250.190.99 80 port [tcp/http] succeeded!
+    ```
 
 ---
