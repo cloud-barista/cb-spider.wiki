@@ -74,7 +74,7 @@ type SecurityHandler interface {
 ```
 
 #### 2.2. TO-BE
-```
+```go
 type SecurityReqInfo struct {
         IId IID // {NameId, SystemId}
 
