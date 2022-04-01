@@ -34,9 +34,8 @@
   - 
 
 ### 2. Security Group 기능 개선
-- Rule 추가/삭제 기능
-- 관련 이슈
-  -  
+- 생성한 Security Group에 Rule 추가/삭제 기능 추가
+- AddRules(), RemoveRules() API 추가
 
 #### 2.1. AS-IS
 ```go
