@@ -28,10 +28,9 @@
 
   - [CSP별 현황 및 세부 내용 참고](https://docs.google.com/spreadsheets/d/1m2xih9QedxiQ3pHY6_5F9YLoQYJRIkPe/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 
-- default rule: Security Group 생성시 사용자가 설정하지 않아도 자동 설정
-  - inbound default rule:  no
-  - outbound default rule: ALL -1 -1 0.0.0.0/0 (All traffic)
-  - 
+- Default Rule: Security Group 생성시 사용자가 추가 설정하지 않아도 다음처럼 자동 설정
+  - inbound default rule:  no (All traffic 차단)
+  - outbound default rule: ALL -1 -1 0.0.0.0/0 (All traffic 허용)
 
 ### 2. Security Group 기능 개선
 - 생성한 Security Group에 Rule 추가/삭제 기능 추가
@@ -115,7 +114,7 @@ type SecurityHandler interface {
 #### 2.3. 주의 사항
 - `SecurityReqInfo.Direction`과 `SecurityInfo.Direction` 삭제 예정
   - AdminWeb, Test, Driver/Test, Tumblebug/Test 등 반영 작업 전파 필요
-- 필요시 CSP의 'ALL', '-1'을 Spider 의미로 변환 필요
+- CSP와 Spider의 'ALL', '-1' 의미가 다를 경우 Spider 의미로 변환하여 입출력 필요
 
 - AddRules()/RemoveRules() Driver 구현시 고려 사항
   - Spider Rules는 ID가 존재 하지 않음
