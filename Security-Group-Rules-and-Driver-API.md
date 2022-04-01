@@ -42,7 +42,6 @@ type SecurityReqInfo struct {
         SecurityRules *[]SecurityRuleInfo
 }
 
-// @definitionAlias cres.SecurityRuleInfo
 type SecurityRuleInfo struct {
         Direction  string
         IPProtocol string
@@ -78,7 +77,6 @@ type SecurityReqInfo struct {
         SecurityRules *[]SecurityRuleInfo
 }
 
-// @definitionAlias cres.SecurityRuleInfo
 type SecurityRuleInfo struct {
         Direction  string
         IPProtocol string
