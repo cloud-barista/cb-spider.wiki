@@ -103,8 +103,8 @@ type SecurityHandler interface {
         GetSecurity(securityIID IID) (SecurityInfo, error)
         DeleteSecurity(securityIID IID) (bool, error)
 
-        AddRules(sgIID IID, securityRulesInfos *[]SecurityRulesInfo) (VPCInfo, error)                 <==== Added
-        RemoveRules(sgIID IID, []...IID IID) (bool, error)                                            <==== Added
+        AddRules(sgIID IID, securityRules *[]SecurityRulesInfo) (SecurityInfo, error)                 <==== Added
+        RemoveRules(sgIID IID, securityRules *[]SecurityRulesInfo) (bool, error)                      <==== Added
 }
 ```
 
