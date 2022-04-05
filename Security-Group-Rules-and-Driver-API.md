@@ -1,7 +1,6 @@
 ### 1. CB-Spider Security Group and Rules
 - VM의 in/out 네트워크 트래픽 제어를 위해서 특정 VPC에 소속되는 Security Group을 정의할 수 있다.
-- Security Group은 하나 이상의 규칙을 포함할 수 있으며, 허용 규칙을 정의한다. (Allow Rule)
-- Security Group 생성 시에는 최소 1개 이상의 Rule을 포함해야 하며, 이후 Rule을 추가 삭제할 수 있다.
+- Security Group은 하나 이상의 규칙을 포함할 수 있으며, 허용 규칙(Allow Rule)을 정의한다.
 - Security Group 생성 시 default Rule은 다음과 같고, CSP별로 관련 Rule이 보일 수도 있고 안보일 수도 있다.
   - `inbound`: 모든 트래픽 차단
   - `outbound`: 모든 트래픽 허용
