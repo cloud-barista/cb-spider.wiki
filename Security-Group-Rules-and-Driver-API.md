@@ -5,8 +5,30 @@
 
 ---
 
-### 1. CB-Spider Security Group Rules
-- Data Structure
+### 1. CB-Spider Security Group and Rules
+- 특정 VPC를 대상으로 Security Group을 정의할 수 있다.
+- 하나의 Security Group은 하나 이상의 허용 Rule을 포함할 수 있다.
+- Rule은 다음과 같은 속성들로 정의할 수 있다.
+  - Direction: 트래픽 방향
+    - `inbound` | `outbound`
+  - Protocol: 대상 프로토콜
+    - `ALL`: 모든 트래픽 허용
+    - `TCP` | `UDP` | `ICMP` 
+  - Port Range: 대상 포트 범위
+    - `FromPort: 1`, `ToPort: 65535`, ...
+    - `-1`: 포트 설정이 무의미함 또는 모든 포트 대상
+  - Source or Destination: 적용 대상, Address CIDR Block으로 표현
+    - `0.0.0.0/0`, `::/0`, `1.2.3.4/32`, ...
+
+- Security Group의 기본 Rule은 다음과 같다.
+  - `inbound`: 모든 트래픽 차단
+  - `outbound`: 모든 트래픽 허용
+
+- CSP Driver 개발 가이드
+  - Cloud Driver: Security Group 생성시 기본 Rule 확인 및 필요시 설정 필요
+  - `ALL`, `-1`: 대상 CSP에서 의미가 다를 경우 변환 필요, ex) `ALL` <-> `-1`
+
+- Rule's Data Structure
   ```go
   type SecurityRuleInfo struct {
         Direction  string
@@ -17,20 +39,21 @@
   }
   ```
 
-- Rules Spec (CSP common spec)
+- 프로토콜별 Rule 정의 참고
 
 	Direction | IPProtocol | FromPort | ToPort | CIDR Block (source or destination) | 비고
 	-- | -- | -- | -- | -- | --
-	inbound,   outbound | ALL | -1 | -1 | IPv4 ex) 0.0.0.0/0 <br>  IPv6 ex) ::/0 | * ALL: All traffic <br> * -1: 보안 측면에서 명시적인 입력을 요함
+	inbound,   outbound | ALL | -1 | -1 | IPv4 ex) 0.0.0.0/0 <br>  IPv6 ex) ::/0 | * ALL: All traffic <br> * -1: 보안 측면에서 명시적 입력
 	inbound,   outbound | TCP | 1~65535  <br>   ex) 443 | 1~65535  <br>   ex) 443 | IPv4 ex) 0.0.0.0/8 <br>  IPv6 ex) ::/8 | 
 	inbound,   outbound | UDP | 1~65535   <br>  ex) 6000 | 1~65535  <br>   ex) 8000 | IPv4 ex) 0.0.0.0/32 <br> IPv6 ex) ::/32 | 
-	inbound,   outbound | ICMP | -1 | -1 | IPv4 ex) 1.2.3.4/32 <br> IPv6 ex) ::/64 | * ICMP: network layer <br>  - Port 지정 불필요 <br> * ICMP 세부 타입 설정 미제공 <br>  - ICMP 예시: ping, echo, tracert 등 <br> * -1: 보안 측면에서 명시적인 입력을 요함
+	inbound,   outbound | ICMP | -1 | -1 | IPv4 ex) 1.2.3.4/32 <br> IPv6 ex) ::/64 | * ICMP: network layer <br>  - Port 지정 불필요 <br> * ICMP 세부 타입 설정 미제공 <br>  - ICMP 예시: ping, echo, tracert 등 <br> * -1: 보안 측면에서 명시적 입력
 
-  - [CSP별 현황 및 세부 내용 참고](https://docs.google.com/spreadsheets/d/1m2xih9QedxiQ3pHY6_5F9YLoQYJRIkPe/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
+- [CSP별 Security Group Rule 참고](https://docs.google.com/spreadsheets/d/1m2xih9QedxiQ3pHY6_5F9YLoQYJRIkPe/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 
-- Default Rule: Security Group 생성시 사용자가 추가 설정하지 않아도 다음처럼 자동 설정
-  - inbound default rule:  no (All traffic 차단)
-  - outbound default rule: ALL -1 -1 0.0.0.0/0 (All traffic 허용)
+
+- Note
+  - GCP
+  - KTCloud
 
 ### 2. Security Group 기능 개선
 - 생성한 Security Group에 Rule 추가/삭제 기능 추가
