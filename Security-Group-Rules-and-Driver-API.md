@@ -1,13 +1,11 @@
-
----
-
-## WIP
-
----
-
 ### 1. CB-Spider Security Group and Rules
-- VM 트래픽 제어를 위해서 특정 VPC에 소속되는 Security Group을 정의할 수 있다.
-- 하나의 Security Group은 하나 이상의 허용 규칙(Allow Rule)을 포함할 수 있다.
+- VM의 in/out 네트워크 트래픽 제어를 위해서 특정 VPC에 소속되는 Security Group을 정의할 수 있다.
+- Security Group은 하나 이상의 규칙을 포함할 수 있으며, 허용 규칙을 정의한다. (Allow Rule)
+- Security Group 생성 시에는 최소 1개 이상의 Rule을 포함해야 하며, 이후 Rule을 추가 삭제할 수 있다.
+- Security Group 생성 시 default Rule은 다음과 같고, CSP별로 관련 Rule이 보일 수도 있고 안보일 수도 있다.
+  - `inbound`: 모든 트래픽 차단
+  - `outbound`: 모든 트래픽 허용
+
 - Rule은 다음과 같은 속성들로 정의할 수 있다.
   - Direction: 트래픽 방향
     - `inbound` | `outbound`
@@ -15,21 +13,19 @@
     - `ALL`: 모든 트래픽 허용
     - `TCP` | `UDP` | `ICMP` 
   - Port Range: 대상 포트 범위
-    - `FromPort: 1`, `ToPort: 65535`, ...
-    - `-1`: 포트 설정이 무의미함 또는 모든 포트 대상
+    - `FromPort: 22`, `ToPort: 22`
+    - `FromPort: 1`, `ToPort: 65535`
+    - `FromPort: -1`, `ToPort: -1`: 포트 설정이 무의미, 또는 모든 포트 대상
   - Source or Destination: 적용 대상, Address CIDR Block으로 표현
     - `0.0.0.0/0`, `::/0`, `1.2.3.4/32`, ...
 
-- Security Group 생성시에는 최소 1개 이상의 Rule을 포함해야 하며, 이후 Rule의 추가 삭제가 가능하다.
-- Security Group의 default Rule은 다음과 같고, CSP별로 관련 Rule이 보일 수도 있고 안보일 수도 있다.
-  - `inbound`: 모든 트래픽 차단
-  - `outbound`: 모든 트래픽 허용
-
 - CSP Driver 개발 가이드
-  - Security Group 생성시 대상 CSP의 default Rule 규칙 확인 및 필요시 Spider default rule로 설정 필요
-  - `ALL`, `-1`: 대상 CSP에서 Spider와 의미가 다를 경우 입출력시 변환 필요, ex) `ALL` <-> `-1`
+  - Security Group 생성시 대상 CSP의 default Rule 규칙 확인
+    - Spider default rule과 다를 경우 Spider default rule로 설정 필요
+  - `ALL`, `-1` 관련: 대상 CSP에서 Spider와 의미가 다를 경우 변환 처리 필요
+    - ex) `ALL` <---> `ANY`
 
-- Rule's Data Structure
+- Rule's Data Structure 참고
   ```go
   type SecurityRuleInfo struct {
         Direction  string
@@ -51,7 +47,7 @@
 
 - [CSP별 Security Group Rule 참고](https://docs.google.com/spreadsheets/d/1m2xih9QedxiQ3pHY6_5F9YLoQYJRIkPe/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 
-### 2. Security Group 기능 및 API 개선
+### 2. Security Group 기능 개선
 - 생성한 Security Group에 Rule 추가/삭제 기능 추가
 - AddRules(), RemoveRules() API 신규 추가
 
@@ -97,7 +93,7 @@ type SecurityReqInfo struct {
         IId IID // {NameId, SystemId}
 
         VpcIID        IID    // {NameId, SystemId}
-        //Direction     string // To be deprecated                                              <=== Deleted
+        //Direction     string // To be deprecated                            <=== Deleted
         SecurityRules *[]SecurityRuleInfo
 }
 
@@ -113,7 +109,7 @@ type SecurityInfo struct {
         IId IID // {NameId, SystemId}
 
         VpcIID        IID    // {NameId, SystemId}
-        //Direction     string // To be deprecated                                              <=== Deleted
+        //Direction     string // To be deprecated                            <=== Deleted
         SecurityRules *[]SecurityRuleInfo
 
         KeyValueList []KeyValue
@@ -130,27 +126,26 @@ type SecurityHandler interface {
 }
 ```
 
-#### 2.3. 주의 사항
+#### 2.3. Note
 - `SecurityReqInfo.Direction`과 `SecurityInfo.Direction` 삭제 예정
   - AdminWeb, Test Scripts, Driver/Test, Tumblebug/Test 등 사용 여부 파악 필요
-  - 현황 파악 후 삭제 여부 결정 예정
-- Driver : CSP와 Spider의 'ALL', '-1' 의미가 다를 경우 Spider 의미로 변환 필요
-- Driver: AddRules()/RemoveRules() 구현시 고려 사항
+  - 현황 파악 후 현 작업시 삭제 여부 결정 예정
 
 
 #### 2.4. SG 관련 이슈 및 참고 사항
 - GCP 이슈: Security Group(GCP:firewall) 정의시 2개 이상의 Rule 포함시 잠재적 오류 발생 가능
   - 하나의 Firewall에는 동일 Direction만 포함 가능, 1개의 CIDR 값만 유효
   - 관련 Issue: https://github.com/cloud-barista/cb-spider/issues/595
-- NCP Classic 이슈: Security Group 생성은 웹 console로만 가능, API는 List/Get만 가능
-- AWS 이슈: CIDR 값 검증 관련 이슈 
+- AWS 이슈: CIDR 값 validation 여부 관련
   - 관련 Issue: https://github.com/cloud-barista/cb-spider/pull/381
+- NCP Classic 이슈: Security Group 생성은 웹 console로만 가능, API는 List/Get만 가능
 
+---
 
-### 3. 주요 Test Cases
+### 3. 주요 Test Cases (TBD)
 
-#### 3.1. Inbound Test Cases
-- 시험용 Security Group으로 생성된 대상 VM을 향한 Test
+#### 3.1. inbound Test Cases
+-  Security Group으로 생성된 대상 VM을 향한 Test
 
 - **CASE-1: default inbound test**
   - Test Command
