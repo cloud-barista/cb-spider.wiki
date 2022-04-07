@@ -47,7 +47,8 @@
   * [VM User Development Guide](CB-Spider-VM-User-Guide)
   * [What is the CSP SDK API Version of drivers](What-is-the-CSP-SDK-API-Version-of-drivers)
   * [StartVM and TerminateVM Main Flow of drivers](StartVM-and-TerminateVM-Main-Flow-of-Cloud-Drivers)
-  * [Rootfs volume configuration overview](API-and-features-of-VM-rootfs-volume-configuration)
+  * [VM Root Disk Configuration Guide](VM-Root-Disk-Configuration-Guide)
+    * [CSP's VM Root Disk type and size](API-and-features-of-VM-rootfs-volume-configuration)
   * [Security Group Rules and Driver API](Security-Group-Rules-and-Driver-API)
 * Test Reports
   * [v0.2.8-for-espresso-release](Test-Reports-of-v0.2.8-for-espresso-release)
