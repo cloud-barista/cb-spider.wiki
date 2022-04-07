@@ -30,7 +30,7 @@
   * Go API Guide
     * [Go API Specs](Go-API-Specs)
     * [Go API Examples-WIP](Go-API-Examples)
-    * WIP...
+    * [How to add a new API to the gRPC Go API](https://github.com/cloud-barista/docs/blob/master/technical_docs/API/CB-User_gRPC-Go-API-update_guide.md)
 * Design
   * [CB-Spider Overview](CB-Spider-Overview)
   * [CB-Spider Architecture](CB-Spider-Architecture)
