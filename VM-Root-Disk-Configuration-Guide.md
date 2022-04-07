@@ -1,6 +1,9 @@
-**[Root Disk Type 및 Size 설정 방법 참고]**
+- **VM Root Disk 설정은 VM 생성 요청 시에만 설정 가능**
 
-Test Case | Input   DiskType | Input   DiskSize(GB)
+
+- **Root Disk Type 및 Size 설정 방법 참고**
+
+Case | Disk Type Input | Disk Size(GB) Input
 -- | -- | --
 no input case (default type&size) | "" | ""
 'default' 설정 | default | default
@@ -10,9 +13,15 @@ default 크기 보다 큰 size 설정 | default | > default size
 추상화된 타입 값으로 설정 | TYPE1 | default
 CSP 전용 타입 문자열로 설정 및 크기 증가 설정 | gp3 | > default size
 
-**[CSP별 Root Disk Type 및 Size 설정 예시 참고]**
+<br>
+
+- **CSP별 가능한 Root Disk Type 값 참고**
+  - https://github.com/cloud-barista/cb-spider/blob/master/cloud-driver-libs/cloudos_meta.yaml
+
+- **CSP별 Root Disk Type 및 Size 설정 예시 참고**
 ```shell
   ls $CBSPIDER_ROOT/api-runtime/rest-runtime/test/each-test/*rootdisk-*;
 ``` 
-**[CSP별 설정 방법 및 시험 결과 참고]**
+
+- **CSP별 설정 방법 및 시험 결과 참고**
 - [Root Disk Type 및 size 변경 시험 결과.xlsx](https://docs.google.com/spreadsheets/d/1kSqwMTkt9O4r3K1OVO-EW2uXmZeaNlhV/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
