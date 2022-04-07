@@ -19,16 +19,16 @@
     * [How to get Image List](How-to-get-Image-List-with-AdminWeb)
     * [Dangling Resource Management Guide](Dangling-Resource-Management-Guide)
   * CLI Tool Guide
-    * [CLI Command Specs](CLI-Command-Specs)
+    * [CLI Command Specs](CB-Spider-User-Interface)
     * [CLI Tool Install Guide](CLI-Tool-Install-Guide)
     * [CLI Examples](CLI-Examples)
     * [CLI Test](CLI-Test)
   * REST API Guide
-    * [REST API Specs](REST-API-Specs)
+    * [REST API Specs](CB-Spider-User-Interface)
     * [REST API Examples-WIP](REST-API-Examples)
     * [How to get Image List](How-to-get-Image-List-with-REST-API)
   * Go API Guide
-    * [Go API Specs](Go-API-Specs)
+    * [Go API Specs](CB-Spider-User-Interface)
     * [Go API Examples-WIP](Go-API-Examples)
     * [How to add a new API to the gRPC Go API](https://github.com/cloud-barista/docs/blob/master/technical_docs/API/CB-User_gRPC-Go-API-update_guide.md)
 * Design
