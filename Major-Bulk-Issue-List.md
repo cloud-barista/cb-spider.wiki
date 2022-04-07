@@ -11,7 +11,7 @@
   - User 입력 Key-Value validation 방식 개선 예정 
   - 관련 Issue: [#414](https://github.com/cloud-barista/cb-spider/issues/414)
 
-- (B) 관리 목적 자원의 부가 정보 설정
+- (B) ~~관리 목적 자원의 부가 정보 설정~~
   - 이슈: CSP에서 자원을 알아 볼수 없는 경우 존재
   - CSP 콘솔에서 자원 정보 확인시 부가정보로 활용
   - IID2 반영으로 현재 어느 정도 해소(우선순위 낮춤)
@@ -29,7 +29,7 @@
   - (C) 완료 후 추진 예정   
   - 관련 Issue: [#374](https://github.com/cloud-barista/cb-spider/issues/374)
 
-- (E) Rootfs size 설정 제공
+- (E) ~~Rootfs size 설정 제공~~
   - 이슈: Big disk VM 위해서는 부득이 비싼 Spec 활용 필요 
   - 가급적 backward 호환 제공
   - 관련 Issue: [#348](https://github.com/cloud-barista/cb-spider/issues/348)
