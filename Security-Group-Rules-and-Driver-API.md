@@ -125,8 +125,10 @@ type SecurityHandler interface {
 }
 ```
 
+- **관련 진행 현황: https://github.com/cloud-barista/cb-spider/issues/482**
+
 #### 2.3. Note
-- `SecurityReqInfo.Direction`과 `SecurityInfo.Direction` 삭제 예정
+- `SecurityReqInfo.Direction`과 `SecurityInfo.Direction` 삭제 예정 => 반영 완료
   - AdminWeb, Test Scripts, Driver/Test, Tumblebug/Test 등 사용 여부 파악 필요
   - 현황 파악 후 현 작업시 삭제 여부 결정 예정
 
