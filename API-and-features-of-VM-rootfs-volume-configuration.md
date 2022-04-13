@@ -26,7 +26,7 @@
   | OpenStack     | Default Type | Yes    | Yes          | -       | 'Source:Volume Size' 설정은 <br> 'Flavor:Root Disk' 설정을 업데이트함      |
   | CloudIt       | -     | No      | No          | -      | VMSpec 추가로 가능    |
   | NCP       | Default Type | No   | No          | -          | 50GB 고정(Linux 경우) |
-  | NCP VPC   | Default Type<BR>Console에서는 SSD도 가능 | No   | No          | -          | 50GB 고정(Linux 경우) |
+  | NCP VPC   | Default Type<BR>(Console에서는 SSD도 가능) | No   | No          | -          | 50GB 고정(Linux 경우) |
   | KT Cloud  | Default Type | No<BR>(suspended:Yes) | No          | -          | Suspended 상태에서 조절: API는 제공하지 않음 |
   | NHN Cloud  | General HDD/General SSD | Yes | Yes          | 1000GB          | 단, u2 type VMSpec은 세부 type별로 default로 지정되어있는 local disk size가 적용됨 |
 
