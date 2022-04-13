@@ -12,7 +12,7 @@
 
 - 참고 화면
 <p align="center">
-  <img width=1000 src="https://user-images.githubusercontent.com/46367962/163081789-10df4d43-ea9f-448e-aff9-e1271bce9d69.png">
+  <img width=900 src="https://user-images.githubusercontent.com/46367962/163081789-10df4d43-ea9f-448e-aff9-e1271bce9d69.png">
 </p>
 <br>
 
@@ -21,6 +21,6 @@
   - Copy & Paste
 - 참고 화면
 <p align="center">
-  <img width=1000 src="https://user-images.githubusercontent.com/46367962/163082229-69ae9ee1-8c61-4958-9a39-701487ddb45d.png">
+  <img width=900 src="https://user-images.githubusercontent.com/46367962/163082229-69ae9ee1-8c61-4958-9a39-701487ddb45d.png">
 </p>
 <br>
