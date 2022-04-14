@@ -50,43 +50,7 @@
 - 생성한 Security Group에 Rule 추가/삭제 기능 추가
 - AddRules(), RemoveRules() API 신규 추가
 
-#### 2.1. AS-IS
-```go
-type SecurityReqInfo struct {
-        IId IID // {NameId, SystemId}
-
-        VpcIID        IID    // {NameId, SystemId}
-        Direction     string // To be deprecated
-        SecurityRules *[]SecurityRuleInfo
-}
-
-type SecurityRuleInfo struct {
-        Direction  string
-        IPProtocol string
-        FromPort   string
-        ToPort     string
-        CIDR       string
-}
-
-type SecurityInfo struct {
-        IId IID // {NameId, SystemId}
-
-        VpcIID        IID    // {NameId, SystemId}
-        Direction     string // To be deprecated
-        SecurityRules *[]SecurityRuleInfo
-
-        KeyValueList []KeyValue
-}
-
-type SecurityHandler interface {
-        CreateSecurity(securityReqInfo SecurityReqInfo) (SecurityInfo, error)
-        ListSecurity() ([]*SecurityInfo, error)
-        GetSecurity(securityIID IID) (SecurityInfo, error)
-        DeleteSecurity(securityIID IID) (bool, error)
-}
-```
-
-#### 2.2. TO-BE
+#### 2.2. 변경된 Driver API
 ```go
 type SecurityReqInfo struct {
         IId IID // {NameId, SystemId}
@@ -126,12 +90,6 @@ type SecurityHandler interface {
 ```
 
 - **관련 진행 현황: https://github.com/cloud-barista/cb-spider/issues/482**
-
-#### 2.3. Note
-- `SecurityReqInfo.Direction`과 `SecurityInfo.Direction` 삭제 예정 => 반영 완료
-  - AdminWeb, Test Scripts, Driver/Test, Tumblebug/Test 등 사용 여부 파악 필요
-  - 현황 파악 후 현 작업시 삭제 여부 결정 예정
-
 
 #### 2.4. SG 관련 이슈 및 참고 사항
 - GCP 이슈: Security Group(GCP:firewall) 정의시 2개 이상의 Rule 포함시 잠재적 오류 발생 가능
