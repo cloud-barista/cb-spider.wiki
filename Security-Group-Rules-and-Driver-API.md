@@ -106,9 +106,11 @@ type SecurityHandler interface {
 #### 3.1. Security Group 시험 분류 
 - Security Group 및 Rule 기능 시험
   - SG 생성/삭제, Rule 추가/삭제 등
+  - 담당: 각 Driver 개발팀
 - Rule 적용 검증 시험
   - Rule이 적용된 VM의 in/out traffic 접근 여부 등
+  - 담당: Server팀(시험항목/도구 제공) + 각 Driver 개발팀
 
-#### 3.2. 세부 시험 항목 참고
-- [Security Group 시험 항목 및 예상 결과](https://docs.google.com/spreadsheets/d/1ehHzhTDdUrsKZ2u1VfVnhbq6RiigStV2/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
+#### 3.2. 세부 시험 항목 및 가이드 참고
+- [Security Group 시험 항목 및 예상 결과 등](https://docs.google.com/spreadsheets/d/1ehHzhTDdUrsKZ2u1VfVnhbq6RiigStV2/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 
