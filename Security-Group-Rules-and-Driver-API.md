@@ -122,7 +122,7 @@ type SecurityHandler interface {
 
 #### 4.2. 도구 구성
   - (1) inbound Rule Test 도구
-    - `inbound-case-01` Case 개발 및 AWS 검증 시험 완료
+    - `inbound-case-01` Case 개발 및 AWS 대상 검증 시험 완료
       - inbound-case-01: 위 3.2. excel 첫줄 시험 케이스, 가장 기본적인 All 규칙 시험
       - 다른 시험 항목: 4/21(목) 배포 예정
   - (2) outbound Rule Test 도구
