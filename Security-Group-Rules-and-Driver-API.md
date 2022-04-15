@@ -112,5 +112,72 @@ type SecurityHandler interface {
   - 담당: Server팀(시험항목/도구 제공) + 각 Driver 개발팀
 
 #### 3.2. 세부 시험 항목 및 가이드 참고
-- [Security Group 시험 항목 및 예상 결과 등](https://docs.google.com/spreadsheets/d/1ehHzhTDdUrsKZ2u1VfVnhbq6RiigStV2/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
+- [SG Rule 검증 시험 항목 및 예상 결과 등](https://docs.google.com/spreadsheets/d/1ehHzhTDdUrsKZ2u1VfVnhbq6RiigStV2/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
+
+---
+
+### 4. Security Group Rules 검증 시험 도구 가이드
+#### 4.1. 도구 위치
+  - https://github.com/cloud-barista/cb-spider/tree/master/test/sg-rules-validation-cli
+
+#### 4.2. 도구 구성
+  - (1) inbound Rule Test 도구
+    - `inbound-case-01` Case 개발 및 AWS 검증 시험 완료
+      - inbound-case-01: 위 3.2. excel 첫줄 시험 케이스, 가장 기본적인 All 규칙 시험
+      - 다른 시험 항목: 4/21(목) 배포 예정
+  - (2) outbound Rule Test 도구
+    - 4/21(목) 배포 예정
+  - (3) Inbound+Outbound Rule Test 도구
+    - GCP 이슈 해결 후 추진
+
+#### 4.3. 시험 방법 및 절차
+
+  - (1) 대상 CSP connection config 준비
+    - aws 경우: 1.inbound-rule-test/aws/setup.env 확인  
+    - aws2와 같이 경로 추가하여 새로운 설정 구성 가능
+
+  - (2) Client1 환경 준비
+    - Client1: 대상 VM -> outbound 시험을 위한 노드
+      - 본 예시에서는 시험을 실행하는 노드를 활용
+    - 포트 및 ICMP 개방 필요: 22, 1000, 2000, ICMP
+    - Client1_IP 설정 확인 필요
+      - 위치: 1.inbound-rule-test/setup.env
+
+  - (3) 시험 절차
+    - 시험 도구 위치로 이동
+      ```
+      cd $CBSPIDER_ROOT/test/sg-rules-validation-cli/1.inbound-rule-test
+      ```
+    - 기본 자원 생성 스크립트 실행 (VPC/Subnet => SG(inbound/ALL/-1/-1) => Key 생성)
+      ```
+      ./00.prepare-00.sh aws
+      ```
+    - VM 생성 및 Rule 검증 시험 실행
+      ```
+      ./01.inbound-case-01.sh aws
+      ```
+
+    -생성 자원 반납 스크립트 실행(option)
+      ```
+      ./clear_resouces.sh aws
+      ```
+
+  - (4) 결과 확인 방법
+    - 시험 결과는 다음 형식의 날자 단위의 파일 끝에 추가
+      - 결과 출력 파일 위치 및 예시: `./1.inbound-rule-test/aws-result-04.15.out`
+    - 시험 결과 형식: Markup Table 형식
+      - 원하는 시험 결과를 복사하여 Github issue나 Wiki에 활용
+      - 출력 Table 규격은 공유된 시험 항목 excel과 동일
+        - [SG Rule 검증 시험 항목 및 예상 결과 등](https://docs.google.com/spreadsheets/d/1ehHzhTDdUrsKZ2u1VfVnhbq6RiigStV2/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
+    - 결과 예시
+
+[aws-01.inbound-case-01.sh-Test:2022.04.15-16:04:37]
+I:TCP-01 <br> (22) | I:TCP-02 <br> (1000) | I:UDP-01 <br> (2000) | I:ICMP-01 <br> (ping) |  |O:TCP-01 <br> (22) | O:TCP-02 <br> (1000) | O:UDP-01 <br> (2000) | O:ICMP-01 <br> (ping)
+-- | -- | -- | -- | -- | -- | -- | -- | --
+ pass / pass | pass / pass | pass / pass | pass / pass | | pass / pass | pass / pass | pass / pass | pass / pass |
+
+[aws-01.inbound-case-01.sh-Test:2022.04.15-16:05:55]
+I:TCP-01 <br> (22) | I:TCP-02 <br> (1000) | I:UDP-01 <br> (2000) | I:ICMP-01 <br> (ping) |  |O:TCP-01 <br> (22) | O:TCP-02 <br> (1000) | O:UDP-01 <br> (2000) | O:ICMP-01 <br> (ping)
+-- | -- | -- | -- | -- | -- | -- | -- | --
+ pass / pass | pass / pass | pass / pass | pass / pass | | pass / pass | pass / pass | pass / pass | pass / pass |
 
