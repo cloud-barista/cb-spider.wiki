@@ -174,7 +174,7 @@ type SecurityHandler interface {
 [aws-01.inbound-case-01.sh-Test:2022.04.15-16:04:37]
 I:TCP-01 <br> (22) | I:TCP-02 <br> (1000) | I:UDP-01 <br> (2000) | I:ICMP-01 <br> (ping) |  |O:TCP-01 <br> (22) | O:TCP-02 <br> (1000) | O:UDP-01 <br> (2000) | O:ICMP-01 <br> (ping)
 -- | -- | -- | -- | -- | -- | -- | -- | --
- pass / pass | pass / pass | pass / pass | pass / pass | | pass / pass | pass / pass | pass / pass | pass / pass |
+ pass / pass | pass / pass | pass / pass | pass / pass | | pass / pass | pass / pass | pass / pass | pass / fail |
 
 [aws-01.inbound-case-01.sh-Test:2022.04.15-16:05:55]
 I:TCP-01 <br> (22) | I:TCP-02 <br> (1000) | I:UDP-01 <br> (2000) | I:ICMP-01 <br> (ping) |  |O:TCP-01 <br> (22) | O:TCP-02 <br> (1000) | O:UDP-01 <br> (2000) | O:ICMP-01 <br> (ping)
