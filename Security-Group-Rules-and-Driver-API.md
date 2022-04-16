@@ -189,8 +189,8 @@ I:TCP-01 <br> (22) | I:TCP-02 <br> (1000) | I:UDP-01 <br> (2000) | I:ICMP-01 <br
 ---
 
 ### 참고
-- nc(netcat) 도구를 이용한 SG Port 개방 및 서버 유무 시험 결과
-- 시험 환경: AWS VM
+- [SG Rule UDP 폐쇄 설정 검증 시험 항목 제외](https://github.com/cloud-barista/cb-spider/issues/482#issuecomment-1100602425)
+- 관련하여, 이하 nc 이용한 SG Port 개방 및 서버 유무 관련 시험 결과 참고
 
 ---
 
