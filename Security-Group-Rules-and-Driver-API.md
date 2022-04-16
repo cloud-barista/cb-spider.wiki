@@ -195,22 +195,22 @@ I:TCP-01 <br> (22) | I:TCP-02 <br> (1000) | I:UDP-01 <br> (2000) | I:ICMP-01 <br
 
 - [TCP]
   ```
-  $ nc -w3 -zvt 52.40.252.40 22
-  nc: connect to 52.40.252.40 port 22 (tcp) timed out: Operation now in progress
+  $ nc -w3 -zvt 1.2.3.4 22
+  nc: connect to 1.2.3.4 port 22 (tcp) timed out: Operation now in progress
   ```
 
 - [UDP]
   ```
-  $ nc -w3 -zvu 52.40.252.40 2000
-  Connection to 52.40.252.40 2000 port [udp/cisco-sccp] succeeded!          <=============
+  $ nc -w3 -zvu 1.2.3.4 2000
+  Connection to 1.2.3.4 2000 port [udp/cisco-sccp] succeeded!          <=============
   ```
 
 - [ICMP:ping]
   ```
-  $ ping -w3 -c3 52.40.252.40
-  PING 52.40.252.40 (52.40.252.40) 56(84) bytes of data.
+  $ ping -w3 -c3 1.2.3.4
+  PING 1.2.3.4 (1.2.3.4) 56(84) bytes of data.
   
-  --- 52.40.252.40 ping statistics ---
+  --- 1.2.3.4 ping statistics ---
   3 packets transmitted, 0 received, 100% packet loss, time 2033ms
   ```
 
@@ -218,37 +218,37 @@ I:TCP-01 <br> (22) | I:TCP-02 <br> (1000) | I:UDP-01 <br> (2000) | I:ICMP-01 <br
 
 - [TCP] listening 
   ```
-  $ nc -w3 -zvt 52.40.252.40 22
-  Connection to 52.40.252.40 22 port [tcp/ssh] succeeded!
+  $ nc -w3 -zvt 1.2.3.4 22
+  Connection to 1.2.3.4 22 port [tcp/ssh] succeeded!
   ```
 
 - [TCP] no listener
   ```
-  $ nc -w3 -zvt 52.40.252.40 1000
-  nc: connect to 52.40.252.40 port 1000 (tcp) failed: Connection refused
+  $ nc -w3 -zvt 1.2.3.4 1000
+  nc: connect to 1.2.3.4 port 1000 (tcp) failed: Connection refused
   ```
 
 - [UDP] listening
   ```
-  $ nc -w3 -zvu 52.40.252.40 2000
-  Connection to 52.40.252.40 2000 port [udp/cisco-sccp] succeeded!
+  $ nc -w3 -zvu 1.2.3.4 2000
+  Connection to 1.2.3.4 2000 port [udp/cisco-sccp] succeeded!
   ```
 
 - [UDP] : no listener
   ```
-  $ nc -w3 -zvu 52.40.252.40 2000
+  $ nc -w3 -zvu 1.2.3.4 2000
   $                                                                     <============= no return
   ```
 
 - [ICMP:ping]
   ```
-  $ ping -w3 -c3 52.40.252.40
-  PING 52.40.252.40 (52.40.252.40) 56(84) bytes of data.
-  64 bytes from 52.40.252.40: icmp_seq=1 ttl=42 time=125 ms
-  64 bytes from 52.40.252.40: icmp_seq=2 ttl=42 time=124 ms
-  64 bytes from 52.40.252.40: icmp_seq=3 ttl=42 time=124 ms
+  $ ping -w3 -c3 1.2.3.4
+  PING 1.2.3.4 (1.2.3.4) 56(84) bytes of data.
+  64 bytes from 1.2.3.4: icmp_seq=1 ttl=42 time=125 ms
+  64 bytes from 1.2.3.4: icmp_seq=2 ttl=42 time=124 ms
+  64 bytes from 1.2.3.4: icmp_seq=3 ttl=42 time=124 ms
   
-  --- 52.40.252.40 ping statistics ---
+  --- 1.2.3.4 ping statistics ---
   3 packets transmitted, 3 received, 0% packet loss, time 2002ms
   rtt min/avg/max/mdev = 124.951/124.970/125.009/0.289 ms
   ```
