@@ -181,3 +181,75 @@ I:TCP-01 <br> (22) | I:TCP-02 <br> (1000) | I:UDP-01 <br> (2000) | I:ICMP-01 <br
 -- | -- | -- | -- | -- | -- | -- | -- | --
  pass / pass | pass / pass | pass / pass | pass / pass | | pass / pass | pass / pass | pass / pass | pass / pass |
 
+<br>
+
+---
+
+### 참고
+- nc(netcat) 도구를 이용한 SG Port 개방 및 서버 유무 시험 결과
+- 시험 환경: AWS VM
+
+---
+
+#### ----------- Test: All Closed
+
+- [TCP]
+  ```
+  $ nc -w3 -zvt 52.40.252.40 22
+  nc: connect to 52.40.252.40 port 22 (tcp) timed out: Operation now in progress
+  ```
+
+- [UDP]
+  ```
+  $ nc -w3 -zvu 52.40.252.40 2000
+  Connection to 52.40.252.40 2000 port [udp/cisco-sccp] succeeded!          <=============
+  ```
+
+- [ICMP:ping]
+  ```
+  $ ping -w3 -c3 52.40.252.40
+  PING 52.40.252.40 (52.40.252.40) 56(84) bytes of data.
+  
+  --- 52.40.252.40 ping statistics ---
+  3 packets transmitted, 0 received, 100% packet loss, time 2033ms
+  ```
+
+#### ----------- Test: All Opened
+
+- [TCP] listening 
+  ```
+  $ nc -w3 -zvt 52.40.252.40 22
+  Connection to 52.40.252.40 22 port [tcp/ssh] succeeded!
+  ```
+
+- [TCP] no listener
+  ```
+  $ nc -w3 -zvt 52.40.252.40 1000
+  nc: connect to 52.40.252.40 port 1000 (tcp) failed: Connection refused
+  ```
+
+- [UDP] listening
+  ```
+  $ nc -w3 -zvu 52.40.252.40 2000
+  Connection to 52.40.252.40 2000 port [udp/cisco-sccp] succeeded!
+  ```
+
+- [UDP] : no listener
+  ```
+  $ nc -w3 -zvu 52.40.252.40 2000
+  $                                                                     <============= no return
+  ```
+
+- [ICMP:ping]
+  ```
+  $ ping -w3 -c3 52.40.252.40
+  PING 52.40.252.40 (52.40.252.40) 56(84) bytes of data.
+  64 bytes from 52.40.252.40: icmp_seq=1 ttl=42 time=125 ms
+  64 bytes from 52.40.252.40: icmp_seq=2 ttl=42 time=124 ms
+  64 bytes from 52.40.252.40: icmp_seq=3 ttl=42 time=124 ms
+  
+  --- 52.40.252.40 ping statistics ---
+  3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+  rtt min/avg/max/mdev = 124.951/124.970/125.009/0.289 ms
+  ```
+
