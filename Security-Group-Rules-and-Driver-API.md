@@ -165,10 +165,13 @@ type SecurityHandler interface {
   - (4) 결과 확인 방법
     - 시험 결과는 다음 형식의 날자 단위의 파일 끝에 추가
       - 결과 출력 파일 위치 및 예시: `./1.inbound-rule-test/aws-result-04.15.out`
-    - 시험 결과 형식: Markup Table 형식
-      - 원하는 시험 결과를 복사하여 Github issue나 Wiki에 활용
-      - 출력 Table 규격은 공유된 시험 항목 excel과 동일
+    - 시험 결과 형식 및 활용 가이드
+      - 시험 결과 형식: Markup Table 형식
+      - 시험 결과 출력 Table 규격은 공유된 시험 항목 excel과 동일
+      - 시험 결과 파일 내용 중 원하는 시험 결과를 복사하여 Github issue나 Wiki에 복사/활용
+      - issue나 Wiki의 시험 결과 Cell을 복사하여, excel에 Sheet 추가 후 반영 및 공유
         - [SG Rule 검증 시험 항목 및 예상 결과 등](https://docs.google.com/spreadsheets/d/1ehHzhTDdUrsKZ2u1VfVnhbq6RiigStV2/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
+
     - 결과 예시
 
 [aws-01.inbound-case-01.sh-Test:2022.04.15-16:04:37]
