@@ -139,7 +139,7 @@ type SecurityHandler interface {
   - (2) Client1 환경 준비
     - Client1: 대상 VM -> outbound 시험을 위한 노드
       - 본 예시에서는 시험을 실행하는 노드를 활용
-    - 포트 및 ICMP 개방 필요: 22, 1000, 2000, ICMP
+    - 포트 및 ICMP 개방 필요: 22(TCP), 1000(TCP), 2000(UDP), ICMP
     - Client1_IP 설정 확인 필요
       - 위치: 1.inbound-rule-test/setup.env
 
