@@ -28,10 +28,11 @@
 - WIP CloudOS:
   | Provider, CloudOS       | CloudOS Constant          | Etc |
   |:-------------:|:-------------:|:-------------:|
-  | NCP Cloud | NCP |    |
   | NCP VPC Cloud | NCPVPC |    |
-  | KT Cloud | KTCLOUD |    |
+  | NCP Cloud | NCP |    |
   | NHN Toast Cloud | NHNCLOUD |    |
+  | ~~KT Cloud~~ | ~~KTCLOUD~~ |    |
+  | KT VPC Cloud | KTVPC |    |
 
 
 
