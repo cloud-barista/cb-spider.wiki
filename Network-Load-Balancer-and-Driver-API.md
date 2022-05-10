@@ -19,27 +19,27 @@
 
 ### 2. CB-Spider NLB Components
 - NLB 운영을 위한 구성 요소는 다음과 같다.(그림 참고)
-  - <NLB-Frontend> 
+  - #### [NLB-Frontend] 
 
-    (1) Frontend Service IP
+    #### (1) Frontend Service IP
       - 사용자(Client)의 입력 스트림을 수신할 IP
       - IP 사용자 입력 또는 자동 할당 설정 가능 
       - ※ DNS Name: 추후 고려
 
-    (2) Service Listener
+    #### (2) Service Listener
       - 사용자(Client)의 입력 스트림을 수신 및 백엔드 Service Group으로 전달
       - Protocol(TCP|UDP)과 Port(1-65535)로 구성
       - 하나의 NLB는 여러 개의 Service Listener 추가 가능 
 
-  - <NLB-Backend>
+  - #### [NLB-Backend]
 
-    (3) Service Group
+    #### (3) Service Group
       - a
 
-    (4) Health Checker
+    #### (4) Health Checker
       - a
 
-    (5) Scaling 
+    #### (5) Scaling 
       - a
 
 <p align="center">
