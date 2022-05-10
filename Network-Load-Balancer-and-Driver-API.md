@@ -8,17 +8,19 @@
 ```
 
 ### 1. CB-Spider NLB Overview
-- VPC 내의 VM을 향한 입력 네트워크 부하 분산(Load Balancing)을 관리하가 위해서 
+- 사용자는 VPC 내의 VM을 향한 입력 스트림 부하 분산(Load Balancing)을 관리하가 위해서 
   - 특정 VPC에 소속되는 Network Load Balancer(NLN)를 구성할 수 있다.
 - NLB는 Public 타입과 Internal 타입을 선택할 수 있다. 
-  - Public Type: 외부 인터넷 클라이언트 요청에 대한 부하 분산 (default)
-  - Internal Type: 내부 VM 사이 요청에 대한 부하 분산
-- NLB는 Region 범위와 Global 범위에서 운영을 선택할 수 있다.
-  - Regional NLB: 단일 Region에서 운영 (default)
-  - Global NLB: 멀티 Region 기반으로 운영 (전체 CSP 추후 고려)
+  - Public Type: 외부 인터넷을 통한 사용자의 클라이언트 스트림에 대한 부하 분산 지원 (default)
+  - Internal Type: 내부 VM 간의 스트림에 대한 부하 분산 지원
+  - V0.1: Public Type 중심 제공
+- NLB는 Region 범위와 Global 범위의 운영을 선택할 수 있다.
+  - Regional NLB: 단일 Region에서 운영되는 NLB (default)
+  - Global NLB: 멀티 Region에서 운영되는 NLB
+  - v0.1: Regional NLB 중심 제공
 
 ### 2. CB-Spider NLB Components
-- NLB 운영을 위한 구성 요소는 다음과 같다.(그림 참고)
+- NLB 운영을 위한 구성 요소는 아래 그림 및 다음과 같다.
   - #### [NLB-Frontend] 
 
     #### (1) Frontend Service IP
