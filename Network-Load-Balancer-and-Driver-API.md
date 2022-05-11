@@ -19,10 +19,12 @@
   - Global NLB: 멀티 Region에서 운영되는 NLB
   - v0.1: Regional NLB 제공 중심으로 추진
 
+<br>
+
 ### 2. CB-Spider NLB Components
 
 <p align="center">
-<img width=700 src="https://user-images.githubusercontent.com/46367962/167663140-aea05338-08db-4386-aeb8-e7521caa3e79.png">
+<img width=750 src="https://user-images.githubusercontent.com/46367962/167663140-aea05338-08db-4386-aeb8-e7521caa3e79.png">
 <br>
 <b>[CB-Spider Network Load Balancer(NLB) Components]</b>
 </p>
