@@ -20,7 +20,7 @@
   - v0.1: Regional NLB 제공 중심으로 추진
 
 <p align="center">
-<img width=600 src="https://user-images.githubusercontent.com/46367962/167977382-95f38fde-ad39-423e-8dd3-19544f49797d.png">
+<img width=600 src="https://user-images.githubusercontent.com/46367962/168013693-f1112c96-7523-4dad-bfbe-f4d4fe26ffbc.png">
 <br>
 <b>[CB-Spider Network Load Balancer Overview]</b>
 </p>
@@ -30,7 +30,7 @@
 ### 2. CB-Spider NLB Components
 
 <p align="center">
-<img width=750 src="https://user-images.githubusercontent.com/46367962/167977464-2a672ea7-882f-4067-a41f-3027218c326d.png">
+<img width=750 src="https://user-images.githubusercontent.com/46367962/168013855-9288c059-5b51-4458-b795-d221e43e3503.png">
 <br>
 <b>[CB-Spider Network Load Balancer Components]</b>
 </p>
@@ -75,17 +75,17 @@
 ### 3. CB-Spider NLB Operation Flow
 
 <p align="center">
-<img width=750 src="https://user-images.githubusercontent.com/46367962/167977834-87965a0e-561c-4a77-ac00-5853c9305311.png">
+<img width=750 src="https://user-images.githubusercontent.com/46367962/168013936-5943987d-c722-4349-bd49-688e03f19236.png">
 <br>
 <b>[CB-Spider Network Load Balancer Operation Flow]</b>
 </p>
 
 - NLB 주요 동작 흐름은 다음과 같다.
-  - (1) Client -> Frontend
+  - ① Client -> Frontend
     - Client는 TCP 또는 UDP 프로토콜 기반으로 Frontend Service IP 및 Service Listener 포트를 통해서 서비스 접근을 요청한다.
-  - (2) Frontend -> Backend
+  - ② Frontend -> Backend
     - Service Listener에 의해 수신된 사용자 요청은 TCP, UDP, HTTP 또는 HTTPS 기반으로 Service Group 포트로 라우팅 된다.
-  - (3) Service VM Scheduling
+  - ③ Service VM Scheduling
     - Service Group에 포함된 Service VM들 중 Healthy 상태의 VM으로 Client 요청 및 입력 스트림을 라우팅 한다.
   - ※ Health Checking
     - 헬스 체크기는 주기적으로 서비스 그룹에 포함된 VM 서비스의 Health 상태를 파악하고 제공한다.
