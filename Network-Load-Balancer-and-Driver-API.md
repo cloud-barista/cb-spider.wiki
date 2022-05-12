@@ -81,13 +81,16 @@
 </p>
 
 - NLB 주요 동작 흐름은 다음과 같다.
-  - Client -> Frontend
+  - (1) Client -> Frontend
     - Client는 TCP 또는 UDP 프로토콜 기반으로 Frontend Service IP 및 Service Listener 포트를 통해서 서비스 접근을 요청한다.
-  - Frontend -> Backend
+  - (2) Frontend -> Backend
     - Service Listener에 의해 수신된 사용자 요청은 TCP, UDP, HTTP 또는 HTTPS 기반으로 Service Group 포트로 라우팅 된다.
-    - Service Group에 포함된 Service VM들 중 Healthy 상태 VM 중 하나로 Client 요청 및 입력 스트림이 라우팅 된다.
-    - 헬스 체크기는 주기적으로 서비스 그룹에 포함된 VM 서비스의 Health 상태를 파악 및 제공한다.
+  - (3) Service VM Scheduling
+    - Service Group에 포함된 Service VM들 중 Healthy 상태의 VM으로 Client 요청 및 입력 스트림을 라우팅 한다.
+  - ※ Health Checking
+    - 헬스 체크기는 주기적으로 서비스 그룹에 포함된 VM 서비스의 Health 상태를 파악하고 제공한다.
 
+<br>
 
 ### 3. NLB Driver Common API
 - Source Tree
