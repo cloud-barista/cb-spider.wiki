@@ -26,7 +26,7 @@
 - NLB는 Region 범위와 Global 범위의 운영을 선택하여 생성할 수 있다.
   - Regional NLB(default): 단일 Region에서 운영되는 로드 밸런서
   - Global NLB: 멀티 Region에서 운영되는 로드 밸런서
-  - v0.1: Regional NLB 제공 중심으로 개발 및 우선 활용
+  - V0.1: Regional NLB 제공 중심으로 개발 및 우선 활용
 
 <p align="center">
 <img width=600 src="https://user-images.githubusercontent.com/46367962/168013693-f1112c96-7523-4dad-bfbe-f4d4fe26ffbc.png">
@@ -103,6 +103,109 @@
 
 ### 3. NLB Driver Common API
 - Source Tree
+    ```
+    $tree cb-spider/cloud-control-manager/cloud-driver/interfaces/
+    cb-spider/cloud-control-manager/cloud-driver/interfaces/
+    |-- CloudDriver.go
+    |-- README.md
+    |-- connect
+    |   `-- CloudConnect.go
+    `-- resources
+        |-- IId.go
+        |-- ImageHandler.go
+        |-- KeyPairHandler.go
+        |-- KeyValue.go
+        |-- NLBHandler.go  <======================= Network Load Balancer Driver API
+        |-- SecurityHandler.go
+        |-- VMHandler.go
+        |-- VMSpecHandler.go
+        `-- VPCHandler.go
+    ```
 
-- Driver API Spec
+- Driver API Spec ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/NLBHandler.go))
+    ```go
+    package resources
 
+    type NLBReqInfo struct {
+            IId             IID // {NameId, SystemId}
+            VpcIID          IID    // {NameId, SystemId}
+
+            //------ Frontend
+            Listeners       *[]ListenerInfo
+
+            //------ Backend
+            ServiceGroup    ServiceGroupInfo
+            ServiceVMs      *[]IID
+            HealthChecker   HealthCheckerInfo
+    }
+
+    type ListenerInfo struct {
+            Protocol        string // TCP|UDP
+            Port            string // 1-65535
+
+            CspID           string // Optional, May be Used by Driver.
+            KeyValueList []KeyValue
+    }
+
+    type ServiceGroupInfo struct {
+            Protocol        string // TCP|UDP|HTTP|HTTPS
+            Port            string // 1-65535
+
+            CspID           string // Optional, May be Used by Driver.
+            KeyValueList []KeyValue
+    }
+
+    type HealthCheckerInfo struct {
+            Protocol        string  // TCP|HTTP|HTTPS
+            Port            string  // Service Port or 1-65535
+            Interval        int     // secs, Interval time between health checks.
+            Timeout         int     // secs, Waiting time to decide an unhealthy VM when no response.
+            Threshold       int     // num, The number of continuous health checks to change the VM status.
+
+            KeyValueList    []KeyValue
+    }
+
+    type HealthyInfo struct {
+            AllServiceVMs   *[]IID
+            HealthyVMs      *[]IID
+            UnHealthyVMs    *[]IID
+    }
+
+    type NLBInfo struct {
+            IId             IID     // {NameId, SystemId}
+            VpcIID          IID     // {NameId, SystemId}
+
+            //------ Frontend
+            FrontendIP      string  // Auto Generated and attached
+            FrontendDNSName string  // Optional, Auto Generated and attached
+            Listeners       *[]ListenerInfo
+
+            //------ Backend
+            ServiceGroup    ServiceGroupInfo
+            ServiceVMs      *[]IID
+            HealthChecker   HealthCheckerInfo
+
+            KeyValueList    []KeyValue
+    }
+
+
+    type NLBHandler interface {
+
+            //------ NLB Management
+            CreateNLB(nlbReqInfo NLBReqInfo) (NLBInfo, error)
+            ListNLB() ([]*NLBInfo, error)
+            GetNLB(nlbIID IID) (NLBInfo, error)
+            DeleteNLB(nlbIID IID) (bool, error)
+
+            //------ Frontend Control
+            AddListeners(nlbIID IID, listeners *[]ListenerInfo) (NLBInfo, error)
+            RemoveListeners(nlbIID IID, listeners *[]ListenerInfo) (bool, error)
+
+            //------ Backend Control
+            ChangeServiceGroupInfo(nlbIID IID, serviceGroup ServiceGroupInfo) (error)
+            AddServiceVMs(nlbIID IID, vmIIDs *[]IID) (NLBInfo, error)
+            RemoveServiceVMs(nlbIID IID, vmIIDs *[]IID) (bool, error)
+            GetServiceVMStatus(nlbIID IID) (HealthyInfo, error)
+            ChangeHealthCheckerInfo(nlbIID IID, healthChecker HealthCheckerInfo) (error)
+    }
+    ```
