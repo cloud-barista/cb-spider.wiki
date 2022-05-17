@@ -133,7 +133,7 @@ type SecurityHandler interface {
       ./00.prepare-00.sh aws
       ```
     - Rule 검증 시험 단계별 실행 (단계별 의미: `3.1. 시험 항목 및 가이드` 참고)(예시: AWS 경우)
-      (단계별 실행시: Azure의 경우 터미널에서 `export SLEEP=80` 실행 필요, Azure 시험 후 `unset SLEEP` 실행 필요)
+      - (단계별 실행시: Azure의 경우 터미널에서 `export SLEEP=80` 실행 필요, Azure 시험 후 `unset SLEEP` 실행 필요)
       ```
       ./01.inbound-case-01.sh aws
       ```
@@ -165,12 +165,12 @@ type SecurityHandler interface {
       ./21.inbound-case-21.sh
       ```
 
-    -생성 자원 반납
+    - 생성 자원 반납
       ```
       ./100.clear_all.sh aws
       ```
 
-    - 검증 시험 일괄 실행: ./01.inbound-case-01.sh ~ ./21.inbound-case-21.sh 까지 실행
+    - 검증 시험 일괄 실행: ./01.inbound-case-01.sh ~ ./21.inbound-case-21.sh 까지 자동 실행
       ```
       ./all.inbound-case-all.sh aws
       ```
@@ -181,7 +181,7 @@ type SecurityHandler interface {
       ./csp.all.inbound-case-all.sh
       ```
 
-    - inbound, outbound 검증 시험 모두 일괄 실행: 대상 CSP 대상으로 inbound 및 outbound 시험 순차 실행
+    - inbound, outbound 검증 시험 모두 일괄 실행: 대상 CSP 대상으로 inbound 및 outbound 모든 시험 자동 실행
       - 위치: 
         ```
         cd $CBSPIDER_ROOT/test/sg-rules-validation-cli
@@ -196,6 +196,13 @@ type SecurityHandler interface {
         ```
         ./all.csp.all.case-all.sh
         ```
+
+    - 시험 참고
+      - 일괄 시험의 경우: Azure 시험은 SLEEP=80 자동 설정됨
+      - 중간 결과 확인 방법
+        - 시험한 항목 확인: `$ grep case *.out`  or `$ grep case *.out | wc -l`  
+        - 오류 항목 확인: `$ grep X *.out`
+
 
   - (4) 결과 확인 방법
     - 시험 결과는 다음 형식의 날짜 단위의 파일에 기록
@@ -221,11 +228,34 @@ I:TCP-01 <br> (22) | I:TCP-02 <br> (1000) | I:UDP-01 <br> (2000) | I:ICMP-01 <br
 
 ---
 
-### 시험 결과 현황
+### 4. 시험 결과 현황 
+- 시험 날짜: `2022.05.16.`
+- 적용 버전: https://github.com/cloud-barista/cb-spider/releases/tag/v0.5.5
+
+<br>
+
+CSP | inbouund/outbound 검증 시험 | 반환 정보 검증 | 특이 사항
+:--: | :--: | :--: | --
+AWS | All Pass | [issue](https://github.com/cloud-barista/cb-spider/issues/642) |  
+Azure | inbound: ALL Pass <br> outbound: 재시험 필요 | OK | - export SLEEP=80 필요
+GCP | All Pass | OK | 
+Alibaba | All Pass | OK |  
+Tencent | [issue ](https://github.com/cloud-barista/cb-spider/issues/650)| OK |  
+IBM(VPC) | All Pass | OK | - Region별로 Image ID 다름 <br> - 필요시 Image ID 변경
+OpenStack | All Pass| OK | - Driver팀 시험 결과로 대체 <br> - 사유: [ETRI 환경 이슈 존재](https://github.com/cloud-barista/cb-spider/issues/643)
+CloudIt | All Pass(ICMP제외) | OK | - Driver팀 시험 결과로 대체 <br> - 사유: [ssh 접속 이슈](https://github.com/cloud-barista/cb-spider/issues/615#issuecomment-1113951934) <br> - ICMP 비지원
+  |   |   |  
+NCPVPC | WIP | - |  
+NCP | WIP | - |  
+NHNCloud | WIP | - |  
+KT(VPC) | 개발 예정 |   |  
+
 
 ---
 
 ### 참고
+- [CSP별 Security Group Rule 및 세부 내용 참고](https://docs.google.com/spreadsheets/d/1m2xih9QedxiQ3pHY6_5F9YLoQYJRIkPe/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
+- [시험 세부 항목 참고](https://docs.google.com/spreadsheets/d/1ehHzhTDdUrsKZ2u1VfVnhbq6RiigStV2/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 - **관련 이슈: https://github.com/cloud-barista/cb-spider/issues/482**
 - [SG Rule UDP 폐쇄 설정 검증 시험 항목 제외](https://github.com/cloud-barista/cb-spider/issues/482#issuecomment-1100602425)
 ---
