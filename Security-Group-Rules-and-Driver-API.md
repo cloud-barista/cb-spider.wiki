@@ -124,26 +124,27 @@ type SecurityHandler interface {
         - 위치: 2.outbound-rule-test/setup.env
 
   - (3) 시험 절차
-    - 시험 도구 위치로 이동
+    - 시험 도구 위치로 이동(예시: inbound 검증 시험)
       ```
       cd $CBSPIDER_ROOT/test/sg-rules-validation-cli/1.inbound-rule-test
       ```
-    - 시험 환경 준비(VPC~VM 생성 및 TCP/UDP 서버 등 가동)
+    - 시험 환경 준비 실행(VPC~VM 생성 및 TCP/UDP 서버 등 가동)(예시: AWS 경우)
       ```
       ./00.prepare-00.sh aws
       ```
-    - Rule 검증 시험 단계별 실행 (단계별 의미: 3.1. 시험 항목 및 가이드 참고)
+    - Rule 검증 시험 단계별 실행 (단계별 의미: `3.1. 시험 항목 및 가이드` 참고)(예시: AWS 경우)
+      (단계별 실행시: Azure의 경우 터미널에서 `export SLEEP=80` 실행 필요, Azure 시험 후 `unset SLEEP` 실행 필요)
       ```
-      ./01.inbound-case-01.sh
-      ```
-      ```
-      ./02.inbound-case-02.sh
+      ./01.inbound-case-01.sh aws
       ```
       ```
-      ./03.inbound-case-03.sh
+      ./02.inbound-case-02.sh aws
       ```
       ```
-      ./04.inbound-case-04.sh
+      ./03.inbound-case-03.sh aws
+      ```
+      ```
+      ./04.inbound-case-04.sh aws
       ```
       ```
       ./05.inbound-case-05.sh
@@ -169,15 +170,40 @@ type SecurityHandler interface {
       ./100.clear_all.sh aws
       ```
 
+    - 검증 시험 일괄 실행: ./01.inbound-case-01.sh ~ ./21.inbound-case-21.sh 까지 실행
+      ```
+      ./all.inbound-case-all.sh aws
+      ```
+
+    - 다수 CSP 일괄 시험: ./00.prepare-00.sh ~ ./100.clear_all.sh 까지 실행
+      - 스크립트 내부에 시험 대상 CSP 목록 확인/설정 필요
+      ```
+      ./csp.all.inbound-case-all.sh
+      ```
+
+    - inbound, outbound 검증 시험 모두 일괄 실행: 대상 CSP 대상으로 inbound 및 outbound 시험 순차 실행
+      - 위치: 
+        ```
+        cd $CBSPIDER_ROOT/test/sg-rules-validation-cli
+        ```
+      - 확인: 대상 CSP 목록
+        ```
+        ./1.inbound-rule-test/csp.all.inbound-case-all.sh
+        ./2.outbound-rule-test/csp.all.outbound-case-all.sh
+        ```
+
+      - 실행: 
+        ```
+        ./all.csp.all.case-all.sh
+        ```
+
   - (4) 결과 확인 방법
-    - 시험 결과는 다음 형식의 날자 단위의 파일 끝에 추가
+    - 시험 결과는 다음 형식의 날짜 단위의 파일에 기록
       - 결과 출력 파일 위치 및 예시: `./1.inbound-rule-test/aws-result-04.15.out`
     - 시험 결과 형식 및 활용 가이드
       - 시험 결과 형식: Markup Table 형식
-      - 시험 결과 출력 Table 규격은 공유된 시험 항목 excel과 동일
-      - 시험 결과 파일 내용 중 원하는 시험 결과를 복사하여 Github issue나 Wiki에 복사/활용
-      - issue나 Wiki의 시험 결과 Cell을 복사하여, excel에 Sheet 추가 후 반영 및 공유
-        - [SG Rule 검증 시험 항목 및 예상 결과 등](https://docs.google.com/spreadsheets/d/1ehHzhTDdUrsKZ2u1VfVnhbq6RiigStV2/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
+      - 시험 결과 출력 Table 규격은 `3.1. 시험 항목 및 가이드` 시험 항목과 동일
+      - 시험 결과 파일 내용 중 원하는 시험 결과를 복사하여 Github issue나 Wiki에 복사/활용/분석
 
     - 결과 예시
 
