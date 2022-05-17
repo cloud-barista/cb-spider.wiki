@@ -44,19 +44,15 @@
 	inbound,   outbound | UDP | 1~65535   <br>  ex) 6000 | 1~65535  <br>   ex) 8000 | IPv4 ex) 0.0.0.0/32 <br> IPv6 ex) ::/32 | 
 	inbound,   outbound | ICMP | -1 | -1 | IPv4 ex) 1.2.3.4/32 <br> IPv6 ex) ::/64 | * ICMP: network layer <br>  - Port 지정 불필요(`-1`로 설정) <br> - ICMP 예시: ping, echo, tracert 등
 
-- [CSP별 Security Group Rule 참고](https://docs.google.com/spreadsheets/d/1m2xih9QedxiQ3pHY6_5F9YLoQYJRIkPe/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
+- [CSP별 Security Group Rule 및 세부 내용 참고](https://docs.google.com/spreadsheets/d/1m2xih9QedxiQ3pHY6_5F9YLoQYJRIkPe/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 
-### 2. Security Group 기능 개선
-- 생성한 Security Group에 Rule 추가/삭제 기능 추가
-- AddRules(), RemoveRules() API 신규 추가
 
-#### 2.2. 변경된 Driver API
+### 2. Driver API
 ```go
 type SecurityReqInfo struct {
         IId IID // {NameId, SystemId}
 
         VpcIID        IID    // {NameId, SystemId}
-        //Direction     string // To be deprecated                            <=== Deleted
         SecurityRules *[]SecurityRuleInfo
 }
 
@@ -72,7 +68,6 @@ type SecurityInfo struct {
         IId IID // {NameId, SystemId}
 
         VpcIID        IID    // {NameId, SystemId}
-        //Direction     string // To be deprecated                            <=== Deleted
         SecurityRules *[]SecurityRuleInfo
 
         KeyValueList []KeyValue
@@ -84,82 +79,94 @@ type SecurityHandler interface {
         GetSecurity(securityIID IID) (SecurityInfo, error)
         DeleteSecurity(securityIID IID) (bool, error)
 
-        AddRules(sgIID IID, securityRules *[]SecurityRuleInfo) (SecurityInfo, error)                 <==== Added
-        RemoveRules(sgIID IID, securityRules *[]SecurityRuleInfo) (bool, error)                      <==== Added
+        AddRules(sgIID IID, securityRules *[]SecurityRuleInfo) (SecurityInfo, error)
+        RemoveRules(sgIID IID, securityRules *[]SecurityRuleInfo) (bool, error)
 }
 ```
 
-- **관련 진행 현황: https://github.com/cloud-barista/cb-spider/issues/482**
-
-#### 2.4. SG 관련 이슈 및 참고 사항
-- GCP 이슈: Security Group(GCP:firewall) 정의시 2개 이상의 Rule 포함시 잠재적 오류 발생 가능
-  - 하나의 Firewall에는 동일 Direction만 포함 가능, 1개의 CIDR 값만 유효
-  - 관련 Issue: https://github.com/cloud-barista/cb-spider/issues/595
-- AWS 이슈: CIDR 값 validation 여부 관련
-  - 관련 Issue: https://github.com/cloud-barista/cb-spider/pull/381
-- NCP Classic 이슈: Security Group 생성은 웹 console로만 가능, API는 List/Get만 가능
+#### ※ 특이 사항
+- AddRules()/RemoveRules()에 의해 Port 방화벽 규칙 변경 완료 후에도 효과가 나타나는데 시간이 필요함
+  - 통상 7~10초
+  - Azure: 60~80초
 
 ---
 
-### 3. 주요 Test Cases
+### 3. Security Group Rules 검증 시험 도구
 
-#### 3.1. Security Group 시험 분류 
-- Security Group 및 Rule 기능 시험
-  - SG 생성/삭제, Rule 추가/삭제 등
-  - 담당: 각 Driver 개발팀
-- Rule 적용 검증 시험
-  - Rule이 적용된 VM의 in/out traffic 접근 여부 등
-  - 담당: Server팀(시험항목/도구 제공) + 각 Driver 개발팀
+#### 3.1. 시험 항목 및 가이드
+- [https://docs.google.com/spreadsheets/d/1ehHzhTDdUrsKZ2u1VfVnhbq6RiigStV2](https://docs.google.com/spreadsheets/d/1ehHzhTDdUrsKZ2u1VfVnhbq6RiigStV2/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 
-#### 3.2. 세부 시험 항목 및 가이드 참고
-- [SG Rule 검증 시험 항목 및 예상 결과 등](https://docs.google.com/spreadsheets/d/1ehHzhTDdUrsKZ2u1VfVnhbq6RiigStV2/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
-
----
-
-### 4. Security Group Rules 검증 시험 도구 가이드
-#### 4.1. 도구 위치
+#### 3.2. 시험 도구 위치
   - https://github.com/cloud-barista/cb-spider/tree/master/test/sg-rules-validation-cli
 
-#### 4.2. 도구 구성
-  - (1) inbound Rule Test 도구
-    - `inbound-case-01` Case 개발 및 AWS 대상 검증 시험 완료
-      - inbound-case-01: 위 3.2. excel 첫줄 시험 케이스, 가장 기본적인 All 규칙 시험
-      - 다른 시험 항목: 4/21(목) 배포 예정
-  - (2) outbound Rule Test 도구
-    - 4/21(목) 배포 예정
-  - (3) Inbound+Outbound Rule Test 도구
-    - GCP 이슈 해결 후 추진
+#### 3.3. 시험 도구 구성
+  - (1) inbound Rule Test 도구: inbound 규칙 변경 및 VM inbound/outbound 접근 검증 시험
+  - (2) outbound Rule Test 도구: outbound 규칙 변경 및  VM inbound/outbound 접근 검증 시험
+  - (3) create-add-list-get-info 도구: SecurityGroup 정보를 제공하는 API 반환 값 검증을 위한 정보 출력 시험 도구(수동 검증 필요) 
 
-#### 4.3. 시험 방법 및 절차
+#### 3.4. 시험 방법 및 절차
 
-  - (1) 대상 CSP connection config 준비
+  - (1) 대상 CSP connection config 준비 및 image, Spec 등 시험 환경 설정
     - aws 경우: 1.inbound-rule-test/aws/setup.env 확인  
     - aws2와 같이 경로 추가하여 새로운 설정 구성 가능
 
   - (2) Client1 환경 준비
-    - Client1: 대상 VM -> outbound 시험을 위한 노드
+    - Client1: SG 시험 대상 VM -> outbound 시험을 위한 노드
       - 본 예시에서는 시험을 실행하는 노드를 활용
-    - 포트 및 ICMP 개방 필요: 22(TCP), 1000(TCP), 2000(UDP), ICMP
+    - Client1 노드의 포트 및 ICMP 개방 필요: 22(TCP), 1000(TCP), 2000(UDP), ICMP
     - Client1_IP 설정 확인 필요
-      - 위치: 1.inbound-rule-test/setup.env
+      - 다음 명령어로 IP 획득이 가능해야 함
+        ```
+        curl -s ifconfig.co
+        ```
+      - 불가능할 경우 IP 설정 필요
+        - 위치: 1.inbound-rule-test/setup.env
+        - 위치: 2.outbound-rule-test/setup.env
 
   - (3) 시험 절차
     - 시험 도구 위치로 이동
       ```
       cd $CBSPIDER_ROOT/test/sg-rules-validation-cli/1.inbound-rule-test
       ```
-    - 기본 자원 생성 스크립트 실행 (VPC/Subnet => SG(inbound/ALL/-1/-1) => Key 생성)
+    - 시험 환경 준비(VPC~VM 생성 및 TCP/UDP 서버 등 가동)
       ```
       ./00.prepare-00.sh aws
       ```
-    - VM 생성 및 Rule 검증 시험 실행
+    - Rule 검증 시험 단계별 실행 (단계별 의미: 3.1. 시험 항목 및 가이드 참고)
       ```
-      ./01.inbound-case-01.sh aws
+      ./01.inbound-case-01.sh
+      ```
+      ```
+      ./02.inbound-case-02.sh
+      ```
+      ```
+      ./03.inbound-case-03.sh
+      ```
+      ```
+      ./04.inbound-case-04.sh
+      ```
+      ```
+      ./05.inbound-case-05.sh
+      ```
+      ```
+      ./06.inbound-case-06.sh
+      ```
+      ```
+      ./10.inbound-case-10.sh
+      ```
+      ```
+      ./11.inbound-case-11.sh
+      ```
+      ```
+      ./20.inbound-case-20.sh
+      ```
+      ```
+      ./21.inbound-case-21.sh
       ```
 
-    -생성 자원 반납 스크립트 실행(option)
+    -생성 자원 반납
       ```
-      ./clear_resouces.sh aws
+      ./100.clear_all.sh aws
       ```
 
   - (4) 결과 확인 방법
@@ -188,71 +195,11 @@ I:TCP-01 <br> (22) | I:TCP-02 <br> (1000) | I:UDP-01 <br> (2000) | I:ICMP-01 <br
 
 ---
 
-### 참고
-- [SG Rule UDP 폐쇄 설정 검증 시험 항목 제외](https://github.com/cloud-barista/cb-spider/issues/482#issuecomment-1100602425)
-- 관련하여, 이하 nc 이용한 SG Port 개방 및 서버 유무 관련 시험 결과 참고
+### 시험 결과 현황
 
 ---
 
-#### ----------- Test: All Closed
-
-- [TCP]
-  ```
-  $ nc -w3 -zvt 1.2.3.4 22
-  nc: connect to 1.2.3.4 port 22 (tcp) timed out: Operation now in progress
-  ```
-
-- [UDP]
-  ```
-  $ nc -w3 -zvu 1.2.3.4 2000
-  Connection to 1.2.3.4 2000 port [udp/cisco-sccp] succeeded!          <=============
-  ```
-
-- [ICMP:ping]
-  ```
-  $ ping -w3 -c3 1.2.3.4
-  PING 1.2.3.4 (1.2.3.4) 56(84) bytes of data.
-  
-  --- 1.2.3.4 ping statistics ---
-  3 packets transmitted, 0 received, 100% packet loss, time 2033ms
-  ```
-
-#### ----------- Test: All Opened
-
-- [TCP] listening 
-  ```
-  $ nc -w3 -zvt 1.2.3.4 22
-  Connection to 1.2.3.4 22 port [tcp/ssh] succeeded!
-  ```
-
-- [TCP] no listener
-  ```
-  $ nc -w3 -zvt 1.2.3.4 1000
-  nc: connect to 1.2.3.4 port 1000 (tcp) failed: Connection refused
-  ```
-
-- [UDP] listening
-  ```
-  $ nc -w3 -zvu 1.2.3.4 2000
-  Connection to 1.2.3.4 2000 port [udp/cisco-sccp] succeeded!
-  ```
-
-- [UDP] : no listener
-  ```
-  $ nc -w3 -zvu 1.2.3.4 2000
-  $                                                                     <============= no return
-  ```
-
-- [ICMP:ping]
-  ```
-  $ ping -w3 -c3 1.2.3.4
-  PING 1.2.3.4 (1.2.3.4) 56(84) bytes of data.
-  64 bytes from 1.2.3.4: icmp_seq=1 ttl=42 time=125 ms
-  64 bytes from 1.2.3.4: icmp_seq=2 ttl=42 time=124 ms
-  64 bytes from 1.2.3.4: icmp_seq=3 ttl=42 time=124 ms
-  
-  --- 1.2.3.4 ping statistics ---
-  3 packets transmitted, 3 received, 0% packet loss, time 2002ms
-  rtt min/avg/max/mdev = 124.951/124.970/125.009/0.289 ms
-  ```
-
+### 참고
+- **관련 이슈: https://github.com/cloud-barista/cb-spider/issues/482**
+- [SG Rule UDP 폐쇄 설정 검증 시험 항목 제외](https://github.com/cloud-barista/cb-spider/issues/482#issuecomment-1100602425)
+---
