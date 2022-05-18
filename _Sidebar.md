@@ -39,9 +39,10 @@
 * [Roadmap](CB-Spider-Roadmap)
 * Developer Guide
   * [(IID2-Design) Why and how to upgrade Spider Integrated ID Manager](Why-and-how-to-upgrade-Spider-Integrated-ID-Manager(IID2-Design))
-  * [Development reference and Contributor WANTED!!](Development-reference-and-Contributor-WANTED!!)
+  * [Finding Relative Resources](GetSGOwnerVPC()-and-GetVMUsingRS())
   * [Major Bulk Issue List](Major-Bulk-Issue-List)
     * [Plan for Bulk Issues](Plan-for-Bulk-Issues)
+  * [Development reference and Contributor WANTED!!](Development-reference-and-Contributor-WANTED!!)
 * Cloud Driver Developer Guide
   * [Cloud Driver Developer Guide-WIP](Cloud-Driver-Developer-Guide)
   * [VM SSH Key Development Guide-WIP](VM-SSH-Key-Development-Guide)
