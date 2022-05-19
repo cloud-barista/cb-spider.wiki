@@ -3,16 +3,17 @@
 <br>
 
 ```
-- CB-Spider Network Load Balancer(NLB) Specification V0.1
-- Version 0.1: Driver 개발용
+- CB-Spider Network Load Balancer(NLB) Specification V0.2
+- V0.2 : Driver 검토/개발 용
 ```
+
 
 - 검토의견: https://github.com/cloud-barista/cb-spider/issues/587
 
 <br>
 
 <p align="center">
-<img width=900 src="https://user-images.githubusercontent.com/46367962/168048319-58777863-be60-4392-9ff4-a2d74c1ec208.png">
+<img width=900 src="https://user-images.githubusercontent.com/46367962/169193042-84123c47-0bc7-41ba-8c58-2cbea4c07964.png">
 <br>
 <b>[CB-Spider Network Load Balancer Roadmap]</b>
 </p>
@@ -21,15 +22,15 @@
 
 ### 1. CB-Spider NLB Overview
 - 사용자는 VPC 내의 VM을 향한 외부의 Client 요청 및 입력 스트림에 대한 부하 분산(Load Balancing)을 관리하기 위해서 
-  - 특정 VPC에 소속되는 Network Load Balancer(이하 NLB)를 생성 및 구성할 수 있다.
+  - 그림과 같이 특정 VPC에 소속되는 Network Load Balancer(이하 NLB)를 생성 및 구성할 수 있다.
 - NLB는 Public 타입과 Internal 타입을 선택하여 생성할 수 있다. 
   - Public 타입(default): 외부 인터넷을 통한 사용자의 클라이언트 스트림에 대한 부하 분산
   - Internal 타입: 내부 VM 간의 스트림에 대한 부하 분산
-  - V0.1: Public 타입 제공 중심으로 개발 및 우선 활용
+  - Public 타입 제공 중심으로 선개발 및 우선 활용
 - NLB는 Region 범위와 Global 범위의 운영을 선택하여 생성할 수 있다.
   - Regional NLB(default): 단일 Region에서 운영되는 로드 밸런서
   - Global NLB: 멀티 Region에서 운영되는 로드 밸런서
-  - V0.1: Regional NLB 제공 중심으로 개발 및 우선 활용
+  - Regional NLB 제공 중심으로 선개발 및 우선 활용
 
 <p align="center">
 <img width=600 src="https://user-images.githubusercontent.com/46367962/168013693-f1112c96-7523-4dad-bfbe-f4d4fe26ffbc.png">
@@ -42,44 +43,41 @@
 ### 2. CB-Spider NLB Components
 
 <p align="center">
-<img width=750 src="https://user-images.githubusercontent.com/46367962/168013855-9288c059-5b51-4458-b795-d221e43e3503.png">
+<img width=750 src="https://user-images.githubusercontent.com/46367962/169193779-e1ba2678-a1af-460b-b8b2-21fdc0456005.png">
 <br>
 <b>[CB-Spider Network Load Balancer Components]</b>
 </p>
 
+
 - NLB는 그림과 같이 프론트엔드(Frontend) 영역과 백엔드(Backend) 영역으로 구분되며, 영역별 주요 구성 요소는 다음과 같다.
   - #### [NLB-Frontend Tier] 
 
-    #### (1) 프론트엔드 서비스 IP(Frontend Service IP)
-      - Client의 입력 스트림을 수신할 사용자를 위한 서비스 IP이며, 
-      - 하나의 NLB는 하나의 서비스 IP를 포함하며, CSP 또는 대상 Driver에서 자동 생성 및 관리된다.
-      - ※ 서비스 IP에 매핑 되는 DNS Name 지원: 추후 고려
-
-    #### (2) 서비스 리스너(Service Listener)
-      - 서비스 리스너는 Client의 요청 및 입력 스트림을 수신하여 백엔드 영역의 서비스 그룹으로 전달한다.
-      - 선택 가능한 프로토콜은 TCP 및 UDP이며, 1-65535 범위의 값으로 수신 포트 설정이 가능하다.
-      - 하나의 NLB는 복수 개의 서비스 리스너 추가 및 삭제가 가능하며, 
-      - 동일한 NLB의 리스너는 동일한 서비스 그룹으로 라우팅이 가능하다.
+    #### (1) 프론트엔드 리스너(Frontend Listener)
+      - 리스너는 Client의 요청 및 입력 스트림을 수신하여 백엔드 영역의 VM그룹으로 전달한다.
+      - 하나의 NLB는 하나의 리스너를 포함하며, 수신 프로토콜, IP 및 수신 포트로 구성된다.
+      - 선택 가능한 수신 프로토콜은 TCP 및 UDP이며, IP는 CSP 또는 대상 Driver에서 자동 생성 및 관리된다.
+      - 수신 포트는 1-65535 범위의 값으로 설정이 가능하다.
+      - ※ 리스너 IP에 매핑 되는 DNS-Name 지원: 추후 고려
 
   - #### [NLB-Backend Tier]
 
-    #### (3) 서비스 그룹(Service Group)
-      - 서비스 그룹은 동일한 서비스를 제공하는 Service VM들의 집합이며, 서비스 VM은 추가 삭제가 가능하다.
-      - 선택 가능한 프로토콜은 TCP, UDP, HTTP 및 HTTPS이며,
-      - 서비스 그룹은 하나의 전용 서비스 포트를 설정할 수 있다. (포트범위: 1-65535)
-      - 서비스 그룹 내의 서비스 VM들은 서비스 그룹 포트와 동일한 포트 번호를 통해서 서비스 제공이 가능하다.
-      - 하나의 NLB는 하나의 서비스 그룹만을 포함한다.
+    #### (2) 백엔드 VM 그룹(Backend VM Group)
+      - VM 그룹은 동일한 서비스(nginx, redis, 사용자 개발 서비스 등)를 제공하는 VM들의 집합이며, VM은 추가 삭제가 가능하다.
+      - 하나의 NLB는 하나의 VM 그룹을 포함하며, VM 그룹은 수신 프로토콜, 수신 포트 및 VM들로 구성된다.
+      - 선택 가능한 수신 프로토콜은 TCP, UDP, HTTP 및 HTTPS이며,
+      - VM 그룹은 하나의 수신 포트를 설정할 수 있다. (포트범위: 1-65535)
+      - VM 그룹 내의 VM들은 VM 그룹 포트와 동일한 포트 번호를 통해서 서비스 제공이 가능하다.
 
-    #### (4) 헬스 체크기(Health Checker)
-      - 하나의 서비스 그룹은 하나의 헬스 체크기를 포함한다.
-      - 선택 가능한 프로토콜은 TCP, HTTP 및 HTTPS이며,
-      - VM의 건강 상태를 체크하기 위해서 서비스 VM의 서비스 포트를 활용하거나
-      - 별도의 헬스 체크 전용 포트를 활용하도록 설정할 수 있다.
-      - 각 서비스 VM의 서비스 포트 및 헬스 체크용 포트는 사용자에 의해 사전에 준비되어야 한다.
+    #### (3) 헬스 체크기(Health Checker)
+      - 하나의 NLB는 하나의 헬스 체크기를 포함한다.
+      - 선택 가능한 체크 프로토콜은 TCP, HTTP 및 HTTPS이며,
+      - VM 그룹에 소속된 VM들의 헬스 상태를 체크하기 위해서 VM 그룹과 동일한 포트를 활용하거나
+      - 별도의 헬스 체크 전용 포트를 설정할 수 있다.
+      - 각 VM의 서비스 포트 및 헬스 체크용 포트는 사용자에 의해 사전에 준비되어야 한다.
       - 헬스 체크기는 상태 체크 주기 및 타임 아웃 등을 설정할 수 있으며,
-      - 서비스 VM들의 헬스 상태 정보를 제공한다.
+      - VM 그룹에 소속된 VM들의 헬스 상태 정보를 제공한다.
 
-    #### (5) 서비스 그룹 오토 스케일링(Service Group Auto-Scaling)
+    #### ※ 서비스 그룹 오토 스케일링(Service Group Auto-Scaling)
       - 오토 스케일링 정의 및 지원 여부 등 추후 고려
 
 <br>
@@ -87,24 +85,25 @@
 ### 3. CB-Spider NLB Operation Flow
 
 <p align="center">
-<img width=750 src="https://user-images.githubusercontent.com/46367962/168013936-5943987d-c722-4349-bd49-688e03f19236.png">
+<img width=750 src="https://user-images.githubusercontent.com/46367962/169206367-265b3edc-7306-4e91-84ef-98beeb0e3743.png">
 <br>
 <b>[CB-Spider Network Load Balancer Operation Flow]</b>
 </p>
 
+
 - NLB 주요 동작 흐름은 다음과 같다.
-  - ① Client -> Frontend
-    - Client는 TCP 또는 UDP 프로토콜 기반으로 Frontend 서비스 IP 및 서비스 리스너 포트를 통해서 서비스를 요청한다.
-  - ② Frontend -> Backend
-    - 서비스 리스너에 의해 수신된 사용자 요청은 TCP, UDP, HTTP 또는 HTTPS 기반으로 서비스 그룹 포트로 라우팅 된다.
-  - ③ 서비스 VM 선정 (대상 CSP에서 수행)
-    - 서비스 그룹에 포함된 서비스 VM들 중 Healthy 상태의 VM으로 Client 요청 및 입력 스트림을 라우팅 한다.
+  - ① Client -> Frontend 서비스 요청
+    - Client는 TCP 또는 UDP 프로토콜 기반으로 Frontend 리스너 IP 및 리스너 포트를 통해서 서비스를 요청한다.
+  - ② Frontend -> Backend 서비스 라우팅
+    - 리스너에 의해 수신된 사용자 요청은 TCP, UDP, HTTP 또는 HTTPS 기반으로 VM 그룹 포트로 라우팅 된다.
+  - ③ 라우팅 대상 VM 선정 (대상 CSP에서 수행)
+    - VM 그룹에 포함된 VM들 중 Healthy 상태의 VM에게 Client 요청 및 입력 스트림을 라우팅 한다.
   - ※ Health Checking
-    - 헬스 체크기는 주기적으로 서비스 그룹에 포함된 VM 서비스의 Health 상태를 파악하고 제공한다.
+    - 헬스 체크기는 주기적으로 VM 그룹에 포함된 VM의 Health 상태를 파악하고 제공한다.
 
 <br>
 
-### 3. NLB Driver Common API
+### 4. NLB Driver Common API
 - Source Tree
     ```
     $tree cb-spider/cloud-control-manager/cloud-driver/interfaces/
@@ -128,90 +127,98 @@
 - Driver API Spec ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/NLBHandler.go))
     ```go
     package resources
-
+    
     import "time"
-
-    type NLBReqInfo struct {
-            IId             IID // {NameId, SystemId}
-            VpcIID          IID    // {NameId, SystemId}
-
+    
+    //-------- Info Structure
+    type NLBInfo struct {
+            IId             IID     // {NameId, SystemId}
+            VpcIID          IID     // {NameId, SystemId}
+    
+            Type            string  // PUBLIC(V) | INTERNAL
+            Scope           string  // REGION(V) | GLOBAL
+    
             //------ Frontend
-            Listeners       *[]ListenerInfo
-
+            Listener        ListenerInfo
+    
             //------ Backend
-            ServiceGroup    ServiceGroupInfo
-            ServiceVMs      *[]IID
+            VMGroup         VMGroupInfo
             HealthChecker   HealthCheckerInfo
+    
+            CreatedTime     time.Time
+            KeyValueList []KeyValue
     }
-
+    
     type ListenerInfo struct {
-            Protocol        string // TCP|UDP
-            Port            string // 1-65535
-
-            CspID           string // Optional, May be Used by Driver.
+            Protocol        string  // TCP|UDP
+            IP              string  // Auto Generated and attached
+            Port            string  // 1-65535
+            DNSName         string  // Optional, Auto Generated and attached
+    
+            CspID           string  // Optional, May be Used by Driver.
             KeyValueList []KeyValue
     }
-
-    type ServiceGroupInfo struct {
-            Protocol        string // TCP|UDP|HTTP|HTTPS
-            Port            string // 1-65535
-
-            CspID           string // Optional, May be Used by Driver.
+    
+    type VMGroupInfo struct {
+            Protocol        string  // TCP|UDP|HTTP|HTTPS
+            Port            string  // 1-65535
+            VMs             *[]IID
+    
+            CspID           string  // Optional, May be Used by Driver.
             KeyValueList []KeyValue
     }
-
+    
     type HealthCheckerInfo struct {
             Protocol        string  // TCP|HTTP|HTTPS
-            Port            string  // Service Port or 1-65535
+            Port            string  // Listener Port or 1-65535
             Interval        int     // secs, Interval time between health checks.
             Timeout         int     // secs, Waiting time to decide an unhealthy VM when no response.
             Threshold       int     // num, The number of continuous health checks to change the VM status.
-
+    
             KeyValueList    []KeyValue
     }
-
-    type HealthyInfo struct {
-            AllServiceVMs   *[]IID
+    
+    type HealthInfo struct {
+            AllVMs          *[]IID
             HealthyVMs      *[]IID
             UnHealthyVMs    *[]IID
     }
-
-    type NLBInfo struct {
-            IId             IID     // {NameId, SystemId}
-            CreatedTime     time.Time
-            VpcIID          IID     // {NameId, SystemId}
-
-            //------ Frontend
-            FrontendIP      string  // Auto Generated and attached
-            FrontendDNSName string  // Optional, Auto Generated and attached
-            Listeners       *[]ListenerInfo
-
-            //------ Backend
-            ServiceGroup    ServiceGroupInfo
-            ServiceVMs      *[]IID
-            HealthChecker   HealthCheckerInfo
-
-            KeyValueList    []KeyValue
-    }
-
-
+    
+    //-------- API
     type NLBHandler interface {
-
+    
             //------ NLB Management
-            CreateNLB(nlbReqInfo NLBReqInfo) (NLBInfo, error)
+            CreateNLB(nlbReqInfo NLBInfo) (NLBInfo, error)
             ListNLB() ([]*NLBInfo, error)
             GetNLB(nlbIID IID) (NLBInfo, error)
             DeleteNLB(nlbIID IID) (bool, error)
-
+    
             //------ Frontend Control
-            AddListeners(nlbIID IID, listeners *[]ListenerInfo) (NLBInfo, error)
-            RemoveListeners(nlbIID IID, listeners *[]ListenerInfo) (bool, error)
-
+            ChangeListener(nlbIID IID, listener ListenerInfo) (NLBInfo, error)
+    
             //------ Backend Control
-            ChangeServiceGroupInfo(nlbIID IID, serviceGroup ServiceGroupInfo) (error)
-            AddServiceVMs(nlbIID IID, vmIIDs *[]IID) (NLBInfo, error)
-            RemoveServiceVMs(nlbIID IID, vmIIDs *[]IID) (bool, error)
-            GetServiceVMStatus(nlbIID IID) (HealthyInfo, error)
+            ChangeVMGroupInfo(nlbIID IID, vmGroup VMGroupInfo) (error)
+            AddVMs(nlbIID IID, vmIIDs *[]IID) (NLBInfo, error)
+            RemoveVMs(nlbIID IID, vmIIDs *[]IID) (bool, error)
+            GetVMGroupHealthInfo(nlbIID IID) (HealthInfo, error)
             ChangeHealthCheckerInfo(nlbIID IID, healthChecker HealthCheckerInfo) (error)
     }
     ```
+
+---
+
+### History
+
+```
+- V0.1 => V0.2
+  - Multi Service Listener => Single Service Listener
+  - Service Listener  => Listener 
+  - Service Group => VM Group
+  - API: 변경 사항 반영
+  - API: NLBReqInfo를 NLBInfo에 통합
+  - API: NLBInfo Type 및 Scope 속성 추가
+  - API: 단순화
+```
+
+- [Version 0.1](https://github.com/cloud-barista/cb-spider/wiki/Network-Load-Balancer-and-Driver-API/959b47bb6a9e4c29489bb622df86a453c77d5856) 
+
