@@ -1,4 +1,3 @@
-
 ## CB-Spider Network Load Balancer and Driver API
 
 <br>
@@ -7,6 +6,10 @@
 - CB-Spider Network Load Balancer(NLB) Specification V0.1
 - Version 0.1: Driver 개발용
 ```
+
+- 검토의견: https://github.com/cloud-barista/cb-spider/issues/587
+
+<br>
 
 <p align="center">
 <img width=900 src="https://user-images.githubusercontent.com/46367962/168048319-58777863-be60-4392-9ff4-a2d74c1ec208.png">
