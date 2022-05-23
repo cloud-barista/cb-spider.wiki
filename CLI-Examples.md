@@ -609,18 +609,40 @@
     ```
     ./spctl vm start -i json -d \
     '{
-      "ConnectionName": "aws-us-east-2-connection-01",
+      "ConnectionName": "aws-ohio-config",
       "ReqInfo":
       {
         "Name": "vm-01",
         "ImageName": "ami-0bbe28eb2173f6167",
-        "VPCName": "vpc-1",
-        "SubnetName": "subnet-1",
+        "VPCName": "vpc-01",
+        "SubnetName": "subnet-01",
         "SecurityGroupNames": [
           "sg-01"
           ],
         "VMSpecName": "t2.micro",
-        "KeyPairName": "keypair-1"
+        "KeyPairName": "keypair-01"
+      }
+    }'
+    ```
+    Rook Disk Type 및 Size 설정 예시([설정 가이드 참고](https://github.com/cloud-barista/cb-spider/wiki/VM-Root-Disk-Configuration-Guide))
+    ```
+    ./spctl vm start -i json -d \
+    '{
+      "ConnectionName": "aws-ohio-config",
+      "ReqInfo":
+      {
+        "Name": "vm-01",
+        "ImageName": "ami-0bbe28eb2173f6167",
+        "VPCName": "vpc-01",
+        "SubnetName": "subnet-01",
+        "SecurityGroupNames": [
+          "sg-01"
+          ],
+        "VMSpecName": "t2.micro",
+        "KeyPairName": "keypair-01",
+
+        "RootDiskType": "gp3",
+        "RootDiskSize": "24"
       }
     }'
     ```
