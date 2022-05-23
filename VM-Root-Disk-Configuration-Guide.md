@@ -1,5 +1,6 @@
 - **VM Root Disk 설정은 VM 생성(Start VM) 요청 시에만 설정 가능**
 
+- **VM 생성시 Root Disk 선택 및 Size 조절(증가만) 가능**
 
 - **Root Disk Type 및 Size 설정 방법 참고**
 
@@ -28,3 +29,6 @@ CSP 전용 타입 문자열로 설정 및 크기 증가 설정 | gp3 | > default
 
 - **CSP별 설정 방법 및 시험 결과 참고**
   - [Root Disk Type 및 size 변경 시험 결과.xlsx](https://docs.google.com/spreadsheets/d/1kSqwMTkt9O4r3K1OVO-EW2uXmZeaNlhV/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
+
+- **CSP별 Root Disk 설정 여부 및 API 지원 현황 참고**
+  - https://github.com/cloud-barista/cb-spider/wiki/API-and-features-of-VM-rootfs-volume-configuration
