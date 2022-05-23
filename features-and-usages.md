@@ -351,6 +351,8 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
   - Subnet 이름: 예시) "subnet-01"
   - SecurityGroup 이름(1개 이상): 예시) "sg-01"
   - VM KeyPair 이름: 예시) "keypair-01"
+  - RootDiskType 이름(optional): [설정 가이드 참고](https://github.com/cloud-barista/cb-spider/wiki/VM-Root-Disk-Configuration-Guide)
+  - RootDiskSize 크기(optional): [설정 가이드 참고](https://github.com/cloud-barista/cb-spider/wiki/VM-Root-Disk-Configuration-Guide)
 - API 활용 예시
   - REST API: Create VM
     ```
