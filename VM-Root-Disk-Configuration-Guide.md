@@ -18,8 +18,8 @@ CSP 전용 타입 문자열로 설정 및 크기 증가 설정 | gp3 | > default
 - **CSP별 가능한 Root Disk Type 및 Size 값 참고**
   - https://github.com/cloud-barista/cb-spider/blob/master/cloud-driver-libs/cloudos_meta.yaml
 
-- **Root Disk Type 및 Size 설정을 위한 Start VM Rest API 참고""
-  - https://documenter.getpostman.com/view/9027676/UVyvvuHm#8a158223-ef76-4a42-ab89-a1800a0eec83
+- **Root Disk Type 및 Size 설정을 위한 Start VM Rest API 참고**
+  - [CLOUD CONTROL MGMT(V0.5.3)-Start VM](https://documenter.getpostman.com/view/9027676/UVyvvuHm#8a158223-ef76-4a42-ab89-a1800a0eec83)
 
 - **CSP별 Root Disk Type 및 Size 설정 예시 참고**
 ```shell
