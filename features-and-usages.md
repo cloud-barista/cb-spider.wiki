@@ -188,6 +188,8 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         "ConnectionName": "aws-ohio-config"
     }'
     ```
+  - ※ HTTP GET 호출시 Get-Body 형식과 RFC7231 준수하는 도구 호환성을 위해서 [Get QueryParam 형식](https://github.com/cloud-barista/cb-spider/issues/557#issuecomment-1021203744)도 제공
+
 - [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 #### (2) VM Spec 정보 제공
@@ -211,6 +213,8 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         "ConnectionName": "aws-ohio-config"
     }'
     ```
+  - ※ HTTP GET 호출시 Get-Body 형식과 RFC7231 준수하는 도구 호환성을 위해서 [Get QueryParam 형식](https://github.com/cloud-barista/cb-spider/issues/557#issuecomment-1021203744)도 제공
+
 - [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 #### (3) VPC/Subnet 생성 및 제어
