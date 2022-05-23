@@ -11,6 +11,7 @@
   - *CB-Spider REST API* 
     - CB-Spider는 REST(Representational State Transfer) 환경 개발자를 위한 REST API를 제공한다. 
     - REST API를 위한 별도 라이브러리를 제공하지 않으며, 개발 언어별 REST 표준 라이브러리를 활용할 수 있다.
+    - ※ HTTP GET 호출시 Get-Body 형식과 RFC7231 준수하는 도구 호환성을 위해서 [Get QueryParam 형식](https://github.com/cloud-barista/cb-spider/issues/557#issuecomment-1021203744)을 추가 제공한다.
 
   - *CB-Spider Go API*
     - CB-Spider는 Go 언어 개발자를 위한 Go API를 제공하며, 전용 클라이언트 라이브러리를 제공한다. 
