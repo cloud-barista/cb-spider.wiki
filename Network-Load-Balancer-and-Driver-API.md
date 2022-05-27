@@ -3,8 +3,8 @@
 <br>
 
 ```
-- CB-Spider Network Load Balancer(NLB) Specification V0.2
-- V0.2 : Driver 검토/개발 용
+- CB-Spider Network Load Balancer(NLB) Specification V0.3
+- V0.3 : Driver 검토/개발 용
 ```
 
 
@@ -13,7 +13,7 @@
 <br>
 
 <p align="center">
-<img width=900 src="https://user-images.githubusercontent.com/46367962/169193042-84123c47-0bc7-41ba-8c58-2cbea4c07964.png">
+<img width=900 src="https://user-images.githubusercontent.com/46367962/170713954-a9e51ddd-2b96-4b0f-af5e-4f9acf3a1614.png">
 <br>
 <b>[CB-Spider Network Load Balancer Roadmap]</b>
 </p>
@@ -194,14 +194,14 @@
             DeleteNLB(nlbIID IID) (bool, error)
     
             //------ Frontend Control
-            ChangeListener(nlbIID IID, listener ListenerInfo) (NLBInfo, error)
+            ChangeListener(nlbIID IID, listener ListenerInfo) (ListenerInfo, error)
     
             //------ Backend Control
-            ChangeVMGroupInfo(nlbIID IID, vmGroup VMGroupInfo) (error)
-            AddVMs(nlbIID IID, vmIIDs *[]IID) (NLBInfo, error)
+            ChangeVMGroupInfo(nlbIID IID, vmGroup VMGroupInfo) (VMGroupInfo, error)
+            AddVMs(nlbIID IID, vmIIDs *[]IID) (VMGroupInfo, error)
             RemoveVMs(nlbIID IID, vmIIDs *[]IID) (bool, error)
             GetVMGroupHealthInfo(nlbIID IID) (HealthInfo, error)
-            ChangeHealthCheckerInfo(nlbIID IID, healthChecker HealthCheckerInfo) (error)
+            ChangeHealthCheckerInfo(nlbIID IID, healthChecker HealthCheckerInfo) (HealthCheckerInfo, error)
     }
     ```
 
@@ -210,6 +210,9 @@
 ### History
 
 ```
+- V0.2 => V0.3
+  - ChangeXXX() API 반환 값 개선
+
 - V0.1 => V0.2
   - Multi Service Listener => Single Service Listener
   - Service Listener  => Listener 
@@ -219,6 +222,6 @@
   - API: NLBInfo Type 및 Scope 속성 추가
   - API: 단순화
 ```
-
+- [Version 0.2](https://github.com/cloud-barista/cb-spider/wiki/Network-Load-Balancer-and-Driver-API/6a92037237a6c0b9c343bdbce2bf9c4fbee8c032)
 - [Version 0.1](https://github.com/cloud-barista/cb-spider/wiki/Network-Load-Balancer-and-Driver-API/959b47bb6a9e4c29489bb622df86a453c77d5856) 
 
