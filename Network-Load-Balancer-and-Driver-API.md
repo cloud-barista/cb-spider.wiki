@@ -212,7 +212,7 @@
 ```
 - V0.2 => V0.3
   - ChangeXXX() API 반환 값 개선
-    - https://github.com/cloud-barista/cb-spider/commit/25586e63cdec65a327e877b23ee138a647bcffe2
+
 - V0.1 => V0.2
   - Multi Service Listener => Single Service Listener
   - Service Listener  => Listener 
