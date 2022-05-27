@@ -212,7 +212,6 @@
 ```
 - V0.2 => V0.3
   - ChangeXXX() API 반환 값 개선
-
 - V0.1 => V0.2
   - Multi Service Listener => Single Service Listener
   - Service Listener  => Listener 
