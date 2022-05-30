@@ -3,7 +3,7 @@
 - **install Go dev-env.**
 
   ```
-  sudo apt update; sudo apt install -y make gcc; sudo apt install -y snapd; sudo snap install go --classic;
+  sudo apt update; sudo apt install -y make gcc; sudo apt install -y snapd; sudo snap install go --classic; sudo apt install -y git;
   ```
 
 - **install CB-Spider Source**
