@@ -16,7 +16,7 @@
   cd $HOME/cb-spider; make; 
   ```
 
-- check configurations in setup.env (when need)
+- check configurations in setup.env (Optional)
 
   ```
   vi $HOME/cb-spider/setup.env
