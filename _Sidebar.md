@@ -66,11 +66,12 @@
 * [History](CB-Spider-History)
 ***
 * How to ...
-  * [How to get Azure available Regions](How-to-get-Azure-available-Regions)
-  * [How to install CB Spider on macOS](How-to-install-CB-Spider-on-macOS)
   * [How to run CB Spider Container on macOS](How-to-run-CB-Spider-Container-on-macOS)
-  * [How to install CB Spider on WSL2 under 공유기/사설망](How-to-install-CB-Spider-on-WSL2's-Ubuntu-under-공유기(in-the-private-Network))
+  * [How to use etcd as Spider meta info](How-to-use-etcd-as-Spider-meta-info)
   * [How to test CB Spider with Mock Driver](How-to-test-CB-Spider-with-Mock-Driver)
   * [How to install OpenStack on a VM for CB Spider Testing](How-to-install-OpenStack-on-a-VM-for-CB-Spider-Testing)
+  * [How to get Azure available Regions](How-to-get-Azure-available-Regions)
+  * [How to install CB Spider on macOS](How-to-install-CB-Spider-on-macOS)
+  * [How to install CB Spider on WSL2 under 공유기/사설망](How-to-install-CB-Spider-on-WSL2's-Ubuntu-under-공유기(in-the-private-Network))
   * [How to profile memory usage in Golang](How-to-profile-memory-usage-in-Golang)
   * [How to install protoc and plugins](How-to-install-protoc-and-plugins)
