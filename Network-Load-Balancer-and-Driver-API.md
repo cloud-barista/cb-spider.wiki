@@ -4,7 +4,7 @@
 
 ```
 - CB-Spider Network Load Balancer(NLB) Specification V0.3
-- V0.3 : Driver 검토/개발 용
+- V0.3.1 : Driver 검토/개발 용
 ```
 
 
@@ -124,7 +124,7 @@
         `-- VPCHandler.go
     ```
 
-- Driver API Spec [V0.3](https://github.com/cloud-barista/cb-spider/blob/25586e63cdec65a327e877b23ee138a647bcffe2/cloud-control-manager/cloud-driver/interfaces/resources/NLBHandler.go) ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/NLBHandler.go))
+- Driver API Spec [V0.3.1](https://github.com/cloud-barista/cb-spider/blob/fc1b23587749b9c07a9237599bb8733e5ce5e242/cloud-control-manager/cloud-driver/interfaces/resources/NLBHandler.go) ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/NLBHandler.go))
     ```go
     package resources
     
@@ -175,6 +175,7 @@
             Timeout         int     // secs, Waiting time to decide an unhealthy VM when no response.
             Threshold       int     // num, The number of continuous health checks to change the VM status.
     
+            CspID           string  // Optional, May be Used by Driver.
             KeyValueList    []KeyValue
     }
     
@@ -210,6 +211,8 @@
 ### History
 
 ```
+- V0.3 => V0.3.1
+  - HealthCheckerInfo에 CspID(Optional) 속성 추가
 - V0.2 => V0.3
   - ChangeXXX() API 반환 값 개선
 - V0.1 => V0.2
@@ -221,6 +224,7 @@
   - API: NLBInfo Type 및 Scope 속성 추가
   - API: 단순화
 ```
+- [Version 0.3](https://github.com/cloud-barista/cb-spider/wiki/Network-Load-Balancer-and-Driver-API/e3f2f8076d0b565fbfe461a6f62edca31493241e)
 - [Version 0.2](https://github.com/cloud-barista/cb-spider/wiki/Network-Load-Balancer-and-Driver-API/6a92037237a6c0b9c343bdbce2bf9c4fbee8c032)
 - [Version 0.1](https://github.com/cloud-barista/cb-spider/wiki/Network-Load-Balancer-and-Driver-API/959b47bb6a9e4c29489bb622df86a453c77d5856) 
 
