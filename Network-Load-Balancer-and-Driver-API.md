@@ -3,7 +3,7 @@
 <br>
 
 ```
-- CB-Spider Network Load Balancer(NLB) Specification V0.3
+- CB-Spider Network Load Balancer(NLB) Specification V0.3.1
 - V0.3.1 : Driver 검토/개발 용
 ```
 
