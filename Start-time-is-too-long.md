@@ -17,6 +17,7 @@
     - cd cb-spider/utils/nutsdb-mgmt
     - go run nutsdb-merge.go
   - spider server 가동
+- 추후, 자동 관리로 개선
 
 #### [효과]
 - db 파일 축소 및 원래 시작 속도
