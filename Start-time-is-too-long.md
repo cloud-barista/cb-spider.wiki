@@ -1,6 +1,6 @@
 <br>
 
-- 지원 버전: Since v0.5.8
+- 지원 버전: Since v0.5.9
 
 #### [증상]
 - cb-store nutsdb 기반으로 장시간 운영 또는 빈번한 Read/Write 운영 후
