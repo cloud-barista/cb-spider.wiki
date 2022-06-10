@@ -88,6 +88,10 @@
     - 개발 현황 참고: [#348](https://github.com/cloud-barista/cb-spider/issues/348), [#536](https://github.com/cloud-barista/cb-spider/issues/536)
     - [Test Case 및 시험 결과](https://github.com/cloud-barista/cb-spider/issues/536#issuecomment-1075632273)
 
+- GetXXX() 호출시 대상 자원이 존재하지 않는 경우 에러 메시지 규칙
+  - 에러 메시지 포함 문장 참고: https://github.com/cloud-barista/cb-spider/blob/69206bb4ff2b830bb2944d344a6526f119d839b5/api-runtime/common-runtime/CCMCommon.go#L1243
+  - 사유: https://github.com/cloud-barista/cb-spider/issues/658
+
 - CallLog for HisCall
   - StartVM()
     - CallLog time 측정 위치 참조: https://github.com/cloud-barista/cb-spider/wiki/StartVM-and-TerminateVM-Main-Flow-of-Cloud-Drivers
