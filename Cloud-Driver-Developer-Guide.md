@@ -46,7 +46,7 @@
 
 ### Develop Guide
 - CSP별 메타 정보 설정
-
+  - 대상 설정 파일: https://github.com/cloud-barista/cb-spider/blob/master/cloud-driver-libs/cloudos_meta.yaml
 - ID Mapping: Spider ID <-> CSP ID
   - 개요/설계 참고: https://github.com/cloud-barista/cb-spider/wiki/Why-and-how-to-upgrade-Spider-Integrated-ID-Manager(IID2-Design)
   - 개선 참고: https://github.com/cloud-barista/cb-spider/issues/561
