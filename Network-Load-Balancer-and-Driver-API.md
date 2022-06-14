@@ -13,7 +13,7 @@
 <br>
 
 <p align="center">
-<img width=900 src="https://user-images.githubusercontent.com/46367962/173473412-d9c62169-a4cb-477d-ac12-7ab740eaed2c.png">
+<img width=870 src="https://user-images.githubusercontent.com/46367962/173473412-d9c62169-a4cb-477d-ac12-7ab740eaed2c.png">
 <br>
 <b>[CB-Spider Network Load Balancer Roadmap]</b>
 </p>
