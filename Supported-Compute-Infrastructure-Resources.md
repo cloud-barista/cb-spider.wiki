@@ -23,6 +23,6 @@
 <br>
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/46367962/176803713-6689dea9-a1be-4eb4-9d28-ba0cff90bc36.png">
+<img src="https://user-images.githubusercontent.com/46367962/176803954-a5b30ae4-3bdb-41db-a0d6-a46f9cae00ce.png">
 <br>
 </p>
