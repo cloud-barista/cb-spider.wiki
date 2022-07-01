@@ -12,6 +12,7 @@
   * [Old Installation Guide(until Cappuccino)](Old-Installation-Guide(until-Cappuccino))
 * Features & Usage
   * [Features & Usages](features-and-usages)
+  * [Function Menu](CB-Spider-Menu)
   * [How to get CSP Credentials](How-to-get-CSP-Credentials)
 * [User Interface](CB-Spider-User-Interface)
   * AdminWeb Tool Guide
