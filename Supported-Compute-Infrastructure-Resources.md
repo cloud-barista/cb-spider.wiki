@@ -14,7 +14,7 @@
   | VM KeyPair | O | O | O | O | - | - | - | - | - |
   | VM | O | O | O | O | O | O | O | O | O |
   | VM Status | Creating / Running | {Status} | {Status} | Terminating / Terminated | Suspending / Suspended | Resuming / Running | Rebooting / Running | {Status} | {Status} |
-
+  | Network LB | O | O | O | O | - | - | - | - | - |
 <br> 
 
 - ### Resource Diagram Example
@@ -22,6 +22,6 @@
 <br>
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/46367962/124527181-e7e85100-de3f-11eb-9d1c-6e600a53d16f.png">
+<img src="https://user-images.githubusercontent.com/46367962/176803367-59f2e899-c2cd-4abe-8296-374b467d2ee3.png">
 <br>
 </p>
