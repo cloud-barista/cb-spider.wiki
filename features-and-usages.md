@@ -225,7 +225,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
   - 등록한 클라우드 연결 설정 이름: 예시) "aws-ohio-config"
   - VPC 이름: 예시) "vpc-01"
   - VPC CIDR 정보: 예시) "192.168.0.0/16"
-  - Subnet 정보(1개 이상): 예시) [{"Subnet 이름":"subnet-01", "Subnet CIDR":"192.168.1.0/24"}, {"Subnet 이름":"subnet-02", "Subnet CIDR":"192.168.2.0/24"}]
+  - Subnet 정보(1개 이상): 예시) [{"Subnet Name":"subnet-01", "Subnet CIDR":"192.168.1.0/24"}, {"Subnet Name":"subnet-02", "Subnet CIDR":"192.168.2.0/24"}]
 - API 활용 예시
   - REST API: Create VPC/Subnet
     ```
@@ -261,9 +261,9 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
   - 등록한 클라우드 연결 설정 이름: 예시) "aws-ohio-config"
   - 보안그룹 이름: 예시) "sg-01"
   - 대상 VPC 이름: 예시) "vpc-01"
-  - 보안규칙 정보(1개 이상): 예시) [{"From Port 번호":"1", "To Port 번호":"65535", "IPProtocol":"tcp", "Direction":"inbound", "CIDR":"1.2.3.4/32"}]
-    ※ CIDR: VM 접근 허용 대상 IP 주소 범위 설정
-    ※ CIDR 설정의 생략은 default 값인 0.0.0.0/0 설정과 동일
+  - 보안규칙 정보(1개 이상): 예시) [{"From Port 번호":"1", "To Port 번호":"65535", "IPProtocol":"tcp", "Direction":"inbound", "CIDR":"1.2.3.4/32"}] <br>
+    ※ CIDR: VM 접근 허용 대상 IP 주소 범위 설정 <br>
+    ※ CIDR 설정의 생략은 default 값인 0.0.0.0/0 설정과 동일 <br>
 - API 활용 예시
   - REST API: Create SecurityGroup
     ```
