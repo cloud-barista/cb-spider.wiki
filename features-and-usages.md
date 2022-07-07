@@ -19,14 +19,12 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
     1. 멀티클라우드 연결 설정 관리(Multi-Cloud Connection Configuration Management)
     2. 멀티클라우드 인프라 자원 제어(Multi-Cloud Infra Resource Control)
     3. 멀티클라우드 가상머신 라이프사이클 제어(Multi-Cloud VM Lifecycle Control)
-    4. CSP API 호출 이력 정보 수집 및 제공(CSP API Call History Support)
-       ※ CSP:Cloud Service Provider
 ```
 
 ***
 
 ### 1. 멀티클라우드 연결 설정 관리(Multi-Cloud Connection Configuration Management)
-- 대상 클라우드(=CSP)에 연동을 위해 필요한 클라우드 정보 및 접속 정보 등을 등록하여 반복 활용한다. 
+- 대상 클라우드에 연동을 위해 필요한 클라우드 정보 및 접속 정보 등을 등록하여 반복 활용한다. 
 - 이 등록 정보를 클라우드 연결 설정(Cloud Connection Configuration) 정보라 한다.
 - 클라우드 연결 설정 정보는 CB-Spider 인터페이스를 활용하여 등록/조회/삭제가 가능하다.
 - 등록된 이름을 이용한 등록은 등록된 기존 정보를 업데이트 한다.
@@ -381,6 +379,3 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
 
 
 ***
-
-### 4. CSP API 호출 이력 정보 수집 및 제공(CSP API Call History Support)
-- TBD
