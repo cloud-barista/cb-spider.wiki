@@ -218,7 +218,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
 - [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 #### (3) VPC/Subnet 생성 및 제어
-- VPC/Subnet 자원은 연동 대상 클라우드(CSP Regin/Zone)에 사용자의 가상 네트워크 환경을 제공하기 위한 자원이다. 
+- VPC/Subnet 자원은 연동 대상 클라우드(CSP Regin/Zone)에 사용자의 가상 네트워크 환경을 제공하기 위한 자원이다. <br>
   ※ VPC: Virtual Private Cloud (https://en.wikipedia.org/wiki/Virtual_private_cloud)
 - VPC/Subnet 자원은 CB-Spider 인터페이스를 활용하여 생성/조회/삭제가 가능하다.
   - Subnet 자원은 VPC 생성시에 함께 생성 할 수 있으며, VPC 생성 이후에도 추가/삭제가 가능하다. 
@@ -254,6 +254,10 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
 - SecurityGroup 자원은 연동 대상 클라우드(CSP Regin/Zone)에 VM 보안그룹(방화벽)을 제공하기 위한 자원이다. 
 - SecurityGroup 자원은 CB-Spider 인터페이스를 활용하여 생성/조회/삭제가 가능하다.
   - SecurityGroup은 VPC 생성 후 생성한 VPC를 대상으로 생성이 가능하다.  
+  - Security Rule(보안그룹 규칙, 방화벽 접근 규칙)은 SecurityGroup 생성시에 함께 설정 할 수 있으며, 
+    - SecurityGroup 생성 이후에도 추가/삭제가 가능하다.
+    - Security Rule은 별도의 개별 ID가 존재하지 않으며, 규칙의 설정 값으로 구분 및 관리할 수 있다.
+    - Security Rule 규격 및 세부 내용은 [CB-Spider Security Group and Rules](https://github.com/cloud-barista/cb-spider/wiki/Security-Group-Rules-and-Driver-API#1-cb-spider-security-group-and-rules)을 참고한다.
 - 존재하는 이름을 이용한 생성 요청은 오류를 반환한다.
 - 생성시 주요 입력 정보는 다음과 같다.
   - 등록한 클라우드 연결 설정 이름: 예시) "aws-ohio-config"
