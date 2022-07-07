@@ -375,7 +375,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         }
     }'
     ```
-- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
+### ※ [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 
 ***
