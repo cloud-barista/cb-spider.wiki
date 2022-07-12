@@ -208,6 +208,9 @@
 
 ---
 
+### 관련 분석
+- [주요 CSP NLB 서비스 및 인터페이스 분석](https://docs.google.com/document/d/1QaGK7j4n8bnLhX-ugB4xFdSqdQp9FVyK/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
+
 ### History
 
 ```
