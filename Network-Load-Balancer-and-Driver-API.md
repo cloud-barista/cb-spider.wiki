@@ -265,10 +265,7 @@
 - V0.3.1 => V0.4
   - ChangeXXX() API 보류: 공통 API에서 제외, 추후 제공 필요시 CSP별 선택적 제공 고려
   - 컴포넌트별 제공 Protocol 변경: (1) VMGroup: HTTP(S) 삭제, (2) Health Checker: HTTPS 삭제
-  - Protocol 및 Port 설정 예시
-     (1) Listetner/VMGroup: 1차 TCP 제공, UDP 추후 제공
-     (2) HealthCheker: VMGroup Port와 동일 Port 설정
-     (3) HealthCheker: Interval, Timeout, Threshold 설정값 default로 고정
+  - 현재 버전으로 검증된 Protocol 및 Port 설정 예시 추가
 - V0.3 => V0.3.1
   - HealthCheckerInfo에 CspID(Optional) 속성 추가
 - V0.2 => V0.3
