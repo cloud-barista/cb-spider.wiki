@@ -222,12 +222,34 @@
 
 <br>
 
-### 5. NLB Configuration Examples
-- [현재 버전](https://github.com/cloud-barista/cb-spider/tree/75f026316a6d4dce70f4fb4459f908807f93aa4b)의 검증된 프로토콜 및 포트 설정 예시가 다음과 같다.
-- Health Checker의 Interval, Timeout, Threshold 설정은 default 값으로 고정
-- 검증된 CSP: AWS, Azure, Alibaba, Tencent, IBM, Cloudit
+---
 
-- **(1) TCP 서비스 설정 예시: VM TCP 서비스를 NLB를 통해서 서비스**
+### 5. CB-Spider NLB REST API 규격
+  - [v0.6.1 API Spec 참고](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-User-Interface)
+
+### 6. NLB Configuration Examples
+- [CB-Spider v0.6.1](https://github.com/cloud-barista/cb-spider/releases/tag/v0.6.1)의 검증된 프로토콜 및 포트 설정 예시를 기술한다.
+  - Listener, VMGroup, HealthChecker 별로 프로토콜 및 포트 설정이 다양할 수 있으나, 
+  - 현재 아래 검증된 설정 외의 설정에 대한 동작은 보장할 수 없다.
+  - AddVMs() 및 RemoveVMs()에 대한 검증은 다음 버전에 추진 예정
+
+- 현재 검증된 프로토콜 및 포트 설정은 아래 시험 항목의 설정 값을 참고하고,
+- 현재 Health Checker의 Interval, Timeout, Threshold 설정 값은 다음과 같이 고정한다.
+  - Azure, Alibaba, Tencent, IBM: 다음 값으로 설정
+    ```
+      Interval: 10
+      Timeout:   9
+      Threshold: 3
+    ```
+  - AWS: 다음 값으로 설정
+    ```
+      Interval: 10
+      Timeout:  -1
+      Threshold: 3
+    ```
+
+#### [CB-Spider v0.6.1, NLB 0.4 통합 검증 시험 항목]
+- **(1) TCP 서비스 설정 검증: VM의 TCP 서비스를 NLB를 통해서 서비스**
   - [CASE-1] 동일 프로토콜, 동일 포트
     - Client 접근: ssh {NLB IP or DNSName}
     - Listener 설정:      TCP : 22
@@ -240,7 +262,7 @@
     - VMGroup 설정:       TCP : 22
     - HealthChecker 설정: TCP : 22
 
-- **(2) 웹 서비스 설정 예시: VM의 웹 서비스를 NLB를 통해서 서비스** 
+- **(2) 웹 서비스 설정 검증: VM의 웹 서비스를 NLB를 통해서 서비스** 
   - 사전 설정: SG 80번 포트 개방, VMGroup의 모든 VM에 nginx 설치(80번 포트)
   - [CASE-1] 동일 프로토콜, 동일 포트
     - Client 접근: curl {NLB IP or DNSName}
@@ -254,10 +276,28 @@
     - VMGroup 설정:       TCP : 80
     - HealthChecker 설정: TCP : 80
 
+- 위와 같은 시험 항목을 기준으로 대상 CSP별로 Load Balancer 통합 시험 및 검증 수행
+  - 통합 검증 시험 스크립트 참고 (v0.6.1)
+
+    ```
+    test/nlb-test-curl/
+    |-- 1.create-nlb-test.sh
+    |-- 2.list-get-nlb-test.sh
+    |-- 6.gethealth-nlb-test.sh
+    |-- 7.delete-nlb-test.sh
+    ```
+
+
+### 7. NLB 통합 시험 및 검증 현황 (CB-Spider v0.6.1, NLB 0.4)
+  - AWS, Azure, Alibaba, Tencent, IBM: 통합 검증 완료
+  - Cloudit, OpenStack: 환경 이슈로 미확인(Driver단 검증 완료)
+  - GCP: 통합 시험/디버깅 진행중
+
 ---
 
 ### 관련 분석
 - [주요 CSP NLB 서비스 및 인터페이스 분석](https://docs.google.com/document/d/1QaGK7j4n8bnLhX-ugB4xFdSqdQp9FVyK/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
+- [CSP별 NLB 이슈 현황 및 시험 결과 등](https://docs.google.com/spreadsheets/d/1z4-H-rmbuPLS93JxQwY4prmT9CFLr2TT/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 
 ### History
 
