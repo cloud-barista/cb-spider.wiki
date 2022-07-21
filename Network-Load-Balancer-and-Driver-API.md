@@ -100,7 +100,7 @@
   - ③ 라우팅 대상 VM 선정 및 라우팅 (대상 CSP에서 수행)
     - VM 그룹에 포함된 VM들 중 Healthy 상태의 VM에게 Client 요청 및 입력 스트림을 라우팅 한다.
     - VM 그룹에 포함된 모든 VM들이 Unhealthy 상태인 경우 CSP별로 다음과 같이 동작 한다.
-      - VM 그룹에 포함된 모든 VM에 라우팅하는 CSP: AWS, Tencent
+      - VM 그룹에 포함된 모든 VM에 라우팅하는 CSP: AWS, GCP, Tencent
       - Client 스트림을 라우팅하지 않는 CSP:      Azure, IBM, Cloudit
   - ※ Health Checking
     - 헬스 체크기는 주기적으로 VM 그룹에 포함된 VM의 Health 상태를 파악하고 제공한다.
@@ -235,7 +235,7 @@
 
 - 현재 검증된 프로토콜 및 포트 설정은 아래 시험 항목의 설정 값을 참고하고,
 - 현재 Health Checker의 Interval, Timeout, Threshold 설정 값은 다음과 같이 고정한다.
-  - Azure, Alibaba, Tencent, IBM: 다음 값으로 설정
+  - Azure, GCP, Alibaba, Tencent, IBM: 다음 값으로 설정
     ```
       Interval: 10
       Timeout:   9
@@ -247,6 +247,9 @@
       Timeout:  -1
       Threshold: 3
     ```
+- GCP 경우 다음 시험 항목만 가능
+  - (2) 웹 서비스 설정 검증 / [CASE-1] 시험 항목에서 HealthChecker 프로토콜을 HTTP로 설정
+  - 사유: VM에 Health Checking을 위한 HTTP Server 존재 필수, HealthChecker HTTP Protocol만 가능
 
 #### [CB-Spider v0.6.1, NLB 0.4 통합 검증 시험 항목]
 - **(1) TCP 서비스 설정 검증: VM의 TCP 서비스를 NLB를 통해서 서비스**
@@ -268,7 +271,7 @@
     - Client 접근: curl {NLB IP or DNSName}
     - Listener 설정:      TCP : 80
     - VMGroup 설정:       TCP : 80
-    - HealthChecker 설정: TCP : 80
+    - HealthChecker 설정: TCP : 80   # GCP 경우: HTTP
 
   - [CASE-2] 동일 프로토콜, 리스너 포트 변경
     - Client 접근: curl {NLB IP or DNSName}:81
@@ -289,9 +292,9 @@
 
 
 ### 7. NLB 통합 시험 및 검증 현황 (CB-Spider v0.6.1, NLB 0.4)
-  - AWS, Azure, Alibaba, Tencent, IBM: 통합 검증 완료
+  - AWS, Azure, GCP, Alibaba, Tencent, IBM: 통합 검증 완료
+    - GCP 조건: VM에 Health Checking을 위한 HTTP Server 존재 필수, HealthChecker HTTP Protocol만 가능
   - Cloudit, OpenStack: 환경 이슈로 미확인(Driver단 검증 완료)
-  - GCP: 통합 시험/디버깅 진행중
 
 ---
 
