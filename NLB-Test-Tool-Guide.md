@@ -301,7 +301,7 @@
 ---
 
 #### 6. 시험 결과 
-- 시험 날짜: `2022.07.21.`
+- 시험 날짜: `2022.07.22.`
 - 적용 버전: https://github.com/cloud-barista/cb-spider/tree/308cb762ddcf8be444eb7c9fd18aa0ec67273ed1
 - 시험 결과: 
 
@@ -311,7 +311,7 @@ CSP | 기능 시험 | 검증 시험 | 특이 사항
 :--: | :--: | :--: | --
 AWS | OK | OK |  Timeout=-1
 Azure | OK | OK | 
-GCP | OK | OK | VMGroup Protocol, Port=Listener's, HealthCheck:Only HTTP
+GCP | [DeleteNLB issue](https://github.com/cloud-barista/cb-spider/issues/702) | OK | VMGroup Protocol, Port=Listener's, HealthCheck:Only HTTP
 Alibaba | OK | OK |  
 Tencent | OK | OK |   
 IBM(VPC) | OK | OK |  
