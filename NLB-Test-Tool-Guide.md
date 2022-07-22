@@ -9,14 +9,59 @@
 
 #### 1. 시험 항목 및 가이드
 - 시험 항목은 NLB 기능 시험과 NLB 검증 시험으로 구성되어 있습니다. 
-- 기능 시험은 NLB 생성, 정보 제공 및 삭제 등 NLB 기능에 대한 시험입니다.
-- 검증 시험은 NLB에 의해 부하 분산이 제대로 동작 되는 지 확인하는 시험입니다. 
+  - 기능 시험은 NLB 생성, 정보 제공 및 삭제 등 NLB 기능에 대한 시험입니다.
+  - 검증 시험은 NLB에 의해 부하 분산이 제대로 동작 되는 지 확인하는 시험입니다. 
 
 - 현재 시험 항목은 TCP 중심이며, 차주(7/25-7/29) UDP 등의 시험 항목이 추가 예정입니다. 
-  - 요약: VM에 탑재되는 사용자 서비스를 중심으로 `TCP 서비스`와 `UDP 서비스` 및 `웹 서비스`로 구분하여 시험
-    - (1) TCP 서비스: VM의 sshd 기본 데몬 및 22포트 활용, NLB 리스너 포트를 22번과 23번으로 시험, 헬스체크는 TCP:22가 기본, GCP는 불가(unhealthy)
-    - (2) 웹 서비스: VM에 nginx 설치 및 80포트 활용, NLB 리스너 포트를 80번과 81번으로 시험, 헬스체크는 TCP:80이 기본, GCP는 HTTP:80으로 리스너 포트 80번만 시험
-    - (3) UDP 서비스: 차주 시험 환경 정의 및 구성
+  - VM에 탑재되는 사용자 서비스를 중심으로 `(1)TCP 서비스`와 `(2)웹 서비스` 그리고 `(3)UDP 서비스`로 구분하여 시험
+
+    - **(1) TCP 서비스 시험: VM의 TCP 서비스를 NLB를 통해서 서비스**
+      - [CASE-1] 동일 프로토콜, 동일 포트
+        - Client 접근: ssh {NLB IP or DNSName}
+        - Listener 설정:      TCP : 22
+        - VMGroup 설정:       TCP : 22
+        - HealthChecker 설정: TCP : 22
+
+      - [CASE-2] 동일 프로토콜, 리스너 포트 변경
+        - Client 접근: ssh {NLB IP or DNSName} -p 23
+        - Listener 설정:      TCP : 23
+        - VMGroup 설정:       TCP : 22
+        - HealthChecker 설정: TCP : 22
+
+    - **(2) 웹 서비스 시험: VM의 웹 서비스를 NLB를 통해서 서비스** 
+      - 사전 설정: SG 80번 포트 개방, VMGroup의 모든 VM에 nginx 설치(80번 포트)
+      - [CASE-1] 동일 프로토콜, 동일 포트
+        - Client 접근: curl {NLB IP or DNSName}
+        - Listener 설정:      TCP : 80
+        - VMGroup 설정:       TCP : 80
+        - HealthChecker 설정: TCP : 80   # GCP 경우: HTTP
+
+      - [CASE-2] 동일 프로토콜, 리스너 포트 변경
+        - Client 접근: curl {NLB IP or DNSName}:81
+        - Listener 설정:      TCP : 81
+        - VMGroup 설정:       TCP : 80
+        - HealthChecker 설정: TCP : 80
+
+    - **(3) UDP 서비스 시험: VM의 UDP 서비스를 NLB를 통해서 서비스** 
+      - TBD
+
+    - 현재 Health Checker의 Interval, Timeout, Threshold 설정 값은 다음과 같이 고정하여 시험
+      - Azure, GCP, Alibaba, Tencent, IBM: 다음 값으로 설정
+        ```
+          Interval: 10
+          Timeout:   9
+          Threshold: 3
+        ```
+      - AWS: 다음 값으로 설정
+        ```
+          Interval: 10
+          Timeout:  -1
+          Threshold: 3
+        ```
+    - GCP 경우 다음 시험 항목만 가능
+      - (2)웹 서비스 시험 / [CASE-1] 시험 항목에서 HealthChecker 프로토콜을 HTTP로 설정
+      - 사유: VM에 Health Checking을 위한 HTTP Server 존재 필수, HealthChecker HTTP Protocol만 가능
+
 
 #### 2. 시험 도구 위치
   - https://github.com/cloud-barista/cb-spider/tree/master/test/nlb-test-curl
@@ -262,11 +307,11 @@
 
 <br>
 
-CSP | 기능 시험 | 호출 분산 검증 | 특이 사항
+CSP | 기능 시험 | 검증 시험 | 특이 사항
 :--: | :--: | :--: | --
 AWS | OK | OK |  Timeout=-1
 Azure | OK | OK | 
-GCP | OK | OK | VMGroup Protocol:Port=Listener's, HealthCheck:Only HTTP
+GCP | OK | OK | VMGroup Protocol, Port=Listener's, HealthCheck:Only HTTP
 Alibaba | OK | OK |  
 Tencent | OK | OK |   
 IBM(VPC) | OK | OK |  
