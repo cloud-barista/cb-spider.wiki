@@ -236,7 +236,7 @@ I:TCP-01 <br> (22) | I:TCP-02 <br> (1000) | I:UDP-01 <br> (2000) | I:ICMP-01 <br
 
 CSP | inbouund/outbound 검증 시험 | 반환 정보 검증 | 특이 사항
 :--: | :--: | :--: | --
-AWS | All Pass | [issue](https://github.com/cloud-barista/cb-spider/issues/642) |  
+AWS | All Pass | OK |  
 Azure | inbound: ALL Pass <br> outbound: 재시험 필요 | OK | - export SLEEP=80 필요
 GCP | All Pass | OK | 
 Alibaba | All Pass | OK |  
