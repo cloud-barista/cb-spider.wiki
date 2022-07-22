@@ -54,6 +54,7 @@
     * [CSP's VM Root Disk type and size](API-and-features-of-VM-rootfs-volume-configuration)
   * [Security Group Rules and Driver API](Security-Group-Rules-and-Driver-API)
   * [Network Load Balancer and Driver API](Network-Load-Balancer-and-Driver-API)
+    * [NLB Test Tool Guide](NLB-Test-Tool-Guide)
 * Test Reports
   * [v0.2.8-for-espresso-release](Test-Reports-of-v0.2.8-for-espresso-release)
   * [v0.3.0-espresso-release](Test-Reports-of-v0.3.0-espresso)
