@@ -1,15 +1,22 @@
-- 선행 가이드 참고
+- 선행 참고 자료
   - [CB-Spider NLB 개념 및 Driver API](Network-Load-Balancer-and-Driver-API)
   - [CB-Spider NLB API : v0.6.1 API 참고](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-User-Interface)
-  - [NLB Configuration Examples](Network-Load-Balancer-and-Driver-API#6-nlb-configuration-examples)
+  - [6.NLB Configuration Examples](Network-Load-Balancer-and-Driver-API#6-nlb-configuration-examples)
 
 ---
 
 ### NLB 기능 및 검증 시험 도구
 
 #### 1. 시험 항목 및 가이드
-- 현재 시험 항목은 TCP 중심이며, 차주(7/25-7/29) UDP, AddVMs/RemoveVMs 등 추가 예정
-- 현재 시험 항목 참고: [CB-Spider v0.6.1, NLB 0.4 통합 검증 시험 항목](Network-Load-Balancer-and-Driver-API#cb-spider-v061-nlb-04-통합-검증-시험-항목)
+- 시험 항목은 NLB 기능 시험과 NLB 검증 시험으로 구성되어 있습니다. 
+- 기능 시험은 NLB 생성, 정보 제공 및 삭제 등 NLB 기능에 대한 시험입니다.
+- 검증 시험은 NLB에 의해 부하 분산이 제대로 동작 되는 지 확인하는 시험입니다. 
+
+- 현재 시험 항목은 TCP 중심이며, 차주(7/25-7/29) UDP 등의 시험 항목이 추가 예정입니다. 
+  - 요약: VM에 탑재되는 사용자 서비스를 중심으로 `TCP 서비스`와 `UDP 서비스` 및 `웹 서비스`로 구분하여 시험
+    - (1) TCP 서비스: VM의 sshd 기본 데몬 및 22포트 활용, NLB 리스너 포트를 22번과 23번으로 시험, 헬스체크는 TCP:22가 기본, GCP는 불가(unhealthy)
+    - (2) 웹 서비스: VM에 nginx 설치 및 80포트 활용, NLB 리스너 포트를 80번과 81번으로 시험, 헬스체크는 TCP:80이 기본, GCP는 HTTP:80으로 리스너 포트 80번만 시험
+    - (3) UDP 서비스: 차주 시험 환경 정의 및 구성
 
 #### 2. 시험 도구 위치
   - https://github.com/cloud-barista/cb-spider/tree/master/test/nlb-test-curl
@@ -28,10 +35,10 @@
 	|-- 1.create-nlb-TCP-81-test-AWS.sh
 	|-- 1.create-nlb-TCP-81-test.sh
 	|-- 2.list-get-nlb-test.sh
-	|-- 3.get-owner-vpc-nlb-test.sh (서버용)
+	|-- 3.get-owner-vpc-nlb-test.sh (서버 전용)
 	|-- 4.1.addvm-nlb-test.sh
 	|-- 4.2.removevm-nlb-test.sh
-	|-- 5.change-nlb-test.sh        (보류)
+	|-- 5.change-nlb-test.sh        (변경 보류)
 	|-- 6.gethealth-nlb-test.sh
 	|-- 7.delete-nlb-test.sh
 	|-- 8.teardown-nlb-test.sh
@@ -42,48 +49,66 @@
 #### 3. 시험 도구 구성
   - (1) NLB Test 준비 도구: NLB 시험에 필요한 자원 생성/삭제 및 VM nginx 설치/설정 등
     - 대상 스크립트: 0.prepare-*, 8.teardown-*
+
+<br>
+
   - (2) NLB 기능 시험 도구: NLB 생성, 정보 제공, VM 추가/제거 및 삭제 등 주요 기능 시험
     - 대상 스크립트: 1.create-* ~ 7.delete-*
+
+<br>
+
   - (3) NLB 분산 호출 검증 도구: 연속되는 LB 호출에 VM이 분산 호출(교차 선택) 되는 지 확인하는 시험
     - 대상 스크립트: check-*
 
-#### 4. 시험 방법 및 절차
+#### 4. 시험 준비 및 환경
 
-  - (1) 대상 CSP connection config 준비 및 image, Spec 등 시험 환경 설정
+  - (1) 대상 CSP connection config 등록 및 image, Spec 등 시험 환경 설정
     - aws 경우: ./aws/setup.env 확인
     - aws2와 같이 경로 추가하여 새로운 설정 구성 가능
 
-  - (2) 시험 및 Client 환경
+  - (2) 시험 단말 환경
     - Spider 서버와 동일 노드에서 모든 시험 실행 필요
     - ssh, curl 필요
 
-  - (3) 시험 절차
-    - 시험 도구 위치로 이동
-      ```
-      cd $CBSPIDER_ROOT/test/nlb-test-curl
-      ```
-    - 시험 환경 준비: VPC/Subnet/SG/Key 2개의 VM 생성(예시: AWS 경우)
+#### 5. 시험 절차
+  - (1) 시험 도구 위치로 이동
+    ```
+    cd $CBSPIDER_ROOT/test/nlb-test-curl
+    ```
+  - (2) 시험에 필요한 자원 및 VM 등 준비 (예시 명령은 AWS 경우임)
+    - VPC/Subnet/SG/Key 및 2개의 VM(vm-01, vm-02) 생성
       ```
       ./0.prepare-nlb-test.sh aws
       ```
-    - 웹 서비스 시험 항목의 경우 다음을 실행하여 대상 VM 모두에 nginx를 설지 및 설정한다.
+    - 웹 서비스 시험 항목(80 by nginx)의 경우 다음을 실행하여 
+      - 대상 VM 모두에 nginx를 설지하고,
+      - 대상 VM nginx default page에 VM의 Public IP 추가 필요
+      - AddVMs() 실행으로 VM(vm-03, vm-04) 추가했으면, 추가한 VM 이름 대상으로 실행 필요
       ```
       ./0.prepare-nginx-nlb-test.sh aws vm-01
       ./0.prepare-nginx-nlb-test.sh aws vm-02
       ```
 
-    - NLB 기능 및 분산 호출 검증 시험 실행
-      - 실행 순서: 시험 항목(프로토콜:포트 설정) 별로 다음 순서로 시험
-        ```
-        Create -> List/Get -> Check(Healthy상태, 2VM 교차) -> AddVMs -> Check(Healthy상태, 4VM 교차) -> RemoveVMs -> Check(Healthy상태, 2VM 교차) -> Delete
-        ```
-      - 시험 항목(프로토콜:포트 설정)에 따라 Create와 Check 실행 스크립트가 달라지며, 나머지는 동일
+  - (3) NLB 기능 및 검증 시험 실행
+    - Create NLB 설정(프로토콜, 포트 등)에 따른 시험 항목 마다 다음 순서로 시험 스크립트를 실행합니다.
+      ```
+        * 기능 시험: 1.Create NLB -> 2.List/Get NLB
+        * 검증 시험: 6.GetHealth: vm-01, vm-02 Healthy 상태 확인
+        * 검증 시험: check: vm-01, vm-02 교차 호출 여부 확인
 
-    - ############ Create NLB 시험 스크립트 선택 방법 ############
-      - 검증된 시험 대상 CSP: AWS, Azure, GCP, Alibaba, Tencent, IBM
-      - AWS와 GCP는 별도 스크립트 선택 필요
-      - OpenStack, Cloudit: 환경 이슈로 미시험
+        * 기능 시험: 4.1.AddVMs(vm-03, vm-04) to NLB  (웹 서비스 시험의 경우: 위에서 설명한 nginx 설치 스크립트 실행 필요)
+        * 검증 시험: 6.GetHealth: vm-01, vm-02, vm-03, mv-04 Healthy 상태 확인
+        * 검증 시험: check: vm-01, vm-02, vm-03, vm-04 교차 호출 여부 확인
 
+        * 기능 시험: 4.1.RemoveVMs(vm-03, vm-04) from NLB
+        * 검증 시험: 6.GetHealth: vm-01, vm-02 Healthy 상태 확인
+        * 검증 시험: check: vm-01, vm-02 교차 호출 여부 확인
+
+        * 기능 시험: 7.Delete NLB
+      ```
+    - 시험 항목에 따라 Create NLB와 Check 실행 스크립트가 달라지며 세부 내용은 다음과 같습니다.
+
+    - #### Create NLB 시험 스크립트 선택 방법
       - **[TCP 서비스의 경우]**, 시험 항목에 맞게 다음 중 하나를 실행합니다. **(AWS, GCP 제외)**
         ```
         ./1.create-nlb-TCP-22-test.sh
@@ -101,7 +126,7 @@
         ```
 
       - **[웹 서비스의 경우]**, 시험 항목에 맞게 다음 중 하나를 실행합니다. **(AWS, GCP 제외)**
-        - 웹 서비스의 경우 웹 서버(nginx) 설치 및 구동 필요 (위 `시험 환경 준비` 참고)
+        - 웹 서비스의 경우 웹 서버(nginx) 설치 및 구동 필요 (위 `웹 서비스 시험 항목` 참고)
         ```
         ./1.create-nlb-TCP-80-test.sh
         ./1.create-nlb-TCP-81-test.sh
@@ -124,6 +149,26 @@
         1.create-nlb-TCP-23-test-AWS.sh  1.create-nlb-TCP-81-test-AWS.sh
         ```
 
+      - 위 실행은 다음 설정으로 NLB를 생성합니다. 
+        ```
+        * Listener:     TCP:22  # 또는 23
+        * VMGroup:      TCP:22
+        * HealthChecer: TCP:22
+          - Interval: 10
+          - Timeout: -1
+          - Threshold: 3
+        ```
+
+        ```
+        * Listener:     TCP:80  # 또는 81
+        * VMGroup:      TCP:80
+        * HealthChecer: TCP:80
+          - Interval: 10
+          - Timeout: -1
+          - Threshold: 3
+        ```
+
+
       - **[GCP의 경우]**, 시험 항목에 맞게 다음 중 하나를 실행합니다. (Listener==VMGroup, HealthCheck=HTTP)
         ```
         $ ls *GCP*
@@ -140,24 +185,33 @@
           - Threshold: 3
         ```
 
-
-    - ############ 부하 분산 시험 Check 스크립트 선택 방법 ############
-      - VM에 탑재된 TCP 서비스는 ssh를 이용하고, Web 서비스는 curl을 이용한 호출 시험을 진행합니다. 
+    - #### 검증 시험 중 Check 스크립트 선택 방법
+      - TCP 서비스는 ssh로 호출하고, Web 서비스는 curl을 이용하여 호출하여 시험합니다.
 
       - **[TCP 서비스 경우]**, 대상 NLB의 Listener 설정 포트에 따라서 다음 중 하나 실행
         ```
         ./check-nlb-ssh-call-test.sh aws 22
         ./check-nlb-ssh-call-test.sh aws 23
         ```    
-    - NLB 설정이 실제로 반영 되기 전까지는 check 명령을 실행하면 보통 아무것도 출력이 되지 않습니다.
-      - NLB 설정 반영에 시간이 좀 걸릴 수 있으며, AWS 경우 약 5분 정도 소요됩니다. 
-    - 혹시, Check 실행 시에 에러 메시지를 확인하고 싶다면 
-      - 다음 파일에서 `>`(redirection)를 포함한 뒷 부분을 제거하면 확인 가능합니다. 
+
+      - **[웹 서비스 경우]**, 대상 NLB의 Listener 설정 포트에 따라서 다음 중 하나 실행
         ```
-        vi common/check-nlb-ssh-test.sh
-        ```
-    - NLB 설정이 제대로 반영되면 SSH 호출의 올바른 출력 예시는 다음과 같습니다. (20회 호출함)
-      - 2개 VM에 대한 hostname이 교차 출력됩니다. 
+        ./check-nlb-curl-call-test.sh aws 80
+        ./check-nlb-curl-call-test.sh aws 81
+        ```    
+      - 참고
+        - NLB 설정이 실제로 반영 되기 전까지는 check 명령을 실행하면 보통 아무것도 출력이 되지 않습니다.
+          - NLB 설정 반영에 시간이 좀 걸릴 수 있으며, AWS 경우 약 5분 정도 소요됩니다. 
+        - 혹시, Check 실행 시에 에러 메시지를 확인하고 싶다면 
+          - 다음 파일에서 `>`(redirection)를 포함한 뒷 부분을 제거하면 확인 가능합니다. 
+            ```
+            vi common/check-nlb-ssh-test.sh
+            ```
+
+  - (4) NLB 검증 시험 결과 평가 방법
+    - NLB 설정이 제대로 반영되면,
+    - **SSH 호출의 올바른 출력** 예시는 다음과 같습니다. (20회 호출함)
+      - 2개 VM에 대한 hostname이 교차 출력 되면 성공입니다.
       - 교차 되는 순서는 불규칙적입니다. 
         ```
         ./check-nlb-ssh-call-test.sh aws 22  # 또는 23
@@ -174,8 +228,8 @@
         ...
         ```	
 
-    - CURL 호출의 올바른 출력 예시(20회 호출함)
-      - 2개 VM에 대한 Public IP가 출력됩니다. 
+    - **CURL 호출의 올바른 출력** 예시(20회 호출함)
+      - 2개 VM에 대한 Public IP가 교챠 출력 되면 성공입니다.
       - 교차 되는 순서는 불규칙적입니다. 
         ```
         ./check-nlb-curl-call-test.sh aws 80 # 또는 81
@@ -191,54 +245,20 @@
         <title>Welcome to 18.217.189.175</title>        ...
         ```	
 
-    - AddVMs()/RemoveVMs()와 NLB 분산 호출 검증 시험
-
-
-
-    - 모든 시험 종료시에는 자원 반납 스크립트를 실행합니다. 
+    - 모든 시험 종료 시에는 자원 반납 스크립트를 실행합니다. 
       - VM 삭제 ~ VPC 삭제
-      ```
-      ./8.teardown-nlb-test.sh aws
-      ```
+        ```
+        ./8.teardown-nlb-test.sh aws
+        ```
 
-
-  - (4) 결과 확인 방법
-    - NLB 기능 시험: 기능별 시험 스크립트의 출력 결과를 확인한다.
-    - NLB 분산 호출 검증 시험: `check-nlb-*`시험 스크립트의 결과를 확인한다.
-      - 결과 예시
-        - [SSH 호출 분산 결과]
-
-          ```
-          ip-10-0-10-195
-          ip-10-0-8-198
-          ip-10-0-10-195
-          ip-10-0-8-198
-          ip-10-0-10-195
-          ip-10-0-8-198
-          ip-10-0-8-198
-          ...
-          ```	
-
-        - [웹 호출 분산 결과]
-
-          ```
-          <title>Welcome to 18.217.189.175</title>
-          <title>Welcome to 3.144.42.189</title>
-          <title>Welcome to 3.144.42.189</title>
-          <title>Welcome to 3.144.42.189</title>
-          <title>Welcome to 3.144.42.189</title>
-          <title>Welcome to 18.217.189.175</title>
-          <title>Welcome to 18.217.189.175</title>
-          ...
-          ```
 <br>
 
 ---
 
-#### 5. 시험 결과 현황 
+#### 6. 시험 결과 
 - 시험 날짜: `2022.07.21.`
 - 적용 버전: https://github.com/cloud-barista/cb-spider/tree/308cb762ddcf8be444eb7c9fd18aa0ec67273ed1
-- 시험 결과: 다음 
+- 시험 결과: 
 
 <br>
 
