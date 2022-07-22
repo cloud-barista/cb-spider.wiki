@@ -301,7 +301,7 @@
 ---
 
 #### 6. 시험 결과 
-- 시험 날짜: `2022.07.22.`
+- 시험 날짜: `2022.07.21-22.`
 - 적용 버전: https://github.com/cloud-barista/cb-spider/releases/tag/v0.6.2
 - 시험 결과: 
 
