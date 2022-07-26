@@ -311,7 +311,7 @@ CSP | 기능 시험 | 검증 시험 | 특이 사항
 :--: | :--: | :--: | --
 AWS | OK | OK |  Timeout=-1
 Azure | OK | OK | 
-GCP | [DeleteNLB issue](https://github.com/cloud-barista/cb-spider/issues/702) | OK | VMGroup Protocol, Port=Listener's, HealthCheck:Only HTTP
+GCP | OK | OK | VMGroup Protocol, Port=Listener's, HealthCheck:Only HTTP
 Alibaba | OK | OK |  
 Tencent | OK | OK |   
 IBM(VPC) | OK | OK |  
