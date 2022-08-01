@@ -71,8 +71,8 @@
 - 컴포넌트별 세부 내용은 다음과 같다. 
     #### (1) 컨트롤 플레인(Control Plane)
       - 컨트롤 플레인은 Cluster의 전체 동작 및 실행을 관장하는 마스터로서의 역할을 담당하는 컴포넌트들의 모임이며, 
-      - 관리형 K8S의 경우에는 컨트롤 플레이인 관리 주체는 CSP의 Cloud 플랫폼(CloudOS)이며,
-      - CSP 사용자(=CB-Spider 사용자)는 확인 및 제어 할수 없는 영역이다.
+      - 관리형 K8S의 경우에는 컨트롤 플레인의 관리 주체는 CSP의 Cloud 플랫폼(CloudOS)이며,
+      - CSP 사용자(=CB-Spider 사용자)는 상태 확인 및 제어를 할 수 없다.
       - 참고로, Control plane은 kube-apiserver, etcd, kube-scheduler 및 kube-controller-manager, Cloud Controller Manager 등으로 구성된다. 
 
     #### (2) 노드 그룹(Node Group)
