@@ -22,8 +22,7 @@
     - 대상 클라우드의 API를 호출하여 대상 클라우드의 관리형 K8S 인스턴스가 생성된다. 
   - ③ 사용자는 생성된 K8S에 대하여 K8S CLI(kubectl) 또는 API 등의 풍부한 K8S 인터페이스를 사용하여 
     - 사용자의 워크로드를 배포 및 관리할 수 있다. 
-    - 또한, [Lens](https://k8slens.dev/) 및 [Kubesphere](https://kubesphere.io/)와 같은 K8S IDE에 연동하여 
-      - 생성된 K8S의 기능을 편리하게 활용할 수도 있다.
+    - 또한, [Lens](https://k8slens.dev/) 및 [Kubesphere](https://kubesphere.io/)와 같은 K8S IDE에 연동하여 생성된 K8S의 기능을 편리하게 활용할 수도 있다.
 
 <p align="center">
 <img width=800 src="https://user-images.githubusercontent.com/46367962/182148915-9fb924eb-182d-4b8f-be0c-9fa5a115435a.png">
@@ -38,6 +37,10 @@
 
 <br>
 
+- 사용자에 의해 생성된 하나의 PMKS 인스턴스는 아래 그림에서 보는 바와 같이 Cluster라고 한다.
+- Cluster는 크게 Control plane, Node Group, Addons 및 Endpoint로 구성된다.
+
+
 <p align="center">
 <img width=750 src="https://user-images.githubusercontent.com/46367962/182173976-f92e3e80-ffe1-4264-afde-af133e7eecc3.png">
 <br>
@@ -47,8 +50,6 @@
 
 <br>
 
-- 사용자에 의해 생성된 하나의 PMKS 인스턴스는 위의 그림에서 보는 바와 같이 Cluster라고 한다.
-- Cluster는 크게 Control plane, Node Group, Addons 및 Endpoint로 구성된다.
 - 컴포넌트별 세부 내용은 다음과 같다. 
     #### (1) 컨트롤 플레인(Control Plane)
       - 컨트롤 플레인은 Cluster의 전체 동작 및 실행을 관장하는 마스터로서의 역할을 담당하는 컴포넌트들의 모임이며, 
@@ -60,7 +61,7 @@
       - 하나의 노드 그룹은 동일한 이미지와 규격으로 생성된 VM들로 구성되며, 
       - 하나의 Cluster는 서로 다른 종류의 여러 개의 노드 그룹을 포함할 수 있다. 
       - 이와 같은 이질적인 노드 그룹 구성을 통하여 하나의 Cluster에서 다양한 종류의 워크로드의 실행 설정이 가능하다. 
-      - 참고로, Node(=)은 컨트롤 프레인과의 협업 및 실제 Pod의 실행 처리 등을 위하여 kubelet, kube-proxy 및 Container runtime 등을 포함한다. 
+      - 참고로, Node(=VM)은 컨트롤 프레인과의 협업 및 실제 Pod의 실행 처리 등을 위하여 kubelet, kube-proxy 및 Container runtime 등을 포함한다. 
 
     #### (3) 에드온(Addons)
       - 에드온은 CNI, DNS 및 Container Resource Monitoring 등으로 
@@ -72,11 +73,9 @@
       - 외부에서 Cluster에 접근할 수 있는 방법 및 정보를 제공한다.
 
 <br>
+<br>
 
-
-<br> <br>
-
-[드라이버 개발 노트]
+### 3. 드라이버 개발 노트
 - Zonal vs Regional 관련 선택 옵션 제공하는 경우
   - 현재는 Zonal로 설정, Zone 값은 Connection에서 획득 후 적용
   
@@ -88,7 +87,7 @@
     -현재: 1.23.3 형식으로 입력 받음, driver에서는 1.23.3 정보에서 유효한 정보를 파싱 후 활용, 
       - 그 외 정보는 CSP의 default에 가까운 값으로 설정
 
-- PMKS는 특정 VPC에 소속되는 관리형 K8S를 생성 및 구성할 수 있다.
+- PMKS는 VPC 의존적이다. 즉, 특정 VPC에 소속되는 관리형 K8S를 생성 및 구성할 수 있다.
 - 사용자는 PMKS 생성 요청 전에 필요한 VPC/Subnet 및 Security Group을 적절하게 생성 하여 인자로 함께 호출함을 가정한다.
   - AWS의 경우 사전에 Role의 생성이 필요하며, 현재는 role 이름을 다음 이름으로 일치 시킨다.(추후 개선)
     - 예시) spider-eks-role
@@ -98,15 +97,21 @@
   - Driver 내에서 기본 값(최신 버전 등 가급적 CSP의 default 값 활용)으로 설정 처리해 주시기 바랍니다. (추후 개선)
   - 예시) AWS에서 kube-proxy version 값 등
 
-
+- Cluster Status 점검 예정
+- NodeGroup의 Node(VM) 제공 정보 범위: TBD
+  - IID만 반환하고, 필요시 VMHandler 활용하는 방법 vs NodeGroup으로서의 Node(VM) 정보를 별도로 제공
+  - NodeGroup 생성 요청 후 NodeGroup 정보 제공시 VM의 상태 제공 등
+- endpoint 관련: TBD
+- Addons 설정 관련: cni, dns 등 설정 API 존재시 이슈 공유 및 현재는 default 설정, 추후 재고려
+- Upgrade Cluster: 추후 고려
 - PMKS는 주로 공통 API를 이용한 Cluster 관리 중심의 제어 기능을 제공하며, 
   - 사용자는 Workload deploy 및 모니터링이나 Taint, Tag, Label 설정 등과 같은
   - K8S 활용 자체는 K8S kubectl과 K8S 인터페이스 또는 Lens와 같은 Third party 지원 도구를 활용한다.
-- Addons 설정: cni, dns 등 설정 API 존재시 이슈 공유 및 현재는 default 설정, 추후 재고려
-- Upgrade Cluster: 추후 고려
+- 그 외에 대상 CSP Driver 개발시 부족한 부분이 있으시면 이슈에 공유 부탁드립니다. 
 
+<br>
 
-### 3. PMKS Driver Common API
+### 4. PMKS Driver Common API
 - Source Tree
     ```
     $tree cb-spider/cloud-control-manager/cloud-driver/interfaces/
@@ -116,9 +121,9 @@
     |-- connect
     |   `-- CloudConnect.go
     `-- resources
+        |-- ClusterHandler.go  <======================= PMKS Driver API
         |-- IId.go
         |-- ImageHandler.go
-        |-- K8SHandler.go  <======================= PMKS Driver API
         |-- KeyPairHandler.go
         |-- KeyValue.go
         |-- NLBHandler.go
@@ -127,3 +132,104 @@
         |-- VMSpecHandler.go
         `-- VPCHandler.go
     ```
+
+- Driver API Spec [V0.6.3](https://github.com/cloud-barista/cb-spider/blob/v0.6.3/cloud-control-manager/cloud-driver/interfaces/resources/ClusterHandler.go) ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/ClusterHandler.go))
+
+```go
+  package resources
+
+  import "time"
+
+
+  //-------- Const
+  type ClusterStatus string
+
+  const (
+          ClusterCreating ClusterStatus = "Creating"
+          ClusterActive   ClusterStatus = "Active"
+          ClusterInactive   ClusterStatus = "Inactive"
+          ClusterUpdating   ClusterStatus = "Updating"
+          ClusterDeleting   ClusterStatus = "Deleting"
+  )
+
+  //-------- Info Structure
+  type ClusterInfo struct {
+          IId             IID     // {NameId, SystemId}
+
+          Version         string  // Kubernetes Version, ex) 1.23.3
+
+          Network         NetworkInfo
+          NodeGroupList   []NodeGroupInfo
+          Addons          AddonsInfo
+
+
+          status          ClusterStatus
+
+          CreatedTime     time.Time
+          KeyValueList []KeyValue
+  }
+
+  type NetworkInfo struct {
+          VpcIID          IID     // {NameId, SystemId}
+          SubnetIID       []IID
+          SecurityGroupIIDs []IID
+
+          KeyValueList []KeyValue
+  }
+
+  type NodeGroupInfo struct {
+          IId             IID     // {NameId, SystemId}
+
+          // VM config.
+          ImageIID        IID
+          VMSpecName      string
+          RootDiskType    string  // "SSD(gp2)", "Premium SSD", ...
+          RootDiskSize    string  // "", "default", "50", "1000" (GB)
+          KeyPairIID      IID
+
+          // Auto Scaling config.
+          AutoScaling             bool
+          MinNumberNodes          int
+          MaxNumberNodes          int
+
+          DesiredNumberNodes      int
+
+          NodeList        []IID
+          KeyValueList []KeyValue
+  }
+
+  // CNI, DNS, .... @todo
+  type AddonsInfo struct {
+          KeyValueList []KeyValue
+  }
+
+  //-------- Cluster API
+  type ClusterHandler interface {
+
+          //------ Cluster Management
+          CreateCluster(clusterReqInfo ClusterInfo) (ClusterInfo, error)
+          ListCluster() ([]*ClusterInfo, error)
+          GetCluster(clusterIID IID) (ClusterInfo, error)
+          DeleteCluster(clusterIID IID) (bool, error)
+
+          AddNodeGroup(clusterIID IID, nodeGroup IID) (ClusterInfo, error)
+          RemoveNodeGroup(clusterIID IID, nodeGroup IID) (bool, error)
+
+          //------ Upgrade K8S
+          UpgradeCluster(clusterIID IID, newVersion string) (ClusterInfo, error)
+
+  }
+
+  //-------- NodeGroup API
+  type NodeGroupHandler interface {
+
+          //------ NodeGroup Management
+          CreateNodeGroup(nodeGroupReqInfo NodeGroupInfo) (NodeGroupInfo, error)
+          ListNodeGroup() ([]*NodeGroupInfo, error)
+          GetNodeGroup(nodeGroupIID IID) (NodeGroupInfo, error)
+          DeleteNodeGroup(nodeGroupIID IID) (bool, error)
+
+          AddNodes(nodeGroupIID IID, number int) (NodeGroupInfo, error)
+          RemoveNodes(nodeGroupIID IID, vmIIDs *[]IID) (bool, error)
+  }
+  ```
