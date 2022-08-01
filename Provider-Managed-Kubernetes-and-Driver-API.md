@@ -32,25 +32,6 @@
 <b>[CB-Spider PMKS Overview]</b>
 </p>
 
-
-<br> <br>
-
-[드라이버 개발 노트]
-- PMKS는 특정 VPC에 소속되는 관리형 K8S를 생성 및 구성할 수 있다.
-- 사용자는 PMKS 생성 요청 전에 필요한 VPC/Subnet 및 Security Group을 적절하게 생성 하여 인자로 함께 호출함을 가정한다.
-  - AWS의 경우 사전에 Role의 생성이 필요하며, 현재는 role 이름을 다음 이름으로 일치 시킨다.(추후 개선)
-    - 예시) spider-eks-role
-  - 추가로 사전 생성이 필요한 자원이 있는 CSP는 상단 링크의 이슈에 현황을 공유 부탁드립니다. 
-- IP Address Family의 경우 Driver 내부에서 IPv4로 설정한다. (IPv6 필요시 추후 고려)
-- 공통 API에서 제공되지 않는 설정일 경우는 상단 링크의 이슈에 현황을 공유하고, 
-  - Driver 내에서 기본 값(최신 버전 등 가급적 CSP의 default 값 활용)으로 설정 처리해 주시기 바랍니다. (추후 개선)
-  - 예시) AWS에서 kube-proxy version 값 등
-
-- PMKS는 주로 공통 API를 이용한 Cluster 관리 중심의 제어 기능을 제공하며, 
-  - 사용자는 Workload deploy 및 모니터링이나 Taint, Tag, Label 설정 등과 같은
-  - K8S 활용 자체는 K8S kubectl과 K8S 인터페이스 또는 Lens와 같은 Third party 지원 도구를 활용한다.
-
-
 <br>
 
 ### 2. CB-Spider PMKS Components
@@ -91,6 +72,39 @@
       - 외부에서 Cluster에 접근할 수 있는 방법 및 정보를 제공한다.
 
 <br>
+
+
+<br> <br>
+
+[드라이버 개발 노트]
+- Zonal vs Regional 관련 선택 옵션 제공하는 경우
+  - 현재는 Zonal로 설정, Zone 값은 Connection에서 획득 후 적용
+  
+- Version 관련
+  - 1.21(AWS), 1.21.6-gke.1500(GCP), v1.23.3(NHN) 등 CSP별로 차이가 있음
+  - Driver는 "" 또는 "default"를 수신하면, CSP가 default 버전으로 생성하는 처리 지원하면 default 생성 처리, 
+    - 제공하지 않는 경우는 현 시점의 대상 CSP Web Console 기준 default 값으로 생성
+  - 버전 값을 입력 받으면
+    -현재: 1.23.3 형식으로 입력 받음, driver에서는 1.23.3 정보에서 유효한 정보를 파싱 후 활용, 
+      - 그 외 정보는 CSP의 default에 가까운 값으로 설정
+
+- PMKS는 특정 VPC에 소속되는 관리형 K8S를 생성 및 구성할 수 있다.
+- 사용자는 PMKS 생성 요청 전에 필요한 VPC/Subnet 및 Security Group을 적절하게 생성 하여 인자로 함께 호출함을 가정한다.
+  - AWS의 경우 사전에 Role의 생성이 필요하며, 현재는 role 이름을 다음 이름으로 일치 시킨다.(추후 개선)
+    - 예시) spider-eks-role
+  - 추가로 사전 생성이 필요한 자원이 있는 CSP는 상단 링크의 이슈에 현황을 공유 부탁드립니다. 
+- IP Address Family의 경우 Driver 내부에서 IPv4로 설정한다. (IPv6 필요시 추후 고려)
+- 공통 API에서 제공되지 않는 설정일 경우는 상단 링크의 이슈에 현황을 공유하고, 
+  - Driver 내에서 기본 값(최신 버전 등 가급적 CSP의 default 값 활용)으로 설정 처리해 주시기 바랍니다. (추후 개선)
+  - 예시) AWS에서 kube-proxy version 값 등
+
+
+- PMKS는 주로 공통 API를 이용한 Cluster 관리 중심의 제어 기능을 제공하며, 
+  - 사용자는 Workload deploy 및 모니터링이나 Taint, Tag, Label 설정 등과 같은
+  - K8S 활용 자체는 K8S kubectl과 K8S 인터페이스 또는 Lens와 같은 Third party 지원 도구를 활용한다.
+- Addons 설정: cni, dns 등 설정 API 존재시 이슈 공유 및 현재는 default 설정, 추후 재고려
+- Upgrade Cluster: 추후 고려
+
 
 ### 3. PMKS Driver Common API
 - Source Tree
