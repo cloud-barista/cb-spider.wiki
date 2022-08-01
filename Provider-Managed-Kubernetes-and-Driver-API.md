@@ -28,6 +28,7 @@
 <p align="center">
 <img width=800 src="https://user-images.githubusercontent.com/46367962/182148915-9fb924eb-182d-4b8f-be0c-9fa5a115435a.png">
 <br>
+<br>
 <b>[CB-Spider PMKS Overview]</b>
 </p>
 
@@ -54,12 +55,16 @@
 
 ### 2. CB-Spider PMKS Components
 
+<br>
+
 <p align="center">
 <img width=750 src="https://user-images.githubusercontent.com/46367962/182173976-f92e3e80-ffe1-4264-afde-af133e7eecc3.png">
+<br>
 <br>
 <b>[CB-Spider PMKS Components]</b>
 </p>
 
+<br>
 
 - 사용자에 의해 생성된 하나의 PMKS 인스턴스는 위의 그림에서 보는 바와 같이 Cluster라고 한다.
 - Cluster는 크게 Control plane, Node Group, Addons 및 Endpoint로 구성된다.
