@@ -56,6 +56,7 @@
   * [Network Load Balancer and Driver API](Network-Load-Balancer-and-Driver-API)
     * [NLB Test Tool Guide](NLB-Test-Tool-Guide)
   * [Provider Managed Kubernetes and Driver API](Provider-Managed-Kubernetes-and-Driver-API)
+  * [Disk(Volume) and Driver API](Disk-and-Driver-API)
 * Test Reports
   * [v0.2.8-for-espresso-release](Test-Reports-of-v0.2.8-for-espresso-release)
   * [v0.3.0-espresso-release](Test-Reports-of-v0.3.0-espresso)
