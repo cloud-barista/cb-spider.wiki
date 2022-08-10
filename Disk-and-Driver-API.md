@@ -37,7 +37,7 @@
 <br>
 
 <p align="center">
-<img width=900 src="https://user-images.githubusercontent.com/46367962/183891087-8abb1ae3-2c58-47f8-9df7-ff4882c4e9db.png">
+<img width=1000 src="https://user-images.githubusercontent.com/46367962/183891087-8abb1ae3-2c58-47f8-9df7-ff4882c4e9db.png">
 <br>
 <br>
 <b>[CB-Spider Disk 종류 및 활용 개요]</b>
