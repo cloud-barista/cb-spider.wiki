@@ -7,7 +7,7 @@
 - V0.1 : Driver 검토/개발 용
 ```
 
-- 검토의견: https://github.com/cloud-barista/cb-spider/issues/716
+- 검토의견: https://github.com/cloud-barista/cb-spider/issues/717
 - 분석참고: [주요 CSP Disk(Volume) 서비스 제공 기능 분석](https://docs.google.com/document/d/1EDQ4d57PzFu1cQNAmPkCSypdZTgLSVzE/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 
 ---
