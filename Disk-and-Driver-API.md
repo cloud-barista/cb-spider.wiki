@@ -111,6 +111,7 @@
     - `Deleting`: Disk가 삭제 중인 상태
 - Disk 변경
   - Disk Size 변경이 가능하며, 기존 보다 큰 크기로만 변경이 가능하다.
+  - 참고: AWS의 경우 수정 후에는 6시간이 경과해야 수정 가능하다.
 - Disk 부착
   - `Available` 상태인 Disk는 특정 VM에서 사용할 수 있도록 부착(Attach)이 가능하다.
   - 부착된 Disk는 VM의 block device로 활용이 가능하며,
