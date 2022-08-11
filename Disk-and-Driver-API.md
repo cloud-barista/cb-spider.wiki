@@ -80,6 +80,12 @@
        $ sudo chown cb-user:cb-user .
        ```
 
+     - usage
+       ```
+       $ cd ~/data
+       $ vi input.dat
+       ```
+
    - 마운트 해제 예시
      - umount
        ```
