@@ -28,7 +28,7 @@
     - (생성) 사용자는 필요 시점에 Data-Disk를 생성할 수 있다.
     - (부착) 사용자는 생성한 Data-Disk를 운영 중인 특정 VM에 부착(Attach)하여 VM에서 활용할 수 있다.
       - 또한, VM 생성시에 존재하는 Data-Disk를 부착할 수 있도록 설정할 수도 있다.
-      - 하나의 VM에 여러 개의 Data-Disk 부착이 가능하지만, 하나의 Data-Disk는 하나의 VM에만 부착이 가능하다.
+      - 하나의 VM에 여러 개의 Data-Disk 부착이 가능하며, 하나의 Data-Disk는 하나의 VM에만 부착이 가능하다.
     - (해제) 사용자는 VM이 소유 중인 Data-Disk를 명시적으로 해제(Detach) 요청하여 회수할 수 있다.
       - VM 삭제 시에는 대상 VM이 소유 중인 Data-Disk가 자동으로 소유 해제된다.
     - (삭제) 사용자는 더 이상 Data-Disk가 필요 없을 경우 Data-Disk를 삭제할 수 있다.
@@ -88,29 +88,52 @@
 
 <br>
 
-### 2. 드라이버 개발 노트
-- Zonal vs Regional 관련 선택 옵션 제공하는 경우
-  - 현재는 Zonal로 설정, Zone 값은 Connection에서 획득 후 적용
+### 2. CB-Spider Disk 제공 기능
+- Disk 생성
+  - Root-Disk는 VM 생성에 의해 자동 생성되며,
+  - 사용자는 Data-Disk만 생성 가능하다.
+  - Disk 생성 요청시 Disk 타입과 Size(단위:GB)의 설정이 가능하다.
+- Disk 목록
+  - Root-Disk, Data-Disk 구분 없이 모든 Disk 목록을 제공한다. 
+- Disk 정보
+  - 특정 Disk의 타입, Size, Status 및 소유 VM IID 정보 등을 제공한다.
+  - 제공하는 Disk 상태 종류는 다음과 같다.
+    - `Creating`: Disk가 생성 중인 상태
+    - `Available`: Disk가 VM에 부착 되지 않고 사용 가능한 상태
+    - `Attached`: Disk가 VM에 부착되어 특정 VM이 소유 중인 상태
+      - `Attached` 상태일 때는 대상 Disk가 부착된 소유 VM IID 정보가 제공된다.
+    - `Deleting`: Disk가 삭제 중인 상태
+- Disk 변경
+  - Disk Size 변경이 가능하며, 기존 보다 큰 크기로만 변경이 가능하다.
+- Disk 부착
+  - `Available` 상태인 Disk는 특정 VM에서 사용할 수 있도록 부착(Attach)이 가능하다.
+  - 부착된 Disk는 VM의 block device로 활용이 가능하며,
+  - 파일 시스템을 탑재하여 활용하고자 할 경우 포맷 및 마운트 과정이 필요하다.
+    - 참고: [Format / Mount / UMount](Disk-and-Driver-API#-%EC%B0%B8%EA%B3%A0-format--mount--umount)
+  - 하나의 VM에는 여러 개의 Data-Disk 부착이 가능하며, 하나의 Data-Disk는 하나의 VM에만 부착이 가능하다.
+- Disk 해제
+  - 특정 VM에 부착된 Disk를 해제(Detach)할 수 있다.
+  - 해제된 Disk는 다른 VM에 부착하여 활용할 수 있다.
 
-- Disk 목록은 Root-Disk와 Data-Disk를 구분하지 않는다. 
-- Disk의 상태는 다음과 같다.
-  - Creating | Available | Attached | Deleting
-  - Creating: Disk가 생성 중인 상태
-  - Available: Disk가 VM에 부착 되지 않고 사용 가능한 상태
-  - Attached: Disk가 VM에 부착되어 특정 VM이 소유 중인 상태
-  - Deleting: Disk가 삭제 중인 상태
+### 3. 드라이버 개발 노트
+- Zonal vs Regional 관련 선택 옵션을 제공하는 경우
+  - 현재는 Zonal로 설정, Zone 값은 Connection에서 획득 후 적용
 
 - IOPS 정보 등 CSP별로 제공하는 유용한 반환 정보는 
   - 현재는 KeyValueList에 추가하여 반환해주시기 바랍니다.
   - 부가 정보로 제공하기 위함뿐만 아니라
   - 모든 CSP가 공통으로 제공하는 정보라면 향후 제공 정보로 확장하기 위함입니다.  
 
+- Data-Disk Disk Type 종류 및 처리 관련
+  - Root-Disk Type 처리 방법과 동일한 규격 및 방법으로 처리
+  - `./cloud-driver-libs/cloudos_meta.yaml:rootdisktype`
+
 - 꼭 필요해 보이는데 공통 API에서 제공되지 않는 설정일 경우는 상단 링크의 이슈에 현황을 공유 부탁드립니다. 
 - 그 외에 대상 CSP Driver 개발시 부족한 부분이 있으시면 상단 링크의 이슈에 공유 부탁드립니다. 
 
 <br>
 
-### 3. Disk Driver Common API
+### 4. Disk Driver Common API
 - Source Tree
     ```
     $tree cb-spider/cloud-control-manager/cloud-driver/interfaces/
@@ -137,5 +160,86 @@
 - Driver API Spec [V0.6.4](https://github.com/cloud-barista/cb-spider/blob/v0.6.4/cloud-control-manager/cloud-driver/interfaces/resources/DiskHandler.go) ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/DiskHandler.go))
 
   ```go
-  TBD
+        package resources
+
+        import "time"
+
+
+        //-------- Const
+        type DiskStatus string
+
+        const (
+                DiskCreating    DiskStatus = "Creating"
+                DiskAvailable   DiskStatus = "Available"
+                DiskAttached    DiskStatus = "Attached"
+                DiskDeleting    DiskStatus = "Deleting"
+        )
+
+        //-------- Info Structure
+        type DiskInfo struct {
+                IId     IID     // {NameId, SystemId}
+
+                DiskType string  // "", "SSD(gp2)", "Premium SSD", ...
+                DiskSize string  // "", "default", "50", "1000"  # (GB)
+
+                Status          DiskStatus      // DiskCreating | DiskAvailable | DiskAttached | DiskDeleting
+                OwnerVM         IID             // When the Status is DiskAttached
+
+                CreatedTime     time.Time
+                KeyValueList []KeyValue
+        }
+
+
+        //-------- Disk API
+        type DiskHandler interface {
+
+                //------ Disk Management
+                CreateDisk(DiskReqInfo DiskInfo) (DiskInfo, error)
+                ListDisk() ([]*DiskInfo, error)
+                GetDisk(diskIID IID) (DiskInfo, error)
+                ChangeDiskSize(diskIID IID, size string) (bool, error)
+                DeleteDisk(diskIID IID) (bool, error)
+
+
+                //------ Disk Attachment
+                AttachDisk(diskIID IID, ownerVM IID) (DiskInfo, error)
+                DetachDisk(diskIID IID, ownerVM IID) (bool, error)
+        }
   ```
+
+- #### VMHandler 개선 => 모든 Driver 반영 필요
+  - Data-Disk 부착(Attach) 제공을 위한 VMHandler 개선
+
+    ```go
+    type VMReqInfo struct {
+        IId IID // {NameId, SystemId}
+
+        ...
+
+        RootDiskType string  // "", "SSD(gp2)", "Premium SSD", ...
+        RootDiskSize string  // "", "default", "50", "1000" (GB)
+
+        DataDiskIIDs []IID  <======================= 추가: Attach할 Disk list
+
+        VMUserId     string
+        VMUserPasswd string
+    }
+
+    type VMInfo struct {
+        IId       IID       // {NameId, SystemId}
+        StartTime time.Time // Timezone: based on cloud-barista server location.
+
+        ...
+
+        RootDiskType    string  // "SSD(gp2)", "Premium SSD", ...
+        RootDiskSize    string  // "default", "50", "1000" (GB)
+        RootDeviceName  string // "/dev/sda1", ...
+
+        DataDiskIIDs []IID  <======================= 추가: Attach된 Disk list
+
+        VMBootDisk      string // Deprecated soon  <======================= 삭제 예정
+        VMBlockDisk     string // Deprecated soon  <======================= 삭제 예정
+
+        ...
+    }
+    ```
