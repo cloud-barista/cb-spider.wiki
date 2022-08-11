@@ -115,6 +115,8 @@
   - 특정 VM에 부착된 Disk를 해제(Detach)할 수 있다.
   - 해제된 Disk는 다른 VM에 부착하여 활용할 수 있다.
 
+<br>
+
 ### 3. 드라이버 개발 노트
 - Zonal vs Regional 관련 선택 옵션을 제공하는 경우
   - 현재는 Zonal로 설정, Zone 값은 Connection에서 획득 후 적용
@@ -207,8 +209,9 @@
         }
   ```
 
-- #### VMHandler 개선 => 모든 Driver 반영 필요
-  - Data-Disk 부착(Attach) 제공을 위한 VMHandler 개선
+- #### Disk 관련 VMHandler API 변경: 모든 Driver 반영 필요
+  - Data-Disk 부착(Attach) 제공을 위한 속성 추가
+  - 변경 내용
 
     ```go
     type VMReqInfo struct {
