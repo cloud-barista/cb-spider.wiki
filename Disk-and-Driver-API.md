@@ -47,6 +47,20 @@
 
 - #### ※ 참고: Format / Mount / UMount
   - VM에 부착된 Data-Disk를 VM에서 파일 저장 목적으로 활용하기 위해서는 파일 시스템 포맷과 마운트 과정이 필요하다.
+  - 부착된 Data-Disk 확인 예시
+    ```
+    $ lsblk
+    NAME    MAJ:MIN RM   SIZE RO TYPE MOUNTPOINT
+    loop0     7:0    0  44.7M  1 loop /snap/snapd/15534
+    loop1     7:1    0  55.5M  1 loop /snap/core18/2344
+     ...
+    sda       8:0    0    10G  0 disk
+    |-sda1    8:1    0   9.9G  0 part /
+    |-sda14   8:14   0     4M  0 part
+    `-sda15   8:15   0   106M  0 part /boot/efi
+    sdc       8:16   0    18G  0 disk                   <=======
+    ```
+
   - 파일 시스템 포맷 예시
     - disk 속성 확인: 속성이 `data`일 경우 format 필요
       ```
