@@ -38,3 +38,70 @@
 
 <br>
 
+### 2. CB-Spider MyImage 제공 기능
+- MyImage 생성
+  - 운영 중인 VM의 IID를 설정하여 VM Snapshot 생성을 요청할 수 있으며,
+  - Snapshot 실행 결과로 MyImage가 생성된다.
+  - 생성된 MyImage는 VM 생성시 이미지로 선택하여 동일한 형상의 VM 생성에 활용할 수 있다.
+- MyImage 목록 
+  - 생성된 MyImage 목록을 제공한다.
+- MyImage 정보
+  - MyImage 생성시 선택한 VM IID 및 MyImage의 상태를 제공한다.
+  - 제공하는 MyImage 상태 정보 종류는 다음과 같다. 
+    - `Available`: 사용 가능한 상태
+    - `Unavailable`: 사용 불가능한 상태
+- MyImage 삭제
+  - 사용하지 않는 MyImage를 삭제할 수 있다. 
+
+<br>
+
+### 3. 드라이버 개발 노트
+- VM Snapshot을 위해서 CSP별로 필요한 사전 작업 및 VM 상태 변화(restart 등) 등 특이사항을 위 이슈 링크에 공유 부탁 드립니다. 
+  - AWS의 경우
+    - ref) https://docs.aws.amazon.com/toolkit-for-visual-studio/latest/user-guide/tkv-create-ami-from-instance.html  
+    ```
+      - By default, Amazon EC2 shuts down the instance, takes snapshots of any attached volumes, 
+        creates and registers the AMI, and then reboots the instance. 
+      - Choose No reboot if you don't want your instance to be shut down.
+        If you choose No reboot, we can't guarantee the file system integrity of the created image.
+    ```
+  - Azure의 경우
+    - VM이 Stop 되고, Generalized(일반화) 시킨 후 Snapshot 이미지 저장, 다시 사용할 수 없게 됨
+    - VM Generalized: VM의 HostName이나 IP와 같이 VM마다 달라야 하는 정보들을 삭제 또는 dummy 값으로 만듦
+
+- OS Platform 종류 등 CSP별로 우용한 반환 정보는 
+  - 현재는 KeyValueList에 추가하여 반환해주시기 바랍니다.
+  - 부가 정보로 제공하기 위함뿐만 아니라
+  - 모든 CSP가 공통으로 제공하는 정보라면 향후 제공 정보로 확장하기 위함입니다.
+- 꼭 필요해 보이는데 공통 API에서 제공되지 않는 설정일 경우는 상단 링크의 이슈에 현황을 공유 부탁드립니다.
+- 그 외에 대상 CSP Driver 개발시 부족한 부분이 있으시면 상단 링크의 이슈에 공유 부탁드립니다.
+
+
+<br>
+
+### 4. MyImage Driver Common API
+- Source Tree
+    ```
+    $tree cb-spider/cloud-control-manager/cloud-driver/interfaces/
+    cb-spider/cloud-control-manager/cloud-driver/interfaces/
+    |-- CloudDriver.go
+    |-- README.md
+    |-- connect
+    |   `-- CloudConnect.go
+    `-- resources
+        .
+        |-- ClusterHandler.go
+        |-- DiskHandler.go
+        |-- IId.go
+        |-- ImageHandler.go
+        |-- KeyPairHandler.go
+        |-- KeyValue.go
+        |-- MyImageHandler.go  <======================= MyImage Driver API
+        |-- NLBHandler.go
+        |-- SecurityHandler.go
+        |-- VMHandler.go
+        |-- VMSpecHandler.go
+        `-- VPCHandler.go
+    ```
+
+
