@@ -116,7 +116,7 @@
 - Disk 목록
   - Root-Disk, Data-Disk 구분 없이 모든 Disk 목록을 제공한다. 
 - Disk 정보
-  - 특정 Disk의 타입, Size, Status 및 소유 VM IID 정보 등을 제공한다.
+  - 특정 Disk의 타입, Size, 상태 및 소유 VM IID 정보 등을 제공한다.
   - 제공하는 Disk 상태 종류는 다음과 같다.
     - `Creating`: Disk가 생성 중인 상태
     - `Available`: Disk가 VM에 부착 되지 않고 사용 가능한 상태
