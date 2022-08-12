@@ -14,7 +14,7 @@
 
 ### 1. CB-Spider MyImage Overview
 - Snapshot은 현재 운영 중인 자원의 상태를 저장한 후 필요 시에 동일한 상태로 복제하여 재 생산할 수 있는 기능을 말한다.
-- Snapshot은 VM의 상태를 저장해주는 'VM Snapshot'과 Disk(Volume)의 데이터 상태를 저장해주는 'Disk Snapshot'이 존재한다.
+- Snapshot은 VM의 상태를 저장해주는 `VM Snapshot`과 Disk(Volume)의 데이터 상태를 저장해주는 `Disk Snapshot`이 존재한다.
 - CB-Spider MyImage 관리 기능은 VM Snapshot 실행과 결과로 생성된 VM Image(MyImage 중 한 종류)를 관리하는 기능을 제공한다.
   - MyImage 종류: VM Snapshot 결과 이미지, 사용자가 직접 업로드한 이미지(지원 미정) 등이 될 수 있다
 - CB-Spider VM Snapshot은 운영 중인 VM의 상태와 VM에 Attach된 Data-Disk의 상태도 저장된다.
