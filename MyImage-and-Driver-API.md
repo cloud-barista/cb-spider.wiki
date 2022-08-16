@@ -105,3 +105,79 @@
     ```
 
 
+- Disk Driver API Spec [V0.6.5](https://github.com/cloud-barista/cb-spider/blob/v0.6.5/cloud-control-manager/cloud-driver/interfaces/resources/MyImageHandler.go) ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/MyImageHandler.go))
+
+  ```go
+        package resources
+
+        import "time"
+
+
+        //-------- Const
+        type MyImageStatus string
+
+        const (
+                MyImageAvailable        MyImageStatus = "Available"
+                MyImageUnavailable      MyImageStatus = "Unavailable"
+        )
+
+        //-------- Info Structure
+        type MyImageInfo struct {
+                IId     IID     // {NameId, SystemId}
+
+                SourceVM IID
+
+                Status          MyImageStatus  // Creating | Available | Deleting
+
+                CreatedTime     time.Time
+                KeyValueList    []KeyValue
+        }
+
+
+        //-------- MyImage API
+        type MyImageHandler interface {
+
+                //------ Snapshot to create a MyImage
+                SnapshotVM(sourceVM IID) (MyImageInfo, error)
+
+                //------ MyImage Management
+                ListMyImage() ([]*MyImageInfo, error)
+                GetMyImage(myImageIID IID) (MyImageInfo, error)
+                DeleteMyImage(myImageIID IID) (bool, error)
+        }
+  ```
+
+- #### MyImage관련 VMHandler API 변경: 모든 Driver 반영 필요
+  - 기존 Public Image와 구분 위한 `ImageType` 및 관련 설정 속성 추가
+  - 하위 버전 호환을 위해서 ImageType 설정 안하면, default로 `PublicImage`을 의미
+  - 변경 내용
+    ```go
+type ImageType string <======================= 추가: Image Type 정의
+const (
+        PublicImage     ImageType = "PublicImage"
+        MyImage         ImageType = "MyImage"
+)
+
+type VMReqInfo struct {
+        IId IID // {NameId, SystemId}
+
+        ImageType         ImageType // PublicImage | MyImage, default: PublicImage <======================= 추가: 사용할 이미지의 Image Type
+        ImageIID          IID
+
+        ...
+}
+
+...
+
+type VMInfo struct {
+        IId       IID       // {NameId, SystemId}
+        StartTime time.Time // Timezone: based on cloud-barista server location.
+
+        Region            RegionInfo //  ex) {us-east1, us-east1-c} or {ap-northeast-2}
+        ImageType         ImageType // PublicImage | MyImage <======================= 추가: 사용한 이미지의 Image Type
+        ImageIId          IID
+        ...
+}
+
+
+    ```
