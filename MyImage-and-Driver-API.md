@@ -7,7 +7,7 @@
 - V0.1 : Driver 검토/개발 용
 ```
 
-- 검토의견: https://github.com/cloud-barista/cb-spider/issues/718
+- 검토의견: https://github.com/cloud-barista/cb-spider/issues/719
 - 분석참고: [주요 CSP VM Snapshot 제공 기능 분석]()
 
 ---
