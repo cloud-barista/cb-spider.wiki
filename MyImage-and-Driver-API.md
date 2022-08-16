@@ -8,7 +8,7 @@
 ```
 
 - 검토의견: https://github.com/cloud-barista/cb-spider/issues/719
-- 분석참고: [주요 CSP VM Snapshot 제공 기능 분석]()
+- 분석참고: [주요 CSP VM Snapshot 제공 기능 분석](https://drive.google.com/file/d/1aRKJzP5_FFELIqOniOfp47HKCTWb65sQ/view?usp=sharing)
 
 ---
 
@@ -57,7 +57,7 @@
 
 ### 3. 드라이버 개발 노트
 - VM Snapshot을 위해서 CSP별로 필요한 사전 작업 및 VM 상태 변화(restart 등) 등 특이사항을 위 이슈 링크에 공유 부탁 드립니다. 
-  - AWS의 경우
+  - 참고: AWS의 경우
     - ref) https://docs.aws.amazon.com/toolkit-for-visual-studio/latest/user-guide/tkv-create-ami-from-instance.html  
     ```
       - By default, Amazon EC2 shuts down the instance, takes snapshots of any attached volumes, 
@@ -65,7 +65,7 @@
       - Choose No reboot if you don't want your instance to be shut down.
         If you choose No reboot, we can't guarantee the file system integrity of the created image.
     ```
-  - Azure의 경우
+  - 참고: Azure의 경우
     - VM이 Stop 되고, Generalized(일반화) 시킨 후 Snapshot 이미지 저장, 다시 사용할 수 없게 됨
     - VM Generalized: VM의 HostName이나 IP와 같이 VM마다 달라야 하는 정보들을 삭제 또는 dummy 값으로 만듦
 
