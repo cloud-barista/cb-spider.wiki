@@ -158,32 +158,32 @@
   - 하위 버전 호환을 위해서 ImageType 설정 안하면, default로 `PublicImage`을 의미
   - 변경 내용
     ```go
-type ImageType string <======================= 추가: Image Type 정의
-const (
-        PublicImage     ImageType = "PublicImage"
-        MyImage         ImageType = "MyImage"
-)
+        type ImageType string <======================= 추가: Image Type 정의
+        const (
+                PublicImage     ImageType = "PublicImage"
+                MyImage         ImageType = "MyImage"
+        )
 
-type VMReqInfo struct {
-        IId IID // {NameId, SystemId}
+        type VMReqInfo struct {
+                IId IID // {NameId, SystemId}
 
-        ImageType         ImageType // PublicImage | MyImage, default: PublicImage <======================= 추가: 사용할 이미지의 Image Type
-        ImageIID          IID
+                ImageType         ImageType // PublicImage | MyImage, default: PublicImage <======================= 추가: 사용할 이미지의 Image Type
+                ImageIID          IID
+
+                ...
+        }
 
         ...
-}
 
-...
+        type VMInfo struct {
+                IId       IID       // {NameId, SystemId}
+                StartTime time.Time // Timezone: based on cloud-barista server location.
 
-type VMInfo struct {
-        IId       IID       // {NameId, SystemId}
-        StartTime time.Time // Timezone: based on cloud-barista server location.
-
-        Region            RegionInfo //  ex) {us-east1, us-east1-c} or {ap-northeast-2}
-        ImageType         ImageType // PublicImage | MyImage <======================= 추가: 사용한 이미지의 Image Type
-        ImageIId          IID
-        ...
-}
+                Region            RegionInfo //  ex) {us-east1, us-east1-c} or {ap-northeast-2}
+                ImageType         ImageType // PublicImage | MyImage <======================= 추가: 사용한 이미지의 Image Type
+                ImageIId          IID
+                ...
+        }
 
 
     ```
