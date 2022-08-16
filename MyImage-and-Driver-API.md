@@ -56,7 +56,12 @@
 <br>
 
 ### 3. 드라이버 개발 노트
-- VM Snapshot을 위해서 CSP별로 필요한 사전 작업 및 VM 상태 변화(restart 등) 등 특이사항을 위 이슈 링크에 공유 부탁 드립니다. 
+- VM Snapshot 및 Snapshot을 통해서 생성된 MyImage를 이용하여 복제된 VM 실행관련 시험 환경은 
+  - 상단의 분석참고 링크의 1page를 참고해주시기 바랍니다. 
+  - Driver 개발 시에 동작 시험은 분석참고 링크와 동일 시나리오 환경으로 결과 확인 부탁 드립니다. 
+
+- VM Snapshot 실행 시 대상 VM 상태 변화(stop, restart 등)나 CSP별 특이 사항 등 특이사항을 위 이슈 링크에 공유 부탁 드립니다. 
+- 다음은 예시 입니다. 
   - 참고: AWS의 경우
     - ref) https://docs.aws.amazon.com/toolkit-for-visual-studio/latest/user-guide/tkv-create-ami-from-instance.html  
     ```
@@ -69,10 +74,11 @@
     - VM이 Stop 되고, Generalized(일반화) 시킨 후 Snapshot 이미지 저장, 다시 사용할 수 없게 됨
     - VM Generalized: VM의 HostName이나 IP와 같이 VM마다 달라야 하는 정보들을 삭제 또는 dummy 값으로 만듦
 
-- OS Platform 종류 등 CSP별로 우용한 반환 정보는 
+- OS Platform 종류 등 CSP별로 유용한 반환 정보는 
   - 현재는 KeyValueList에 추가하여 반환해주시기 바랍니다.
   - 부가 정보로 제공하기 위함뿐만 아니라
   - 모든 CSP가 공통으로 제공하는 정보라면 향후 제공 정보로 확장하기 위함입니다.
+
 - 꼭 필요해 보이는데 공통 API에서 제공되지 않는 설정일 경우는 상단 링크의 이슈에 현황을 공유 부탁드립니다.
 - 그 외에 대상 CSP Driver 개발시 부족한 부분이 있으시면 상단 링크의 이슈에 공유 부탁드립니다.
 
