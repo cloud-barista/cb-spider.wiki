@@ -182,7 +182,7 @@
         `-- VPCHandler.go
     ```
 
-- Disk Driver API Spec [4aa6215](https://github.com/cloud-barista/cb-spider/blob/4aa62154da87e7a5eb604fd206a792e1ad9bd215/cloud-control-manager/cloud-driver/interfaces/resources/DiskHandler.go) ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/DiskHandler.go))
+- Disk Driver API Spec [v0.6.6](https://github.com/cloud-barista/cb-spider/blob/v0.6.6/cloud-control-manager/cloud-driver/interfaces/resources/DiskHandler.go) ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/DiskHandler.go))
 
   ```go
         package resources
