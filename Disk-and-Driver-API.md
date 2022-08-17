@@ -3,8 +3,8 @@
 <br>
 
 ```
-- CB-Spider Disk Specification V0.1
-- V0.1 : Driver 검토/개발 용
+- CB-Spider Disk Specification V0.2
+- V0.2 : Driver 검토/개발 용
 ```
 
 - 검토의견: https://github.com/cloud-barista/cb-spider/issues/717
@@ -182,7 +182,7 @@
         `-- VPCHandler.go
     ```
 
-- Disk Driver API Spec [V0.6.4](https://github.com/cloud-barista/cb-spider/blob/v0.6.4/cloud-control-manager/cloud-driver/interfaces/resources/DiskHandler.go) ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/DiskHandler.go))
+- Disk Driver API Spec [4aa6215](https://github.com/cloud-barista/cb-spider/blob/4aa62154da87e7a5eb604fd206a792e1ad9bd215/cloud-control-manager/cloud-driver/interfaces/resources/DiskHandler.go) ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/DiskHandler.go))
 
   ```go
         package resources
@@ -198,6 +198,7 @@
                 DiskAvailable   DiskStatus = "Available"
                 DiskAttached    DiskStatus = "Attached"
                 DiskDeleting    DiskStatus = "Deleting"
+                DiskError       DiskStatus = "Error"
         )
 
         //-------- Info Structure
@@ -207,7 +208,7 @@
                 DiskType string  // "", "SSD(gp2)", "Premium SSD", ...
                 DiskSize string  // "", "default", "50", "1000"  # (GB)
 
-                Status          DiskStatus      // DiskCreating | DiskAvailable | DiskAttached | DiskDeleting
+                Status          DiskStatus      // DiskCreating | DiskAvailable | DiskAttached | DiskDeleting | DiskError
                 OwnerVM         IID             // When the Status is DiskAttached
 
                 CreatedTime     time.Time
@@ -269,3 +270,12 @@
         ...
     }
     ```
+
+### History
+
+```
+- V0.1 => V0.2
+  - Add DiskError Status
+```
+
+- [Version 0.1](https://github.com/cloud-barista/cb-spider/wiki/Disk-and-Driver-API/109a7bdd625855dc07e26940f889a45e34b1370b) 
