@@ -9,7 +9,7 @@
 
 - 검토의견: https://github.com/cloud-barista/cb-spider/issues/717
 - 분석참고: [주요 CSP Disk(Volume) 서비스 제공 기능 분석](https://docs.google.com/document/d/1EDQ4d57PzFu1cQNAmPkCSypdZTgLSVzE/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
-
+- 분석참고: [AWS: VM에 2개의 Disk(Volume) Attach 시험 및 중복 Device Name 시험](https://docs.google.com/document/d/1KIXv71LDkzsHbWHLXizw22EzWREUFcRp/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 ---
 
 ### 1. CB-Spider Disk Overview
