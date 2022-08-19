@@ -1,3 +1,4 @@
+- NLB Test Tool Guide v0.2
 - 선행 참고 자료
   - [CB-Spider NLB 개념 및 Driver API](Network-Load-Balancer-and-Driver-API)
   - [CB-Spider NLB API : v0.6.1+ API 참고](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-User-Interface)
