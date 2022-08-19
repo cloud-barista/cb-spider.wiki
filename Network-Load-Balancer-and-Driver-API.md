@@ -261,6 +261,8 @@
   - API: NLBInfo Type 및 Scope 속성 추가
   - API: 단순화
 ```
+
+- [Version 0.4](https://github.com/cloud-barista/cb-spider/wiki/Network-Load-Balancer-and-Driver-API/252d7b01d048d35155769e2e5db81a3063d24d1d)
 - [Version 0.3.1](https://github.com/cloud-barista/cb-spider/wiki/Network-Load-Balancer-and-Driver-API/6af75f21d9a9ca22b264441e1451a6c95626d3a2)
 - [Version 0.3](https://github.com/cloud-barista/cb-spider/wiki/Network-Load-Balancer-and-Driver-API/e3f2f8076d0b565fbfe461a6f62edca31493241e)
 - [Version 0.2](https://github.com/cloud-barista/cb-spider/wiki/Network-Load-Balancer-and-Driver-API/6a92037237a6c0b9c343bdbce2bf9c4fbee8c032)
