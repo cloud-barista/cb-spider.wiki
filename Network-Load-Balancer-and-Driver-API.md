@@ -3,8 +3,8 @@
 <br>
 
 ```
-- CB-Spider Network Load Balancer(NLB) Specification V0.4
-- V0.4 : CB-Tumblebug 검토/개발 용
+- CB-Spider Network Load Balancer(NLB) Specification V0.5
+- V0.5 : CB-Tumblebug 검토/개발 용
 ```
 
 - 검토의견: https://github.com/cloud-barista/cb-spider/issues/587
@@ -225,77 +225,14 @@
 ---
 
 ### 5. CB-Spider NLB REST API 규격
-  - [v0.6.1 API Spec 참고](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-User-Interface)
+  - [v0.6.1+ API Spec 참고](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-User-Interface)
 
-### 6. NLB Configuration Examples
-- [CB-Spider v0.6.1](https://github.com/cloud-barista/cb-spider/releases/tag/v0.6.1)의 검증된 프로토콜 및 포트 설정 예시를 기술한다.
+### 6. NLB 프로토콜/포트 설정 및 시험 결과
+- [CB-Spider v0.6.3+](https://github.com/cloud-barista/cb-spider/releases/tag/v0.6.3)의 검증된 프로토콜 및 포트 설정 예시를 기술한다.
   - Listener, VMGroup, HealthChecker 별로 프로토콜 및 포트 설정이 다양할 수 있으나, 
-  - 현재 아래 검증된 설정 외의 설정에 대한 동작은 보장할 수 없다.
-  - AddVMs() 및 RemoveVMs()에 대한 검증은 다음 버전에 추진 예정
-
-- 현재 검증된 프로토콜 및 포트 설정은 아래 시험 항목의 설정 값을 참고하고,
-- 현재 Health Checker의 Interval, Timeout, Threshold 설정 값은 다음과 같이 고정한다.
-  - Azure, GCP, Alibaba, Tencent, IBM: 다음 값으로 설정
-    ```
-      Interval: 10
-      Timeout:   9
-      Threshold: 3
-    ```
-  - AWS: 다음 값으로 설정
-    ```
-      Interval: 10
-      Timeout:  -1
-      Threshold: 3
-    ```
-- GCP 경우 다음 시험 항목만 가능
-  - (2) 웹 서비스 설정 검증 / [CASE-1] 시험 항목에서 HealthChecker 프로토콜을 HTTP로 설정
-  - 사유: VM에 Health Checking을 위한 HTTP Server 존재 필수, HealthChecker HTTP Protocol만 가능
-
-#### [CB-Spider v0.6.1, NLB 0.4 통합 검증 시험 항목]
-- **(1) TCP 서비스 설정 검증: VM의 TCP 서비스를 NLB를 통해서 서비스**
-  - [CASE-1] 동일 프로토콜, 동일 포트
-    - Client 접근: ssh {NLB IP or DNSName}
-    - Listener 설정:      TCP : 22
-    - VMGroup 설정:       TCP : 22
-    - HealthChecker 설정: TCP : 22
-
-  - [CASE-2] 동일 프로토콜, 리스너 포트 변경
-    - Client 접근: ssh {NLB IP or DNSName} -p 23
-    - Listener 설정:      TCP : 23
-    - VMGroup 설정:       TCP : 22
-    - HealthChecker 설정: TCP : 22
-
-- **(2) 웹 서비스 설정 검증: VM의 웹 서비스를 NLB를 통해서 서비스** 
-  - 사전 설정: SG 80번 포트 개방, VMGroup의 모든 VM에 nginx 설치(80번 포트)
-  - [CASE-1] 동일 프로토콜, 동일 포트
-    - Client 접근: curl {NLB IP or DNSName}
-    - Listener 설정:      TCP : 80
-    - VMGroup 설정:       TCP : 80
-    - HealthChecker 설정: TCP : 80   # GCP 경우: HTTP
-
-  - [CASE-2] 동일 프로토콜, 리스너 포트 변경
-    - Client 접근: curl {NLB IP or DNSName}:81
-    - Listener 설정:      TCP : 81
-    - VMGroup 설정:       TCP : 80
-    - HealthChecker 설정: TCP : 80
-
-- 위와 같은 시험 항목을 기준으로 대상 CSP별로 Load Balancer 통합 시험 및 검증 수행
-  - 통합 검증 시험 스크립트 참고 (v0.6.1)
-
-    ```
-    test/nlb-test-curl/
-    |-- 1.create-nlb-test.sh
-    |-- 2.list-get-nlb-test.sh
-    |-- 6.gethealth-nlb-test.sh
-    |-- 7.delete-nlb-test.sh
-    ```
-
-
-### 7. NLB 통합 시험 및 검증 현황 (CB-Spider v0.6.1, NLB 0.4)
-  - AWS, Azure, GCP, Alibaba, Tencent, IBM: 통합 검증 완료
-    - GCP 조건: VM에 Health Checking을 위한 HTTP Server 존재 필수, HealthChecker HTTP Protocol만 가능
-  - Cloudit, OpenStack: 환경 이슈로 미확인(Driver단 검증 완료)
-
+  - 현재 아래 시험 도구 가이드 및 결과로 검증된 설정 외의 설정 동작은 보장할 수 없다.
+- [NLB Test Tool Guide](NLB-Test-Tool-Guide)
+  - [NLB 시험 항목 및 시험 결과(엑셀)](https://docs.google.com/spreadsheets/d/1z4-H-rmbuPLS93JxQwY4prmT9CFLr2TT/edit#gid=1051610479)
 ---
 
 ### 관련 분석
@@ -305,6 +242,8 @@
 ### History
 
 ```
+- V0.4 => V0.5
+  - NLB 설정 예시 및 시험 결과 별도 페이지로 분리 및 링크 추가
 - V0.3.1 => V0.4
   - ChangeXXX() API 보류: 공통 API에서 제외, 추후 제공 필요시 CSP별 선택적 제공 고려
   - 컴포넌트별 제공 Protocol 변경: (1) VMGroup: HTTP(S) 삭제, (2) Health Checker: HTTPS 삭제
