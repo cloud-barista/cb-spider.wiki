@@ -1,8 +1,11 @@
 - 선행 참고 자료
   - [CB-Spider NLB 개념 및 Driver API](Network-Load-Balancer-and-Driver-API)
-  - [CB-Spider NLB API : v0.6.1 API 참고](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-User-Interface)
+  - [CB-Spider NLB API : v0.6.1+ API 참고](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-User-Interface)
   - [6.NLB Configuration Examples](Network-Load-Balancer-and-Driver-API#6-nlb-configuration-examples)
-
+- 시험 항목 및 결과 요약 자료
+  - [NLB 시험 항목 및 시험 결과(엑셀)](https://docs.google.com/spreadsheets/d/1z4-H-rmbuPLS93JxQwY4prmT9CFLr2TT/edit#gid=1051610479)
+  - 이하 내용은 엑셀을 함께 보시는 것이 이해에 도움이 됩니다.
+  - 이하 내용과 엑셀 내용이 다를 경우 엑셀이 최신 내용입니다.
 ---
 
 ### NLB 기능 및 검증 시험 도구
@@ -12,10 +15,11 @@
   - 기능 시험은 NLB 생성, 정보 제공 및 삭제 등 NLB 기능에 대한 시험입니다.
   - 검증 시험은 NLB에 의해 부하 분산이 제대로 동작 되는 지 확인하는 시험입니다. 
 
-- 현재 시험 항목은 TCP 중심이며, 차주(7/25-7/29) UDP 등의 시험 항목이 추가 예정입니다. 
+- 현재 검증 시험 항목은 사용자의 TCP, HTTP 및 UDP 서비스에 대한 NLB 제공 시나리오 중심의 시험입니다. 
   - VM에 탑재되는 사용자 서비스를 중심으로 `(1)TCP 서비스`와 `(2)웹 서비스` 그리고 `(3)UDP 서비스`로 구분하여 시험
 
     - **(1) TCP 서비스 시험: VM의 TCP 서비스를 NLB를 통해서 서비스**
+      - 사전 설정: SG TCP 23번 포트 개방
       - [CASE-1] 동일 프로토콜, 동일 포트
         - Client 접근: ssh {NLB IP or DNSName}
         - Listener 설정:      TCP : 22
@@ -29,21 +33,33 @@
         - HealthChecker 설정: TCP : 22
 
     - **(2) 웹 서비스 시험: VM의 웹 서비스를 NLB를 통해서 서비스** 
-      - 사전 설정: SG 80번 포트 개방, VMGroup의 모든 VM에 nginx 설치(80번 포트)
+      - 사전 설정: SG TCP 80번 포트 개방, VMGroup의 모든 VM에 nginx 설치(80번 포트)
       - [CASE-1] 동일 프로토콜, 동일 포트
         - Client 접근: curl {NLB IP or DNSName}
         - Listener 설정:      TCP : 80
         - VMGroup 설정:       TCP : 80
-        - HealthChecker 설정: TCP : 80   # GCP 경우: HTTP
+        - HealthChecker 설정: TCP : 80   # GCP 제외(TCP 지원 안함)
 
-      - [CASE-2] 동일 프로토콜, 리스너 포트 변경
+      - [CASE-2] HTTP 헬스체크 (GCP 고려)
         - Client 접근: curl {NLB IP or DNSName}:81
         - Listener 설정:      TCP : 81
         - VMGroup 설정:       TCP : 80
-        - HealthChecker 설정: TCP : 80
+        - HealthChecker 설정: HTTP : 80
 
     - **(3) UDP 서비스 시험: VM의 UDP 서비스를 NLB를 통해서 서비스** 
-      - TBD
+      - 사전 설정: SG TCP 80번, UDP 100번 포트 개방, VMGroup의 모든 VM에 nginx 설치(80번 포트) 및 UDP 데몬(100번 포트) 가동
+      - [CASE-1] TCP 헬스체크
+        - Client 접근: ncat {NLB IP or DNSName} {PORT}
+        - Listener 설정:      UDP : 80
+        - VMGroup 설정:       UDP : 100
+        - HealthChecker 설정: TCP : 80
+
+      - [CASE-2] 리스너 포트 변경, HTTP 헬스체크
+        - Client 접근: ncat {NLB IP or DNSName} {PORT}
+        - Listener 설정:      UDP : 100
+        - VMGroup 설정:       UDP : 100
+        - HealthChecker 설정: HTTP : 80
+
 
     - 현재 Health Checker의 Interval, Timeout, Threshold 설정 값은 다음과 같이 고정하여 시험
       - Azure, GCP, Alibaba, Tencent, IBM: 다음 값으로 설정
@@ -59,39 +75,48 @@
           Threshold: 3
         ```
     - GCP 경우 다음 시험 항목만 가능
-      - (2)웹 서비스 시험 / [CASE-1] 시험 항목에서 HealthChecker 프로토콜을 HTTP로 설정
+      - (2)웹 서비스 시험 [CASE-2], (3)UDP 서비스 시험 항목에서 HealthChecker 프로토콜 HTTP 항목
       - 사유: VM에 Health Checking을 위한 HTTP Server 존재 필수, HealthChecker HTTP Protocol만 가능
 
 
 #### 2. 시험 도구 위치
   - https://github.com/cloud-barista/cb-spider/tree/master/test/nlb-test-curl
+  - 주요 시험 스크립트가 다음과 같고, 시험 항목별 활용해야 할 스크립트는 [NLB 시험 항목 및 시험 결과(엑셀)](https://docs.google.com/spreadsheets/d/1z4-H-rmbuPLS93JxQwY4prmT9CFLr2TT/edit#gid=1051610479)에서 시험 항목별 `Test Script` 참고
 
 	```
 	.
+	|-- 0.prepare-kill-udp-daemon-nlb-test.sh
 	|-- 0.prepare-nginx-nlb-test.sh
 	|-- 0.prepare-nlb-test.sh
+	|-- 0.prepare-udp-nlb-test.sh
 	|-- 1.create-nlb-TCP-22-test-AWS.sh
 	|-- 1.create-nlb-TCP-22-test.sh
 	|-- 1.create-nlb-TCP-23-test-AWS.sh
 	|-- 1.create-nlb-TCP-23-test.sh
-	|-- 1.create-nlb-TCP-80-HTTP-test-GCP.sh
+	|-- 1.create-nlb-TCP-80-HTTP-test-AWS.sh
+	|-- 1.create-nlb-TCP-80-HTTP-test.sh
 	|-- 1.create-nlb-TCP-80-test-AWS.sh
 	|-- 1.create-nlb-TCP-80-test.sh
 	|-- 1.create-nlb-TCP-81-test-AWS.sh
 	|-- 1.create-nlb-TCP-81-test.sh
+	|-- 1.create-nlb-UDP-100-HTTP-test-AWS.sh
+	|-- 1.create-nlb-UDP-100-HTTP-test.sh
+	|-- 1.create-nlb-UDP-80-test-AWS.sh
+	|-- 1.create-nlb-UDP-80-test.sh
 	|-- 2.list-get-nlb-test.sh
-	|-- 3.get-owner-vpc-nlb-test.sh (서버 전용)
+	|-- 3.get-owner-vpc-nlb-test.sh (서버 전용 시험)
 	|-- 4.1.addvm-nlb-test.sh
 	|-- 4.2.removevm-nlb-test.sh
-	|-- 5.change-nlb-test.sh        (변경 보류)
+	|-- 5.change-nlb-test.sh        (변경 기능 보류)
 	|-- 6.gethealth-nlb-test.sh
 	|-- 7.delete-nlb-test.sh
 	|-- 8.teardown-nlb-test.sh
 	|-- check-nlb-curl-call-test.sh
-	`-- check-nlb-ssh-call-test.sh
+	|-- check-nlb-ssh-call-test.sh
+	|-- check-nlb-udp-call-test.sh
 	```
 
-#### 3. 시험 도구 구성
+#### 3. 시험 도구 구성 및 시험 스크립트 개요
   - (1) NLB Test 준비 도구: NLB 시험에 필요한 자원 생성/삭제 및 VM nginx 설치/설정 등
     - 대상 스크립트: 0.prepare-*, 8.teardown-*
 
@@ -113,7 +138,7 @@
 
   - (2) 시험 단말 환경
     - Spider 서버와 동일 노드에서 모든 시험 실행 필요
-    - ssh, curl 필요
+    - ssh, curl, nmap, ncat 등 필요
 
 #### 5. 시험 절차
   - (1) 시험 도구 위치로 이동
@@ -158,6 +183,7 @@
         ```
         ./1.create-nlb-TCP-22-test.sh
         ./1.create-nlb-TCP-23-test.sh
+        ...
         ```
 
       - 위 실행은 다음 설정으로 NLB를 생성합니다. 
@@ -175,6 +201,7 @@
         ```
         ./1.create-nlb-TCP-80-test.sh
         ./1.create-nlb-TCP-81-test.sh
+        ...
         ```
 
       - 위 실행은 다음 설정으로 NLB를 생성합니다. 
@@ -296,25 +323,17 @@
         ./8.teardown-nlb-test.sh aws
         ```
 
-<br>
-
 ---
 
 #### 6. 시험 결과 
-- 시험 날짜: `2022.07.21-22.`
-- 적용 버전: https://github.com/cloud-barista/cb-spider/releases/tag/v0.6.2
-- 시험 결과: 
+- 다음 링크 참고
+  - [NLB 시험 항목 및 시험 결과(엑셀)](https://docs.google.com/spreadsheets/d/1z4-H-rmbuPLS93JxQwY4prmT9CFLr2TT/edit#gid=1051610479) 
 
-<br>
+### History
 
-CSP | 기능 시험 | 검증 시험 | 특이 사항
-:--: | :--: | :--: | --
-AWS | OK | OK |  Timeout=-1
-Azure | OK | OK | 
-GCP | OK | OK | VMGroup Protocol, Port=Listener's, HealthCheck:Only HTTP
-Alibaba | OK | OK |  
-Tencent | OK | OK |   
-IBM(VPC) | OK | OK |  
-OpenStack | ? | ? | Driver단 시험: 시험 환경 이슈(HealthCheckProbe API 동작 이상)
-CloudIt | OK | OK | Driver단 시험
+```
+- V0.1 => V0.2
+  - UDP 서비스 시험 항목 및 시험 결과 추가
+```
 
+- [Version 0.1](https://github.com/cloud-barista/cb-spider/wiki/NLB-Test-Tool-Guide/7d665611f38a625ceeb0ec7d2fe95653af41d93e) 
