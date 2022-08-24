@@ -128,7 +128,7 @@
         `-- VPCHandler.go
     ```
 
-- Driver API Spec [V0.4](https://github.com/cloud-barista/cb-spider/blob/75f026316a6d4dce70f4fb4459f908807f93aa4b/cloud-control-manager/cloud-driver/interfaces/resources/NLBHandler.go) ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/NLBHandler.go))
+- Driver API Spec [V0.4](https://github.com/cloud-barista/cb-spider/blob/8c30ffd31280f682c29b7b21bafb3eaeee8bc4b3/cloud-control-manager/cloud-driver/interfaces/resources/NLBHandler.go) ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/NLBHandler.go))
     ```go
     package resources
     
