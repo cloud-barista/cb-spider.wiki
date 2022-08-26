@@ -152,7 +152,7 @@
       ./0.prepare-nlb-test.sh aws
       ```
     - 웹 서비스 시험 항목(80 by nginx)의 경우 다음을 실행하여 
-      - 대상 VM 모두에 nginx를 설지하고,
+      - 대상 VM 모두에 nginx를 설치하고,
       - 대상 VM nginx default page에 VM의 Public IP 추가 필요
       - AddVMs() 실행으로 VM(vm-03, vm-04) 추가했으면, 추가한 VM 이름 대상으로 실행 필요
       ```
