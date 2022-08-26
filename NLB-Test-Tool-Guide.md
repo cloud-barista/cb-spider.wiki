@@ -155,6 +155,7 @@
       - 대상 VM 모두에 nginx를 설치하고,
       - 대상 VM nginx default page에 VM의 Public IP 추가 필요
       - AddVMs() 실행으로 VM(vm-03, vm-04) 추가했으면, 추가한 VM 이름 대상으로 실행 필요
+      - 아래의 script 실행으로 nginx 설치/구동이 완료되면 health check시 healthy VM으로 포함됨.
       ```
       ./0.prepare-nginx-nlb-test.sh aws vm-01
       ./0.prepare-nginx-nlb-test.sh aws vm-02
