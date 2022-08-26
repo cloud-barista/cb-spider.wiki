@@ -183,8 +183,8 @@
     - #### Create NLB 시험 스크립트 선택 방법
       - **[TCP 서비스의 경우]**, 시험 항목에 맞게 다음 중 하나를 실행합니다. **(AWS, GCP 제외)**
         ```
-        ./1.create-nlb-TCP-22-test.sh
-        ./1.create-nlb-TCP-23-test.sh
+        ./1.create-nlb-TCP-22-test.sh azure
+        ./1.create-nlb-TCP-23-test.sh azure
         ...
         ```
 
@@ -201,8 +201,8 @@
       - **[웹 서비스의 경우]**, 시험 항목에 맞게 다음 중 하나를 실행합니다. **(AWS, GCP 제외)**
         - 웹 서비스의 경우 웹 서버(nginx) 설치 및 구동 필요 (위 `웹 서비스 시험 항목` 참고)
         ```
-        ./1.create-nlb-TCP-80-test.sh
-        ./1.create-nlb-TCP-81-test.sh
+        ./1.create-nlb-TCP-80-test.sh azure
+        ./1.create-nlb-TCP-81-test.sh azure
         ...
         ```
 
