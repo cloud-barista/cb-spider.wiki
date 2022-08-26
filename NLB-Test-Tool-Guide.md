@@ -325,7 +325,13 @@
         <title>Welcome to 18.217.189.175</title>        ...
         ```	
 
-    - 모든 시험 종료 시에는 자원 반납 스크립트를 실행합니다. (NLB 및 하위 자원은 미반납)
+  - (5) NLB 기능 및 동작 검증 완료 후 자원 삭제 방법
+    - 각 시험 중에 NLB 삭제 방법
+      - NLB에 포함된 자원 반납
+        ```
+        ./7.delete-nlb-test.sh nhncloud
+        ```
+    - 모든 시험 종료 후에는 prepare 했던 자원을 아래의 스크립트를 실행하여 반납합니다.
       - VM 삭제 ~ VPC 삭제
         ```
         ./8.teardown-nlb-test.sh aws
