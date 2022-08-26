@@ -259,6 +259,12 @@
           - Threshold: 3
         ```
 
+    - #### Heahth Check 스크립트 실행 방법
+      - 아래와 같이 NLB VMGroup의 health check를 실행한다.
+        ```
+        ./6.gethealth-nlb-test.sh aws
+        ```
+
     - #### 검증 시험 중 Check 스크립트 선택 방법
       - TCP 서비스는 ssh로 호출하고, Web 서비스는 curl을 이용하여 호출하여 시험합니다.
 
