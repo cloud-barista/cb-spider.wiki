@@ -136,7 +136,7 @@
         `-- VPCHandler.go
     ```
 
-- Driver API Spec [V0.6.7](https://github.com/cloud-barista/cb-spider/blob/v0.6.7/cloud-control-manager/cloud-driver/interfaces/resources/ClusterHandler.go) ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/ClusterHandler.go))
+- Driver API Spec [v0.6.7-patch-1](https://github.com/cloud-barista/cb-spider/blob/v0.6.7-patch-1/cloud-control-manager/cloud-driver/interfaces/resources/ClusterHandler.go) ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/ClusterHandler.go))
 
   ```go
         package resources
@@ -203,6 +203,7 @@
                 Status          NodeGroupStatus
 
                 // Scaling config.
+                OnAutoScaling	bool // default: true
                 DesiredNodeSize int
                 MinNodeSize     int
                 MaxNodeSize     int
@@ -246,6 +247,8 @@
 ### History
 
 ```
+- V0.2 => V0.2-Patch-1
+  - OnAutoScaling 속성 추가
 - V0.1 => V0.2
   - Cluster 생성시 default NodeGroup 동시 생성
   - 독립적이던 NodeGroup 생성 및 관리를 특정 Cluster 하에서 관리
