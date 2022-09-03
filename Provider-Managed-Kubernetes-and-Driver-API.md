@@ -136,7 +136,7 @@
         `-- VPCHandler.go
     ```
 
-- Driver API Spec [v0.6.7-patch-1](https://github.com/cloud-barista/cb-spider/blob/v0.6.7-patch-1/cloud-control-manager/cloud-driver/interfaces/resources/ClusterHandler.go) ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/ClusterHandler.go))
+- Driver API Spec [v0.6.7-patch-2](https://github.com/cloud-barista/cb-spider/blob/v0.6.7-patch-2/cloud-control-manager/cloud-driver/interfaces/resources/ClusterHandler.go) ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/ClusterHandler.go))
 
   ```go
         package resources
@@ -232,6 +232,7 @@
                 AddNodeGroup(clusterIID IID, nodeGroupReqInfo NodeGroupInfo) (NodeGroupInfo, error)
                 ListNodeGroup(clusterIID IID) ([]*NodeGroupInfo, error)
                 GetNodeGroup(clusterIID IID, nodeGroupIID IID) (NodeGroupInfo, error)
+                SetNodeGroupAutoScaling(clusterIID IID, nodeGroupIID IID, on bool) (bool, error)
                 ChangeNodeGroupScaling(clusterIID IID, nodeGroupIID IID,
                         DesiredNodeSize int, MinNodeSize int, MaxNodeSize int) (NodeGroupInfo, error)
                 RemoveNodeGroup(clusterIID IID, nodeGroupIID IID) (bool, error)
