@@ -248,8 +248,9 @@
 ### History
 
 ```
-- V0.2 => V0.2-Patch-1
+- V0.2 => V0.2-Patch-1/V0.2-Patch-2
   - OnAutoScaling 속성 추가
+  - SetNodeGroupAutoScaling() API 추가
 - V0.1 => V0.2
   - Cluster 생성시 default NodeGroup 동시 생성
   - 독립적이던 NodeGroup 생성 및 관리를 특정 Cluster 하에서 관리
