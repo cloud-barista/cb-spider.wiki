@@ -19,6 +19,10 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
     1. 멀티클라우드 연결 설정 관리(Multi-Cloud Connection Configuration Management)
     2. 멀티클라우드 인프라 자원 제어(Multi-Cloud Infra Resource Control)
     3. 멀티클라우드 가상머신 라이프사이클 제어(Multi-Cloud VM Lifecycle Control)
+    4. 멀티클라우드 디스크 제어(Multi-Cloud Disk Control)
+    5. 멀티클라우드 네트워크 로드벨런서 제어(Multi-Cloud NLB; Network LoadBalancer Control)
+    6. 멀티클라우드 VM 스넵샷/마이 이미지 제어(Multi-Cloud VM Snapshot/MyImage Control)
+
 ```
 
 ***
@@ -375,6 +379,18 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         }
     }'
     ```
+
+### 4. 멀티클라우드 디스크 제어(Multi-Cloud Disk Control)
+- [Disk 제어 및 API 참고](Disk-and-Driver-API)
+
+### 5. 멀티클라우드 네트워크 로드벨런서 제어(Multi-Cloud NLB; Network LoadBalancer Control)
+- [NLB 제어 및 API 참고](Network-Load-Balancer-and-Driver-API)
+
+### 6. 멀티클라우드 VM 스냅샷/마이 이미지 제어(Multi-Cloud VM Snapshot/MyImage Control)
+- [VM Snapshot/MyImage 제어 및 API 참고](MyImage-and-Driver-API)
+
+<br>
+
 ### ※ [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 
