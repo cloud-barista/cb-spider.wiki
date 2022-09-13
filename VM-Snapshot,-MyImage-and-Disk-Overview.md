@@ -20,13 +20,13 @@
 
 <br>
 
-- MyImageHandler: ----------------------------------------- (2) [My Image 관리](MyImage-and-Driver-API)
+- MyImageHandler: ----------------------------------------- (2) My Image 관리([세부내용](MyImage-and-Driver-API))
   - 사용자가 생성 및 관리
   - Snapshot으로 MyImage 생성: bootable disk + sw + data 포함
 
 <br>
 
-- DiskHandler: ---------------------------------------------- (3) [Data Disk 관리](Disk-and-Driver-API)
+- DiskHandler: ---------------------------------------------- (3) Data Disk 관리([세부내용](Disk-and-Driver-API))
   - 사용자가 생성 및 관리, VM에 Attach하여 활용
   - Attach 결과: VM에 Block Device로 부착됨, 사용자에 의해 format 및 mount 등 필요
   - LiskDisk는 사용자가 직접 생성한 Data Disk 목록을 제공합니다. 
