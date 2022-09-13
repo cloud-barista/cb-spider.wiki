@@ -1,7 +1,7 @@
 ## VM과 Image/Disk 종류 및 활용 개요
 
 - VM과 Image 및 Disk(Volume) 관계는 다음 그림과 같고, 
-- 관련된 Handler를 포함한 세부 내용은 다음과 같습니다. 
+- 관련된 Handler를 포함한 세부 내용은 아래와 같습니다. 
 
 <br>
 
