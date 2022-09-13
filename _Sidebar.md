@@ -56,8 +56,8 @@
   * [Network Load Balancer and Driver API](Network-Load-Balancer-and-Driver-API)
     * [NLB Test Tool Guide](NLB-Test-Tool-Guide)
   * [VM Snapshot, MyImage and Disk Overview](VM-Snapshot,-MyImage-and-Disk-Overview)
-    * [Disk(Volume) and Driver API](Disk-and-Driver-API)
     * [VM Snapshot/MyImage and Driver API](MyImage-and-Driver-API)
+    * [Disk(Volume) and Driver API](Disk-and-Driver-API)
   * [Kubernetes and Driver API](Provider-Managed-Kubernetes-and-Driver-API)
 
 * Test Reports
