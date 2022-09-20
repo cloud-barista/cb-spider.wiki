@@ -30,7 +30,7 @@
 - #### 단계2: 단계1에서 등록한 정보들의 조합을 이용하여 간편한 클라우드 연결 설정 정보의 등록 및 관리
 - #### `1.driver` : 연동 대상 클라우드 드라이버 정보 관리
   - `Provider Name` : 연동 대상 클라우드 이름
-    - 참고: [제공 CloudOS](https://github.com/cloud-barista/cb-spider/blob/master/conf/cloudos.yaml)
+    - 참고: [제공 CloudOS](https://github.com/cloud-barista/cb-spider/blob/master/cloud-driver-libs/cloudos.yaml)
   - `Driver Library Name` : 대상 CloudOS를 위한 클라우드 연동 드라이버 이름
     - 클라우드 연동 드라이버: 클라우드 공통 인터페이스를 구현한 공유 라이브러리
     - 클라우드 연동 드라이버 공유 라이브러리 위치: $CBSPIDER_ROOT/cloud-driver-libs/*
@@ -40,13 +40,13 @@
     - 참고: [서버 설정 정보](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-서버-환경변수-설정-방법-(Korean)#3-설정-정보) 
 - #### `1.credential` : 연동 대상 클라우드 Credential 정보 관리
   - `Provider Name` : 연동 대상 클라우드 이름
-    - 참고: [제공 CloudOS](https://github.com/cloud-barista/cb-spider/blob/master/conf/cloudos.yaml)
+    - 참고: [제공 CloudOS](https://github.com/cloud-barista/cb-spider/blob/master/cloud-driver-libs/cloudos.yaml)
   - `Credential Info` : 연동 대상 클라우드별 적합한 Credential 정보
     - 연동 대상 클라우드 선택시 적합한 Credential 정보 규격 제공
   - `Credential Name` : 등록하는 Credential 정보를 대표하는 이름
 - #### `1.region` : 연동 대상 클라우드의 Region/Zone 정보 관리
   - `Provider Name` : 연동 대상 클라우드 이름
-    - 참고: [제공 CloudOS](https://github.com/cloud-barista/cb-spider/blob/master/conf/cloudos.yaml)
+    - 참고: [제공 CloudOS](https://github.com/cloud-barista/cb-spider/blob/master/cloud-driver-libs/cloudos.yaml)
   - `Region Info` : 연동 대상 클라우드별 적합한 Region 정보
     - 연동 대상 클라우드 선택시 적합한 Region/Zone 정보 규격 제공
   - `Region Name` : 등록하는 Region/Zone 정보를 대표하는 이름
