@@ -172,6 +172,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
   
 #### (1) VM Image 정보 제공
 - VM Image는 연동 대상 클라우드(CSP Regin/Zone)에서 제공하는 이미지 목록 및 정보를 제공한다.  
+  - ※ MyImage 활용은 [VM Snapshot/MyImage 제어 및 API 참고](MyImage-and-Driver-API)
 - VM Image 정보는 CB-Spider 인터페이스를 활용하여 목록 및 세부 정보 조회가 가능하다.
 - 주요 제공 정보는 다음과 같다.
   - VM 이미지 이름: 예시) "ami-0bbe28eb2173f6167"
@@ -191,6 +192,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
     }'
     ```
   - ※ HTTP GET 호출시 Get-Body 형식과 RFC7231 준수하는 도구 호환성을 위해서 [Get QueryParam 형식](https://github.com/cloud-barista/cb-spider/issues/557#issuecomment-1021203744)도 제공
+
 
 - [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
