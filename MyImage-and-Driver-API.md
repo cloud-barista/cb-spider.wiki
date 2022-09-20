@@ -17,14 +17,20 @@
 - Snapshot은 VM의 상태를 저장해주는 `VM Snapshot`과 Disk(Volume)의 상태를 저장해주는 `Disk Snapshot`이 존재한다.
 - CB-Spider MyImage 관리 기능은 VM Snapshot 실행과 결과로 생성된 VM Image(MyImage)를 관리하는 기능을 제공한다.
   - MyImage 종류: VM Snapshot 결과 이미지, 사용자가 직접 업로드한 이미지(지원 미정) 등이 될 수 있다
-- CB-Spider VM Snapshot은 운영 중인 VM의 상태와 VM에 Attach된 Data-Disk의 상태도 저장된다.
+- CB-Spider VM Snapshot은 운영 중인 VM의 상태와 VM에 Attach된 Data-Disk의 상태 및 구성 형상이 저장된다.
   - VM 상태에는 VM의 운영체제, 추가 설치된 SW, VM에 저장된 파일 등을 포함하며, 
     - 세부 항목은 CSP마다 차이가 있을 수 있다.
     - 예시: Command History의 경우 AWS와 같이 복제되는 경우와 Azure, GCP와 같이 복제되지 않는 경우가 있음
     - CB-Spider에서는 이와 같은 세부 항목의 차이는 고려하지 않고, 각 CSP별 특성을 그대로 제공한다.
   - VM에 연동된 Data-Disk도 함께 저장되므로 상태 저장을 원하지 않을 경우에는 
     - 대상 VM에서 먼저 Data-Disk를 Detach 후 Snapshot을 요청해야 한다.
-- CB-Spider는 아래 그림과 같이 MyImage는 VM Snapshot과 Image를 관리하며, VM Image의 사용은 VM 관리 기능에서 활용한다.
+- CB-Spider는 다음 그림과 같이 
+  - MyImage 관리 영역은 VM Snapshot 기능과 결과로 생성된 MyImage를 관리하며, MyImage는 VM 관리 영역에서 활용한다.
+  - ※ Notice
+      ```
+        - MyImage를 활용한 VM 생성 시에는 MyImage에 정의된 Root-Disk 및 Data-Disk와 동일 구성 형상으로 VM이 생성되며,
+        - 이때, Root-Disk 및 Data-Disk의 Type 및 Size 변경 또는 Data-Disk의 추가/삭제 등이 불가능
+      ```
 
 
 <br>
@@ -43,7 +49,11 @@
   - 운영 중인 VM의 IID를 설정하여 VM Snapshot 생성을 요청할 수 있으며,
   - Snapshot 실행 결과로 MyImage가 생성된다.
   - 생성된 MyImage는 VM 생성시 이미지로 선택하여 동일한 형상의 VM 생성에 활용할 수 있다.
-  - ※ Notice: Azure의 경우 VM Snapshot 후 원본 VM은 사용 불가 상태로 전환됨 ( [관련 분석 및 방안 참고](https://github.com/cloud-barista/cb-spider/issues/719#issuecomment-1248115759) )
+  - ※ Notice ( [관련 분석 및 방안 참고](https://github.com/cloud-barista/cb-spider/issues/719#issuecomment-1248115759) )
+
+      ``` 
+        Azure의 경우 VM Snapshot 후 원본 VM은 사용 불가 상태로 전환됨 
+      ```
 - MyImage 목록 
   - 생성된 MyImage 목록을 제공한다.
 - MyImage 정보
@@ -60,6 +70,10 @@
 - VM Snapshot 및 Snapshot을 통해서 생성된 MyImage를 이용하여 복제된 VM 실행관련 시험 환경은 
   - 상단의 분석참고 링크의 1page를 참고해주시기 바랍니다. 
   - Driver 개발 시에 동작 시험은 분석참고 링크와 동일 시나리오 환경으로 결과 확인 부탁 드립니다. 
+
+- 위에서 `Notice`로 가이드하고 있는 MyImage를 이용한 VM 생성시 Disk 추가 및 설정 관련 제약 사항의 경우는 
+  - 개별 Driver 수준에서는 CSP의 지원 여부를 별도로 고려하실 필요는 없습니다. 
+  - MyImage 기반 VM 생성 시에는 Data-Disk 추가 및 변경 설정 요청 시에는 Server 수준에서 에러로 차단 시킬 예정입니다.
 
 - VM Snapshot 실행 시 대상 VM 상태 변화(stop, restart 등)나 CSP별 특이 사항 등 특이사항을 위 이슈 링크에 공유 부탁 드립니다. 
 - 다음은 예시 입니다. 
