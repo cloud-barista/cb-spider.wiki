@@ -36,8 +36,6 @@
     - 클라우드 연동 드라이버 공유 라이브러리 위치: $CBSPIDER_ROOT/cloud-driver-libs/*
     - 참고: [클라우드 공통 인터페이스](https://github.com/cloud-barista/cb-spider/tree/master/cloud-control-manager/cloud-driver/interfaces)
   - `Driver Name` : 등록하는 드라이버 정보를 대표하는 이름
-  - Note: CB-Spider Server 설정이 PLUGIN_SW=ON일 경우에 적용되지만, 현재 PLUGIN_SW=OFF 환경에서도 동일하게 등록이 필요
-    - 참고: [서버 설정 정보](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-서버-환경변수-설정-방법-(Korean)#3-설정-정보) 
 - #### `1.credential` : 연동 대상 클라우드 Credential 정보 관리
   - `Provider Name` : 연동 대상 클라우드 이름
     - 참고: [제공 CloudOS](https://github.com/cloud-barista/cb-spider/blob/master/cloud-driver-libs/cloudos.yaml)
