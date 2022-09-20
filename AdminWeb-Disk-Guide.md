@@ -10,7 +10,7 @@
   - [spctl을 이용한 등록 방법](CLI-Examples#1-멀티클라우드-연결-설정-관리)
 
 - 본 가이드는 다음과 같이 2가지 단계로 구성된다.
-  - **[준비 단계]** Disk 기능 활용을 위해서 필요한 기본적인 자원을 준비하는 단계
+  - **[준비 단계]** Disk 기능 활용을 위해서 필요한 기본적인 자원들을 준비하는 단계
   - **[기능 활용]** Disk 기능을 활용하는 단계
 
 <br>
@@ -45,9 +45,9 @@
 
 ### 3. Security Group 생성
 
-- VPC/Subnet 생성 흐름은 다음과 같다.
+- Security Group(보안 그룹) 생성 흐름은 다음과 같다.
   - ① `1.1.security group` 메뉴 선택
-  - ② 기본 설정 값으로 Security Group(보안 그룹) 생성 요청
+  - ② 기본 설정 값으로 Security Group 생성 요청
   - ③ 요청 결과 생성된 Security Group 정보 제공
 
 <p align="center">
@@ -55,4 +55,61 @@
 <br>
 <b>[CB-Spider/AdminWeb: Security Group 관리 화면]</b>
 </p>
+
+### 4. VM KeyPair 생성
+
+- VM KeyPair 생성 흐름은 다음과 같다.
+  - ① `1.keypair` 메뉴 선택
+  - ② 기본 설정 값으로 VM KeyPair 생성 요청
+  - ③ 요청 결과 생성된 VM KeyPair 정보 제공
+
+<p align="center">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/191259534-cfa61d6e-15f9-4a7b-8ccc-50513f0d3cde.png">
+<br>
+<b>[CB-Spider/AdminWeb: VM KeyPair 관리 화면]</b>
+</p>
+
+### 5. VM 2개 생성
+
+- 첫번째 VM vm-01 생성 흐름은 다음과 같다.
+  - ① `2.VM` 메뉴 선택
+  - ② 기본 설정 값으로 VM 생성 요청
+  - ③ 요청 결과 생성된 VM 정보 제공
+
+<p align="center">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/191263284-f54fa0a2-a8c3-41cf-b7f2-b53f04e9e3a1.png">
+<br>
+<b>[CB-Spider/AdminWeb: VM 관리 화면-1]</b>
+</p>
+
+- 두번째 VM vm-02 생성 흐름은 다음과 같다.
+  - ① `2.VM` 메뉴 선택
+  - ② VM 이름을 `vm-02`로 설정 
+  - ③ 그 외 기본 설정 값으로 VM 생성 요청
+  - ④ 요청 결과 생성된 VM `vm-02` 정보 제공
+
+<p align="center">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/191263390-67f5e121-6c77-4562-a1d2-8d114b2c9030.png">
+<br>
+<b>[CB-Spider/AdminWeb: VM 관리 화면-2]</b>
+</p>
+
+
+<br>
+
+## [기능 활용]
+
+### 1. default(기본) Disk 생성 기능
+
+- default Disk 생성 흐름은 다음과 같다.
+  - ① `2.Disk` 메뉴 선택
+  - ② 기본 설정 값으로 Disk 생성 요청
+  - ③ 요청 결과 생성된 Disk 정보 제공
+
+<p align="center">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/191264507-333d320f-29c0-4f7a-8662-54d86acf3947.png">
+<br>
+<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
+</p>
+
 
