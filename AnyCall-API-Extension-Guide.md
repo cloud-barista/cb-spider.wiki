@@ -9,7 +9,7 @@
 <br>
 
 <p align="center">
-<img width=600 src="https://user-images.githubusercontent.com/46367962/191501491-3a19866e-6bbc-4ef6-9c32-0eabc620cb15.png">
+<img width=600 src="https://user-images.githubusercontent.com/46367962/191658095-8266f84c-f772-44cc-92d3-7689e9c1ef2f.png">
 <br>
 <b>[CB-Spider AnyCall API 확장 컴포넌트 및 개요]</b>
 </p>
