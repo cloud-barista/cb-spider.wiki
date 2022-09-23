@@ -3,8 +3,8 @@
 <br>
 
 ```
-- CB-Spider Disk Specification V0.2
-- V0.2 : Driver 검토/개발 용
+- CB-Spider Disk Specification V0.3
+- V0.3 : CB-Tumblebug 검토/개발 용
 ```
 
 - 검토의견: https://github.com/cloud-barista/cb-spider/issues/717
@@ -279,8 +279,11 @@
 ### History
 
 ```
+- V0.2 => V0.3
+  - Add REST API
 - V0.1 => V0.2
   - Add DiskError Status
 ```
 
+- [Version 0.2](https://github.com/cloud-barista/cb-spider/wiki/Disk-and-Driver-API/d42057c3e616636d42cf1f9ba7be8cbb1b4be316) 
 - [Version 0.1](https://github.com/cloud-barista/cb-spider/wiki/Disk-and-Driver-API/109a7bdd625855dc07e26940f889a45e34b1370b) 
