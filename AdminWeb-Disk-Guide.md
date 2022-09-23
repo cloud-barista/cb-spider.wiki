@@ -201,3 +201,68 @@
 </p>
 
 
+### 6. Disk Size Up 기능
+
+- Disk Size Up 흐름은 다음과 같다.
+  - ① `2.Disk` 메뉴 선택
+  - ② `Disk Size` 입력 (증가만 가능)
+  - ③ Disk `Size Up` 요청
+
+<p align="center">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/191893061-bb03bbb2-89e4-4f35-8897-8471438f6d76.png">
+<br>
+<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
+</p>
+
+  - 요청 결과: Size Up된 VM의 Disk 정보 제공
+
+<p align="center">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/191893155-60d52beb-8df3-43cb-936f-729c1cbf4b35.png">
+<br>
+<b>[CB-Spider/AdminWeb: VM 관리 화면]</b>
+</p>
+
+
+### 7. Disk Detach 기능
+
+- Disk Detach 흐름은 다음과 같다.
+  - ① `2.Disk` 메뉴 선택
+  - ② spider-disk-01의 'Detach' 요청
+  - ③ spider-disk-02의 'Detach' 요청
+
+<p align="center">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/191884893-c5b6f4d1-083b-4fd1-903f-72ae15cd5085.png">
+<br>
+<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
+</p>
+
+  - 요청 결과: Detach된 Disk 정보 제공
+
+<p align="center">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/191884968-aab7b86e-06ee-4403-883b-cdd854407381.png">
+<br>
+<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
+</p>
+
+
+### 8. Disk 삭제 기능
+
+- Disk 삭제 흐름은 다음과 같다.
+  - ① `2.Disk` 메뉴 선택
+  - ② Disk 전체 선택
+  - ③ 전체 Disk 삭제 요청
+
+<p align="center">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/191884893-c5b6f4d1-083b-4fd1-903f-72ae15cd5085.png">
+<br>
+<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
+</p>
+
+  - 삭제 요청 결과 빈 Disk 정보 제공
+
+<p align="center">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/191884968-aab7b86e-06ee-4403-883b-cdd854407381.png">
+<br>
+<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
+</p>
+
