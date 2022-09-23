@@ -9,9 +9,10 @@
   - [curl을 이용한 등록 방법](features-and-usages#1-%EB%A9%80%ED%8B%B0%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EC%97%B0%EA%B2%B0-%EC%84%A4%EC%A0%95-%EA%B4%80%EB%A6%ACmulti-cloud-connection-configuration-management)
   - [spctl을 이용한 등록 방법](CLI-Examples#1-멀티클라우드-연결-설정-관리)
 
-- 본 가이드는 다음과 같이 2가지 단계로 구성된다.
-  - **[준비 단계]** Disk 기능 활용을 위해서 필요한 기본적인 자원들을 준비하는 단계
+- 본 가이드는 다음과 같이 3가지 단계로 구성된다.
+  - **[준비 단계]** Disk 기능 활용을 위해서 필요한 자원들을 준비하는 단계
   - **[기능 활용]** Disk 기능을 활용하는 단계
+  - **[마무리 단계]** Disk 기능 활용을 위해서 생성한 자원들을 삭제하는 단계
 
 <br>
 
@@ -265,4 +266,14 @@
 <br>
 <b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
 </p>
+
+<br>
+
+## [마무리 단계]
+
+### 자원 삭제
+
+- Disk 기능 활용을 위해서 생성했던 자원들을 다음 순으로 삭제한다.
+- VM 삭제 => VM KeyPair 삭제 => Security Group 삭제 => VPC/Subnet 삭제
+- 각 자원의 삭제 세부 절차 생략
 
