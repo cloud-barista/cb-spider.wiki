@@ -271,6 +271,11 @@
     }
     ```
 
+---
+### 5. CB-Spider Disk REST API 규격
+- [v0.6.9 REST API 참고](CB-Spider-User-Interface)
+
+---
 ### History
 
 ```
