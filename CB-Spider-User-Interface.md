@@ -18,12 +18,13 @@
     - Go API는 gRPC(google RPC) 기반으로 개발되었으며, 통신 속도가 빠르고 개발 언어 확장이 가능하다. 
 
 - ### CB-Spider User Interface and Examples
-  | Version | REST API | GO API| CLI Tool | AdminWeb Tool | Release Date |
-  |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
-  | v0.6.6           | [CCIM Spec] &nbsp;&nbsp;[[CCTM Spec]](https://documenter.getpostman.com/view/9027676/VUqmuK1E) | [Examples]   | [CLI Spec] &nbsp;&nbsp;[Examples]    | [Guide]       | Aug 2022          |
-  | v0.6.1           | [CCIM Spec] &nbsp;&nbsp;[[CCTM Spec]](https://documenter.getpostman.com/view/9027676/UzQypiBx) | [Examples]   | [CLI Spec] &nbsp;&nbsp;[Examples]    | [Guide]       | Jul 2022          |
+  | Version | REST API | GO API| CLI Tool | AdminWeb Tool | Release Date | Notes |
+  |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
+  | v0.6.9           | [[CCTM Spec]](https://documenter.getpostman.com/view/9027676/2s7ZLgJXEK) |  |  | [Disk Guide](AdminWeb-Disk-Management-Guide) | Sep 2022 | +Disk, +AnyCall |
+  | v0.6.6           | [[CCTM Spec]](https://documenter.getpostman.com/view/9027676/VUqmuK1E) |  |   |        | Aug 2022  |
+  | v0.6.1           | [[CCTM Spec]](https://documenter.getpostman.com/view/9027676/UzQypiBx) |  |   |        | Jul 2022  | +NLB |
   | v0.6.0           | [[CCIM Spec]](https://documenter.getpostman.com/view/9027676/UzJJvJAB) &nbsp;&nbsp;[[CCTM Spec]](https://documenter.getpostman.com/view/9027676/UzJLMFRR) | [[Examples]](https://github.com/cloud-barista/cb-spider/wiki/Go-API-Examples)          | [[CLI Spec]](CLI-Command-Specs) &nbsp;&nbsp;[[Examples]](https://github.com/cloud-barista/cb-spider/wiki/CLI-Examples)          | [[Guide]](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean))          | Jul 2022          |
-  | v0.5.3           | [CCIM Spec] &nbsp;&nbsp;[[CCTM Spec]](https://documenter.getpostman.com/view/9027676/UVyvvuHm#8a158223-ef76-4a42-ab89-a1800a0eec83) | [Examples]         | [CLI Spec] &nbsp;&nbsp;[Examples] | [Guide]   | Apr 2022          |
+  | v0.5.3           | [[CCTM Spec]](https://documenter.getpostman.com/view/9027676/UVyvvuHm#8a158223-ef76-4a42-ab89-a1800a0eec83) |  |  |  | Apr 2022 | +Root-Disk Type&Size
   | v0.5.0           | [[CCIM Spec]](https://documenter.getpostman.com/view/9027676/UV5ZBcCw) &nbsp;&nbsp;[[CCTM Spec]](https://documenter.getpostman.com/view/9027676/UV5ZBcCz) |[[Examples]](https://github.com/cloud-barista/cb-spider/wiki/Go-API-Examples)          | [[CLI Spec]](CLI-Command-Specs) &nbsp;&nbsp;[[Examples]](https://github.com/cloud-barista/cb-spider/wiki/CLI-Examples)          | [[Guide]](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean))          | Dec 2021          |
   | v0.4.0           | [[CCIM Spec]](https://cloud-barista.github.io/rest-api/v0.4.0/spider/ccim/) &nbsp;&nbsp;[[CCTM Spec]](https://cloud-barista.github.io/rest-api/v0.4.0/spider/cctm/) &nbsp;&nbsp;[[Examples]](https://github.com/cloud-barista/cb-spider/wiki/REST-API-Examples)          | [[Examples]](https://github.com/cloud-barista/cb-spider/wiki/Go-API-Examples)          | [[CLI Spec]](CLI-Command-Specs) &nbsp;&nbsp;[[Examples]](https://github.com/cloud-barista/cb-spider/wiki/CLI-Examples)          | [[Guide]](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean))          | Jun 2021          |
   | v0.3.0         | [[CCIM Spec]](https://cloud-barista.github.io/rest-api/v0.3.0/spider/ccim/) &nbsp;&nbsp;[[CCTM Spec]](https://cloud-barista.github.io/rest-api/v0.3.0/spider/cctm/)          | [[Examples]](https://github.com/cloud-barista/cb-spider/wiki/Go-API-Examples)          |  -         |  [[Guide]](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean))         | Dec 2020          |
@@ -34,7 +35,9 @@
     - Cloud Driver Info, Cloud Credential Info, Cloud Region/Zone Info, Cloud Connection Configuration Info
 
   - CCTM(CLOUD CONTROL MGMT): 클라우드 인프라 제어 관리
-    - VM Image, VM Spec, VPC/Subnet, SecurityGroup, VM KeyPair, VM
+    - VM Image, MyImage, VM Spec, VPC/Subnet, SecurityGroup, VM KeyPair, VM, Disk
+    - NLB 
+    - Kubernetes
 
 - ### 참고: CB-Spider 사용자 기능 및 활용 가이드
   - https://github.com/cloud-barista/cb-spider/wiki/features-and-usages
