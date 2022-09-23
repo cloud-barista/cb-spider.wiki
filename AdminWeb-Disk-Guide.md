@@ -113,3 +113,91 @@
 </p>
 
 
+### 2. Disk 생성 기능(Case-1)
+
+- Disk 생성 흐름은 다음과 같다.
+  - ① `2.Disk` 메뉴 선택
+  - ② `Disk Type` 선택 (대상 CSP별로 다름)
+  - ③ `Disk Size` 입력 (표시된 Size 범위 참고)
+    - (Size 범위 표시: ./cloud-driver-libs/cloudos_meta.yaml 설정 존재시)
+  - ④ 설정 값으로 Disk 생성 요청
+  - ⑤ 요청 결과 생성된 Disk 정보 제공
+
+<p align="center">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/191880299-843fde1d-67a5-4eb3-a03f-de1d0c8d7267.png">
+<br>
+<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
+</p>
+
+
+### 3. Disk 생성 기능(Case-2)
+
+- Disk 생성 흐름은 다음과 같다.
+  - ① `2.Disk` 메뉴 선택
+  - ② `Disk Name`입력 (spider-disk-02)
+  - ③ `Disk Type` 선택 (대상 CSP별로 다름)
+  - ④ `Disk Size` 입력 (표시된 Size 범위 참고)
+    - (Size 범위 표시: ./cloud-driver-libs/cloudos_meta.yaml 설정 존재시)
+  - ⑤ 설정 값으로 Disk 생성 요청
+  - ⑥ 요청 결과 생성된 Disk 정보 제공
+
+<p align="center">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/191880640-2ab61101-d615-4da2-b66b-5206f0c10f08.png">
+<br>
+<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
+</p>
+
+
+### 4. Disk Attach 기능(Disk 관리 기반 요청)
+
+- Disk Attach 흐름은 다음과 같다.
+  - ① `2.Disk` 메뉴 선택
+  - ② `VM Name`선택 (vm-02)
+  - ③ Disk Attach 요청
+
+<p align="center">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/191881780-ad566422-5e27-4305-982b-33250f4bb5ca.png">
+<br>
+<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
+</p>
+
+  - 요청 결과(1): Attach된 Disk 정보 제공
+
+<p align="center">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/191881087-c064e536-5a02-4223-8f6c-b5a775fedcc5.png">
+<br>
+<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
+</p>
+
+  - 요청 결과(2): Attach된 VM 정보 제공
+
+<p align="center">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/191881206-b58ee2a2-3e2c-4660-ad47-939866104eb3.png">
+<br>
+<b>[CB-Spider/AdminWeb: VM 관리 화면]</b>
+</p>
+
+
+### 5. Disk Attach 기능(VM 관리 기반 요청)
+
+- Disk Attach 흐름은 다음과 같다.
+  - ① `2.VM` 메뉴 선택
+  - ② `VM Name` 입력 (vm-03)
+  - ③ `Disk Name` 선택 (spider-disk-02)
+  - ④ VM 생성 요청
+
+<p align="center">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/191881861-5bb03273-a1b1-4534-bdb8-2b6abfd330d9.png">
+<br>
+<b>[CB-Spider/AdminWeb: VM 관리 화면]</b>
+</p>
+
+  - 요청 결과: Attach된 VM 정보 제공
+
+<p align="center">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/191881998-99adc437-4b4e-4566-9a65-c1c00a506b7e.png">
+<br>
+<b>[CB-Spider/AdminWeb: VM 관리 화면]</b>
+</p>
+
+
