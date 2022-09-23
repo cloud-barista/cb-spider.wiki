@@ -3,9 +3,12 @@
 - 멀티클라우드 공통 제어를 제공하는 CB-Spider API는 특정 Cloud의 세밀한 제어가 불충분할 경우가 있다.
 - AnyCall API 확장(`AnyCall API Extension`) 기능은 이를 보완하기 위하여 
   - 특정 CSP에 특화된 API를 쉽게 추가할 수 있는 표준화된 방법을 제공한다.
-- AnyCall 기능은 아래 그림과 같이 `(1)AnyCall MSG`, `(2)AnyCall API`, `(3)AnyCallHandler` 및 추가되는 `(4)Ext-Function`들로 구성된다.
-- CB-Spider는 API 확장 기능 제공을 위하여 범용으로 호출 가능한 `(2)AncyCall API`와 `(3)AnyCallHandler`를 기본으로 제공하며,
-- 개발자급 사용자는 추가하고자 하는 API(함수)의 `(1)AnyCall MSG` 정의와 `(4)Ext-Function`의 추가 개발로 API 확장이 가능하다.
+- AnyCall 기능은 아래 그림과 같이 
+  - `(1)AnyCall MSG`, `(2)AnyCall API`, `(3)AnyCallHandler` 및 추가되는 `(4)Ext-Function`들로 구성된다.
+- CB-Spider는 API 확장 기능 제공을 위하여 
+  - 범용으로 호출 가능한 `(2)AncyCall API`와 `(3)AnyCallHandler`를 기본으로 제공하며,
+- 개발자급 사용자는 추가하고자 하는 API(함수)의 
+  - `(1)AnyCall MSG` 정의와 `(4)Ext-Function`의 추가 개발로 API 확장이 가능하다.
 
 <br>
 
