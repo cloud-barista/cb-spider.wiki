@@ -149,9 +149,25 @@
   - 부가 정보로 제공하기 위함뿐만 아니라
   - 모든 CSP가 공통으로 제공하는 정보라면 향후 제공 정보로 확장하기 위함입니다.  
 
-- Data-Disk Disk Type 종류 및 처리 관련
-  - Root-Disk Type 처리 방법과 동일한 규격 및 방법으로 처리
-  - `./cloud-driver-libs/cloudos_meta.yaml:rootdisktype`
+- Data-Disk Disk Type 및 Size 설정 및 처리 관련
+  - Root-Disk Type 처리 방법과 유사한 방법으로 처리
+    - `./cloud-driver-libs/cloudos_meta.yaml:disktype`
+    - `./cloud-driver-libs/cloudos_meta.yaml:disksize`
+
+- Default disk type 및 size 처리 관련
+  - CB-Tumblebug과 같이 Code 수준에서 CSP별로 제공하는 Disk type을 구분해가면서 Disk 생성 요청하기는 어려움이 있습니다.
+  - 또한, Test 등을 위해서 Type이나 size를 고민하지 않고 빠른 Disk 생성이 필요한 경우가 있습니다. 
+  - 이러한 요구를 위해서 default type 및 size를 제공합니다. 
+  - 사용자 REST API는 'default'와 ""(빈문자열)을 다 제공하지만, 
+    - Driver로 내려 보내지는 값은 빈문자열만 내려갑니다.
+  - default type 및 size의 선정 다음 순서로 고려해주시기 바랍니다. 
+    ```
+      (1) CSP API가 default type 및 Size 개념을 제공할 경우 이를 활용
+      (2) CSP Console에서 사용자에게 기본 설정 값으로 제공하는 값을 활용
+      (3) Reference할 default Type이 없는 경우 Root-Disk의 default type을 활용
+      (4) Reference할 Size 값이 없는 경우 50GB로 설정
+    ```
+
 
 - 꼭 필요해 보이는데 공통 API에서 제공되지 않는 설정일 경우는 상단 링크의 이슈에 현황을 공유 부탁드립니다. 
 - 그 외에 대상 CSP Driver 개발시 부족한 부분이 있으시면 상단 링크의 이슈에 공유 부탁드립니다. 
