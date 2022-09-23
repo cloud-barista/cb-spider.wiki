@@ -59,6 +59,7 @@
     * [VM Snapshot/MyImage and Driver API](MyImage-and-Driver-API)
     * [Disk(Volume) and Driver API](Disk-and-Driver-API)
   * [Kubernetes and Driver API](Provider-Managed-Kubernetes-and-Driver-API)
+  * [AnyCall API Extension Guide](AnyCall-API-Extension-Guide)
 
 * Test Reports
   * [v0.2.8-for-espresso-release](Test-Reports-of-v0.2.8-for-espresso-release)
