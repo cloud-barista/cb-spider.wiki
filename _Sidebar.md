@@ -17,6 +17,7 @@
 * [User Interface](CB-Spider-User-Interface)
   * AdminWeb Tool Guide
     * [AdminWeb Guide](CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean))
+      * [Disk Management Guide](AdminWeb-Disk-Management-Guide)
       * [API Call Log Page guide](%5BAdminWeb%5D-API-Call-Log-Page-Guide)
     * [How to get Image List](How-to-get-Image-List-with-AdminWeb)
     * [Dangling Resource Management Guide](Dangling-Resource-Management-Guide)
