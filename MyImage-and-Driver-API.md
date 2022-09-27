@@ -46,7 +46,7 @@
 
 ### 2. CB-Spider MyImage 제공 기능
 - MyImage 생성
-  - 운영 중인 VM의 IID를 설정하여 VM Snapshot 생성을 요청할 수 있으며,
+  - 운영 중인 VM의 IID(NameId)를 설정하여 VM Snapshot 생성을 요청할 수 있으며,
   - Snapshot 실행 결과로 MyImage가 생성된다.
   - 생성된 MyImage는 VM 생성시 이미지로 선택하여 동일한 형상의 VM 생성에 활용할 수 있다.
   - ※ Notice ( [관련 분석 및 방안 참고](https://github.com/cloud-barista/cb-spider/issues/719#issuecomment-1248115759) )
