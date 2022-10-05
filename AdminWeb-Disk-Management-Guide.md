@@ -32,10 +32,11 @@
   - ③ 현재 선택된 CSP, Region/Zone 정보가 표시됨
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193804598-4b893642-158a-4092-bd18-8d0ee81e7314.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193960803-e77a4951-ddbc-42d5-a786-13eab26ef8ed.png">
 <br>
 <b>[CB-Spider/AdminWeb: Cloud 연결 관리 화면]</b>
 </p>
+![image]()
 
 ### 2. VPC/Subnet 생성
 
@@ -45,7 +46,7 @@
   - ③ 요청 결과 생성된 VPS/Subnet 정보 제공
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193804691-5f1ccc7a-094e-41dc-8328-c5c529a53035.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193960947-7de84ade-c70e-488c-a1db-a30e02b8fa30.png">
 <br>
 <b>[CB-Spider/AdminWeb: VPC/Subnet 관리 화면]</b>
 </p>
@@ -58,7 +59,7 @@
   - ③ 요청 결과 생성된 Security Group 정보 제공
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193804834-8f71abb0-de72-49dc-950a-6fd59ba3f52c.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193961075-c30749d8-f307-4fc4-ac64-ce0d020913eb.png">
 <br>
 <b>[CB-Spider/AdminWeb: Security Group 관리 화면]</b>
 </p>
@@ -71,7 +72,7 @@
   - ③ 요청 결과 생성된 VM KeyPair 정보 제공
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193804942-fd922ad2-8322-4de3-a8c5-48716778dc1f.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193961162-1614681f-d3b3-42ca-b73f-15b8fb3472d1.png">
 <br>
 <b>[CB-Spider/AdminWeb: VM KeyPair 관리 화면]</b>
 </p>
@@ -84,7 +85,7 @@
   - ③ 요청 결과 생성된 VM 정보 제공
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193805031-ee714c8d-05dc-4c4c-befa-93eb9024f0be.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193961218-ce6b2c0e-ed3c-481a-a213-5fcf7f64d4a6.png">
 <br>
 <b>[CB-Spider/AdminWeb: VM 관리 화면-1]</b>
 </p>
@@ -96,7 +97,7 @@
   - ④ 요청 결과 생성된 VM `vm-02` 정보 제공
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193805134-e46ea19c-4cbb-4326-ae73-3eb2bd3d1048.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193961286-aa306cef-e45d-4c99-a2e0-0e62b18458bf.png">
 <br>
 <b>[CB-Spider/AdminWeb: VM 관리 화면-2]</b>
 </p>
@@ -109,34 +110,17 @@
 
 - default Disk 생성 흐름은 다음과 같다.
   - ① `2.Disk` 메뉴 선택
-  - ② 기본 설정 값으로 Disk 생성 요청
-  - ③ 요청 결과 생성된 Disk 정보 제공 (Azure 예시)
+  - ② 기본 설정 값으로 Disk 생성 요청 (default type, default size: CSP별 다름)
+  - ③ 요청 결과 생성된 Disk 정보 제공
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193805267-8721c6c8-31c1-4857-8654-552dba90886a.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193961343-b31ca6f0-1a21-4f63-8971-76b68a6495d9.png">
 <br>
 <b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
 </p>
 
 
 ### 2. Disk 생성 기능(Case-1)
-
-- Disk 생성 흐름은 다음과 같다.
-  - ① `2.Disk` 메뉴 선택
-  - ② `Disk Type` 선택 (대상 CSP별로 다름)
-  - ③ `Disk Size` 입력 (표시된 Size 범위 참고)
-    - (Size 범위 표시: ./cloud-driver-libs/cloudos_meta.yaml 설정 존재시)
-  - ④ 설정 값으로 Disk 생성 요청
-  - ⑤ 요청 결과 생성된 Disk 정보 제공
-
-<p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193805441-e5112f5d-160e-4768-9ebd-2547c9c19de7.png">
-<br>
-<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
-</p>
-
-
-### 3. Disk 생성 기능(Case-2)
 
 - Disk 생성 흐름은 다음과 같다.
   - ① `2.Disk` 메뉴 선택
@@ -148,7 +132,25 @@
   - ⑥ 요청 결과 생성된 Disk 정보 제공
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193805526-808e5970-dcd5-4bcc-a8dc-21665fc6b178.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193961790-303d0b90-316c-4a23-a4d5-50abb15dc7ff.png">
+<br>
+<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
+</p>
+
+
+### 3. Disk 생성 기능(Case-2)
+
+- Disk 생성 흐름은 다음과 같다.
+  - ① `2.Disk` 메뉴 선택
+  - ② `Disk Name`입력 (spider-disk-03)
+  - ③ `Disk Type` 선택 (대상 CSP별로 다름)
+  - ④ `Disk Size` 입력 (표시된 Size 범위 참고)
+    - (Size 범위 표시: ./cloud-driver-libs/cloudos_meta.yaml 설정 존재시)
+  - ⑤ 설정 값으로 Disk 생성 요청
+  - ⑥ 요청 결과 생성된 Disk 정보 제공
+
+<p align="center">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193961860-62981231-ee4a-47c4-a692-c18304a0ca85.png">
 <br>
 <b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
 </p>
@@ -162,7 +164,7 @@
   - ③ Disk Attach 요청
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193805651-bbc22072-08db-4921-843b-1bc6c6b66ea9.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193961918-296be9dd-88bc-425a-8ce1-f3de73e4d399.png">
 <br>
 <b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
 </p>
@@ -170,7 +172,7 @@
   - 요청 결과(1): Attach된 Disk 정보 제공
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193805774-1784d59e-38f4-4fd5-8b5d-70fda8cd1209.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193961970-a20c47c4-d0ba-429d-8410-c9e4cd6ab5ea.png">
 <br>
 <b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
 </p>
@@ -178,7 +180,7 @@
   - 요청 결과(2): Attach된 VM 정보 제공
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193805896-cbf058f4-e3f0-4ff7-bcc7-e7437f97b0b8.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193962016-64267c87-67d2-4061-948b-fd12729cee81.png">
 <br>
 <b>[CB-Spider/AdminWeb: VM 관리 화면]</b>
 </p>
@@ -189,11 +191,11 @@
 - Disk Attach 흐름은 다음과 같다.
   - ① `2.VM` 메뉴 선택
   - ② `VM Name` 입력 (vm-03)
-  - ③ `Disk Name` 선택 (spider-disk-02)
+  - ③ `Disk Name` 선택 (spider-disk-03)
   - ④ VM 생성 요청
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193806159-97f555df-c412-474a-8531-d3bcf3f27160.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193962119-fffbb958-a840-40ea-9272-5e9174394d21.png">
 <br>
 <b>[CB-Spider/AdminWeb: VM 관리 화면]</b>
 </p>
@@ -201,7 +203,7 @@
   - 요청 결과: Attach된 VM 정보 제공
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193806325-dc7bd9ee-013a-4ae8-a099-4f64dfb1810a.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193962180-30f8c215-f1c4-4aaf-b67b-5de0585421a8.png">
 <br>
 <b>[CB-Spider/AdminWeb: VM 관리 화면]</b>
 </p>
@@ -215,7 +217,7 @@
   - ③ Disk `Size Up` 요청
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193806449-1f2fd435-a7a6-4875-b95b-2ac2c4ba705f.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193962344-c2cb30bd-a3a3-49e0-9b88-c31b61e99c12.png">
 <br>
 <b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
 </p>
@@ -223,7 +225,7 @@
   - 요청 결과: Size Up된 VM의 Disk 정보 제공
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193806535-82784ffb-72b9-4179-a601-563db27edee1.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193962410-74a3caae-79c4-42c1-b462-e2ac872ae1e3.png">
 <br>
 <b>[CB-Spider/AdminWeb: VM 관리 화면]</b>
 </p>
@@ -233,11 +235,11 @@
 
 - Disk Detach 흐름은 다음과 같다.
   - ① `2.Disk` 메뉴 선택
-  - ② spider-disk-01의 'Detach' 요청
-  - ③ spider-disk-02의 'Detach' 요청
+  - ② spider-disk-02의 'Detach' 요청
+  - ③ spider-disk-03의 'Detach' 요청
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193806717-0b6a3a04-fb51-42a7-8a9c-75fff04ca06c.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193962510-c077ad53-a852-4454-937b-f7b36e66459a.png">
 <br>
 <b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
 </p>
@@ -245,7 +247,7 @@
   - 요청 결과: Detach된 Disk 정보 제공
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193806887-ff64fc9e-b07d-480d-b9a0-4e18957a32a1.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193962588-f2c8b4d3-babf-4b83-acf7-6d2c1b639e72.png">
 <br>
 <b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
 </p>
@@ -255,19 +257,19 @@
 
 - Disk 삭제 흐름은 다음과 같다.
   - ① `2.Disk` 메뉴 선택
-  - ② Disk 전체 선택
+  - ② Disk 전체 선택 (필요시 개별 선택)
   - ③ 전체 Disk 삭제 요청
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193807037-f916348a-0dfa-4042-bc33-fba8b0d96fbf.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193962740-788f2db6-dd9e-400e-a3c4-030a30c2b246.png">
 <br>
 <b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
-</p>
+</p>)
 
   - 삭제 요청 결과 빈 Disk 정보 제공
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193807132-70479ccb-074d-446d-8ddd-e09b3a1f7313.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193962848-9bc3070d-c9a5-4ac6-8b6c-31ee495ea8c7.png">
 <br>
 <b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
 </p>
