@@ -263,7 +263,7 @@
 <img width=1150 src="https://user-images.githubusercontent.com/46367962/193962740-788f2db6-dd9e-400e-a3c4-030a30c2b246.png">
 <br>
 <b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
-</p>)
+</p>
 
   - 삭제 요청 결과 빈 Disk 정보 제공
 
