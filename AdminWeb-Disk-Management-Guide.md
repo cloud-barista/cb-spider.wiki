@@ -97,7 +97,7 @@
   - ④ 요청 결과 생성된 VM `vm-02` 정보 제공
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193961286-aa306cef-e45d-4c99-a2e0-0e62b18458bf.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193969569-d8651fad-95e0-47c4-a464-ae7154deb0d2.png">
 <br>
 <b>[CB-Spider/AdminWeb: VM 관리 화면-2]</b>
 </p>
@@ -195,7 +195,7 @@
   - ④ VM 생성 요청
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193962119-fffbb958-a840-40ea-9272-5e9174394d21.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193969787-ebb1afca-6fb5-40b6-8be2-5fe265ab59be.png">
 <br>
 <b>[CB-Spider/AdminWeb: VM 관리 화면]</b>
 </p>
@@ -225,7 +225,7 @@
   - 요청 결과: Size Up된 VM의 Disk 정보 제공
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193962410-74a3caae-79c4-42c1-b462-e2ac872ae1e3.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193969885-bee43820-a628-4762-8cda-5650663f5b75.png">
 <br>
 <b>[CB-Spider/AdminWeb: VM 관리 화면]</b>
 </p>
