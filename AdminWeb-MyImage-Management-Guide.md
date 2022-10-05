@@ -87,7 +87,7 @@
 <p align="center">
 <img width=1150 src="https://user-images.githubusercontent.com/46367962/193961218-ce6b2c0e-ed3c-481a-a213-5fcf7f64d4a6.png">
 <br>
-<b>[CB-Spider/AdminWeb: VM 관리 화면-1]</b>
+<b>[CB-Spider/AdminWeb: VM 관리 화면]</b>
 </p>
 
 <br>
