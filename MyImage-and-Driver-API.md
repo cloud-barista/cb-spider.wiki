@@ -126,7 +126,7 @@
     ```
 
 
-- Disk Driver API Spec [V0.6.5](https://github.com/cloud-barista/cb-spider/blob/v0.6.5/cloud-control-manager/cloud-driver/interfaces/resources/MyImageHandler.go) ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/MyImageHandler.go))
+- MyImage Driver API Spec [V0.6.5](https://github.com/cloud-barista/cb-spider/blob/v0.6.5/cloud-control-manager/cloud-driver/interfaces/resources/MyImageHandler.go) ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/MyImageHandler.go))
 
   ```go
         package resources
