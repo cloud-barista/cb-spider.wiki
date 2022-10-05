@@ -36,7 +36,6 @@
 <br>
 <b>[CB-Spider/AdminWeb: Cloud 연결 관리 화면]</b>
 </p>
-![image]()
 
 ### 2. VPC/Subnet 생성
 
