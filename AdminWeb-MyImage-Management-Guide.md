@@ -184,122 +184,49 @@
 
 <br>
 
-### 3. MyImage 기반 VM 삭제 기능
+### 3. MyImage 기반 생성된 VM 및 Disk 삭제 기능
 
-- Disk Attach 흐름은 다음과 같다.
-  - ① `2.Disk` 메뉴 선택
-  - ② `VM Name`선택 (vm-02)
-  - ③ Disk Attach 요청
-
-<p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193961918-296be9dd-88bc-425a-8ce1-f3de73e4d399.png">
-<br>
-<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
-</p>
-
-  - 요청 결과(1): Attach된 Disk 정보 제공
-
-<p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193961970-a20c47c4-d0ba-429d-8410-c9e4cd6ab5ea.png">
-<br>
-<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
-</p>
-
-  - 요청 결과(2): Attach된 VM 정보 제공
-
-<p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193962016-64267c87-67d2-4061-948b-fd12729cee81.png">
-<br>
-<b>[CB-Spider/AdminWeb: VM 관리 화면]</b>
-</p>
-
-
-### 5. Disk Attach 기능(VM 관리 기반 요청)
-
-- Disk Attach 흐름은 다음과 같다.
+- MyImage 기반 생성된 VM 삭제 흐름은 다음과 같다.
   - ① `2.VM` 메뉴 선택
-  - ② `VM Name` 입력 (vm-03)
-  - ③ `Disk Name` 선택 (spider-disk-03)
-  - ④ VM 생성 요청
+  - ② 삭제할 VM 선택 (vm-02)
+  - ③ VM 삭제 요청
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193969787-ebb1afca-6fb5-40b6-8be2-5fe265ab59be.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193993704-e7543a18-508c-44f0-b8eb-6c650f0b5aa2.png">
 <br>
 <b>[CB-Spider/AdminWeb: VM 관리 화면]</b>
 </p>
 
-  - 요청 결과: Attach된 VM 정보 제공
+- MyImage 기반 VM 생성시 자동 생성된 Disk 삭제 흐름은 다음과 같다.
+  - ① `2.Disk` 메뉴 선택
+  - ② 삭제할 Disk 선택
+  - ③ Disk 삭제 요청
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193962180-30f8c215-f1c4-4aaf-b67b-5de0585421a8.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193993704-e7543a18-508c-44f0-b8eb-6c650f0b5aa2.png">
 <br>
 <b>[CB-Spider/AdminWeb: VM 관리 화면]</b>
 </p>
 
+### 4. MyImage 삭제 기능
 
-### 6. Disk Size Up 기능
-
-- Disk Size Up 흐름은 다음과 같다.
-  - ① `2.Disk` 메뉴 선택
-  - ② `Disk Size` 입력 (증가만 가능)
-  - ③ Disk `Size Up` 요청
-
-<p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193962344-c2cb30bd-a3a3-49e0-9b88-c31b61e99c12.png">
-<br>
-<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
-</p>
-
-  - 요청 결과: Size Up된 VM의 Disk 정보 제공
+- MyImage 삭제 흐름은 다음과 같다.
+  - ① `3.MyImage` 메뉴 선택
+  - ② 삭제할 MyImage 선택 (spider-myimage-1)
+  - ③ MyImage 삭제 요청
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193969885-bee43820-a628-4762-8cda-5650663f5b75.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193995185-b6765d4b-0134-414e-8912-b777f766eca7.png">
 <br>
-<b>[CB-Spider/AdminWeb: VM 관리 화면]</b>
-</p>
-
-
-### 7. Disk Detach 기능
-
-- Disk Detach 흐름은 다음과 같다.
-  - ① `2.Disk` 메뉴 선택
-  - ② spider-disk-02의 'Detach' 요청
-  - ③ spider-disk-03의 'Detach' 요청
-
-<p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193962510-c077ad53-a852-4454-937b-f7b36e66459a.png">
-<br>
-<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
-</p>
-
-  - 요청 결과: Detach된 Disk 정보 제공
-
-<p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193962588-f2c8b4d3-babf-4b83-acf7-6d2c1b639e72.png">
-<br>
-<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
-</p>
-
-
-### 8. Disk 삭제 기능
-
-- Disk 삭제 흐름은 다음과 같다.
-  - ① `2.Disk` 메뉴 선택
-  - ② Disk 전체 선택 (필요시 개별 선택)
-  - ③ 전체 Disk 삭제 요청
-
-<p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193962740-788f2db6-dd9e-400e-a3c4-030a30c2b246.png">
-<br>
-<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
+<b>[CB-Spider/AdminWeb: MyImage 관리 화면]</b>
 </p>)
 
-  - 삭제 요청 결과 빈 Disk 정보 제공
+  - 삭제 요청 결과 빈 MyImage 정보 제공
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193962848-9bc3070d-c9a5-4ac6-8b6c-31ee495ea8c7.png">
+<img width=1150 src="https://user-images.githubusercontent.com/46367962/193995271-3e93a407-e28c-4eb3-9e73-709215cf3aa8.png">
 <br>
-<b>[CB-Spider/AdminWeb: Disk 관리 화면]</b>
+<b>[CB-Spider/AdminWeb: MyImage 관리 화면]</b>
 </p>
 
 <br>
@@ -308,7 +235,7 @@
 
 ### 자원 삭제
 
-- Disk 기능 활용을 위해서 생성했던 자원들을 다음 순으로 삭제한다.
-- VM 삭제 => VM KeyPair 삭제 => Security Group 삭제 => VPC/Subnet 삭제
+- MyImage 기능 활용을 위해서 생성했던 자원들을 다음 순으로 삭제한다.
+- VM 삭제 => 2개 Disk 삭제 => VM KeyPair 삭제 => Security Group 삭제 => VPC/Subnet 삭제
 - 각 자원의 삭제 세부 절차 생략
 
