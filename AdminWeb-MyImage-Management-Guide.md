@@ -219,7 +219,7 @@
 <img width=1150 src="https://user-images.githubusercontent.com/46367962/193995185-b6765d4b-0134-414e-8912-b777f766eca7.png">
 <br>
 <b>[CB-Spider/AdminWeb: MyImage 관리 화면]</b>
-</p>)
+</p>
 
   - 삭제 요청 결과 빈 MyImage 정보 제공
 
