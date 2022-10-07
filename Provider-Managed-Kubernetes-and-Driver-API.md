@@ -136,110 +136,110 @@
         `-- VPCHandler.go
     ```
 
-- Driver API Spec [v0.6.7-patch-3](https://github.com/cloud-barista/cb-spider/blob/v0.6.7-patch-3/cloud-control-manager/cloud-driver/interfaces/resources/ClusterHandler.go) ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/ClusterHandler.go))
+- Driver API Spec ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/ClusterHandler.go))
 
   ```go
-        package resources
+      package resources
 
-        import "time"
-
-
-        //-------- Const
-        type ClusterStatus string
-
-        const (
-                ClusterCreating ClusterStatus = "Creating"
-                ClusterActive   ClusterStatus = "Active"
-                ClusterInactive ClusterStatus = "Inactive"
-                ClusterUpdating ClusterStatus = "Updating"
-                ClusterDeleting ClusterStatus = "Deleting"
-        )
-
-        type NodeGroupStatus string
-
-        const (
-                NodeGroupCreating NodeGroupStatus = "Creating"
-                NodeGroupActive   NodeGroupStatus = "Active"
-                NodeGroupInactive NodeGroupStatus = "Inactive"
-                NodeGroupUpdating NodeGroupStatus = "Updating"
-                NodeGroupDeleting NodeGroupStatus = "Deleting"
-        )
-
-        //-------- Info Structure
-        type ClusterInfo struct {
-                IId             IID     // {NameId, SystemId}
-
-                Version         string  // Kubernetes Version, ex) 1.23.3
-
-                Network         NetworkInfo
-                NodeGroupList   []NodeGroupInfo
-                Addons          AddonsInfo
+      import "time"
 
 
-                Status          ClusterStatus
+      //-------- Const
+      type ClusterStatus string
 
-                CreatedTime     time.Time
-                KeyValueList []KeyValue
-        }
+      const (
+              ClusterCreating ClusterStatus = "Creating"
+              ClusterActive   ClusterStatus = "Active"
+              ClusterInactive ClusterStatus = "Inactive"
+              ClusterUpdating ClusterStatus = "Updating"
+              ClusterDeleting ClusterStatus = "Deleting"
+      )
 
-        type NetworkInfo struct {
-                VpcIID          IID     // {NameId, SystemId}
-                SubnetIID       []IID
-                SecurityGroupIIDs []IID
+      type NodeGroupStatus string
 
-                KeyValueList []KeyValue
-        }
+      const (
+              NodeGroupCreating NodeGroupStatus = "Creating"
+              NodeGroupActive   NodeGroupStatus = "Active"
+              NodeGroupInactive NodeGroupStatus = "Inactive"
+              NodeGroupUpdating NodeGroupStatus = "Updating"
+              NodeGroupDeleting NodeGroupStatus = "Deleting"
+      )
 
-        type NodeGroupInfo struct {
-                IId             IID     // {NameId, SystemId}
+      //-------- Info Structure
+      type ClusterInfo struct {
+              IId             IID     // {NameId, SystemId}
 
-                // VM config.
-                ImageIID        IID
-                VMSpecName      string
-                RootDiskType    string  // "SSD(gp2)", "Premium SSD", ...
-                RootDiskSize    string  // "", "default", "50", "1000" (GB)
-                KeyPairIID      IID
+              Version         string  // Kubernetes Version, ex) 1.23.3
 
-                Status          NodeGroupStatus
-
-                // Scaling config.
-                OnAutoScaling	bool // default: true
-                DesiredNodeSize int
-                MinNodeSize     int
-                MaxNodeSize     int
-
-
-                NodeList        []IID
-                KeyValueList []KeyValue
-        }
-
-        // CNI, DNS, .... @todo
-        type AddonsInfo struct {
-                KeyValueList []KeyValue
-        }
+              Network         NetworkInfo
+              NodeGroupList   []NodeGroupInfo
+              Addons          AddonsInfo
 
 
-        //-------- Cluster API
-        type ClusterHandler interface {
+              Status          ClusterStatus
 
-                //------ Cluster Management
-                CreateCluster(clusterReqInfo ClusterInfo) (ClusterInfo, error)
-                ListCluster() ([]*ClusterInfo, error)
-                GetCluster(clusterIID IID) (ClusterInfo, error)
-                DeleteCluster(clusterIID IID) (bool, error)
+              CreatedTime     time.Time
+              KeyValueList []KeyValue
+      }
 
-                //------ NodeGroup Management
-                AddNodeGroup(clusterIID IID, nodeGroupReqInfo NodeGroupInfo) (NodeGroupInfo, error)
-                ListNodeGroup(clusterIID IID) ([]*NodeGroupInfo, error)
-                GetNodeGroup(clusterIID IID, nodeGroupIID IID) (NodeGroupInfo, error)
-                SetNodeGroupAutoScaling(clusterIID IID, nodeGroupIID IID, on bool) (bool, error)
-                ChangeNodeGroupScaling(clusterIID IID, nodeGroupIID IID,
-                        DesiredNodeSize int, MinNodeSize int, MaxNodeSize int) (NodeGroupInfo, error)
-                RemoveNodeGroup(clusterIID IID, nodeGroupIID IID) (bool, error)
+      type NetworkInfo struct {
+              VpcIID          IID     // {NameId, SystemId}
+              SubnetIID       []IID
+              SecurityGroupIIDs []IID
 
-                //------ Upgrade K8S
-                UpgradeCluster(clusterIID IID, newVersion string) (ClusterInfo, error)
-        }
+              KeyValueList []KeyValue
+      }
+
+      type NodeGroupInfo struct {
+              IId             IID     // {NameId, SystemId}
+
+              // VM config.
+              ImageIID        IID
+              VMSpecName      string
+              RootDiskType    string  // "SSD(gp2)", "Premium SSD", ...
+              RootDiskSize    string  // "", "default", "50", "1000" (GB)
+              KeyPairIID      IID
+
+              Status          NodeGroupStatus
+
+              // Scaling config.
+              OnAutoScaling	bool // default: true
+              DesiredNodeSize int
+              MinNodeSize     int
+              MaxNodeSize     int
+
+
+              NodeList        []IID
+              KeyValueList []KeyValue
+      }
+
+      // CNI, DNS, .... @todo
+      type AddonsInfo struct {
+              KeyValueList []KeyValue
+      }
+
+
+      //-------- Cluster API
+      type ClusterHandler interface {
+
+              //------ Cluster Management
+              CreateCluster(clusterReqInfo ClusterInfo) (ClusterInfo, error)
+              ListCluster() ([]*ClusterInfo, error)
+              GetCluster(clusterIID IID) (ClusterInfo, error)
+              DeleteCluster(clusterIID IID) (bool, error)
+
+              //------ NodeGroup Management
+              AddNodeGroup(clusterIID IID, nodeGroupReqInfo NodeGroupInfo) (NodeGroupInfo, error)
+              ListNodeGroup(clusterIID IID) ([]*NodeGroupInfo, error)
+              GetNodeGroup(clusterIID IID, nodeGroupIID IID) (NodeGroupInfo, error)
+              SetNodeGroupAutoScaling(clusterIID IID, nodeGroupIID IID, on bool) (bool, error)
+              ChangeNodeGroupScaling(clusterIID IID, nodeGroupIID IID,
+                      DesiredNodeSize int, MinNodeSize int, MaxNodeSize int) (NodeGroupInfo, error)
+              RemoveNodeGroup(clusterIID IID, nodeGroupIID IID) (bool, error)
+
+              //------ Upgrade K8S
+              UpgradeCluster(clusterIID IID, newVersion string) (ClusterInfo, error)
+      }
   ```
 
 <br>
@@ -248,6 +248,10 @@
 ### History
 
 ```
+- V0.2 => V0.3
+  - Attribute Naming 규칙 반영 (#786)
+    - SubnetIID => SubnetIIDs
+    - NodeList => Nodes
 - V0.1 => V0.2
   - Cluster 생성시 default NodeGroup 동시 생성
   - 독립적이던 NodeGroup 생성 및 관리를 특정 Cluster 하에서 관리
@@ -257,5 +261,5 @@
   - NodeGroup AutoScaling On/Off 설정 API 추가
 
 ```
-
+- [Version 0.2](https://github.com/cloud-barista/cb-spider/wiki/Provider-Managed-Kubernetes-and-Driver-API/cca06c9ea840a2cc44c4deae88655ce15256be00) 
 - [Version 0.1](https://github.com/cloud-barista/cb-spider/wiki/Provider-Managed-Kubernetes-and-Driver-API/d478d708103bf8760b536680b25c1796018c2812) 
