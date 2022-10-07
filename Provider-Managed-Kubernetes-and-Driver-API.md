@@ -3,8 +3,8 @@
 <br>
 
 ```
-- CB-Spider PMKS(Provider Managed Kubernetes) Specification V0.2
-- V0.2 : 내부 검토/Driver 개발 용
+- CB-Spider PMKS(Provider Managed Kubernetes) Specification V0.3
+- V0.3 : 내부 검토/Driver 개발 용
 ```
 
 - 검토의견: https://github.com/cloud-barista/cb-spider/issues/716
