@@ -10,14 +10,6 @@
 - 검토의견: https://github.com/cloud-barista/cb-spider/issues/587
 - 분석참고: [CSP별 NLB 이슈 현황 및 시험 결과 등](https://docs.google.com/spreadsheets/d/1z4-H-rmbuPLS93JxQwY4prmT9CFLr2TT/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 
-<br>
-
-<p align="center">
-<img width=870 src="https://user-images.githubusercontent.com/46367962/179669186-0ea77ba8-d37f-4f7c-b31e-1cee710843a0.png">
-<br>
-<b>[CB-Spider Network Load Balancer Roadmap]</b>
-</p>
-
 ---
 
 ### 1. CB-Spider NLB Overview
