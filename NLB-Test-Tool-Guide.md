@@ -2,7 +2,6 @@
 - 선행 참고 자료
   - [CB-Spider NLB 개념 및 Driver API](Network-Load-Balancer-and-Driver-API)
   - [CB-Spider NLB API : v0.6.1+ API 참고](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-User-Interface)
-  - [6.NLB Configuration Examples](Network-Load-Balancer-and-Driver-API#6-nlb-configuration-examples)
 - 시험 항목 및 결과 요약 자료
   - [NLB 시험 항목 및 시험 결과(엑셀)](https://docs.google.com/spreadsheets/d/1z4-H-rmbuPLS93JxQwY4prmT9CFLr2TT/edit#gid=1051610479)
   - 이하 내용은 엑셀을 함께 보시는 것이 이해에 도움이 됩니다.
