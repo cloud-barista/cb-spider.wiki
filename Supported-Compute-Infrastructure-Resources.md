@@ -1,5 +1,5 @@
 - ### Supported Compute Infrastructure Resources
-  - VM Image, VM Spec, VPC/Subnet, SecurityGroup, VM KeyPair, VM
+  - VM Image, VM Spec, VPC/Subnet, SecurityGroup, VM KeyPair, VM, Disk, MyImage(VM-Snapshot)
   - NLB(Network Load Balancer, In Alpha Testing), etc.
 
 <br> 
