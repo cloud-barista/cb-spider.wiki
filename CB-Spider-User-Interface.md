@@ -20,6 +20,7 @@
 - ### CB-Spider User Interface and Examples
   | Version | REST API | GO API| CLI Tool | AdminWeb Tool | Release Date | Notes |
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
+  | v0.6.13          | [[CCTM Spec]](https://documenter.getpostman.com/view/9027676/2s83zpHfX3) |  |  | [[MyImage Guide]](AdminWeb-MyImage-Management-Guide) | Oct 2022 | [+MyImage](MyImage-and-Driver-API) |
   | v0.6.9           | [[CCTM Spec]](https://documenter.getpostman.com/view/9027676/2s7ZLgJXEK) |  |  | [[Disk Guide]](AdminWeb-Disk-Management-Guide) | Sep 2022 | [+Disk](Disk-and-Driver-API), [+AnyCall](AnyCall-API-Extension-Guide) |
   | v0.6.6           | [[CCTM Spec]](https://documenter.getpostman.com/view/9027676/VUqmuK1E) |  |   |        | Aug 2022  |
   | v0.6.1           | [[CCTM Spec]](https://documenter.getpostman.com/view/9027676/UzQypiBx) |  |   |        | Jul 2022  | [+NLB](Network-Load-Balancer-and-Driver-API) |
