@@ -3,8 +3,8 @@
 <br>
 
 ```
-- CB-Spider PMKS(Provider Managed Kubernetes) Specification V0.3
-- V0.3 : 내부 검토/Driver 개발 용
+- CB-Spider PMKS(Provider Managed Kubernetes) Specification V0.4
+- V0.4 : 내부 검토/Driver 개발 용
 ```
 
 - 검토의견: https://github.com/cloud-barista/cb-spider/issues/716
@@ -61,7 +61,7 @@
       - 하나의 노드 그룹은 동일한 이미지와 규격으로 생성된 VM들로 구성되며, 
       - 하나의 Cluster는 서로 다른 종류의 여러 개의 노드 그룹을 포함할 수 있다. 
       - 이와 같은 이질적인 노드 그룹 구성을 통하여 하나의 Cluster에서 다양한 종류의 워크로드의 실행 설정이 가능하다. 
-      - 참고로, Node(=VM)은 컨트롤 프레인과의 협업 및 실제 Pod의 실행 처리 등을 위하여 kubelet, kube-proxy 및 Container runtime 등을 포함한다. 
+      - 참고로, Node(=VM)은 컨트롤 플레인과의 협업 및 실제 Pod의 실행 처리 등을 위하여 kubelet, kube-proxy 및 Container runtime 등을 포함한다. 
 
     #### (3) 에드온(Addons)
       - 에드온은 CNI, DNS 및 Container Resource Monitoring 등으로 
@@ -78,9 +78,9 @@
 - Zonal vs Regional 관련 선택 옵션 제공하는 경우
   - 현재는 Zonal로 설정, Zone 값은 Connection에서 획득 후 적용
 
-- 최초 Cluster 생성시 default NodeGroup을 동시에 생성 (VPC/Subnet 처럼)
+- 최초 Cluster 생성시 기본 1개의 NodeGroup을 동시에 생성 (VPC/Subnet 처럼)
   - 이후 NodeGroup 추가/삭제 가능
-  - 사유: NHN와 같이 Cluster만 별도 생성 불가한 경우 존재
+  - 사유: NHN와 같이 Cluster만 별도 생성이 불가능한 경우 존재
   
 - Version 관련
   - 1.21(AWS), 1.21.6-gke.1500(GCP), v1.23.3(NHN) 등 CSP별로 차이가 있음
@@ -124,11 +124,14 @@
     |-- connect
     |   `-- CloudConnect.go
     `-- resources
+        |-- AnyCallHandler.go
         |-- ClusterHandler.go  <======================= PMKS Driver API
+        |-- DiskHandler.go
         |-- IId.go
         |-- ImageHandler.go
         |-- KeyPairHandler.go
         |-- KeyValue.go
+        |-- MyImageHandler.go
         |-- NLBHandler.go
         |-- SecurityHandler.go
         |-- VMHandler.go
@@ -230,8 +233,6 @@
 
               //------ NodeGroup Management
               AddNodeGroup(clusterIID IID, nodeGroupReqInfo NodeGroupInfo) (NodeGroupInfo, error)
-              ListNodeGroup(clusterIID IID) ([]*NodeGroupInfo, error)
-              GetNodeGroup(clusterIID IID, nodeGroupIID IID) (NodeGroupInfo, error)
               SetNodeGroupAutoScaling(clusterIID IID, nodeGroupIID IID, on bool) (bool, error)
               ChangeNodeGroupScaling(clusterIID IID, nodeGroupIID IID,
                       DesiredNodeSize int, MinNodeSize int, MaxNodeSize int) (NodeGroupInfo, error)
@@ -248,6 +249,9 @@
 ### History
 
 ```
+- V0.3 => V0.4
+  - 불필요 API 삭제 (#794)
+  - 삭제 API: ListNodeGroup(), GetNodeGroup()
 - V0.2 => V0.3
   - Attribute Naming 규칙 반영 (#786)
     - SubnetIID => SubnetIIDs
@@ -261,5 +265,6 @@
   - NodeGroup AutoScaling On/Off 설정 API 추가
 
 ```
+- [Version 0.3](https://github.com/cloud-barista/cb-spider/wiki/Provider-Managed-Kubernetes-and-Driver-API/c0b9d7a4e42585ef57c3a85e3786263a38497c6b) 
 - [Version 0.2](https://github.com/cloud-barista/cb-spider/wiki/Provider-Managed-Kubernetes-and-Driver-API/cca06c9ea840a2cc44c4deae88655ce15256be00) 
 - [Version 0.1](https://github.com/cloud-barista/cb-spider/wiki/Provider-Managed-Kubernetes-and-Driver-API/d478d708103bf8760b536680b25c1796018c2812) 
