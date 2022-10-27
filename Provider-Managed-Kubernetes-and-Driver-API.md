@@ -74,6 +74,10 @@
 
 <br>
 
+- 참고: 노드 그룹 OS로 선택 가능한 이미지 목록
+  - Tencent: 다음 목록에서 `OS Name`을 ImageId로 설정
+    - https://www.tencentcloud.com/document/product/457/46750
+
 ### 3. 드라이버 개발 노트
 - Zonal vs Regional 관련 선택 옵션 제공하는 경우
   - 현재는 Zonal로 설정, Zone 값은 Connection에서 획득 후 적용
