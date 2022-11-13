@@ -152,7 +152,7 @@
       ```
     - 웹 서비스 시험 항목(80 by nginx)의 경우 다음을 실행하여 
       - 아래와 같이 script를 실행 시켜서 대상 VM 모두에 nginx를 설치
-        - 아래의 script 실행시, "Load key "XXX-keypair-01.pem": invalid format" 이라는 error가 발생하면 생성되어 저장된 keypair 파일을 열어서 확인
+        - 아래의 script 실행시, "Load key "XXX-keypair-01.pem": invalid format" 이라는 error가 발생하면, 생성되어 저장된 keypair 파일을 열어서 제대로 생성되었는지 확인 필요
       - 대상 VM nginx default page에 VM의 Public IP 추가 필요
       - AddVMs() 실행으로 VM(vm-03, vm-04) 추가했으면, 추가한 VM 이름 대상으로 실행 필요
       - 아래의 script 실행으로 nginx 설치/구동이 완료되면 health check시 healthy VM으로 포함됨.
