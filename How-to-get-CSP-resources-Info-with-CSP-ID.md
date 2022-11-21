@@ -1,4 +1,5 @@
 * CSP ID(SystemID)를 이용하여 Resource 정보를 검색하는 개발자용 REST API
+  * NameId를 사용하지 않으므로, Driver에 따라서 NameId가 "" 일수 있음
 * 규격(예시)
   ```
   curl -sX GET http://localhost:1024/spider/cspresourceinfo/vpc-029fea87843650401 -H 'Content-Type: application/json' -d \
