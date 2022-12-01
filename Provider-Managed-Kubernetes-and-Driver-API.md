@@ -128,7 +128,7 @@
   - Tagging이나 Description에 기록이 필요한 경우
   - 가급적 다음 규칙을 따른다.
     - `#CB-SPIDER:PMKS:SECURITYGROUP:sg-01`
-    - 참고) https://github.com/cloud-barista/cb-spider/blob/cea4014f20da0c793537c9e03469ffc8fd080190/cloud-control-manager/cloud-driver/drivers/tencent/resources/ClusterHandler.go#L400
+    - 참고: https://github.com/cloud-barista/cb-spider/blob/cea4014f20da0c793537c9e03469ffc8fd080190/cloud-control-manager/cloud-driver/drivers/tencent/resources/ClusterHandler.go#L400
 
 - 그 외에 대상 CSP Driver 개발시 부족한 부분이 있으시면 이슈에 공유 부탁 드립니다. 
 
