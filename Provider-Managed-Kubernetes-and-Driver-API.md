@@ -121,6 +121,15 @@
 - PMKS는 주로 공통 API를 이용한 Cluster 관리 중심의 제어 기능을 제공하며, 
   - 사용자는 Addon 설치/관리, Workload deploy 및 모니터링이나 Taint, Tag, Label 설정 등과 같은
   - K8S 활용 자체는 K8S kubectl과 K8S 인터페이스 또는 Lens와 같은 Third party 지원 도구를 활용한다.
+
+
+- Tag, Key-Value 기록 규칙
+  - CSP가 제공하지 않는 정보 기록이 필요하여,
+  - Tagging이나 Description에 기록이 필요한 경우
+  - 가급적 다음 규칙을 따른다.
+    - `#CB-SPIDER:PMKS:SECURITYGROUP:sg-01`
+    - 참고) https://github.com/cloud-barista/cb-spider/blob/cea4014f20da0c793537c9e03469ffc8fd080190/cloud-control-manager/cloud-driver/drivers/tencent/resources/ClusterHandler.go#L400
+
 - 그 외에 대상 CSP Driver 개발시 부족한 부분이 있으시면 이슈에 공유 부탁 드립니다. 
 
 <br>
