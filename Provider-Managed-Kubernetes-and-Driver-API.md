@@ -82,6 +82,8 @@
       - https://www.tencentcloud.com/document/product/457/46750
 
 ### 3. 드라이버 개발 노트
+- PMKS Driver API는 Async 호출 방식으로 제공
+  - 예시) CSP Create API 호출 후 Running 상태 기다림 없이 Driver API도 반환
 - Zonal vs Regional 관련 선택 옵션 제공하는 경우
   - 현재는 Zonal로 설정, Zone 값은 Connection에서 획득 후 적용
 
