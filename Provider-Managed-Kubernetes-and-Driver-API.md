@@ -75,17 +75,22 @@
 
 <br>
 
-- 참고: 노드 그룹 OS로 선택 가능한 이미지 목록
-  - Tencent: 다음 목록에서 `OS Name`을 ImageId로 설정
-    - https://www.tencentcloud.com/document/product/457/46750
+- 참고: CSP별 특징 및 제약 사항은 다음 참고
+  - https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit#gid=1299745060
+  - 참고: 노드 그룹 OS로 선택 가능한 이미지 목록
+    - Tencent: 다음 목록에서 `OS Name`을 ImageId로 설정
+      - https://www.tencentcloud.com/document/product/457/46750
 
 ### 3. 드라이버 개발 노트
 - Zonal vs Regional 관련 선택 옵션 제공하는 경우
   - 현재는 Zonal로 설정, Zone 값은 Connection에서 획득 후 적용
 
-- 최초 Cluster 생성시 기본 1개의 NodeGroup을 동시에 생성 (VPC/Subnet 처럼)
-  - 이후 NodeGroup 추가/삭제 가능
-  - 사유: NHN와 같이 Cluster만 별도 생성이 불가능한 경우 존재
+- Cluster 생성과 NodeGroup 추가 관련
+  - Type-I: Cluster 생성 후 NodeGroup 별도 추가/삭제
+    - 대상 CSP: Tencent, Alibaba 등
+  - Type-II: 최초 Cluster 생성시 최소 1개 이상의 NodeGroup을 함께 생성
+    - 이후 NodeGroup 추가/삭제 가능
+    - 대상 CSP: Azure, NHN 등
   
 - Version 관련
   - 1.21(AWS), 1.21.6-gke.1500(GCP), v1.23.3(NHN) 등 CSP별로 차이가 있음
@@ -107,13 +112,12 @@
   - 예시) AWS에서 kube-proxy version 값 등
 
 - NodeGroup의 Node(VM) 제공 정보 범위
-  - IID 목록만 반환하고, 필요시 사용자가 VMHandler를 활용한 추가 정보 활용
-  - 필요시 추후 개선
+  - IID(SystemId만 포함) 목록만 반환
 - Cluster Access 정보 제공
   - Endpoint URL 제공
   - Kubeconfig 정보 제공
 - Addons 설정 관련: cni, dns 등 설정 API 존재시 이슈 공유 및 현재는 default 설정, 추후 재고려
-- Upgrade Cluster: 추후 고려
+- Upgrade Cluster: Cluster Version을 업그레이드한다.
 - PMKS는 주로 공통 API를 이용한 Cluster 관리 중심의 제어 기능을 제공하며, 
   - 사용자는 Addon 설치/관리, Workload deploy 및 모니터링이나 Taint, Tag, Label 설정 등과 같은
   - K8S 활용 자체는 K8S kubectl과 K8S 인터페이스 또는 Lens와 같은 Third party 지원 도구를 활용한다.
