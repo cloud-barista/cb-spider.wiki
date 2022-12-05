@@ -1,6 +1,12 @@
 
 ### [CB-Spider Tutorials]
 
+- Nov. 2022: **[PPT](https://www.slideshare.net/cloud-barista/cloudbarista-7-cbspider) / [Video](https://www.youtube.com/watch?v=1WG7DMUbBHI)** in Cloud-Barista 7th Open Conference
+  - CB-Spider 프레임워크 개요 및 활용 방법
+  - CB-Spider 프레임워크 코르타도 추가 기능
+  - CB-Spider 프레임워크 개발 로드맵
+  - CB-Spider 프레임워크 활용 시연
+
 - Jun. 2022: **[PPT](https://www.slideshare.net/cloud-barista/cloudbarista-6-cbspider) / [Video](https://youtu.be/z4Oo6HHXr6s?t=4889)** in Cloud-Barista 6th Open Conference
   - CB-Spider 프레임워크 개요 및 활용 방법
   - CB-Spider 카페라떼 주요 개선 기능
