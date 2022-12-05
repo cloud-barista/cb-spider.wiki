@@ -11,8 +11,8 @@
 CB-Spider를 이용하여 멀티클라우드를 제어하는 주요 순서는 다음과 같다.
     1. 연동 대상 클라우드 연결 설정 등록
     2. VM 생성에 필요한 자원 생성
-    3. 생성 자원을 활용한 VM 생성
-    4. VM 라이프사이클 제어
+    3. 생성 자원을 활용한 VM 생성 및 라이프사이클 제어
+    4. 생성 자원을 활용한 K8S 생성 및 제어
 
 
 CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 아래와 같다. 
@@ -21,7 +21,8 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
     3. 멀티클라우드 가상머신 라이프사이클 제어(Multi-Cloud VM Lifecycle Control)
     4. 멀티클라우드 디스크 제어(Multi-Cloud Disk Control)
     5. 멀티클라우드 네트워크 로드벨런서 제어(Multi-Cloud NLB; Network LoadBalancer Control)
-    6. 멀티클라우드 VM 스넵샷/마이 이미지 제어(Multi-Cloud VM Snapshot/MyImage Control)
+    6. 멀티클라우드 VM Snapnot/MyImage 제어(Multi-Cloud VM Snapshot/MyImage Control)
+    7. 멀티클라우드 PMKS 제어(Multi-Cloud Provider-Managed Kubernetes Control)
 
 ```
 
@@ -63,7 +64,6 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         "DriverLibFileName": "aws-driver-v1.0.so"
     }'
     ```
-- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 #### (2) Cloud Credential 정보 등록 및 관리
 - 연동하고자 하는 대상 Cloud(CSP)의 Cloud Credential 정보를 등록한다.
@@ -95,7 +95,6 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         ]
     }'
     ```
-- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 #### (3) Cloud Region/Zone 정보 등록 및 관리
 - 연동하고자 하는 대상 Cloud(CSP)가 제공하는 Region 및 Zone 정보를 등록한다.
@@ -128,7 +127,6 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         ]
     }'
     ```
-- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 #### (4) Cloud Connection Configuration 정보 등록 및 관리
 - 연동하고자 하는 대상 Cloud(CSP)의 연결 설정 정보를 등록한다.
@@ -153,7 +151,6 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         "RegionName": "aws-ohio"
     }'
     ```
-- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 ***
 
@@ -194,7 +191,6 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
   - ※ HTTP GET 호출시 Get-Body 형식과 RFC7231 준수하는 도구 호환성을 위해서 [Get QueryParam 형식](https://github.com/cloud-barista/cb-spider/issues/557#issuecomment-1021203744)도 제공
 
 
-- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 #### (2) VM Spec 정보 제공
 - VM Spec은 연동 대상 클라우드(CSP Regin/Zone)에서 제공하는 VM 사양 목록 및 정보를 제공한다.  
@@ -219,7 +215,6 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
     ```
   - ※ HTTP GET 호출시 Get-Body 형식과 RFC7231 준수하는 도구 호환성을 위해서 [Get QueryParam 형식](https://github.com/cloud-barista/cb-spider/issues/557#issuecomment-1021203744)도 제공
 
-- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 #### (3) VPC/Subnet 생성 및 제어
 - VPC/Subnet 자원은 연동 대상 클라우드(CSP Regin/Zone)에 사용자의 가상 네트워크 환경을 제공하기 위한 자원이다. <br>
@@ -251,7 +246,6 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         }
     }'
     ```
-- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 
 #### (4) SecurityGroup 생성 및 제어
@@ -292,7 +286,6 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         }        
     }'
     ```
-- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 
 #### (5) VM KeyPair 생성 및 제어
@@ -314,7 +307,6 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         }
     }'
     ```
-- [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 
 ***
@@ -388,12 +380,15 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
 ### 5. 멀티클라우드 네트워크 로드벨런서 제어(Multi-Cloud NLB; Network LoadBalancer Control)
 - [NLB 제어 및 API 참고](Network-Load-Balancer-and-Driver-API)
 
-### 6. 멀티클라우드 VM 스냅샷/마이 이미지 제어(Multi-Cloud VM Snapshot/MyImage Control)
+### 6. 멀티클라우드 VM Snapnot/MyImage 제어(Multi-Cloud VM Snapshot/MyImage Control)
 - [VM Snapshot/MyImage 제어 및 API 참고](MyImage-and-Driver-API)
 
+### 7. 멀티클라우드 PMKS 제어(Multi-Cloud Provider-Managed Kubernetes Control)
+- [PMKS 제어 및 API 참고](Provider-Managed-Kubernetes-and-Driver-API)
+ 
 <br>
 
-### ※ [인터페이스 규격 및 예시](CB-Spider-User-Interface)
+### ※ 참고: [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
 
 ***
