@@ -19,7 +19,7 @@ Once you register cloud information, You can easily control Multi-Cloud with Uni
 
 <br>
 
-![image](https://user-images.githubusercontent.com/46367962/118132774-07b05980-b43b-11eb-9377-3b119c8ea777.png)
+![image](https://user-images.githubusercontent.com/46367962/205582261-77ed1423-112f-499e-b4f3-2eaebafa4f7a.png)
 
 <br>
 
