@@ -5,5 +5,6 @@
   - cb-user: sudo privilege
 
 - #### Windows Platform:  `Administrator`
+  - Remote Desktop(RDP)
 
 ***
