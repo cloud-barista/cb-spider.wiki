@@ -1,7 +1,7 @@
 - Supported Compute Infrastructure Resources
   - VM Image, VM Spec, VPC/Subnet, Security Group, VM KeyPair 
-  - VM, NLB(Network Load Balancer), Disk, MyImage, etc.
-  - Kubernetes
+  - VM, NLB(Network Load Balancer), Disk, MyImage
+  - Kubernetes(Provider-Managed K8S;PMKS)
 
 - Supported CloudOS:
 
