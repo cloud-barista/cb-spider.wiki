@@ -1,6 +1,7 @@
 - Supported Compute Infrastructure Resources
-  - VM Image, VM Spec, VPC/Subnet, SecurityGroup, VM KeyPair, VM
-  - NLB(Network Load Balancer, In Alpha Testing), etc.
+  - VM Image, VM Spec, VPC/Subnet, Security Group, VM KeyPair 
+  - VM, NLB(Network Load Balancer), Disk, MyImage, etc.
+  - Kubernetes
 
 - Supported CloudOS:
 
@@ -17,7 +18,6 @@
   | Docker Platform | DOCKER      | docker-driver-v1.0.so | Container Machine / PoC Level  |
 
 
-
   - Latest list: https://github.com/cloud-barista/cb-spider/blob/master/cloud-driver-libs/cloudos.yaml
 
 - Supported Emulator and Drivers:
@@ -29,8 +29,8 @@
 - WIP CloudOS:
   | Provider, CloudOS       | CloudOS Constant          | Etc |
   |:-------------:|:-------------:|:-------------:|
-  | NCP VPC Cloud | NCPVPC |    |
   | NCP Classic Cloud | NCP |    |
+  | NCP VPC Cloud | NCPVPC |    |
   | NHN Toast Cloud | NHNCLOUD |    |
   | KT VPC Cloud | KTVPC |    |
 
