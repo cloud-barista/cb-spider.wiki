@@ -1,5 +1,5 @@
 - ### Supported Computing Infrastructure Resources
-  - **Basic Resources**: VM Image, VM Spec, VPC/Subnet, Security Group, VM KeyPair 
+  - **Basic Resources**: Public Image, VM Spec, VPC/Subnet, Security Group, VM KeyPair 
   - **VM Infrastructures**: VM, NLB(Network Load Balancer), Disk, MyImage
   - **Kubernetes Infrastructures**: PMKS(Provider-Managed K8S)
  
@@ -8,7 +8,7 @@
 
     | Resources \ Features| Create | List | Get | Delete |
     |:---------:|:---------:|:---------:|:---------:|:---------:|
-    | VM Image | - | O | O | - |
+    | Public Image | - | O | O | - |
     | VM Spec | - | O | O | - |
     | VPC/Subnet | O | O | O | O |
     | SecurityGroup | O | O | O | O |
