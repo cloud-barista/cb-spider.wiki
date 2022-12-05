@@ -1,9 +1,9 @@
-- Supported Compute Infrastructure Resources
-  - VM Image, VM Spec, VPC/Subnet, Security Group, VM KeyPair 
-  - VM, NLB(Network Load Balancer), Disk, MyImage
-  - Kubernetes(Provider-Managed K8S;PMKS)
+- ### Supported Computing Infrastructure Resources
+  - **Basic Resources**: VM Image, VM Spec, VPC/Subnet, Security Group, VM KeyPair 
+  - **VM Infrastructures**: VM, NLB(Network Load Balancer), Disk, MyImage
+  - **Kubernetes Infrastructures**: PMKS(Provider-Managed K8S)
 
-- Supported CloudOS:
+- ### Supported CloudOS:
 
   | Provider, CloudOS       | CloudOS Constant          | Cloud Driver Lib. | Etc |
   |:-------------:|:-------------:|:-------------:|:-------------:|
@@ -26,7 +26,7 @@
 
 <br> 
 
-- WIP CloudOS:
+- ### WIP CloudOS:
   | Provider, CloudOS       | CloudOS Constant          | Etc |
   |:-------------:|:-------------:|:-------------:|
   | NCP Classic Cloud | NCP |    |
