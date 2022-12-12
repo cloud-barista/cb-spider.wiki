@@ -36,7 +36,7 @@
 
     | Resources \ Features| Create | List | Get | Delete | Control |
     |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
-    | PMKS | O | O | O | O | AddNodeGroup / RemoveNodeGroup / SetNodeGroupAutoScaling / ChangeNodeGroupScaling / UpgradeCluster |
+    | PMKS | O | O | O | O | AddNodeGroup / RemoveNodeGroup <br> SetNodeGroupAutoScaling / ChangeNodeGroupScaling <br> UpgradeCluster |
 
     ```
     ※ PMKS Lifecycle and State Transitions:
