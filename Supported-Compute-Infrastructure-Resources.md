@@ -32,7 +32,7 @@
       - Reboot: Rebooting -> Running
     ```
 
-  - **Kubernetes Infrastructure**
+  - **Container Infrastructure**
 
     | Resources \ Features| Create | List | Get | Delete | Control |
     |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
