@@ -1,12 +1,11 @@
 <br>
 
-- ### Planning
+- ### Roadmap
 
 <br>
 <br>
 
-
-![image](https://user-images.githubusercontent.com/46367962/176801746-0be0d27b-26b0-444a-9fed-12ea3e391014.png)
+![image](https://user-images.githubusercontent.com/46367962/208382298-a7549f85-9e7a-41dc-83ec-bb09aa5a85d4.png)
 
 
 <br>
