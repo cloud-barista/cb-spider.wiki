@@ -21,7 +21,8 @@
 
 # [CB-Spider AdminWeb 도구 활용 가이드]
 ## 웹 접속 주소 및 웹 화면 개요
-![image](https://user-images.githubusercontent.com/46367962/106743175-60649f00-6661-11eb-8286-94701c9fc998.png)
+
+![image](https://user-images.githubusercontent.com/46367962/208380000-076680fb-91da-4e2a-97e2-42e55994ef66.png)
 
 ---------------
 
