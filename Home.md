@@ -6,7 +6,7 @@ Welcome to the CB-Spider wiki!
 ## What is CB-Spider?
 CB-Spider is a sub-Framework of the Cloud-Barista Multi-Cloud Project.
 
-The CB-Spider Mission is to connect and control all the clouds with a single interface.
+CB-Spider provides a unified view and single interface for multi-cloud management.
 
 <br>
 
