@@ -1,4 +1,4 @@
-============== In this case: Ubuntu 18.04.5 LTS, Ubuntu 20.04.2 LTS, Ubuntu 22.04 LTS
+============== Tested on: Ubuntu 18.04.5 LTS, Ubuntu 20.04.2 LTS, Ubuntu 22.04 LTS
 
 - **install Go dev-env.**
 
