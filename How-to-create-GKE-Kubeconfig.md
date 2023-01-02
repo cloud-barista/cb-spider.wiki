@@ -73,6 +73,6 @@
 
 ### 3. `1+2`으로 `Kubeconfig` 생성
 - Kubeconfig Template 문자열에서 다음 값들을 2.에서 구한 값으로 교체하여 생성함
-  - ##CLUSTERNAME##
-  - ##ENDPOINT##
-  - ##CA-CERT##
+  - `##CLUSTERNAME##`
+  - `##ENDPOINT##`
+  - `##CA-CERT##`
