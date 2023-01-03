@@ -20,6 +20,7 @@
   1. Kubeconfig template 정의
   2. GKE API를 이용한 필요한 값 획득
   3. `1+2`으로 `Kubeconfig` 생성
+  4. Kubeconfig 이용한 Cluster 연동
 ```
 
 ### 1. Kubeconfig template 정의
@@ -82,3 +83,6 @@
   - `##CLUSTERNAME##`
   - `##ENDPOINT##`
   - `##CA-CERT##`
+
+### 4. Kubeconfig 이용한 Cluster 연동
+- kubectl 및 OpenLens 등의 도구에 Kubeconfig 등록 및 활용 가능
