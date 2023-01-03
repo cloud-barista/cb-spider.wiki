@@ -86,3 +86,5 @@
 
 ### 4. Kubeconfig 이용한 Cluster 연동
 - kubectl 및 OpenLens 등의 도구에 Kubeconfig 등록 및 활용 가능
+- 가이드 참고
+  - [How to connect GKE Cluster with kubeconfig](https://github.com/cloud-barista/cb-spider/wiki/How-to-connect-GKE-Cluster-with-kubeconfig)
