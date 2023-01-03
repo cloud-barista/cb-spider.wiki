@@ -70,6 +70,11 @@
   - (1) ClusterName: `Cluster.Name`
   - (2) Endpoint: `Cluster.Endpoint`
   - (3) ClusterCaCertificate: `Cluster.MasterAuth.ClusterCaCertificate`
+    - ※ gcloud cli로 구하는 방법: 
+      ```
+      gcloud container clusters describe cluster-1 --format="value(masterAuth.clusterCaCertificate)" --project powerkimhub --zone=us-central1-c
+      ```
+    - ※ GCP Web Console에서 제공하는 `Cluster Certificate`와는 다름
 
 
 ### 3. `1+2`으로 `Kubeconfig` 생성
