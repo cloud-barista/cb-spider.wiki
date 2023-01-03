@@ -75,3 +75,11 @@
   - External IP 확인 및 브라우저 오픈
   - 성공시 다음 화면 로딩
     - ![image](https://user-images.githubusercontent.com/46367962/210299665-0b8e0b28-10d0-426d-823e-e2f8120fcb99.png)
+
+
+## [kubectl 연동 방법]
+#### 1. 위 [OpenLens 연동 방법] 참고하여 kubectl 설치
+#### 2. ~/.kube/config에 Kubeconfig 내용 복사
+#### 3. 연동 시험
+- `$ kubectl get pods --all-namespaces`
+- Pod 목록이 보이면 선공
