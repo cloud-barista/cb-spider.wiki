@@ -54,7 +54,8 @@
     name: ##CLUSTERNAME##
   current-context: ##CLUSTERNAME##
   ```
-
+- ※ 특이사항:  K8S 버전 및 향후 GKE 규격 변경에 의존적일 수 있음
+  - 시험 K8S 버전: 1.24.7-gke.900
 
 ### 2. GKE API를 이용한 필요한 값 획득
 - Kubeconfig 생성을 위해서는 다음 2가지 값이 필요함
