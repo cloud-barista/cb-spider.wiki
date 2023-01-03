@@ -10,7 +10,7 @@
   - GKE 경우 kubectl이나 Lens 도구를 이용하여 Cluster 접속/활용 시에도 
   - 도구 위치에 gcloud cli 설치 및 대상 Cluster 인증 절차가 필요하며,
   - kubectl 및 Lens와 gcloud cli의 상호작용으로 실행됨
-  - GKE 경우 설치 및 인증된 gcloud cli를 이용하여 Kubeconfig를 획득 할 수도 있음
+  - GKE 경우 이미 설치 및 인증된 gcloud cli를 이용하여 Kubeconfig를 획득 할 수도 있음
     - 예시: `gcloud container clusters get-credentials cluster-1 --project powerkimhub --zone us-central1-c`
 
 ---
