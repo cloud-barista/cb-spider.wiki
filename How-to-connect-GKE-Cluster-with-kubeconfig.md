@@ -82,4 +82,4 @@
 #### 2. ~/.kube/config에 Kubeconfig 내용 복사
 #### 3. 연동 시험
 - `$ kubectl get pods --all-namespaces`
-- Pod 목록이 보이면 선공
+- Pod 목록이 보이면 성공
