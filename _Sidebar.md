@@ -87,3 +87,5 @@
   * [How to install CB Spider on WSL2 under 공유기/사설망](How-to-install-CB-Spider-on-WSL2's-Ubuntu-under-공유기(in-the-private-Network))
   * [How to profile memory usage in Golang](How-to-profile-memory-usage-in-Golang)
   * [How to install protoc and plugins](How-to-install-protoc-and-plugins)
+***
+* [[Early Release for Cloud-Migrator: CB-Spider v0.75]](Cloud‐Migrator-지원을-위한-CB‐Spider-Early-배포-가이드)
