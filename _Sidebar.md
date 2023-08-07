@@ -88,4 +88,4 @@
   * [How to profile memory usage in Golang](How-to-profile-memory-usage-in-Golang)
   * [How to install protoc and plugins](How-to-install-protoc-and-plugins)
 ***
-* [[Early Release for Cloud-Migrator: CB-Spider v0.75]](Cloud‐Migrator-지원을-위한-CB‐Spider-Early-배포-가이드)
+* [[For Cloud-Migrator] Early Release Guide](Cloud‐Migrator-지원을-위한-CB‐Spider-Early-배포-가이드)
