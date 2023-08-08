@@ -1,4 +1,4 @@
-# Cloud-Migrator 지원을 위한 CB-Spider Early Version 배포 안내
+# Cloud‐Migrator 지원 및 CB‐Spider Early Version 배포
 
 ### [명칭/개발방안]
 - #### 공식명칭: 목표 클라우드 인프라 연동 및 제어 서브프레임워크
