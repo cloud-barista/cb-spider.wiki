@@ -26,12 +26,11 @@
 
 ### [Cloud-Migrator & Cloud-Barista & CB-Spider 관계]
 - #### Cloud-Migrator는 Cloud-Barista 활용 사례로 Cloud-Barista 공통 기능을 확장 및 활용하여 개발 추진 예정
-  - #### Cloud-Barista 활용 예상 프레임워크: '목표 컴퓨팅 환경 형상 배포 및 통합 관리 프레임워크'(아래 구조도 그림 참고)
+  - #### Cloud-Barista 활용 예상 프레임워크: '목표 컴퓨팅 환경 형상 배포 및 통합 관리 프레임워크'(아래 그림 참고)
 - #### '목표 컴퓨팅 환경 형상 배포 및 통합 관리 프레임워크'는 다음과 같은 주요 서브 프레임워크로 구성
   - #### (1) '목표 컴퓨팅 인프라 배포 및 제어 서브프레임워크' 
   - #### (2) '목표 클라우드 인프라 연동 및 제어 서브프레임워크'
 - #### (2) '목표 클라우드 인프라 연동 및 제어 서브프레임워크': CB-Spider를 기능 확장 및 활용하여 개발 추진 예정
-- #### ※ 이하, '목표 클라우드 인프라 연동 및 제어 서브 프레임워크' = **CB-Spider 프레임워크**
 
 <br>
 
@@ -40,8 +39,15 @@
 <br>
 </p>
 
-<br>
+- #### Cloud-Migrator 상세 구조 및 CB-Spider 담당 영역
+- #### ※ 이하, '목표 클라우드 인프라 연동 및 제어 서브 프레임워크' = **CB-Spider 프레임워크**
 
+<p align="center">
+<img width=900 src="https://github.com/cloud-barista/cb-spider/assets/46367962/6f51a997-60c9-4ca2-b248-cada0e54962f">
+<br>
+</p>
+
+<br>
 
 # Cloud-Migrator 플랫폼 지원을 위한 CB-Spider 프레임워크
 
