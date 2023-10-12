@@ -17,16 +17,9 @@
   | Innogrid Cloudit | CLOUDIT | cloudit-driver-v1.0.so    | Deprecated |
   | Docker Platform | DOCKER      | docker-driver-v1.0.so | Container Machine / PoC Level  |
 
-
-  - Latest list: https://github.com/cloud-barista/cb-spider/blob/master/cloud-driver-libs/cloudos.yaml
-
-- ### Supported Emulator and Drivers:
-  - Mock Driver: used for testing and getting started guides.
-  - Cloud-Twin Driver: The Cloud-Twin used for monitoring test and performance testing(now, private Repos).
-
 <br> 
 
-- ### WIP CloudOS:
+- ### Supported CloudOS(private Driver):
   | Provider, CloudOS       | CloudOS Constant          | Etc |
   |:-------------:|:-------------:|:-------------:|
   | NCP Classic Cloud | NCP |    |
@@ -35,5 +28,12 @@
   | KT Classic Cloud | KTCLOUD |    |
   | KT VPC Cloud | KTCLOUDVPC |    |
 
+<br>
 
+- ### Supported Emulator and Drivers:
+  - Mock Driver: used for testing and getting started guides.
+  - Cloud-Twin Driver: The Cloud-Twin used for monitoring test and performance testing(now, private Repos).
 
+<br>
+
+- ### Latest list: https://github.com/cloud-barista/cb-spider/blob/master/cloud-driver-libs/cloudos.yaml
