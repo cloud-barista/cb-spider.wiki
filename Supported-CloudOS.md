@@ -14,7 +14,7 @@
   | Tencent Cloud | TENCENT | tencent-driver-v1.0.so  | |
   | IBM VPC Cloud | IBM| ibmvpc-driver-v1.0.so   | |
   | OpenStack Platform | OPENSTACK     | openstack-driver-v1.0.so  | |
-  | Innogrid Cloudit | CLOUDIT | cloudit-driver-v1.0.so    | |
+  | Innogrid Cloudit | CLOUDIT | cloudit-driver-v1.0.so    | Deprecated |
   | Docker Platform | DOCKER      | docker-driver-v1.0.so | Container Machine / PoC Level  |
 
 
@@ -32,7 +32,8 @@
   | NCP Classic Cloud | NCP |    |
   | NCP VPC Cloud | NCPVPC |    |
   | NHN Toast Cloud | NHNCLOUD |    |
-  | KT VPC Cloud | KTVPC |    |
+  | KT Classic Cloud | KTCLOUD |    |
+  | KT VPC Cloud | KTCLOUDVPC |    |
 
 
 
