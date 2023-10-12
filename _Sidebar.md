@@ -29,6 +29,7 @@
     * [CLI Test](CLI-Test)
   * REST API Guide
     * [REST API Specs](CB-Spider-User-Interface)
+    * [Region/Zone Info Guide](REST-API-Region-Zone-Information-Guide)
     * [REST API Examples-WIP](REST-API-Examples)
     * [How to get Image List](How-to-get-Image-List-with-REST-API)
   * Go API Guide
