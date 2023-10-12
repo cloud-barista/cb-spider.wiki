@@ -51,6 +51,7 @@
   * [VM SSH Key Development Guide-WIP](VM-SSH-Key-Development-Guide)
   * [VM User Development Guide](CB-Spider-VM-User-Guide)
   * [What is the CSP SDK API Version of drivers](What-is-the-CSP-SDK-API-Version-of-drivers)
+  * [Region Zone Driver API](Region-Zone-Driver-API)
   * [StartVM and TerminateVM Main Flow of drivers](StartVM-and-TerminateVM-Main-Flow-of-Cloud-Drivers)
   * [VM Root Disk Configuration Guide](VM-Root-Disk-Configuration-Guide)
     * [CSP's VM Root Disk type and size](API-and-features-of-VM-rootfs-volume-configuration)
