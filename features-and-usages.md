@@ -12,7 +12,7 @@ CB-Spider를 이용하여 멀티클라우드를 제어하는 주요 순서는 �
     1. 연동 대상 클라우드 연결 설정 등록
     2. VM 생성에 필요한 자원 생성
     3. 생성 자원을 활용한 VM 생성 및 라이프사이클 제어
-    4. 생성 자원을 활용한 PMKS(Provider-Managted Kubernetes) 생성 및 제어
+    4. 생성 자원을 활용한 Kubernetes(Provider-Managed Kubernetes) 생성 및 제어
 
 
 CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 아래와 같다. 
@@ -22,7 +22,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
     4. 멀티클라우드 디스크 제어(Multi-Cloud Disk Control)
     5. 멀티클라우드 네트워크 로드벨런서 제어(Multi-Cloud NLB; Network LoadBalancer Control)
     6. 멀티클라우드 VM Snapnot/MyImage 제어(Multi-Cloud VM Snapshot/MyImage Control)
-    7. 멀티클라우드 PMKS 제어(Multi-Cloud Provider-Managed Kubernetes Control)
+    7. 멀티클라우드 Kubernetes 제어(Multi-Cloud Kubernetes Control)
 
 ```
 
@@ -383,8 +383,8 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
 ### 6. 멀티클라우드 VM Snapnot/MyImage 제어(Multi-Cloud VM Snapshot/MyImage Control)
 - [VM Snapshot/MyImage 제어 및 API 참고](MyImage-and-Driver-API)
 
-### 7. 멀티클라우드 PMKS 제어(Multi-Cloud Provider-Managed Kubernetes Control)
-- [PMKS 제어 및 API 참고](Provider-Managed-Kubernetes-and-Driver-API)
+### 7. 멀티클라우드 Kubernetes 제어(Multi-Cloud Kubernetes Control)
+- [Kubernetes 제어 및 API 참고](Provider-Managed-Kubernetes-and-Driver-API)
  
 <br>
 
