@@ -8,6 +8,7 @@
 
     | Resources \ Features| Create | List | Get | Delete |
     |:---------:|:---------:|:---------:|:---------:|:---------:|
+    | Region/Zone | - | O | O | - |
     | Public Image | - | O | O | - |
     | VM Spec | - | O | O | - |
     | VPC/Subnet | O | O | O | O |
