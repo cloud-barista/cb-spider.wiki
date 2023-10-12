@@ -26,6 +26,7 @@
 - ### CB-Spider User Interface and Examples
   | Version | REST API | GO API| CLI Tool | AdminWeb Tool | Release Date | Notes |
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
+  | v0.7.6           | [[CCIM Spec]](https://documenter.getpostman.com/view/9027676/UzJJvJAB) &nbsp;&nbsp;[[CCTM Spec]](https://documenter.getpostman.com/view/24786935/2s9YJjSzUj) | Deprecated |  | [[Region/Zone Guide]](https://github.com/cloud-barista/cb-spider/wiki/AdminWeb-Region-Zone-Information-Guide)  | Oct 2023 | [+RegionZone](RegionZone-and-Driver-API) |
   | v0.7.0           | [[CCIM Spec]](https://documenter.getpostman.com/view/9027676/UzJJvJAB) &nbsp;&nbsp;[[CCTM Spec]](https://documenter.getpostman.com/view/24786935/2s8YzP24sD) |  |  |   | Nov 2022 | [+PMKS](Provider-Managed-Kubernetes-and-Driver-API) |
   | v0.6.13          | [[CCIM Spec]](https://documenter.getpostman.com/view/9027676/UzJJvJAB) &nbsp;&nbsp;[[CCTM Spec]](https://documenter.getpostman.com/view/9027676/2s83zpHfX3) |  |  | [[MyImage Guide]](AdminWeb-MyImage-Management-Guide) | Oct 2022 | [+MyImage](MyImage-and-Driver-API) |
   | v0.6.9           | [[CCIM Spec]](https://documenter.getpostman.com/view/9027676/UzJJvJAB) &nbsp;&nbsp;[[CCTM Spec]](https://documenter.getpostman.com/view/9027676/2s7ZLgJXEK) |  |  | [[Disk Guide]](AdminWeb-Disk-Management-Guide) | Sep 2022 | [+Disk](Disk-and-Driver-API), [+AnyCall](AnyCall-API-Extension-Guide) |
