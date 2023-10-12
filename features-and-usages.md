@@ -17,8 +17,8 @@ CB-Spider를 이용하여 멀티클라우드를 제어하는 주요 순서는 �
 
 CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 아래와 같다. 
     1. 멀티클라우드 연결 설정 관리(Multi-Cloud Connection Configuration Management)
-    2. 멀티클라우드 인프라 자원 제어(Multi-Cloud Infra Resource Control)
-    3. 멀티클라우드 가상머신 라이프사이클 제어(Multi-Cloud VM Lifecycle Control)
+    2. 멀티클라우드 VM 인프라 자원 제어(Multi-Cloud VM Infra Resource Control)
+    3. 멀티클라우드 VM 라이프사이클 제어(Multi-Cloud VM Lifecycle Control)
     4. 멀티클라우드 디스크 제어(Multi-Cloud Disk Control)
     5. 멀티클라우드 네트워크 로드벨런서 제어(Multi-Cloud NLB; Network LoadBalancer Control)
     6. 멀티클라우드 VM Snapnot/MyImage 제어(Multi-Cloud VM Snapshot/MyImage Control)
@@ -154,8 +154,8 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
 
 ***
 
-### 2. 멀티클라우드 인프라 자원 제어(Multi-Cloud Infra Resource Control)
-- 멀티클라우드 컴퓨팅 인프라(VM:Virtual Machine) 운영을 위해서 필요한 클라우드 자원을 생성 및 제어 한다.
+### 2. 멀티클라우드 VM 인프라 자원 제어(Multi-Cloud VM Infra Resource Control)
+- 멀티클라우드 컴퓨팅 VM 인프라 운영을 위해서 필요한 클라우드 자원을 생성 및 제어 한다.
   - [CB-Spider 통합 제어 가능한 자원 참고](Supported-Compute-Infrastructure-Resources)
 - 멀티클라우드 자원을 제어하기 위해서는 대상 클라우드의 연결 설정(Cloud Connection Configuration)의 사전 등록이 필요하다.
 - CB-Spider가 제공하는 멀티클라우드 자원은 다음과 같다. [제공 자원 참고](Supported-Compute-Infrastructure-Resources)
@@ -311,10 +311,10 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
 
 ***
 
-### 3. 멀티클라우드 가상머신 라이프사이클 제어(Multi-Cloud VM Lifecycle Control)
-- 멀티클라우드 컴퓨팅 인프라 운영을 위해서 필요한 가상머신을 생성 및 라이프사이클을 제어한다.
+### 3. 멀티클라우드 VM 라이프사이클 제어(Multi-Cloud VM Lifecycle Control)
+- 멀티클라우드 컴퓨팅 인프라 운영을 위해서 필요한 VM을 생성 및 라이프사이클을 제어한다.
 - 멀티클라우드 VM을 제어하기 위해서는 대상 클라우드의 연결 설정(Cloud Connection Configuration)의 사전 등록이 필요하다.
-- CB-Spider가 제공하는 가상머신 관련 기능은 다음과 같다.
+- CB-Spider가 제공하는 VM 관련 기능은 다음과 같다.
   ```
   (1) VM 생성 및 라이프사이클 제어 
   (2) VM 상태 목록 및 정보 조회
