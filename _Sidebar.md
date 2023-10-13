@@ -92,4 +92,5 @@
   * [How to install protoc and plugins](How-to-install-protoc-and-plugins)
 ***
 * **[For Cloud-Migrator]**
-  * [CB-Spider Early Version Release Guide](Cloud‐Migrator-지원-및-CB‐Spider-Early-Version-배포)
+  * [Cloud‐Migrator and CB‐Spider Relationship](Cloud‐Migrator-and-CB‐Spider-Relationship)
+  * [~~CB-Spider Early Version Release Guide~~](Cloud‐Migrator-지원-및-CB‐Spider-Early-Version-배포)
