@@ -346,6 +346,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
   - 등록한 클라우드 연결 설정 이름: 예시) "aws-ohio-config"
   - VM 이름: 예시) "vm-01"
   - VM 이미지 이름: 예시) "ami-0bbe28eb2173f6167"
+    - ※ CSP별 ImageName 참고: [How to get Image List](https://github.com/cloud-barista/cb-spider/wiki/How-to-get-Image-List-with-AdminWeb)
   - VM 사양 이름: 예시) "p3.2xlarge"
   - VPC 이름: 예시) "vpc-01"
   - Subnet 이름: 예시) "subnet-01"
