@@ -354,7 +354,8 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
   - RootDiskType 이름(optional): [설정 가이드 참고](https://github.com/cloud-barista/cb-spider/wiki/VM-Root-Disk-Configuration-Guide)
   - RootDiskSize 크기(optional): [설정 가이드 참고](https://github.com/cloud-barista/cb-spider/wiki/VM-Root-Disk-Configuration-Guide)
 - API 활용 예시
-  - REST API: Create VM
+  - REST API: Create VM (※ CSP별 ImageName 참고: [How to get Image List](https://github.com/cloud-barista/cb-spider/wiki/How-to-get-Image-List-with-REST-API) )
+  
     ```
     curl -sX POST http://localhost:1024/spider/vm \
     -H 'Content-Type: application/json' \
