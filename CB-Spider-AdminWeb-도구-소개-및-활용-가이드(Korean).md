@@ -95,3 +95,7 @@
 ![image](https://user-images.githubusercontent.com/46367962/106743661-087a6800-6662-11eb-8899-346299f30195.png)
 
 ---------------
+
+## ※ 그외 자원 관리 가이드
+- #### Disk(Volume): [AdminWeb Disk Management Guide](AdminWeb-Disk-Management-Guide)
+- #### MyImage(Snapshot): [AdminWeb MyImage Management Guide](AdminWeb-MyImage-Management-Guide)
