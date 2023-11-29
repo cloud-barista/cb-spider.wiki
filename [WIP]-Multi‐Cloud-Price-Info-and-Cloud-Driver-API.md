@@ -6,7 +6,7 @@
 ◉ CB-Spider Price Info Specification V0.1
 ```
 
-- 검토의견: TBD
+- 검토의견: [Abstraction & Driver API Definition](https://github.com/cloud-barista/cb-spider/issues/967)
 - 제공현황: [CSP별 Price 정보 제공 현황 분석 및 제공 정보 예시](https://docs.google.com/spreadsheets/d/1n-XzAeUZXOw59Xmb7Ihxc4lMF_rElUUC/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 
 ---
