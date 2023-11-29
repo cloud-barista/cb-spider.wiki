@@ -51,11 +51,11 @@
 <br>
 
 
-### 2. CB-Spider 가격 정보 제공 대상 자원 및 서비스
-- CB-Spider가 제공하는 가격 정보 제공 대상은 컴퓨팅 인프라 관련 자원 및 서비스이며, 
-  - CSP별로 컴퓨팅 인프라 자원 및 서비스 구성은 다를 수 있다.
-- 대상 CSP API를 이용하여 제공 대상 자원 및 서비스 분류를 활용하며, 
-  - AWS 경우 제공 대상 범위 예시가 다음과 같고, 다음 정보는 Spider API를 통해서 목록을 제공한다.
+### 2. CB-Spider 가격 정보 제공 대상 서비스 분류(제품 Family or 제품 Category)
+- CB-Spider가 제공하는 가격 정보 제공 대상 제품은 컴퓨팅 인프라 관련 서비스이며, 
+  - CSP별로 컴퓨팅 인프라 서비스(제품) 분류는 다를 수 있다.
+- CB-Spider는 대상 CSP API를 이용하여 CSP가 제공하는 제품 Family(Category) 목록을 제공하며, 
+  - AWS 경우 제공 제품 Family 예시가 다음과 같고, 다음 정보는 Spider API를 통해서 제품 Family 목록을 제공한다. 
     ```
     "productFamily" : "CPU Credits",
     "productFamily" : "Compute Instance (bare metal)",
@@ -122,6 +122,7 @@
                             "gpuMemory": "NA",
                             "operatingSystem": "RHEL",
                             "preInstalledSw": "SQL Web",
+                            "description": "Any helpful information",
                             + "cspProductInfo": { ... }            <=====
                         }, 
                         "priceInfo": {                        
@@ -188,6 +189,7 @@
                             "gpuMemory": "NA",
                             "operatingSystem": "RHEL",
                             "preInstalledSw": "SQL Web",
+                            "description": "Any helpful information",
                             "cspProductInfo": {
                                 "productFamily": "Compute Instance",
                                 "attributes": {
@@ -333,12 +335,13 @@
     }
     ```
 
-- 제품 종류별 추상화 정보
+- **제품 종류별(Product Family or Category 등) 추상화 정보**
   - `Computing Instance` Family(Category) 추상화 정보
     ```JSON
     "productInfo": {
         "productId": "2223RRAP6Z3VBN3N",
         "regionName": "us-east-1",
+
         "instanceType": "c5d.2xlarge",
         "vcpu": "8",
         "memory": "16 GiB",
@@ -347,23 +350,177 @@
         "gpuMemory": "NA",
         "operatingSystem": "RHEL",
         "preInstalledSw": "SQL Web",
+
+        "description": "Any helpful information",
         + "cspProductInfo": { ... }            <=====
     }, 
     ```
-  - 그 외 common 정보
+  - `Storage` Family(Category) 추상화 정보
+    ```JSON
+    "productInfo": {
+        "productId": "2223RRAP6Z3VBN3N",
+        "regionName": "us-east-1",
 
-3. filter 규격
+        "volumeType": "Magnetic",
+        "storageMedia": "HDD-backed",
+        "maxVolumeSize": "1 TiB",
+        "maxIopsvolume": "40 - 200",
+        "maxThroughputvolume": "40 - 90 MB/sec",
 
-### 2. CB-Spider Price Info API 활용 예시
-1) product family(category) 검색 및 선택
-2) product family에 대한 1개 결과 검색(반환 JSON 구조 확인용)
-3) JSON 구조 확인 후 원하는 가격 정보를 위한 Filter 검색
+        "description": "Any helpful information",
+        + "cspProductInfo": { ... }            <=====
+    }
+    ```
 
-- AWS Storage 가격 정보 검색
-- AWS EC2 
+  - 그 외 제품들에 대한 추상화 정보
+    ```JSON
+    "productInfo": {
+        "productId": "2223RRAP6Z3VBN3N",
+        "regionName": "us-east-1",
+        "description": "Any helpful information",
+        + "cspProductInfo": { ... }            <=====
+    }, 
+    ```
+
+- **API Filter 규격/조건**
+  - 가격 정보를 제공하는 API는 인자로 Filter 설정을 제공한다.
+  - Filter는 KeyValue Array로 설정할 수 있으며,
+  - API는 Array에 포함된 KeyValue 조건을 모두 만족하는 가격 정보를 가격 정보 JSON 구조로 제공한다.
+  - Filter는 모든 CSP에 반영하기 위해서 추상화된 가격 정보에만 적용 가능하다.
+
+### 4. Price Info Driver Common API
+- Source Tree
+    ```
+    $tree cb-spider/cloud-control-manager/cloud-driver/interfaces/
+    cb-spider/cloud-control-manager/cloud-driver/interfaces/
+    |-- CloudDriver.go
+    |-- README.md
+    |-- connect
+    |   `-- CloudConnect.go
+    `-- resources
+        |-- AnyCallHandler.go
+        |-- ClusterHandler.go
+        |-- DiskHandler.go
+        |-- IId.go
+        |-- ImageHandler.go
+        |-- KeyPairHandler.go
+        |-- KeyValue.go
+        |-- MyImageHandler.go
+        |-- NLBHandler.go
+        |-- PriceInfoHandler.go    <================= Price Info Driver API
+        |-- RegionZoneHandler.go
+        |-- SecurityHandler.go
+        |-- VMHandler.go
+        |-- VMSpecHandler.go
+        `-- VPCHandler.go
+
+    ```
+
+- Driver API Spec ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/PriceInfoHandler.go))
+
+  ```go
+    // Cloud Driver Interface of CB-Spider.
+    // The CB-Spider is a sub-Framework of the Cloud-Barista Multi-Cloud Project.
+    // The CB-Spider Mission is to connect all the clouds with a single interface.
+    //
+    //      * Cloud-Barista: https://github.com/cloud-barista
+    //
+    // This is Resouces interfaces of Cloud Driver.
+    //
+    // by CB-Spider Team, 2023.11.
+
+    package resources
+
+    type CloudPriceData struct {
+        Meta           Meta         `json:"meta"`
+        CloudPriceList []CloudPrice `json:"cloudPriceList"`
+    }
+
+    type Meta struct {
+        Version     string `json:"version"`
+        Description string `json:"description"`
+    }
+
+    type CloudPrice struct {
+        CloudName string      `json:"cloudName"`
+        PriceList []PriceList `json:"priceList"`
+    }
+
+    type PriceList struct {
+        ProductInfo ProductInfo `json:"productInfo"`
+        PriceInfo   PriceInfo   `json:"priceInfo"`
+    }
+
+    type ProductInfo struct {
+        ProductId  string `json:"productId"`
+        RegionName string `json:"regionName"`
+
+        //--------- Compute Instance
+        InstanceType    string `json:"instanceType"`
+        Vcpu            string `json:"vcpu"`
+        Memory          string `json:"memory"`
+        Storage         string `json:"storage"`
+        Gpu             string `json:"gpu"`
+        GpuMemory       string `json:"gpuMemory"`
+        OperatingSystem string `json:"operatingSystem"`
+        PreInstalledSw  string `json:"preInstalledSw"`
+        //--------- Compute Instance
+
+        //--------- Storage
+        VolumeType          string `json:"volumeType"`
+        StorageMedia        string `json:"storageMedia"`
+        MaxVolumeSize       string `json:"maxVolumeSize"`
+        MaxIOPSVolume       string `json:"maxIopsvolume"`
+        MaxThroughputVolume string `json:"maxThroughputvolume"`
+        //--------- Storage
+
+        Description    string `json:"description"`
+        CSPProductInfo string `json:"cspProductInfo"`
+    }
+
+    type PriceInfo struct {
+        PricingPolicies []PricingPolicies `json:"pricingPolicies"`
+        CSPPriceInfo    string            `json:"cspPriceInfo"`
+    }
+
+    type PricingPolicies struct {
+        PricingId         string             `json:"pricingId"`
+        PricingPolicy     string             `json:"pricingPolicy"`
+        Unit              string             `json:"unit"`
+        Currency          string             `json:"currency"`
+        Price             string             `json:"price"`
+        Description       string             `json:"description"`
+        PricingPolicyInfo *PricingPolicyInfo `json:"pricingPolicyInfo,omitempty"`
+    }
+
+    type PricingPolicyInfo struct {
+        LeaseContractLength string `json:"LeaseContractLength"`
+        OfferingClass       string `json:"OfferingClass"`
+        PurchaseOption      string `json:"PurchaseOption"`
+    }
+
+    type PriceInfoHandler interface {
+        ListProductFamily() []string
+        GetPriceInfo(productFamily string, regionName string, filter KeyValue) string // return string: json format
+    }
+
+  ```
+
+<br>
+
+
+### 5. CB-Spider 가격 정보 API 활용 순서
+- 사용자의 단순 API 호출에도 내부에서 많은 가격 정보에 대한 변환으로 인한 높은 부하가 매번 발생하므로, 
+- 일단, 가격 정보 제공하는 API는 대상 제품 Family(Cagegory)와 대상 Region을 필수 입력 인자로 받는다.
+1) `ListProductFamily()` API를 통해서 product family(category) 목록을 얻고, 원하는 대상 제품 family를 선택한다.
+2) 가격 정보를 원하는 대상 Region을 선택한다. 필요시 Spider RegionZone API 활용한다.
+3) 선택한 product family 정보와 Region 이름 그리고, 필요시 Filter를 설정하여 가격 정보 API를 호출한다.
+4) 반환된 결과 JSON 구조를 보고 Filter를 개선하여 재 요청하여 반환 결과의 품질을 향상 시킨다.
+
+---
  
-### Cloud Driver 개발 가이드
-* Cloud Driver 1차 개발 대상은 다음과 같습니다.
+## Cloud Driver 개발 가이드
+- Cloud Driver 1차 개발 대상
   - AWS
   - GCP
   - Alibaba
@@ -372,28 +529,71 @@
   - IBM VPC
   - NCP Classic
   - NCP VPC
-  - 제외 대상([분석 정보 참고](https://docs.google.com/spreadsheets/d/1n-XzAeUZXOw59Xmb7Ihxc4lMF_rElUUC/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)) 
-    - OpenStack: 기능을 제공하지 않음(기본 배포 버전 기준)
+  - 제외 CSP([분석 정보 참고](https://docs.google.com/spreadsheets/d/1n-XzAeUZXOw59Xmb7Ihxc4lMF_rElUUC/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)) 
+    - OpenStack: 기능을 제공하지 않음
     - NHN, KT Classic, KT VPC: API를 제공하지 않음
 
-* 반환 값은 기본적으로 AWS가 제공하는 JSON 구조와 유사하게 정의하였습니다.
-  - AWS의 경우 Key 이름, 값 등 가급적 변형하지 않고 활용
-  - 사유: AWS의 경우 제공하는 정보 수가 많아서 가급적 변환 부하 최소화
-- Key 이름은 camelCase 준수: 소문자로 시작, 2단어 이상일 경우 2번째 단어부터 첫글자 대문자
+- CB-Spider의 가격 정보 JSON 구조는 기본적으로 AWS가 제공하는 JSON 구조를 많이 참고하고 반영하였습니다.
+  - 사유: 가장 잘 정의되어 있고, AWS의 경우 제공하는 정보 수가 많아서 가급적 변환 부하 최소화 고려
+  - 하지만, 타 CSP들의 정보들도 표현이 되야 하므로,
+  - 위에서 보이는 가격 정보 구조와 같이 약한 추상화와 주요 정보에 대해서는 CSP 원본 정보를 포함시켜서, 
+  - 사용자가 API 및 API 결과를 익숙해가면서 필요한 정보를 잘 활용할 수 있도록 하였습니다.
+
+- Key(Field) 이름은 가급적 camelCase 준수해 주시기 바랍니다. 
+  - 소문자로 시작, 2단어 이상일 경우 2번째 단어부터 첫글자 대문자
   - 예시: serviceName
-  - 예외: CSP 제공 Key를 그대로 활용하는 경우(예시: servicename)
-- 가급적 모든 정보는 API로 얻은 값을 활용
-  - 사유: 가격 제공 정보는 변경될 확률이 많음, 변경시 잘못된 정보를 제공할 수 있음. 가격관련 잘못된 정보는 민감할 수 있음
-  - 예시: productFamily 목록, API로 얻은 정보에서 추출하여 제공
-- 부득이 값이 없는 경우 `NA`로 표시(N/A 아님)
-- 변환 대상: 반환하는 JSON 구조, 세부 Key:Value는 CSP 값 제공
-- 변환하면 안되는 것들
-  - 상품 구성 정보: CSP마다 의미 있는 상품 정보가 다름
-  - 가격 책정 모델(과금 방식): 책정 모델에 따라 기본 요금이 다를 수 있음
-  - 가격 단위: 단위에 따가 기본 요금이 다를 수 있음
-- 가격 정보 관련
-  - 통화 정보를 함께 제공, 기본적으로 USD 값으로 제공 
-  - USD 값 획득 불가시, CSP가 제공하는 default 통화 정보와 가격 제공(환율 적용 금지)
-- API 호출 비용 및 QPS(Query/Sec)고려하여 CSP API 최소 호출 개발 필요
+  - 예외: CSP 원본 정보를 그대로 추가하는 `cspProductInfo` 및 `cspPriceInfo`에 포함되는 경우
+- 드라이버 내부 변환 시에는 가급적 향후 변경될만한 정보는 static하게 채우지 마시고, API로 얻은 값을 활용해 주시기 바랍니다.
+  - 사유: 가격 제공 정보는 변경될 확률이 많음, static하게 직접 입력시 향후에 잘못된 정보를 제공할 수 있음. 가격 관련 잘못된 정보는 민감할 수 있음
+  - 예시: productFamily 목록, API로 얻은 정보에서 추출하여 제공, product family가 추가 및 변경 될 수 있음
+- 대상 CSP의 경우 적절한 값이 없는 경우 `NA`로 표시(`N/A` 아님)
+- AWS가 아닌 CSP의 경우 추상화 구조에 입력 되는 값 변환 시에 가이드 되지 않은 값 들은 
+  - 가급적 AWS 기준으로 적용해주시기 바랍니다. (예: GB => GiB) 
+  - 이때 활용하실 수 있는 aws 가격 정보 fetch 예시들 입니다.
+    ```
+	＃ sku 값이 2223B6PCG6QAUYY6인 모든 product 중 1개 출력
+	aws pricing get-products --max-results 1 --service-code AmazonEC2 --filters Type=TERM_MATCH,Field=sku,Value=2223B6PCG6QAUYY6 | jq '.PriceList[] | fromjson'
 
+	＃ sku 값이 2223B6PCG6QAUYY6인 모든 product 출력 => 1개임
+	aws pricing get-products --service-code AmazonEC2 --filters Type=TERM_MATCH,Field=sku,Value=2223B6PCG6QAUYY6 | jq '.PriceList[] | fromjson'
 
+	# "CPU Credits" 제품 가격 정보 (Reserved 가격 정책이 없음)
+	aws pricing get-products --service-code AmazonEC2 --filters Type=TERM_MATCH,Field=productFamily,Value="CPU Credits" | jq '.PriceList[] | fromjson'
+
+	# "Load Balancer" 제품 가격 정보 (Reserved 가격 정책이 없음)
+	aws pricing get-products --service-code AmazonEC2 --filters Type=TERM_MATCH,Field=productFamily,Value="Load Balancer" | jq '.PriceList[] | fromjson'
+
+	# "Load Balancer"를 제공하는 Region 수 => 26
+	aws pricing get-products --service-code AmazonEC2 --filters Type=TERM_MATCH,Field=productFamily,Value="Load Balancer" | jq '.PriceList[] | fromjson' | grep regionCode | sort | uniq |wc -l
+	26
+
+	# "Data Transfer" product 5개 출력
+	 aws pricing get-products --max-results 5 --service-code AmazonEC2 --filters Type=TERM_MATCH,Field="productFamily",Value="Data Transfer" | jq '.PriceList[] | fromjson'
+
+	# 사용되는 unit 값들 확인: 모든 EC2 가격 정보 다운로드 후 활용 가능
+          (※ 주의: aws cli로 얻었을 때와 대소문자 구분 및 field 이름이 다른 경우가 있음)
+	$ wget https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/index.json	
+	$ grep unit aws-AmazonEC2-pricing-download.json | sort | uniq
+        # 제공되는 모든 product family list
+        $ grep productFamily index.json | sort | uniq
+    ```
+
+- API 호출 비용 및 QPS(Query/Sec)고려하여 
+  - 가급적, 최소 횟수의 CSP API 호출 개발 필요(호출 결과 반복 사용 등)
+
+- 통화(currency) 관련 
+  - 기본적으로 USD 값으로 제공 
+  - 대상 CSP가 USD 값 획득 불가시, CSP가 제공하는 default 통화 정보로 제공(환율 적용한 변환 금지)
+
+- Driver Price Info Interface에 포함된 Struct들은 드라이버 내부에서 필요시 활용하시기 바랍니다. 
+  - 검증이 100%된 struct들이 아니어서, 활용에 문제가 있으면 이슈 신고 부탁 드립니다. 
+  - struct은 안쓰셔도, 반환 정보를 위에서 제공해드린 JSON 구조로 반환해주시면 되겠습니다.
+
+- 아마도, 변환 과정이 포함되어 API 소요 시간이 오래 걸릴 걸로 예상됩니다. 
+  - Driver 개발 진행 시에 관련된 정보 공유 부탁 드립니다. 
+- 아마도, AWS 외에 CSP들의 경우 가격 정보 구조가 다르거나 변환이 모호한 부분이 있을 거라 생각합니다. 
+  - Driver 개발 진행 시에 관련된 정보나 이슈를 공유해주시면 함께 고민해보도록하겠습니다. 
+
+- 그럼, 수고하세요~
+
+<br>
