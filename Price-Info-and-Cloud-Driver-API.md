@@ -385,9 +385,10 @@
 
 - **API Filter 규격/조건**
   - 가격 정보를 제공하는 API는 인자로 Filter 설정을 제공한다.
-  - Filter는 KeyValue Array로 설정할 수 있으며,
+  - Filter는 KeyValue Array로 설정할 수 있으며, (Strict Match)
   - API는 Array에 포함된 KeyValue 조건을 모두 만족하는 가격 정보를 가격 정보 JSON 구조로 제공한다.
-  - Filter는 모든 CSP에 반영하기 위해서 추상화된 가격 정보에만 적용 가능하다.
+  - Filter는 모든 CSP에 반영하기 위해서 추상화된 Field(Key)에만 적용 가능하다.
+  - 
 
 ### 4. Price Info Driver Common API
 - Source Tree
@@ -540,12 +541,14 @@
   - 위에서 보이는 가격 정보 구조와 같이 약한 추상화와 주요 정보에 대해서는 CSP 원본 정보를 포함시켜서, 
   - 사용자가 API 및 API 결과를 익숙해가면서 필요한 정보를 잘 활용할 수 있도록 하였습니다.
 
-- 제품 정보의 경우 대상 CSP에서는 유용하다고 생각되는 정보가 추상화된 Field(Key)가 없을 경우에는
-  - `description` field에 추가해주시기 바랍니다. 
+- 제품 정보 추상화의 경우 대상 CSP에서는 유용한 정보인데 추상화된 Field(Key)가 없을 경우에는
+  - `description` field에 추가해주시기 바랍니다.
+  - 여러가지가 있을 경우 comma 등으로 추가해주시기 바랍니다. 
+  - 사용자가 검색 결과에서 활용하기 위함입니다.
  
 - Key(Field) 이름은 가급적 camelCase 준수해 주시기 바랍니다. 
   - 소문자로 시작, 2단어 이상일 경우 2번째 단어부터 첫글자 대문자
-  - 예시: serviceName
+  - 예시: serviceName 등
   - 예외: CSP 원본 정보를 그대로 추가하는 `cspProductInfo` 및 `cspPriceInfo`에 포함되는 경우
 - 드라이버 내부 변환 시에는 가급적 향후 변경될만한 정보는 static하게 채우지 마시고, API로 얻은 값을 활용해 주시기 바랍니다.
   - 사유: 가격 제공 정보는 변경될 확률이 많음, static하게 직접 입력시 향후에 잘못된 정보를 제공할 수 있음. 가격 관련 잘못된 정보는 민감할 수 있음
@@ -553,7 +556,7 @@
 - 대상 CSP의 경우 적절한 값이 없는 경우 `NA`로 표시(`N/A` 아님)
 - AWS가 아닌 CSP의 경우 추상화 구조에 입력 되는 값 변환 시에 가이드 되지 않은 값 들은 
   - 가급적 AWS 기준으로 적용해주시기 바랍니다. (예: GB => GiB) 
-  - 이때 활용하실 수 있는 aws 가격 정보 fetch 예시들 입니다.
+  - 관련하여, aws cli를 이용한 AWS 가격 정보 활용 예시들 입니다. 필요시 참고하시기 바랍니다.
     ```
 	＃ sku 값이 2223B6PCG6QAUYY6인 모든 product 중 1개 출력
 	aws pricing get-products --max-results 1 --service-code AmazonEC2 --filters Type=TERM_MATCH,Field=sku,Value=2223B6PCG6QAUYY6 | jq '.PriceList[] | fromjson'
@@ -574,27 +577,30 @@
 	# "Data Transfer" product 5개 출력
 	 aws pricing get-products --max-results 5 --service-code AmazonEC2 --filters Type=TERM_MATCH,Field="productFamily",Value="Data Transfer" | jq '.PriceList[] | fromjson'
 
-	# 사용되는 unit 값들 확인: 모든 EC2 가격 정보 다운로드 후 활용 가능
-          (※ 주의: aws cli로 얻었을 때와 대소문자 구분 및 field 이름이 다른 경우가 있음)
-	$ wget https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/index.json	
-	$ grep unit aws-AmazonEC2-pricing-download.json | sort | uniq
-        # 제공되는 모든 product family list
+        # 제공되는 모든 product family list: 모든 EC2 가격 정보 다운로드 후 활용 가능
+          (※ 주의: download 내용이 aws cli로 얻었을 때와 대소문자 구분 및 field 이름이 다른(복수) 경우가 있음)
+	$ wget https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/index.json
         $ grep productFamily index.json | sort | uniq
+	# 사용되는 unit 값들 확인: 'Hours'와 'Hrs'가 혼용
+	$ grep unit index.json | sort | uniq
+        # 계약 기간 종류 확인 : '1 yr'과 '1yr'과 같이 space가 포함, 미포함이 혼용
+        $ grep LeaseContractLength index.json | sort | uniq
     ```
 
 - API 호출 비용 및 QPS(Query/Sec)고려하여 
   - 가급적, 최소 횟수의 CSP API 호출 개발 필요(호출 결과 반복 사용 등)
 
 - 통화(currency) 관련 
-  - 기본적으로 USD 값으로 제공 
-  - 대상 CSP가 USD 값 획득 불가시, CSP가 제공하는 default 통화 정보로 제공(환율 적용한 변환 금지)
+  - 기본적으로 USD 값으로만 제공 
+  - 대상 CSP가 USD 값 획득 불가시, 
+    - CSP가 제공하는 default 통화 정보로 제공(환율 적용한 변환 금지)
 
 - Driver Price Info Interface에 포함된 Struct들은 드라이버 내부에서 필요시 활용하시기 바랍니다. 
   - 검증이 100%된 struct들이 아니어서, 활용에 문제가 있으면 이슈 신고 부탁 드립니다. 
   - struct은 안쓰셔도, 반환 정보를 위에서 제공해드린 JSON 구조로 반환해주시면 되겠습니다.
 
 - 아마도, 변환 과정이 포함되어 API 소요 시간이 오래 걸릴 걸로 예상됩니다. 
-  - Driver 개발 진행 시에 관련된 정보 공유 부탁 드립니다. 
+  - Driver 개발 진행 시에 1분 이상 소요 되는 경우 공유 부탁 드립니다. 
 - 아마도, AWS 외에 CSP들의 경우 가격 정보 구조가 다르거나 변환이 모호한 부분이 있을 거라 생각합니다. 
   - Driver 개발 진행 시에 관련된 정보나 이슈를 공유해주시면 함께 고민해보도록하겠습니다. 
 
