@@ -505,8 +505,8 @@
     }
 
     type PriceInfoHandler interface {
-        ListProductFamily() []string
-        GetPriceInfo(productFamily string, regionName string, filter KeyValue) string // return string: json format
+        ListProductFamily() ([]string, error)
+        GetPriceInfo(productFamily string, regionName string, filter KeyValue) (string, error) // return string: json format
     }
 
   ```
