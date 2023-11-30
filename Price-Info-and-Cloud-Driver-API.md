@@ -58,24 +58,24 @@
 - CB-Spider는 대상 CSP API를 이용하여 CSP가 제공하는 제품 Family(Category) 목록을 제공하며, 
   - AWS 경우 제공 제품 Family 예시가 다음과 같고, 다음 정보는 Spider API를 통해서 제품 Family 목록을 제공한다. 
     ```
-    "productFamily" : "CPU Credits",
-    "productFamily" : "Compute Instance (bare metal)",
-    "productFamily" : "Compute Instance",
-    "productFamily" : "Data Transfer",
-    "productFamily" : "Dedicated Host",
-    "productFamily" : "EBS direct API Requests",
-    "productFamily" : "Elastic Graphics",
-    "productFamily" : "Fast Snapshot Restore",
-    "productFamily" : "Fee",
-    "productFamily" : "IP Address",
-    "productFamily" : "Load Balancer",
-    "productFamily" : "Load Balancer-Application",
-    "productFamily" : "Load Balancer-Network",
-    "productFamily" : "NAT Gateway",
-    "productFamily" : "Provisioned Throughput",
-    "productFamily" : "Storage Snapshot",
-    "productFamily" : "Storage",
-    "productFamily" : "System Operation"
+    "CPU Credits"
+    "Compute Instance (bare metal)"
+    "Compute Instance"
+    "Data Transfer"
+    "Dedicated Host"
+    "EBS direct API Requests"
+    "Elastic Graphics"
+    "Fast Snapshot Restore"
+    "Fee"
+    "IP Address"
+    "Load Balancer"
+    "Load Balancer-Application"
+    "Load Balancer-Network"
+    "NAT Gateway"
+    "Provisioned Throughput"
+    "Storage Snapshot"
+    "Storage"
+    "System Operation"
     ```
 
 ### 3. CB-Spider 가격 정보 구조 및 추상화 개요
