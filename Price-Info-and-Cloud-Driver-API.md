@@ -18,13 +18,13 @@
   ※ CB-Spider가 제공하는 모든 가격 정보는 대상 CSP API를 활용하여 제공한다.
     - 가격 및 요금 산정 기준 등에 대한 세부 정보는 CSP가 제공하는 관련 정보를 참고한다.
 
-  ※ 대상 CSP의 모든 제품에 대한 가격 정보를 제공하지 않을 수도 있다.
+  ※ 대상 CSP의 모든 제품에 대한 가격 정보를 제공하지 못할 수도 있다.
     - 이 경우 대상 CSP가 API를 통해서 제공하지 않는 정보일 수도 있고,
     - CB-Spider의 제공 범위가 아닐 수도 있다.
     - 또한, 추상화 과정에서 누락 되었을 수도 있다.
 
   ※ API 반환 결과에는 대상 CSP에 따라 일부 정보가 제공 되지 않는 경우가 있다. 
-    - 이 경우 'NA'로 표시될 수 있다. (NA: Nat Applicable)
+    - 이 경우 'NA'로 표시될 수 있다. (NA: Not Applicable)
     - 이러한 경우는 주로 대상 CSP에게는 과금에 영향을 주지 않는 정보 이거나, 
       - 대상 CSP API로 제공되지 않는 정보일 수 있다.
       - 또한, 추상화 변환 과정에서 누락 되었을 수도 있다.
@@ -32,15 +32,17 @@
   ※ 제공 되는 가격은 실제 제공 받을 수 있는 가격과는 차이가 발생할 수도 있다.
     - 이 경우 대상 CSP가 제공하는 가격 정보 산출 조건 입력이 달라서 발생할 수도 있다.
     - 또한, 프로모션 등의 반영 되지 않은 가격일 수 있다.
+    - 따라서, 정밀한 클라우드 예산 계획에 활용 시에는 이러한 오차 가능성을 고려할 필요가 있다.
   ```
 
 ### 1. CB-Spider 가격 정보 개요
-- CB-Spider는 연동 대상 클라우드(CSP)가 제공하는 컴퓨팅 인프라에 대한 가격 정보(Price Info)를 
-  - 동일한 API를 사용하여 제공하는 기능을 제공한다.
+- CB-Spider는 연동 대상 클라우드(CSP)가 제공하는 컴퓨팅 인프라의 가격 정보(Price Info)를 
+  - 동일한 API를 사용하여 동일한 방법으로 제공한다.
   - filter 검색을 제공하며, 검색 결과는 JSON 포맷으로 제공한다. 
-    - filter 적용 가능한 대상 field는 모든 CSP가 제공할 수 있는 field로 제한 된다.
-  - 가격을 결정 짓는 조건 및 과금 정책 조건 등 가격 정보 특성 상 CSP가 제공하는 가격 정보 추상화를 최소화 하고, 
-  - CSP별 가격 및 과금에 의미 있는 정보는 대상 CSP 정보 그대로 포함하여 제공한다.
+    - filter 적용 가능한 대상 field는 모든 CSP가 동일하게 제공할 수 있는 field로 제한 된다.
+  - 가격을 결정 짓는 조건 및 과금 정책 조건 등 
+    - 가격 정보 특성 상 CSP가 제공하는 가격 정보에 대한 추상화 및 변환을 최소화 하고, 
+    - CSP별로 가격 및 과금에 의미 있는 정보는 대상 CSP 원형 정보를 그대로 포함하여 제공한다.
 - 가격 정보 제공 구조
   - CB-Spider가 제공하는 가격 정보 제공 구조는 다음 그림과 같고, 주요 처리 흐름은 다음과 같다.
   - 사용자는 Global Schema View(JSON 구조)를 대상으로 API를 사용하여 filter 기반 질의(G-Query; Global-Query) 요청
@@ -54,9 +56,9 @@
 
 ### 2. CB-Spider 가격 정보 제공 대상 서비스 분류(제품 Family or 제품 Category)
 - CB-Spider가 제공하는 가격 정보 제공 대상 제품은 컴퓨팅 인프라 관련 서비스이며, 
-  - CSP별로 컴퓨팅 인프라 서비스(제품) 분류는 다를 수 있다.
-- CB-Spider는 대상 CSP API를 이용하여 CSP가 제공하는 제품 Family(Category) 목록을 제공하며, 
-  - AWS 경우 제공 제품 Family 예시가 다음과 같고, 다음 정보는 Spider API를 통해서 제품 Family 목록을 제공한다. 
+  - CSP별로 컴퓨팅 인프라 서비스 분류(제품 Family or 제품 Category)는 다를 수 있다.
+- CB-Spider는 대상 CSP API를 이용하여 CSP가 제공하는 제품 Family(Category) 목록을 추출 및 제공하며, 
+  - AWS 경우 CB-Spider API가 제공하는 제품 Family 예시가 다음과 같다. 
     ```
     "CPU Credits"
     "Compute Instance (bare metal)"
@@ -100,7 +102,7 @@
 <br>
 
 - **CB-Spider 가격 정보 추상화 구조 및 CSP 원본 정보**
-  - CB-Spider가 제공하는 가격 정보 예시는 다음과 같다. 
+  - CB-Spider가 제공하는 가격 정보 예시(JSON format)는 다음과 같다. 
     ```JSON
     {
         "meta": {
@@ -165,9 +167,9 @@
     - (2) 가격 정보(`priceInfo`)에 포함된 `cspPriceInfo`: 대상 CSP가 제공하는 가격 관련 원본 정보를 포함(JSON 구조, CSP별 자체 구조 제공)
   - 추상화된 정보는 모든 CSP에 대해서 가능한 동일한 구조의 정보를 제공하며,
   - **사용자는 추상화된 정보에 대해서만 Filter 검색을 요청할 수있다.**
+    - Filter는 AWS Filter 기능과 유사하다([AWS Filter 참고](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_Filter.html)) 
 
-
-  - CB-Spider JSON 포맷의 AWS 가격 정보 예시(※ AWS Driver 개발 시 변경 될 수 있음)
+  - CB-Spider JSON 포맷의 AWS 가격 정보 예시(※ AWS 원본 정보 구조는 AWS Driver 개발 시 변경 될 수 있음)
     ```JSON
     {
         "meta": {
@@ -336,8 +338,9 @@
     }
     ```
 
-- **제품 종류별(Product Family or Category 등) 추상화 정보**
-  - `Computing Instance` Family(Category) 추상화 정보
+- **제품 종류별(Product Family or Category 등) `productInfo` 추상화 정보 구조**
+  - 제품 Family 대상에 따라 제공되는 정보가 다르며, 그 구조가 다음과 같다.
+  - `Computing Instance` Family(Category) 추상화 정보 구조
     ```JSON
     "productInfo": {
         "productId": "2223RRAP6Z3VBN3N",
@@ -356,7 +359,7 @@
         + "cspProductInfo": { ... }            <=====
     }, 
     ```
-  - `Storage` Family(Category) 추상화 정보
+  - `Storage` Family(Category) 추상화 정보 구조
     ```JSON
     "productInfo": {
         "productId": "2223RRAP6Z3VBN3N",
@@ -373,7 +376,7 @@
     }
     ```
 
-  - 그 외 제품들에 대한 추상화 정보
+  - 그 외 제품들에 대한 추상화 정보 구조
     ```JSON
     "productInfo": {
         "productId": "2223RRAP6Z3VBN3N",
@@ -386,9 +389,9 @@
 - **API Filter 규격/조건**
   - 가격 정보를 제공하는 API는 인자로 Filter 설정을 제공한다.
   - Filter는 KeyValue Array로 설정할 수 있으며, (Strict Match)
-  - API는 Array에 포함된 KeyValue 조건을 모두 만족하는 가격 정보를 가격 정보 JSON 구조로 제공한다.
-  - Filter는 모든 CSP에 반영하기 위해서 추상화된 Field(Key)에만 적용 가능하다.
-  - 
+  - API는 Array에 포함된 KeyValue 조건을 모두 만족(AND Condition)하는 가격 정보를 제공한다.
+  - Filter는 모든 CSP에 적용하기 위해서 추상화된 Field(Key)에만 적용 가능하다.
+    - Filter는 AWS Filter 기능과 유사하다([AWS Filter 참고](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_Filter.html)) 
 
 ### 4. Price Info Driver Common API
 - Source Tree
@@ -513,7 +516,7 @@
 
 ### 5. CB-Spider 가격 정보 API 활용 순서
 - 사용자의 단순 API 호출에도 내부에서 많은 가격 정보에 대한 변환으로 인한 높은 부하가 매번 발생하므로, 
-- 일단, 가격 정보 제공하는 API는 대상 제품 Family(Cagegory)와 대상 Region을 필수 입력 인자로 받는다.
+- 일단, 가격 정보 제공하는 API는 대상 제품 Family(Category)와 대상 Region을 필수 입력 인자로 받는다.
 1) `ListProductFamily()` API를 통해서 product family(category) 목록을 얻고, 원하는 대상 제품 family를 선택한다.
 2) 가격 정보를 원하는 대상 Region을 선택한다. 필요시 Spider RegionZone API 활용한다.
 3) 선택한 product family 정보와 Region 이름 그리고, 필요시 Filter를 설정하여 가격 정보 API를 호출한다.
@@ -535,11 +538,11 @@
     - OpenStack: 기능을 제공하지 않음
     - NHN, KT Classic, KT VPC: API를 제공하지 않음
 
-- CB-Spider의 가격 정보 JSON 구조는 기본적으로 AWS가 제공하는 JSON 구조를 많이 참고하고 반영하였습니다.
+- CB-Spider의 가격 정보 JSON 구조는 기본적으로 AWS가 제공하는 JSON 구조를 많이 참고 및 반영하였습니다.
   - 사유: 가장 잘 정의되어 있고, AWS의 경우 제공하는 정보 수가 많아서 가급적 변환 부하 최소화 고려
-  - 하지만, 타 CSP들의 정보들도 표현이 되야 하므로,
+  - 하지만, 타 CSP들의 정보들도 표현이 되어야 하므로,
   - 위에서 보이는 가격 정보 구조와 같이 약한 추상화와 주요 정보에 대해서는 CSP 원본 정보를 포함시켜서, 
-  - 사용자가 API 및 API 결과를 익숙해가면서 필요한 정보를 잘 활용할 수 있도록 하였습니다.
+  - 사용자가 API 및 API 결과를 익숙해가면서 필요한 정보를 잘 활용할 수 있도록 설계 하였습니다.
 
 - 제품 정보 추상화의 경우 대상 CSP에서는 유용한 정보인데 추상화된 Field(Key)가 없을 경우에는
   - `description` field에 추가해주시기 바랍니다.
@@ -556,7 +559,7 @@
 - 대상 CSP의 경우 적절한 값이 없는 경우 `NA`로 표시(`N/A` 아님)
 - AWS가 아닌 CSP의 경우 추상화 구조에 입력 되는 값 변환 시에 가이드 되지 않은 값 들은 
   - 가급적 AWS 기준으로 적용해주시기 바랍니다. (예: GB => GiB) 
-  - 관련하여, aws cli를 이용한 AWS 가격 정보 활용 예시들 입니다. 필요시 참고하시기 바랍니다.
+  - 관련하여, aws cli 및 price 정보를 이용한 AWS 가격 정보 활용 예시들 입니다. 필요시 참고하시기 바랍니다.
     ```
 	＃ sku 값이 2223B6PCG6QAUYY6인 모든 product 중 1개 출력
 	aws pricing get-products --max-results 1 --service-code AmazonEC2 --filters Type=TERM_MATCH,Field=sku,Value=2223B6PCG6QAUYY6 | jq '.PriceList[] | fromjson'
