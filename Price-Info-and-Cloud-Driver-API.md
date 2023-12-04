@@ -152,8 +152,7 @@
                                     "description": "Windows with SQL Server Web (Amazon VPC), c6i.large reserved instance applied"
                                 }
                             ],
-                            + "cspPriceInfo": { ... }         <====
-                            }
+                            + "cspPriceInfo": { ... }         <====                            
                         }
                     }
                 ]
