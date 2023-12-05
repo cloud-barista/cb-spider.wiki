@@ -1,9 +1,9 @@
-============== Tested on: Ubuntu 18.04.5 LTS, Ubuntu 20.04.2 LTS, Ubuntu 22.04 LTS
+============== Tested on: Ubuntu 22.04 LTS, Ubuntu 20.04.2 LTS, Ubuntu 18.04.5 LTS
 
 - **install Go dev-env.**
 
   ```
-  sudo apt update; sudo apt install -y make gcc; sudo apt install -y snapd; sudo snap install go --channel=1.19/stable --classic; sudo apt install -y git;
+  sudo apt update; sudo apt install -y make gcc; sudo apt install -y snapd; sudo snap install go --channel=1.21/stable --classic; sudo apt install -y git;
   ```
 
 - **install CB-Spider Source**
