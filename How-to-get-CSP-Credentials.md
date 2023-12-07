@@ -46,7 +46,7 @@ Credential 정보를 얻는 방법 또한 CSP별로 상이하며, 주요 CSP의 
 - Container 터미널에서 enter를 치면, Container가 인증되어 있음.
 - Container에서 다음을 실행하여 credential 정보를 저장하고 보관함. 
   ```
-  az ad sp create-for-rbac --sdk-auth > credentials
+  az ad sp create-for-rbac --sdk-auth --role="Contributor" --scopes="/subscriptions/xxxx-xxxx-xxxx-xxxx-xxxx" > credentials
   ```
 - 참고: https://docs.microsoft.com/en-us/azure/developer/go/azure-sdk-authorization#use-file-based-authentication
 
