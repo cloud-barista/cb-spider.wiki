@@ -83,3 +83,8 @@
   ```
 
 <br>
+
+### 3. CB-Spider Region/Zone REST API 규격
+  - [v0.7.6+ API Spec 참고](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-User-Interface)
+
+<br>
