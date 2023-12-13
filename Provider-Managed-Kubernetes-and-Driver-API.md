@@ -277,6 +277,12 @@
 
 <br>
 
+### 5. CB-Spider Kubernetes REST API 규격
+  - [v0.7.0+ API Spec 참고](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-User-Interface)
+
+
+<br>
+
 
 ### History
 
