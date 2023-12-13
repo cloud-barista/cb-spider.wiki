@@ -202,3 +202,8 @@
 
 
     ```
+
+<br>
+
+### 5. CB-Spider MyImage REST API 규격
+  - [v0.6.13+ API Spec 참고](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-User-Interface)
