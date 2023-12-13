@@ -387,6 +387,9 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
 
 ### 7. 멀티클라우드 Kubernetes 제어(Multi-Cloud Kubernetes Control)
 - [Kubernetes 제어 및 API 참고](Provider-Managed-Kubernetes-and-Driver-API)
+
+### 8. 멀티클라우드 Region/Zone 정보(Multi-Cloud Region/Zone Info)
+- [Region/Zone 정보 및 API 참고](Region-Zone-Driver-API)
  
 <br>
 
