@@ -117,6 +117,7 @@
                         "productInfo": {
                             "productId": "2223RRAP6Z3VBN3N",
                             "regionName": "us-east-1",
+                            "zoneName": "NA",
                             "instanceType": "c5d.2xlarge",
                             "vcpu": "8",
                             "memory": "16 GiB",
@@ -183,6 +184,7 @@
                         "productInfo": {
                             "productId": "2223RRAP6Z3VBN3N",
                             "regionName": "us-east-1",
+                            "zoneName": "NA",
                             "instanceType": "c5d.2xlarge",
                             "vcpu": "8",
                             "memory": "16 GiB",
@@ -344,6 +346,7 @@
     "productInfo": {
         "productId": "2223RRAP6Z3VBN3N",
         "regionName": "us-east-1",
+        "zoneName": "NA",
 
         "instanceType": "c5d.2xlarge",
         "vcpu": "8",
@@ -363,6 +366,7 @@
     "productInfo": {
         "productId": "2223RRAP6Z3VBN3N",
         "regionName": "us-east-1",
+        "zoneName": "NA",
 
         "volumeType": "Magnetic",
         "storageMedia": "HDD-backed",
@@ -380,6 +384,7 @@
     "productInfo": {
         "productId": "2223RRAP6Z3VBN3N",
         "regionName": "us-east-1",
+        "zoneName": "NA",
         "description": "Any helpful information",
         + "cspProductInfo": { ... }            <=====
     }, 
@@ -423,90 +428,91 @@
 - Driver API Spec ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/PriceInfoHandler.go))
 
   ```go
-    // Cloud Driver Interface of CB-Spider.
-    // The CB-Spider is a sub-Framework of the Cloud-Barista Multi-Cloud Project.
-    // The CB-Spider Mission is to connect all the clouds with a single interface.
-    //
-    //      * Cloud-Barista: https://github.com/cloud-barista
-    //
-    // This is Resouces interfaces of Cloud Driver.
-    //
-    // by CB-Spider Team, 2023.11.
+        // Cloud Driver Interface of CB-Spider.
+        // The CB-Spider is a sub-Framework of the Cloud-Barista Multi-Cloud Project.
+        // The CB-Spider Mission is to connect all the clouds with a single interface.
+        //
+        //      * Cloud-Barista: https://github.com/cloud-barista
+        //
+        // This is Resouces interfaces of Cloud Driver.
+        //
+        // by CB-Spider Team, 2023.11.
 
-    package resources
+        package resources
 
-    type CloudPriceData struct {
-        Meta           Meta         `json:"meta"`
-        CloudPriceList []CloudPrice `json:"cloudPriceList"`
-    }
+        type CloudPriceData struct {
+                Meta           Meta         `json:"meta"`
+                CloudPriceList []CloudPrice `json:"cloudPriceList"`
+        }
 
-    type Meta struct {
-        Version     string `json:"version"`
-        Description string `json:"description"`
-    }
+        type Meta struct {
+                Version     string `json:"version"`
+                Description string `json:"description"`
+        }
 
-    type CloudPrice struct {
-        CloudName string      `json:"cloudName"`
-        PriceList []PriceList `json:"priceList"`
-    }
+        type CloudPrice struct {
+                CloudName string  `json:"cloudName"`
+                PriceList []Price `json:"priceList"`
+        }
 
-    type PriceList struct {
-        ProductInfo ProductInfo `json:"productInfo"`
-        PriceInfo   PriceInfo   `json:"priceInfo"`
-    }
+        type Price struct {
+                ProductInfo ProductInfo `json:"productInfo"`
+                PriceInfo   PriceInfo   `json:"priceInfo"`
+        }
 
-    type ProductInfo struct {
-        ProductId  string `json:"productId"`
-        RegionName string `json:"regionName"`
+        type ProductInfo struct {
+                ProductId  string `json:"productId"`
+                RegionName string `json:"regionName"`
+                ZoneName   string `json:"zoneName"`
 
-        //--------- Compute Instance
-        InstanceType    string `json:"instanceType"`
-        Vcpu            string `json:"vcpu"`
-        Memory          string `json:"memory"`
-        Storage         string `json:"storage"`
-        Gpu             string `json:"gpu"`
-        GpuMemory       string `json:"gpuMemory"`
-        OperatingSystem string `json:"operatingSystem"`
-        PreInstalledSw  string `json:"preInstalledSw"`
-        //--------- Compute Instance
+                //--------- Compute Instance
+                InstanceType    string `json:"instanceType,omitempty"`
+                Vcpu            string `json:"vcpu,omitempty"`
+                Memory          string `json:"memory,omitempty"`
+                Storage         string `json:"storage,omitempty"`
+                Gpu             string `json:"gpu,omitempty"`
+                GpuMemory       string `json:"gpuMemory,omitempty"`
+                OperatingSystem string `json:"operatingSystem,omitempty"`
+                PreInstalledSw  string `json:"preInstalledSw,omitempty"`
+                //--------- Compute Instance
 
-        //--------- Storage
-        VolumeType          string `json:"volumeType"`
-        StorageMedia        string `json:"storageMedia"`
-        MaxVolumeSize       string `json:"maxVolumeSize"`
-        MaxIOPSVolume       string `json:"maxIopsvolume"`
-        MaxThroughputVolume string `json:"maxThroughputvolume"`
-        //--------- Storage
+                //--------- Storage
+                VolumeType          string `json:"volumeType,omitempty"`
+                StorageMedia        string `json:"storageMedia,omitempty"`
+                MaxVolumeSize       string `json:"maxVolumeSize,omitempty"`
+                MaxIOPSVolume       string `json:"maxIopsvolume,omitempty"`
+                MaxThroughputVolume string `json:"maxThroughputvolume,omitempty"`
+                //--------- Storage
 
-        Description    string `json:"description"`
-        CSPProductInfo string `json:"cspProductInfo"`
-    }
+                Description    string      `json:"description"`
+                CSPProductInfo interface{} `json:"cspProductInfo"`
+        }
 
-    type PriceInfo struct {
-        PricingPolicies []PricingPolicies `json:"pricingPolicies"`
-        CSPPriceInfo    string            `json:"cspPriceInfo"`
-    }
+        type PriceInfo struct {
+                PricingPolicies []PricingPolicies `json:"pricingPolicies"`
+                CSPPriceInfo    interface{}       `json:"cspPriceInfo"`
+        }
 
-    type PricingPolicies struct {
-        PricingId         string             `json:"pricingId"`
-        PricingPolicy     string             `json:"pricingPolicy"`
-        Unit              string             `json:"unit"`
-        Currency          string             `json:"currency"`
-        Price             string             `json:"price"`
-        Description       string             `json:"description"`
-        PricingPolicyInfo *PricingPolicyInfo `json:"pricingPolicyInfo,omitempty"`
-    }
+        type PricingPolicies struct {
+                PricingId         string             `json:"pricingId"`
+                PricingPolicy     string             `json:"pricingPolicy"`
+                Unit              string             `json:"unit"`
+                Currency          string             `json:"currency"`
+                Price             string             `json:"price"`
+                Description       string             `json:"description"`
+                PricingPolicyInfo *PricingPolicyInfo `json:"pricingPolicyInfo,omitempty"`
+        }
 
-    type PricingPolicyInfo struct {
-        LeaseContractLength string `json:"LeaseContractLength"`
-        OfferingClass       string `json:"OfferingClass"`
-        PurchaseOption      string `json:"PurchaseOption"`
-    }
+        type PricingPolicyInfo struct {
+                LeaseContractLength string `json:"LeaseContractLength"`
+                OfferingClass       string `json:"OfferingClass"`
+                PurchaseOption      string `json:"PurchaseOption"`
+        }
 
-    type PriceInfoHandler interface {
-        ListProductFamily() ([]string, error)
-        GetPriceInfo(productFamily string, regionName string, filterList []KeyValue) (string, error) // return string: json format
-    }
+        type PriceInfoHandler interface {
+                ListProductFamily(regionName string) ([]string, error)
+                GetPriceInfo(productFamily string, regionName string, filterList []KeyValue) (string, error) // return string: json format
+        }
 
   ```
 
