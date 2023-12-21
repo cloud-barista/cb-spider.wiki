@@ -22,7 +22,8 @@
 
 	Version | CCIM REST API | CCTM REST API | Release Date | Added Features | AdminWeb Guide
 	|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
-	v0.8.0 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.7.6](https://documenter.getpostman.com/view/24786935/2s9YJjSzUj) | Dec-15 |  | 
+	v0.8.1 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.8.1](https://documenter.getpostman.com/view/24786935/2s9Ykq8Lpf) | Dec-21 |  | 
+  v0.8.0 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.7.6](https://documenter.getpostman.com/view/24786935/2s9YJjSzUj) | Dec-15 |  | 
   v0.7.6 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.7.6](https://documenter.getpostman.com/view/24786935/2s9YJjSzUj) | Oct-23 | [+RegionZone](https://github.com/cloud-barista/cb-spider/wiki/Region-Zone-Driver-API) | [Region/Zone Guide](https://github.com/cloud-barista/cb-spider/wiki/AdminWeb-Region-Zone-Information-Guide)
 	v0.7.0 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.7.0](https://documenter.getpostman.com/view/24786935/2s8YzP24sD) | Nov-22 | [+PMKS](https://github.com/cloud-barista/cb-spider/wiki/Provider-Managed-Kubernetes-and-Driver-API) |  
 	v0.6.13 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.6.13](https://documenter.getpostman.com/view/9027676/2s83zpHfX3) | Oct-22 | [+MyImage](https://github.com/cloud-barista/cb-spider/wiki/MyImage-and-Driver-API) | [MyImage Guide](https://github.com/cloud-barista/cb-spider/wiki/AdminWeb-MyImage-Management-Guide)
