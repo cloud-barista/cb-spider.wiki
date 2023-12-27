@@ -612,6 +612,91 @@
 - 아마도, AWS 외에 CSP들의 경우 가격 정보 구조가 다르거나 변환이 모호한 부분이 있을 거라 생각합니다. 
   - Driver 개발 진행 시에 관련된 정보나 이슈를 공유해주시면 함께 고민해보도록하겠습니다. 
 
+<br>
+<br>
+
+## [Filter Test Case 및 Filter에 따른 예상 결과]
+- Filter 적용 조건 및 결과에 대한 명확한 이해를 위해서 Mock Driver 기반 시험 케이스를 추가했습니다.
+  - 위치: cb-spider/cloud-control-manager/cloud-driver/drivers/mock/test/priceinfo_test.go
+  - 시험 항목: `Compute Instance`, `Storage`, `Network Load Balance` 3종의 Product Family에 대한 Filter 적용 시험
+  - 모든 product family 시험 실행 방법:
+    - json 결과 출력을 원할 때: `./test-v-log-info-priceinfo_test.go.sh`
+    - 간단히 시험 로그만 출력을 원할 때: `./test-v-log-error-priceinfo_test.go.sh`
+  - `Compute Instance` 시험만 실행 방법:
+    - json 결과 출력을 원할 때: `./test-v-log-info-priceinfo_compute_instance_test.go.sh`
+    - 간단히 시험 로그만 출력을 원할 때: `./test-v-log-error-priceinfo_compute_instance_test.go.sh`
+
+<br>
+
+- Filter 조건은 결과 json의 cloudPriceList.priceList에 포함될 제품/가격정책 즉, {productInfo, priceInfo}을 결정하며, 
+  - `GetPriceInfo()` 제공하는 결과는 filter 조건을 만족하는 결과가 없을 경우에도 다음과 같은 
+    - empty `cloudPriceList`를 포함하는 Json을 반환한다. 
+    ```
+    {
+        "meta": {
+            "version": "v0.1",
+            "description": "Multi-Cloud Price Info"
+        },
+        "cloudPriceList": []
+    } 
+    ```
+    - filter 조건을 만족하는 제품/가격정책이 존재하는 경우 동일 구조의 Json에 `cloudPriceList`에 배열 형태로 포함되어, 
+    - `GetPriceInfo()` API 결과는 본 가이드에서 제안하고 있는 하나의 json 문자열로 반환된다.
+
+<br>
+
+- Filter Test Case 및 예상 결과(예상 결과는 CSP별로 다를 수 있으며, CSP별로 개별 검증이 필요)
+  - `Driver 배포 전 다음과 같은 최소 6 종류의 Filter Test 자체 검증 필요` 
+    - `CSP별로 filter 조건이 다를 수도 있으며, filter 결과로 포함되는 제품/가격정책 갯수가 다를 수 있음`
+  - (1) filter가 nil 일때: 전체 제품/가격정책 포함한 출력
+    - ex) handler.GetPriceInfo(productFamily, regionName, nil)
+
+  - (2) filter가 Empty Array 일때: 전체 제품/가격정책 포함한 출력 (nil일 경우와 동일)
+    - ex) handler.GetPriceInfo(productFamily, regionName, []irs.KeyValue{})
+
+  - (3) productId key와 value 설정: Key-Value 값과 동일한 field를 포함하는 제품/가격정책을 포함한 출력
+    - ex) handler.GetPriceInfo(productFamily, regionName, []irs.KeyValue{{Key: "productId", Value: "mock.enhnace1.mercury"}})
+
+  - (4) product 정보와 관련된 key와 value 설정: Key-Value 값과 동일한 field를 포함하는 제품/가격정책을 포함한 출력
+    - ex) handler.GetPriceInfo(productFamily, regionName, []irs.KeyValue{{Key: "vcpu", Value: "8"}})
+
+  - (5) 존재하지 않는 key 설정: 제품/가격정책을 포함하지 않는 빈 `cloudPriceList`를 포함하는 결과 출력
+    - ex) handler.GetPriceInfo(productFamily, regionName, []irs.KeyValue{{Key: "noField", Value: "mock.enhnace1.mercury"}})
+
+  - (6) price policy key와 value 설정: Key-Value 값과 동일한 제품/가격정책을 포함한 출력
+    - ex) handler.GetPriceInfo(productFamily, regionName, []irs.KeyValue{{Key: "pricingPolicy", Value: "OnDemand"}})
+
+  - (7) lease contract length key와 value 설정: Key-Value 값과 동일한 제품/가격정책을 포함한 출력
+    - ex) handler.GetPriceInfo(productFamily, regionName, []irs.KeyValue{{Key: "LeaseContractLength", Value: "1 Year"}})
+
+<br>
+<br>
+
+## [Price Info Mock Driver 참고] Json Struct 기반 개발/변환 등 예시
+- PriceInfo Driver Interface에 포함된 Go Struct을 활용한 Price Info 변환을 처리하는 드라이버 개발 예시입니다. 
+- 실제 CSP 드라이버는 훨씬 복잡하고 이슈가 많겠지만, 필요시 기본 골격 또는 처리 기준 정도를 참고해주시기 바랍니다. 
+- Mock 드라이버에서는 제품 및 가격 정보를 다음 위치에 file로 저장된 정보를 활용하여 에뮬레이션 하고 있습니다. 
+  - https://github.com/cloud-barista/cb-spider/tree/master/cloud-control-manager/cloud-driver/drivers/mock/resources/price-info/mock-price-info
+  - Mock Driver 가격 정보 주요 포함 및 구성 정보
+    - Region: `mars`, `mercury`, `venus`
+    - product family: `compute instance`, `storage`, `network load balancer`
+    - price policy: `payAsYouGo`, `savingPlan`
+
+- 위 파일 정보를 CSP의 raw 가격 정보처럼 활용해서 Spider Price Info(Global view json)로 맵핑(변환)하고 있습니다. 
+  - 주요 맵핑 방법: 
+    - (1) Mock CSP가 제공하는 가격 정보의 Json 구조(Local view)를 local Go struct으로 파싱(Json 구조의 Object-tree 형태)
+    - (2) (1)의 파싱된 객체 트리를 이용하여 Spider Price info Json 구조(Global view)를 준수하는 global Go struct(Driver interface에 포함) 객체 트리로 맵핑/변환
+    - (3) (2) 과정에서 맵핑/변환은 product 및 pricePolicy 단위로 처리 되며, 각 단위 처리 과정에서 유효한 filter 정보가 존재할 경우, 
+      - filter를 만족하는 경우에만 현재 처리 중인 `product` 및 `pricePolicy`를 
+      - (2)의 global Go struct 객체 트리(최종 결과가 될)의 cloudPriceList.priceList에 추가
+    - product 및 pricePolicy 맵핑이 완료된 후 최종적으로는 global Go struct 객체 트리로 부터 전체 json string 결과를 얻을 수 있습니다. 
+      - 코드내 다음 부분 참고: `globalJsonData, err := json.MarshalIndent(gPriceInfo, "", "    ")`
+    - 실제로는 좀더 복잡하지만, 모든 내용을 정리하기가 쉽지는 않네요.☺︎
+
+  - 세부 내용: Price Info Driver GetPriceInfo() 구현 부분 참고
+    - https://github.com/cloud-barista/cb-spider/blob/96cb46e615de9f6df55aa71999f4b4faf500e136/cloud-control-manager/cloud-driver/drivers/mock/resources/PriceInfoHandler.go#L122
+
+
 - 그럼, 수고하세요~
 
 <br>
