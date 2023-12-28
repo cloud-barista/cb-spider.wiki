@@ -105,3 +105,11 @@ $ tccli cvm DescribeInstanceTypeConfigs --region ap-seoul --filter 'InstanceType
     ...
 ]
 ```
+
+<br>
+
+**[Ref]**
+- DescribeInstanceTypeConfigs: https://www.tencentcloud.com/document/product/213/33260?lang=en
+- DescribeZoneInstanceConfigInfos: https://www.tencentcloud.com/document/product/213/33254?lang=en
+- DescribeReservedInstancesConfigInfos: https://www.tencentcloud.com/document/product/213/38309?lang=en
+- TCCLI-Using Advanced Features: https://www.tencentcloud.com/document/product/1013/33467
