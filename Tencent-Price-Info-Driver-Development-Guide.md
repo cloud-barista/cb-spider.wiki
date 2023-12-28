@@ -1,10 +1,11 @@
+<br>
 
 ```
     * Tencent Price Info 드라이버 개발관련 이슈를 위한 가이드
     * Tencent tccli filter 옵션 활용 예시
 ```
 
-**1. OnDemand, Reserved 가격 정책 제공 방법 관련**
+### 1. OnDemand, Reserved 가격 정책 제공 방법 관련
 - GetPriceInfo()는 사용 가능한 제품들에 대한 정보 및 각 제품에 대해 선택할 수 있는 가격 정책/정보를 제공하는 API입니다.
 - 사용자가 하나의 제품을 선택할 때 가격을 고려한다고 하면, 가능한 선택 가능한 가격 정책/정보를 한번에 확인하고 싶을 것 같습니다. 
 - 가이드에 안내 드렸던 바와 같이 주요 참고했던 AWS 또한 제품 정보에 대해 가능한 가격 정책/정보를 한번에 제공하고 있습니다. 
@@ -12,7 +13,7 @@
 
 <br>
 
-**2. 동일한 Product 선정 기준 관련(unique product)**
+### 2. 동일한 Product 선정 기준 관련(unique product)
 - Tencent의 경우 제품 정보에 대한 Product ID를 제공하지 않음
 - Tencent는 `OnDemand`와 `Reserved` 가격 정보가 별도의 API로 확인 필요
   - `OnDemand`: `DescribeZoneInstanceConfigInfo()`
@@ -26,7 +27,7 @@
 
 <br>
 
-====================== **[참고: Zone내의 InstanceType 유일성 검증]**
+### ====================== **[참고: Zone내의 InstanceType 유일성 검증]**
 - 편의상 Tencent CLI(tccli) 활용한 검증
   - 참고: API와 인자 및 filter 등이 동일함
 - Zone 내에 제공되는 제품 정보 또는 가격 정보의 유일함을 확인
@@ -78,8 +79,410 @@ $ tccli cvm DescribeReservedInstancesConfigInfos --cli-unfold-argument --region 
 
 <br>
 
-====================== **[tccli filter 옵션 활용 참고]**
-- Tencent가 제공하는 API 결과 정보/구조 분석이 필요한 경우 활용
+### ====================== **[참고: 제품 및 가격 정보 관련 제공 정보 json 형식 예시]**
+
+- #### DescribeInstanceTypeConfigs json 출력 결과 예시
+```
+tccli cvm DescribeInstanceTypeConfigs --cli-unfold-argument --region ap-guangzhou --Filters.0.Name zone --Filters.0.Values ap-guangzhou-6 |more
+```
+```
+{
+    "InstanceTypeConfigSet": [
+        {
+            "Zone": "ap-guangzhou-6",
+            "InstanceType": "SA2.SMALL1",
+            "InstanceFamily": "SA2",
+            "GPU": 0,
+            "CPU": 1,
+            "Memory": 1,
+            "FPGA": 0,
+            "GpuCount": 0.0
+        },
+        {
+            "Zone": "ap-guangzhou-6",
+            "InstanceType": "SA2.SMALL2",
+            "InstanceFamily": "SA2",
+            "GPU": 0,
+            "CPU": 1,
+            "Memory": 2,
+            "FPGA": 0,
+            "GpuCount": 0.0
+        },
+        {
+            "Zone": "ap-guangzhou-6",
+            "InstanceType": "S5.SMALL2",
+            "InstanceFamily": "S5",
+            "GPU": 0,
+            "CPU": 1,
+            "Memory": 2,
+            "FPGA": 0,
+            "GpuCount": 0.0
+        },
+        {
+            "Zone": "ap-guangzhou-6",
+            "InstanceType": "SA2.SMALL4",
+            "InstanceFamily": "SA2",
+            "GPU": 0,
+            "CPU": 1,
+            "Memory": 4,
+            "FPGA": 0,
+            "GpuCount": 0.0
+        },
+        {
+            "Zone": "ap-guangzhou-6",
+            "InstanceType": "S5.SMALL4",
+            "InstanceFamily": "S5",
+            "GPU": 0,
+            "CPU": 1,
+            "Memory": 4,
+            "FPGA": 0,
+            "GpuCount": 0.0
+        },
+        ...
+```
+
+- #### DescribeZoneInstanceConfigInfos json 출력 결과 예시
+```
+tccli cvm DescribeZoneInstanceConfigInfos --cli-unfold-argument --region ap-guangzhou --Filters.0.Name zone --Filters.0.Values ap-guangzhou-6 --Filters.1.Name instance-charge-type --Filters.1.Values POSTPAID_BY_HOUR |more
+```
+```
+{
+    "InstanceTypeQuotaSet": [
+        {
+            "Zone": "ap-guangzhou-6",
+            "InstanceType": "S6.MEDIUM2",
+            "InstanceChargeType": "POSTPAID_BY_HOUR",
+            "NetworkCard": 100,
+            "Externals": {
+                "ReleaseAddress": null,
+                "UnsupportNetworks": [
+                    "BASIC",
+                    "VPC1.0"
+                ],
+                "StorageBlockAttr": null
+            },
+            "Cpu": 2,
+            "Memory": 2,
+            "InstanceFamily": "S6",
+            "TypeName": "标准型S6",
+            "LocalDiskTypeList": [],
+            "Status": "SELL",
+            "Price": {
+                "UnitPrice": 0.04,
+                "ChargeUnit": "HOUR",
+                "OriginalPrice": null,
+                "DiscountPrice": null,
+                "Discount": 100,
+                "UnitPriceDiscount": 0.04,
+                "UnitPriceSecondStep": 0.04,
+                "UnitPriceDiscountSecondStep": 0.04,
+                "UnitPriceThirdStep": 0.04,
+                "UnitPriceDiscountThirdStep": 0.04,
+                "OriginalPriceThreeYear": null,
+                "DiscountPriceThreeYear": null,
+                "DiscountThreeYear": null,
+                "OriginalPriceFiveYear": null,
+                "DiscountPriceFiveYear": null,
+                "DiscountFiveYear": null,
+                "OriginalPriceOneYear": null,
+                "DiscountPriceOneYear": null,
+                "DiscountOneYear": null
+            },
+            "SoldOutReason": "",
+            "InstanceBandwidth": 2.0,
+            "InstancePps": 30,
+            "StorageBlockAmount": 0,
+            "CpuType": "Intel Ice Lake",
+            "Gpu": 0,
+            "Fpga": 0,
+            "Remark": "",
+            "GpuCount": 0.0,
+            "Frequency": "2.7GHz/3.3GHz",
+            "StatusCategory": "NormalStock"
+        },
+        {
+            "Zone": "ap-guangzhou-6",
+            "InstanceType": "S6.MEDIUM4",
+            "InstanceChargeType": "POSTPAID_BY_HOUR",
+            "NetworkCard": 100,
+            "Externals": {
+                "ReleaseAddress": null,
+                "UnsupportNetworks": [
+                    "BASIC",
+                    "VPC1.0"
+                ],
+                "StorageBlockAttr": null
+            },
+            "Cpu": 2,
+            "Memory": 4,
+            "InstanceFamily": "S6",
+            "TypeName": "标准型S6",
+            "LocalDiskTypeList": [],
+            "Status": "SELL",
+            "Price": {
+                "UnitPrice": 0.06,
+                "ChargeUnit": "HOUR",
+                "OriginalPrice": null,
+                "DiscountPrice": null,
+                "Discount": 100,
+                "UnitPriceDiscount": 0.06,
+                "UnitPriceSecondStep": 0.06,
+                "UnitPriceDiscountSecondStep": 0.06,
+                "UnitPriceThirdStep": 0.06,
+                "UnitPriceDiscountThirdStep": 0.06,
+                "OriginalPriceThreeYear": null,
+                "DiscountPriceThreeYear": null,
+                "DiscountThreeYear": null,
+                "OriginalPriceFiveYear": null,
+                "DiscountPriceFiveYear": null,
+                "DiscountFiveYear": null,
+                "OriginalPriceOneYear": null,
+                "DiscountPriceOneYear": null,
+                "DiscountOneYear": null
+            },
+            "SoldOutReason": "",
+            "InstanceBandwidth": 2.0,
+            "InstancePps": 30,
+            "StorageBlockAmount": 0,
+            "CpuType": "Intel Ice Lake",
+            "Gpu": 0,
+            "Fpga": 0,
+            "Remark": "",
+            "GpuCount": 0.0,
+            "Frequency": "2.7GHz/3.3GHz",
+            "StatusCategory": "NormalStock"
+        },
+        {
+            "Zone": "ap-guangzhou-6",
+            "InstanceType": "S6.MEDIUM8",
+            "InstanceChargeType": "POSTPAID_BY_HOUR",
+            "NetworkCard": 100,
+            "Externals": {
+                "ReleaseAddress": null,
+                "UnsupportNetworks": [
+                    "BASIC",
+                    "VPC1.0"
+                ],
+                "StorageBlockAttr": null
+            },
+            "Cpu": 2,
+            "Memory": 8,
+            "InstanceFamily": "S6",
+            "TypeName": "标准型S6",
+            "LocalDiskTypeList": [],
+            "Status": "SELL",
+            "Price": {
+                "UnitPrice": 0.08,
+                "ChargeUnit": "HOUR",
+                "OriginalPrice": null,
+                "DiscountPrice": null,
+                "Discount": 100,
+                "UnitPriceDiscount": 0.08,
+                "UnitPriceSecondStep": 0.08,
+                "UnitPriceDiscountSecondStep": 0.08,
+                "UnitPriceThirdStep": 0.08,
+                "UnitPriceDiscountThirdStep": 0.08,
+                "OriginalPriceThreeYear": null,
+                "DiscountPriceThreeYear": null,
+                "DiscountThreeYear": null,
+                "OriginalPriceFiveYear": null,
+                "DiscountPriceFiveYear": null,
+                "DiscountFiveYear": null,
+                "OriginalPriceOneYear": null,
+                "DiscountPriceOneYear": null,
+                "DiscountOneYear": null
+            },
+            "SoldOutReason": "",
+            "InstanceBandwidth": 2.0,
+            "InstancePps": 30,
+            "StorageBlockAmount": 0,
+            "CpuType": "Intel Ice Lake",
+            "Gpu": 0,
+            "Fpga": 0,
+            "Remark": "",
+            "GpuCount": 0.0,
+            "Frequency": "2.7GHz/3.3GHz",
+            "StatusCategory": "NormalStock"
+        },
+```
+
+- #### DescribeReservedInstancesConfigInfos json 출력 결과 예시
+```
+tccli cvm DescribeReservedInstancesConfigInfos --cli-unfold-argument --region ap-guangzhou --Filters.0.Name zone --Filters.0.Values ap-guangzhou-6 |more
+```
+```
+{
+    "ReservedInstanceConfigInfos": [
+        {
+            "Type": "S",
+            "TypeName": "标准型",
+            "Order": 100,
+            "InstanceFamilies": [
+                {
+                    "InstanceFamily": "S5",
+                    "Order": 88,
+                    "InstanceTypes": [
+                        {
+                            "InstanceType": "S5.SMALL2",
+                            "Cpu": 1,
+                            "Memory": 2,
+                            "Gpu": 0,
+                            "Fpga": 0,
+                            "StorageBlock": 0,
+                            "NetworkCard": 25,
+                            "MaxBandwidth": 1.5,
+                            "Frequency": "2.5GHz/3.1GHz",
+                            "CpuModelName": "Intel Xeon Cascade Lake 8255C/Intel Xeon Cooper Lake",
+                            "Pps": 25,
+                            "Externals": {
+                                "ReleaseAddress": null,
+                                "UnsupportNetworks": [
+                                    "BASIC",
+                                    "VPC1.0"
+                                ],
+                                "StorageBlockAttr": null
+                            },
+                            "Remark": "",
+                            "Prices": [
+                                {
+                                    "OfferingType": "All Upfront",
+                                    "FixedPrice": 58.0,
+                                    "UsagePrice": 0.0,
+                                    "ReservedInstancesOfferingId": "ca8d39c3-4605-4e8d-9a21-05188cc9d1d4",
+                                    "Zone": "广州六区",
+                                    "Duration": 31536000,
+                                    "ProductDescription": "linux"
+                                },
+                                {
+                                    "OfferingType": "Partial Upfront",
+                                    "FixedPrice": 30.0,
+                                    "UsagePrice": 0.003,
+                                    "ReservedInstancesOfferingId": "17d28d85-4338-47c3-bd5e-ac5d2fc8a6fc",
+                                    "Zone": "广州六区",
+                                    "Duration": 31536000,
+                                    "ProductDescription": "linux"
+                                },
+                                {
+                                    "OfferingType": "No Upfront",
+                                    "FixedPrice": 0.0,
+                                    "UsagePrice": 0.008,
+                                    "ReservedInstancesOfferingId": "501f0a1e-1a34-4a95-bcdf-c46f5af67695",
+                                    "Zone": "广州六区",
+                                    "Duration": 31536000,
+                                    "ProductDescription": "linux"
+                                }
+                            ]
+                        },
+                        {
+                            "InstanceType": "S5.SMALL4",
+                            "Cpu": 1,
+                            "Memory": 4,
+                            "Gpu": 0,
+                            "Fpga": 0,
+                            "StorageBlock": 0,
+                            "NetworkCard": 25,
+                            "MaxBandwidth": 1.5,
+                            "Frequency": "2.5GHz/3.1GHz",
+                            "CpuModelName": "Intel Xeon Cascade Lake 8255C/Intel Xeon Cooper Lake",
+                            "Pps": 25,
+                            "Externals": {
+                                "ReleaseAddress": null,
+                                "UnsupportNetworks": [
+                                    "BASIC",
+                                    "VPC1.0"
+                                ],
+                                "StorageBlockAttr": null
+                            },
+                            "Remark": "",
+                            "Prices": [
+                                {
+                                    "OfferingType": "All Upfront",
+                                    "FixedPrice": 179.0,
+                                    "UsagePrice": 0.0,
+                                    "ReservedInstancesOfferingId": "98b1abd2-b201-4ad0-be60-9b59e7a09202",
+                                    "Zone": "广州六区",
+                                    "Duration": 31536000,
+                                    "ProductDescription": "linux"
+                                },
+                                {
+                                    "OfferingType": "Partial Upfront",
+                                    "FixedPrice": 90.0,
+                                    "UsagePrice": 0.01,
+                                    "ReservedInstancesOfferingId": "a4b37e89-30c6-41ee-a3d8-5a2774690a80",
+                                    "Zone": "广州六区",
+                                    "Duration": 31536000,
+                                    "ProductDescription": "linux"
+                                },
+                                {
+                                    "OfferingType": "No Upfront",
+                                    "FixedPrice": 0.0,
+                                    "UsagePrice": 0.024,
+                                    "ReservedInstancesOfferingId": "338c7a11-706c-48f5-95a0-4caf39005a83",
+                                    "Zone": "广州六区",
+                                    "Duration": 31536000,
+                                    "ProductDescription": "linux"
+                                }
+                            ]
+                        },
+                        {
+                            "InstanceType": "S5.MEDIUM4",
+                            "Cpu": 2,
+                            "Memory": 4,
+                            "Gpu": 0,
+                            "Fpga": 0,
+                            "StorageBlock": 0,
+                            "NetworkCard": 25,
+                            "MaxBandwidth": 1.5,
+                            "Frequency": "2.5GHz/3.1GHz",
+                            "CpuModelName": "Intel Xeon Cascade Lake 8255C/Intel Xeon Cooper Lake",
+                            "Pps": 30,
+                            "Externals": {
+                                "ReleaseAddress": null,
+                                "UnsupportNetworks": [
+                                    "BASIC",
+                                    "VPC1.0"
+                                ],
+                                "StorageBlockAttr": null
+                            },
+                            "Remark": "",
+                            "Prices": [
+                                {
+                                    "OfferingType": "All Upfront",
+                                    "FixedPrice": 219.0,
+                                    "UsagePrice": 0.0,
+                                    "ReservedInstancesOfferingId": "dc0c3401-7bf0-4782-be0b-31eb48a48d4c",
+                                    "Zone": "广州六区",
+                                    "Duration": 31536000,
+                                    "ProductDescription": "linux"
+                                },
+                                {
+                                    "OfferingType": "Partial Upfront",
+                                    "FixedPrice": 112.0,
+                                    "UsagePrice": 0.013,
+                                    "ReservedInstancesOfferingId": "851ecd86-235e-4e86-8c4d-2628c823275e",
+                                    "Zone": "广州六区",
+                                    "Duration": 31536000,
+                                    "ProductDescription": "linux"
+                                },
+                                {
+                                    "OfferingType": "No Upfront",
+                                    "FixedPrice": 0.0,
+                                    "UsagePrice": 0.029,
+                                    "ReservedInstancesOfferingId": "8a6f626f-3e56-4c0d-87c8-af333808df72",
+                                    "Zone": "广州六区",
+                                    "Duration": 31536000,
+                                    "ProductDescription": "linux"
+                                }
+                            ]
+                        },
+```
+
+
+<br>
+<br>
+
+### ====================== **[참고: tccli filter 옵션 활용]**
+- #### Tencent가 제공하는 API 결과 정보/구조 분석이 필요한 경우 활용
 ```
 $ tccli cvm DescribeInstanceTypeConfigs --region ap-seoul --filter InstanceTypeConfigSet[*].Zone
 [
