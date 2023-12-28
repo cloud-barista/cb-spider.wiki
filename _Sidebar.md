@@ -55,6 +55,7 @@
   * [What is the CSP SDK API Version of drivers](What-is-the-CSP-SDK-API-Version-of-drivers)
   * [Region Zone Info and Driver API](Region-Zone-Driver-API)
   * [Price Info and Driver API](Price-Info-and-Cloud-Driver-API)
+    * [Tencent Price Info Driver Development Guide](Tencent-Price-Info-Driver-Development-Guide)
   * [StartVM and TerminateVM Main Flow of drivers](StartVM-and-TerminateVM-Main-Flow-of-Cloud-Drivers)
   * [VM Root Disk Configuration Guide](VM-Root-Disk-Configuration-Guide)
     * [CSP's VM Root Disk type and size](API-and-features-of-VM-rootfs-volume-configuration)
