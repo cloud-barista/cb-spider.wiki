@@ -81,7 +81,7 @@
     ```
 
 ### 3. CB-Spider 가격 정보 구조 및 추상화 개요
-- **CB-Spider가 제공하는 가격 정보 주요 구조(JSON 구조)는 그림과 같다.**
+- #### CB-Spider가 제공하는 가격 정보 주요 구조(JSON 구조)는 그림과 같다.
   - (1) 클라우드 가격 리스트(`json:"cloudPriceList"`)
     - `(2) CSP 이름` 및 `(3) 가격 리스트` 정보를 한 세트로 Array 형태로 반복 포함한다.
   - (2) CSP 이름(`json:"cloudName"`)
@@ -101,7 +101,7 @@
 
 <br>
 
-- **CB-Spider 가격 정보 추상화 구조 및 CSP 원본 정보**
+- #### CB-Spider 가격 정보 추상화 구조 및 CSP 원본 정보
   - CB-Spider가 제공하는 가격 정보 예시(JSON format)는 다음과 같다. 
     ```JSON
     {
@@ -339,7 +339,7 @@
     }
     ```
 
-- **제품 종류별(Product Family or Category 등) `productInfo` 추상화 정보 구조**
+- #### 제품 종류별(Product Family or Category 등) `productInfo` 추상화 정보 구조
   - 제품 Family 대상에 따라 제공되는 정보가 다르며, 그 구조가 다음과 같다.
   - `Computing Instance` Family(Category) 추상화 정보 구조
     ```JSON
@@ -390,7 +390,7 @@
     }, 
     ```
 
-- **API Filter 규격/조건**
+- #### API Filter 규격/조건
   - 가격 정보를 제공하는 API는 인자로 Filter 설정을 제공한다.
   - Filter는 KeyValue Array로 설정할 수 있으며, (Strict Match)
   - API는 Array에 포함된 KeyValue 조건을 모두 만족(AND Condition)하는 가격 정보를 제공한다.
