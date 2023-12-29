@@ -594,6 +594,16 @@
         # 계약 기간 종류 확인 : '1 yr'과 '1yr'과 같이 space가 포함, 미포함이 혼용
         $ grep LeaseContractLength index.json | sort | uniq
     ```
+    ``` 
+	# S3 제품 및 가격 정보 출력
+	$ aws pricing get-products --max-results 5 --service-code AmazonS3 --filters "Type=TERM_MATCH,Field=location,Value='US East (N. Virginia)'" | jq '.PriceList[] | fromjson'
+
+	# S3 Product Family 출력
+	$ aws pricing get-products --service-code AmazonS3 --filters "Type=TERM_MATCH,Field=location,Value='US East (N. Virginia)'" | jq '.PriceList[] | fromjson' |grep productFamily |sort |uniq
+	          "productFamily": "API Request",
+	          "productFamily": "Fee",
+	          "productFamily": "Storage",
+    ```
 
 - API 호출 비용 및 QPS(Query/Sec)고려하여 
   - 가급적, 최소 횟수의 CSP API 호출 개발 필요(호출 결과 반복 사용 등)
