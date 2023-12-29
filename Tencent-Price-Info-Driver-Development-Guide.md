@@ -5,6 +5,8 @@
     * Tencent tccli filter 옵션 활용 예시
 ```
 
+- 선수과목: [Price Info and Cloud Driver API](https://github.com/cloud-barista/cb-spider/wiki/Price-Info-and-Cloud-Driver-API)
+
 ### 1. OnDemand, Reserved 가격 정책 제공 방법 관련
 - GetPriceInfo()는 사용 가능한 제품들에 대한 정보 및 각 제품에 대해 선택할 수 있는 가격 정책/정보를 제공하는 API입니다.
 - 사용자가 하나의 제품을 선택할 때 가격을 고려한다고 하면, 가능한 선택 가능한 가격 정책/정보를 한번에 확인하고 싶을 것 같습니다. 
