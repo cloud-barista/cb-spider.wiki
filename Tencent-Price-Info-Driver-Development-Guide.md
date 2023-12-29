@@ -48,6 +48,60 @@
 
 <br>
 
+### 4. Storage(data-disk) Disk Size 정보 관련 
+- 이슈: Block Storage 가격 조회시 Size 입력이 필수임
+- 현재 Spider에서 제공하는 Tencent DiskType 및 DiskType별 Min/Max Size 정보는 다음에서 관리/제공되고 있습니다. 
+  - [cloudos_meta.yaml](https://github.com/cloud-barista/cb-spider/blob/fcafab0fd3b0852d8a39a75af0b7dc079626ef1f/cloud-driver-libs/cloudos_meta.yaml#L58C3-L58C3)
+  - 해당 정보 점검 및 필요시 업데이트 (참고: [Cloud Disk Types](https://www.tencentcloud.com/document/product/362/31636?has_map=1), [DescribeDiskConfigQuota API](https://www.tencentcloud.com/document/product/362/16318))
+
+<br>
+
+- Storage(Block Storage, data-disk) DiskType별 가격 정보를 다음과 같이 
+  - MinSize와 MaxSize 가격 정보를 함께 제공하는 방법을 검토해주시기 바랍니다. 
+  - MinSize 경우
+    ```
+      ... 생략
+      PricingId: "{DiskType}:MinDiskSize" 
+      Unit: "{MinSize}GB-Mo"
+      ... 생략
+    ```
+    ```
+     ex) 
+        PricingId: "CLOUD_PREMIUM:MinDiskSize"
+        Unit: "10GB-Mo"
+    ```
+
+  - MaxSize 경우
+    ``` 
+      ... 생략
+      PricingId: "{DiskType}:MaxDiskSize"
+      Unit: "{MaxSize}GB-Mo"
+      ... 생략
+    ```
+    ```
+     ex) 
+        PricingId: "CLOUD_PREMIUM:MaxDiskSize"
+        Unit: "32000GB-Mo"
+    ```
+
+<br>
+
+- 참고: Spider price info 중 가격 정책 관련 json 구조
+  ```
+      type PricingPolicies struct {
+              PricingId         string             `json:"pricingId"`
+              PricingPolicy     string             `json:"pricingPolicy"`
+              Unit              string             `json:"unit"`
+              Currency          string             `json:"currency"`
+              Price             string             `json:"price"`
+              Description       string             `json:"description"`
+              PricingPolicyInfo *PricingPolicyInfo `json:"pricingPolicyInfo,omitempty"`
+      }
+  ```
+
+
+<br>
+
 ### ====================== **[참고: Zone내의 InstanceType 유일성 검증]**
 - 편의상 Tencent CLI(tccli) 활용한 검증
   - 참고: API와 인자 및 filter 등이 동일함
