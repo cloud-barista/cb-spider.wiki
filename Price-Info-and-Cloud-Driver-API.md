@@ -479,13 +479,13 @@
                 PreInstalledSw  string `json:"preInstalledSw,omitempty"`
                 //--------- Compute Instance
 
-                //--------- Storage  // Data-Disk
+                //--------- Storage  // Data-Disk(AWS:EBS)
                 VolumeType          string `json:"volumeType,omitempty"`
                 StorageMedia        string `json:"storageMedia,omitempty"`
                 MaxVolumeSize       string `json:"maxVolumeSize,omitempty"`
                 MaxIOPSVolume       string `json:"maxIopsvolume,omitempty"`
                 MaxThroughputVolume string `json:"maxThroughputvolume,omitempty"`
-                //--------- Storage. // Data-Disk
+                //--------- Storage. // Data-Disk(AWS:EBS)
 
                 Description    string      `json:"description"`
                 CSPProductInfo interface{} `json:"cspProductInfo"`
