@@ -76,9 +76,12 @@
     "NAT Gateway"
     "Provisioned Throughput"
     "Storage Snapshot"
-    "Storage"
+    "Storage"                   // EBS(Data-Disk)
     "System Operation"
     ```
+- ListProductFamily() API관련: 
+  - ProductFamily 이름은 CSP가 제공하는 이름을 그대로 제공하며,
+  - 제공하는 목록은 현재 Driver가 제공하는 ProductFamily 목록을 제공한다.
 
 ### 3. CB-Spider 가격 정보 구조 및 추상화 개요
 - #### CB-Spider가 제공하는 가격 정보 주요 구조(JSON 구조)는 그림과 같다.
@@ -361,7 +364,7 @@
         + "cspProductInfo": { ... }            <=====
     }, 
     ```
-  - `Storage` Family(Category) 추상화 정보 구조
+  - `Storage(Data-Disk)` Family(Category) 추상화 정보 구조
     ```JSON
     "productInfo": {
         "productId": "2223RRAP6Z3VBN3N",
@@ -469,20 +472,20 @@
                 InstanceType    string `json:"instanceType,omitempty"`
                 Vcpu            string `json:"vcpu,omitempty"`
                 Memory          string `json:"memory,omitempty"`
-                Storage         string `json:"storage,omitempty"`
+                Storage         string `json:"storage,omitempty"`        // Root-Disk
                 Gpu             string `json:"gpu,omitempty"`
                 GpuMemory       string `json:"gpuMemory,omitempty"`
                 OperatingSystem string `json:"operatingSystem,omitempty"`
                 PreInstalledSw  string `json:"preInstalledSw,omitempty"`
                 //--------- Compute Instance
 
-                //--------- Storage
+                //--------- Storage  // Data-Disk
                 VolumeType          string `json:"volumeType,omitempty"`
                 StorageMedia        string `json:"storageMedia,omitempty"`
                 MaxVolumeSize       string `json:"maxVolumeSize,omitempty"`
                 MaxIOPSVolume       string `json:"maxIopsvolume,omitempty"`
                 MaxThroughputVolume string `json:"maxThroughputvolume,omitempty"`
-                //--------- Storage
+                //--------- Storage. // Data-Disk
 
                 Description    string      `json:"description"`
                 CSPProductInfo interface{} `json:"cspProductInfo"`
