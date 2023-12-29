@@ -27,6 +27,25 @@
 
 <br>
 
+### 3. ProductId 제공관련 
+- 이슈: Tencent의 경우 제품 정보에 대한 Product ID를 제공하지 않음
+- 안1) Spider에서도 값을 제공하지 않으며, 다음처럼 `NA`로 설정
+  - 예시)
+    ```
+        "productInfo": {
+                        "productId": "NA",
+    ```
+
+- 안2) 위 2. 내용을 참고하여, 
+  - Spider 사용자에게 `Zone + InstanceType` 조합으로 productId를 제공
+  - 예시)
+    ```
+        "productInfo": {
+                        "productId": "ap-guangzhou-6:S5.SMALL2",
+    ```
+
+<br>
+
 ### ====================== **[참고: Zone내의 InstanceType 유일성 검증]**
 - 편의상 Tencent CLI(tccli) 활용한 검증
   - 참고: API와 인자 및 filter 등이 동일함
