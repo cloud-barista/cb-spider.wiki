@@ -55,7 +55,7 @@
 
 
 ### 2. CB-Spider 가격 정보 제공 대상 서비스 분류(제품 Family or 제품 Category)
-- CB-Spider가 제공하는 가격 정보 제공 대상 제품은 컴퓨팅 인프라 관련 서비스이며, 
+- CB-Spider가 제공하는 가격 정보 제공 대상 제품은 **컴퓨팅 인프라 관련 서비스**이며, 
   - CSP별로 컴퓨팅 인프라 서비스 분류(제품 Family or 제품 Category)는 다를 수 있다.
 - CB-Spider는 대상 CSP API를 이용하여 CSP가 제공하는 제품 Family(Category) 목록을 추출 및 제공하며, 
   - AWS 경우 CB-Spider API가 제공하는 제품 Family 예시가 다음과 같다. 
