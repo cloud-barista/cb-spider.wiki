@@ -263,17 +263,19 @@ cat pricelist.json |jq '.gcp_price_list."CP-COMPUTEENGINE-VMIMAGE-N1-STANDARD-16
 
 <br>
 
-### 5. 제안 방법
+### 5. 제안 방법 및 가이드
 - `머신 타입 상세 정보`와 위 방법 중 `(1) SKU 기반 가격 정보 제공 방법` 조합/변환하여 활용
 
 **['머신 타입 상세 정보' 활용 예시 및 제공 정보]**
 - getPriceInfo()가 제공하는 제품 정보를 제공하기 위해서 
 - GCP가 제공하는 머신 타입 상세 정보를 활용
-- 본 가이드에서는 편의상 cli를 활용
+- 본 가이드에서는 편의상 cli를 활용(드라이버 개발시에는 SDK API 활용)
 - 편의상 일단 전체 머신 타입을 파일로 받기
+
 ```shell
 gcloud compute machine-types list --format=json > gcloud.compute.machine-types.list-json.json
 ```
+
 - Zone별로 제공하는 머신 타입과 관련된 규격 정보를 제공
 - 제공 정보 예시
 ```json
@@ -312,7 +314,7 @@ grep name gcloud.compute.machine-types.list-json.json |sort |uniq
     "name": "a2-megagpu-16g",
 ```
 - 제공하는 머신 타입 정보는 대상 머신 타입을 제공하는 zone마다 중복 하여 제공
-  - zone 정보를 제외하고 모두 동일한 예시
+  - 참고: 머신 타입이 동일하면, zone 정보를 제외하고 모두 동일한 정보를 제공
 ```
 cat gcloud.compute.machine-types.list-json.json | jq 'map(select(.name=="n1-standard-1"))'
 ```
@@ -356,13 +358,18 @@ cat gcloud.compute.machine-types.list-json.json | jq 'map(select(.name=="n1-stan
 
 ---
 
-**['(1) SKU 기반 가격 정보 제공 방법' 활용 예시 및 제공 정보]**
-
-
-- Compute Engine 가격 목록(skus-based) (관련 API: https://cloud.google.com/billing/docs/reference/rest/v1/services.skus/list )
-  - Compute engine의 경우 serviceId: 6F81-5844-456A
+**['SKU 기반 가격 정보 제공 방법' 활용 예시 및 가이드]**
+- 편의상 일단 SKU 가격 정보 파일로 받기
+- 편의상 첫 페이지만 받기(next page는 생략)
 ```
-$ curl https://cloudbilling.googleapis.com/v1/services/6F81-5844-456A/skus?key={your API KEY}   # Next Page 3번 정도 Call 해야 함(https://...&pageToken=xxx)
+curl https://cloudbilling.googleapis.com/v1/services/6F81-5844-456A/skus?key={your API KEY} > get_https.cloudbilling.googleapis.com-v1-services-6F81-5844-456A-skus.json
+```
+
+- 제품/서비스의 모든 SKU에 대한 가격 정보를 제공
+- `Compute Engine` 정보의 경우 머신 타입에 대해서 원하는 정도의 세부 정보는 제공하지 않음(제안 해주신 내용과 같이 위 정보 활용 필요)
+- 대략 제공 내용
+```json
+$ head -n 50 get_https.cloudbilling.googleapis.com-v1-services-6F81-5844-456A-skus.json
 {
   "skus": [
     {
@@ -400,7 +407,7 @@ $ curl https://cloudbilling.googleapis.com/v1/services/6F81-5844-456A/skus?key={
             "baseUnitConversionFactor": 3600
           },
           "currencyConversionRate": 1,
-          "effectiveTime": "2024-01-08T08:49:30.488759Z"
+          "effectiveTime": "2024-01-07T21:00:52.562729Z"
         }
       ],
       "serviceProviderName": "Google",
@@ -413,3 +420,465 @@ $ curl https://cloudbilling.googleapis.com/v1/services/6F81-5844-456A/skus?key={
     },
     ...
 ```
+- 특정 SKU에 대해 원본 json 구조 정보로 확인 방법
+```json
+cat get_https.cloudbilling.googleapis.com-v1-services-6F81-5844-456A-skus.json |jq '.skus' |jq 'map(select(.skuId=="0006-C9C8-BB6F"))'
+[
+  {
+    "name": "services/6F81-5844-456A/skus/0006-C9C8-BB6F",
+    "skuId": "0006-C9C8-BB6F",
+    "description": "Commitment v1: Memory-optimized Cpu in Phoenix for 1 Year",
+    "category": {
+      "serviceDisplayName": "Compute Engine",
+      "resourceFamily": "Compute",
+      "resourceGroup": "CPU",
+      "usageType": "Commit1Yr"
+    },
+    "serviceRegions": [
+      "us-west8"
+    ],
+    "pricingInfo": [
+      {
+        "summary": "",
+        "pricingExpression": {
+          "usageUnit": "h",
+          "displayQuantity": 1,
+          "tieredRates": [
+            {
+              "startUsageAmount": 0,
+              "unitPrice": {
+                "currencyCode": "USD",
+                "units": "0",
+                "nanos": 20550000
+              }
+            }
+          ],
+          "usageUnitDescription": "hour",
+          "baseUnit": "s",
+          "baseUnitDescription": "second",
+          "baseUnitConversionFactor": 3600
+        },
+        "currencyConversionRate": 1,
+        "effectiveTime": "2024-01-07T21:00:52.562729Z"
+      }
+    ],
+    "serviceProviderName": "Google",
+    "geoTaxonomy": {
+      "type": "REGIONAL",
+      "regions": [
+        "us-west8"
+      ]
+    }
+  }
+]
+```
+- 제공하는 가격 정책 종류
+```shell
+cat get_https.cloudbilling.googleapis.com-v1-services-6F81-5844-456A-skus.json |grep usageType |sort |uniq
+        "usageType": "Commit1Yr"
+        "usageType": "Commit3Yr"
+        "usageType": "OnDemand"
+        "usageType": "Preemptible"
+```
+- 제공하는 정보 중 제품/서비스 관련 정보
+  - 다음에 표시된 정보들
+  - **즉, 이 정보를 이용해서 VM 인스턴스 타입 정보와 맵핑 해야 함 **         <------------------------------------------
+  - skuId를 이용해서 인스턴스 타입 정보를 얻으면 좋은데, 그런 API는 없는 듯함(구글링: 찾는 사람들은 종종 있음)
+    - API가 존재해도, skuId과 머신 타입 정보가 전체 sku에 대해서 한번 내지 몇번의 API Call로 얻을 수 있어야 함(Call Limit 이슈 관련) 
+
+```
+    {
+      "name": "services/6F81-5844-456A/skus/0006-C9C8-BB6F",
+      "skuId": "0006-C9C8-BB6F",
+      "description": "Commitment v1: Memory-optimized Cpu in Phoenix for 1 Year",   <---------- description이므로, 가능하면 보조 정보로만 활용
+      "category": {
+        "serviceDisplayName": "Compute Engine",    <------ sku 정보 요청시 "6F81-5844-456A" 인자로 얻었기 때문에 현재 얻은 정보는 모두 동일한 값
+        "resourceFamily": "Compute",         <-------- 아래 resourceFamily 종류 참고, productFamily 종류 filtering에 활용 가능
+        "resourceGroup": "CPU",              <-------- 이 정보가 일부 머신 타입을 구분할 수 있는 정보로 활용 가능, 아래 resoruceGroup 정보 관련 내용 참고
+        "usageType": "Commit1Yr"             <-------- (Commit1Yr, Commit3Yr, OnDemand, Preemptible)가격 정책 종류 정보로 활용 가능
+      },
+      "serviceRegions": [
+        "us-west8"                           <-------- 제공하는 리전 정보로 활용 가능
+      ],
+      "pricingInfo": ...                     <-------- 가격 정책으로 활용 가능
+```
+
+- 제공하는 resourceFamily 종류
+```shell
+cat get_https.cloudbilling.googleapis.com-v1-services-6F81-5844-456A-skus.json |grep resourceFamily |sort |uniq
+        "resourceFamily": "Compute",
+        "resourceFamily": "License",
+        "resourceFamily": "Network",
+        "resourceFamily": "Storage",
+```
+- 제공하는 resourceGroup 종류
+```shell
+cat get_https.cloudbilling.googleapis.com-v1-services-6F81-5844-456A-skus.json |grep resource
+Group |sort |uniq
+        "resourceGroup": "AdvancedNetworking",
+        "resourceGroup": "AlmaLinux",
+        "resourceGroup": "AppScale",
+        "resourceGroup": "BitnamiAlchemy",
+        "resourceGroup": "BitnamiCanvas",
+        "resourceGroup": "BitnamiCloud9",
+        "resourceGroup": "BitnamiDevPack",
+        "resourceGroup": "BitnamiGallery",
+        "resourceGroup": "BitnamiGerrit",
+        "resourceGroup": "BitnamiMeteor",
+        "resourceGroup": "BitnamiNexus",
+        "resourceGroup": "BitnamiNodeBB",
+        "resourceGroup": "BitnamiPHP7",
+        "resourceGroup": "BitnamiRadiant",
+        "resourceGroup": "BitnamiReportServer",
+        "resourceGroup": "BitnamiWebPack",
+        "resourceGroup": "CDNCacheFill",
+        "resourceGroup": "CPU",
+        "resourceGroup": "Canonical",
+        "resourceGroup": "CentOS",
+        "resourceGroup": "CloudEndure",
+        "resourceGroup": "ConfidentialSpace",
+        "resourceGroup": "CoreOSBeta",
+        "resourceGroup": "CoreOSStable",
+        "resourceGroup": "Couchbase",
+        "resourceGroup": "DaceITLLCd/b/aSenseTrafficPulse",
+        "resourceGroup": "DataflowStreaming",
+        "resourceGroup": "Debian",
+        "resourceGroup": "Debian8",
+        "resourceGroup": "Debian9",
+        "resourceGroup": "Dokku",
+        "resourceGroup": "F1Micro",
+        "resourceGroup": "FedoraCoreOS",
+        "resourceGroup": "Flink",
+        "resourceGroup": "FreeBSD",
+        "resourceGroup": "G1Small",
+        "resourceGroup": "GPU",
+        "resourceGroup": "Google",
+        "resourceGroup": "GoogleEgress",
+        "resourceGroup": "GoogleIngress",
+        "resourceGroup": "GreenSQL",
+        "resourceGroup": "InterconnectAttachment",
+        "resourceGroup": "InterconnectPort",
+        "resourceGroup": "InterregionEgress",
+        "resourceGroup": "InterregionIngress",
+        "resourceGroup": "IntrazoneEgress",
+        "resourceGroup": "IpAddress",
+        "resourceGroup": "LocalSSD",
+        "resourceGroup": "MachineImage",
+        "resourceGroup": "MasterConcept",
+        "resourceGroup": "Microsoft",
+        "resourceGroup": "N1Standard",
+        "resourceGroup": "Nuggeta",
+        "resourceGroup": "OpenSUSELeap42",
+        "resourceGroup": "PDSnapshot",
+        "resourceGroup": "PDStandard",
+        "resourceGroup": "PacketMirroring",
+        "resourceGroup": "PdSnapshotEgress",
+        "resourceGroup": "PeeringOrInterconnectEgress",
+        "resourceGroup": "PeeringOrInterconnectIngress",
+        "resourceGroup": "PremiumInternetEgress",
+        "resourceGroup": "PremiumInternetIngress",
+        "resourceGroup": "Quobyte",
+        "resourceGroup": "RAM",
+        "resourceGroup": "RHEL6",
+        "resourceGroup": "RedHat",
+        "resourceGroup": "Rhel",
+        "resourceGroup": "Ruby",
+        "resourceGroup": "SLES12ForSAP",
+        "resourceGroup": "SQLServer2014Web",
+        "resourceGroup": "SQLServer2016Express",
+        "resourceGroup": "SQLServer2016Standard",
+        "resourceGroup": "SSD",
+        "resourceGroup": "SUSE",
+        "resourceGroup": "SUSE11",
+        "resourceGroup": "SUSE12",
+        "resourceGroup": "Sles",
+        "resourceGroup": "SlesSap",
+        "resourceGroup": "StandardInternetEgress",
+        "resourceGroup": "StandardInternetIngress",
+        "resourceGroup": "StorReduceLarge",
+        "resourceGroup": "StorReduceXLarge",
+        "resourceGroup": "Storage",
+        "resourceGroup": "StorageImage",
+        "resourceGroup": "TPU",
+        "resourceGroup": "Ubuntu1204LTS",
+        "resourceGroup": "Ubuntu1404LTS",
+        "resourceGroup": "Ubuntu1604",
+        "resourceGroup": "Ubuntu1610",
+        "resourceGroup": "Ubuntu1710",
+        "resourceGroup": "UbuntuCore",
+        "resourceGroup": "UbuntuCore16",
+        "resourceGroup": "UbuntuDev",
+        "resourceGroup": "UbuntuSnappy1604",
+        "resourceGroup": "VPNInternetEgress",
+        "resourceGroup": "VPNInternetIngress",
+        "resourceGroup": "VPNInterregionEgress",
+        "resourceGroup": "VPNInterregionIngress",
+        "resourceGroup": "VarnishSoftwareInc",
+        "resourceGroup": "VmState",
+        "resourceGroup": "Windows2008",
+        "resourceGroup": "Windows2016",
+        "resourceGroup": "WindowsActiveDirectory",
+        "resourceGroup": "WindowsCore",
+        "resourceGroup": "WindowsServer2008R2",
+        "resourceGroup": "WindowsServer2012",
+        "resourceGroup": "WindowsServer2012R2",
+```
+
+<br>
+
+- resourceGroup 정보와 N1 머신 유형 맵핑 가이드
+- N1 관련 정보 얻는 방법(resourceGroup="N1Standard") 및 그중 첫번째 정보 확인
+
+```json
+cat get_https.cloudbilling.googleapis.com-v1-services-6F81-5844-456A-skus.json |jq '.skus' |jq 'map(select(.category.resourceGroup=="N1Standard"))' |more
+[
+  {
+    "name": "services/6F81-5844-456A/skus/000F-E31B-1D6F",
+    "skuId": "000F-E31B-1D6F",
+    "description": "N1 Predefined Instance Ram running in Zurich",  <---------------- 'Ram': 메모리 가격 정보 임을 참고
+    "category": {
+      "serviceDisplayName": "Compute Engine",
+      "resourceFamily": "Compute",
+      "resourceGroup": "N1Standard",           <---------------- N1 계열
+      "usageType": "OnDemand"                  <---------------- 가격 정책
+    },
+    "serviceRegions": [
+      "europe-west6"                           <--------------- 리전
+    ],
+    "pricingInfo": [
+      {
+        "summary": "",
+        "pricingExpression": {
+          "usageUnit": "GiBy.h",               <--------------- 메모리 가격 정보임을 활용 가능
+          "displayQuantity": 1,
+          "tieredRates": [
+            {
+              "startUsageAmount": 0,
+              "unitPrice": {
+                "currencyCode": "USD",
+                "units": "0",
+                "nanos": 5928000      <--------------- 가격 정보 활용 가능, dollar  변환 규칙은 여기서(https://cloud.google.com/skus/?hl=ko) 확인 가능 
+              }                                        skuid(ex:000F-E31B-1D6F)를 입력하면 환산하여 보여줌
+            }
+          ],
+          "usageUnitDescription": "gibibyte hour",
+          "baseUnit": "By.s",
+          "baseUnitDescription": "byte second",
+          "baseUnitConversionFactor": 3865470566400
+        },
+        "currencyConversionRate": 1,
+        "effectiveTime": "2024-01-07T21:00:52.562729Z"
+      }
+    ],
+    "serviceProviderName": "Google",
+    "geoTaxonomy": {
+      "type": "REGIONAL",
+      "regions": [
+        "europe-west6"
+      ]
+    }
+  },
+  ...
+```
+
+- 관련된 웹 페이지에서 정보 확인
+  - N1 머신 유형, 취리히, OnDemand, 메모리, 시간당 GB 사용 단가
+  - ![image](https://github.com/cloud-barista/cb-spider/assets/46367962/aeab6a40-56fe-448a-b3ce-33c167e4ca35)
+
+<br>
+
+- (resourceGroup="N1Standard") 정보 중 vCPU 관련 정보 예시를 하나 더 보자면,
+  - services.sku.lisk 제공 정보 예시
+```json
+ {
+    "name": "services/6F81-5844-456A/skus/718A-81BA-2CBB",
+    "skuId": "718A-81BA-2CBB",
+    "description": "N1 Predefined Instance Core running in Zurich",    <---------------- 'Core': CPU 정보 임을 참고
+    "category": {
+      "serviceDisplayName": "Compute Engine",
+      "resourceFamily": "Compute",
+      "resourceGroup": "N1Standard",                      <---------------- N1 계열
+      "usageType": "OnDemand"                             <---------------- 가격 정책
+    },
+    "serviceRegions": [
+      "europe-west6"                                      <---------------- 리전
+    ],
+    "pricingInfo": [
+      {
+        "summary": "",
+        "pricingExpression": {
+          "usageUnit": "h",                               <---------------- vCPU 가격 정보 추정(N1 계열인 경우, 메모리: "GiBy.h") 
+          "displayQuantity": 1,
+          "tieredRates": [
+            {
+              "startUsageAmount": 0,
+              "unitPrice": {
+                "currencyCode": "USD",
+                "units": "0",
+                "nanos": 44231000                         <---------------- 가격 정보: 0.044231 USD per 1 hour
+              }
+            }
+          ],
+          "usageUnitDescription": "hour",
+          "baseUnit": "s",
+          "baseUnitDescription": "second",
+          "baseUnitConversionFactor": 3600
+        },
+        "currencyConversionRate": 1,
+        "effectiveTime": "2024-01-08T08:57:38.057755Z"
+      }
+    ],
+    "serviceProviderName": "Google",
+    "geoTaxonomy": {
+      "type": "REGIONAL",
+      "regions": [
+        "europe-west6"
+      ]
+    }
+  },
+```
+  - Web 페이지 제공 정보 예시
+    - ![image](https://github.com/cloud-barista/cb-spider/assets/46367962/f3875f75-ffa7-481a-80b8-f132193ef186)
+
+**[세부 머신 타입 가격 정보 생성 가이드]**
+- 편의상 가이드 설명은 services.sku.list API를 사용하지 않고, Web 페이지 정보를 사용하여 설명
+- services.sku.list API가 제공하는 정보는 세부 머신 타입 정보(즉, VCPU 1개, Memory 16GB 등의 정보)가 없고, 
+- 다음과 같이 머신 유형별 CPU 기준 가격과 Memory 기분 가격을 제공
+  - ![image](https://github.com/cloud-barista/cb-spider/assets/46367962/935b0191-456a-4448-8bc5-852f5ae89508)
+- 세부 머신 타입 가격 정보는 다음과 같이 계산으로 얻을 수 있음
+  - API로 얻은 가격과 계산으로 얻은 가격이 소숫점 5자리 정도가 다른 경우를 드물게 목격했지만, 거의 동일하였음
+  - 예시: `n1-highmem-96` 선점형 가격 정보
+    - ![image](https://github.com/cloud-barista/cb-spider/assets/46367962/1b717036-d6a0-4f21-b829-e32b862e0477)
+  - 확인: 관련 웹페이지 가격 정보
+      - ![image](https://github.com/cloud-barista/cb-spider/assets/46367962/d93dde79-3b64-4138-baf8-716a4e5e7d03)
+
+<br>
+
+#### 6. 개발 전 확인 사항
+- 제안 방법은 일부 케이스에 대한 샘플링을 통한 가능성을 타진한 방법입니다. 
+- 실제 전체를 추진하는 데 문제가 없는 지 추가 점검이 필요합니다. 
+- N1 머신 유형은 resourceGroup에 "N1Standard"로 표시됨
+- N1 머신 외에는 "description" 정보에 머신 유형 정보가 포함되어 있는데, 
+  - 이 description 정보를 기반으로 가격 정보를 추출하는 것이 안정적인지 재점검 필요
+  - 예를 들어 C3D 머신 유형의 경우, 다음과 같이 description 정보와 resourceGrop(RAM|CPU) 등으로 해석 필요
+  - 다른 머신 유형 들도 대략 점검 후 개발 시작 필요
+```json
+    {
+      "name": "services/6F81-5844-456A/skus/002F-AF8C-E90F",
+      "skuId": "002F-AF8C-E90F",
+      "description": "Spot Preemptible C3D Instance Ram running in Columbus",     <------------ 'C3D'
+      "category": {
+        "serviceDisplayName": "Compute Engine",
+        "resourceFamily": "Compute",
+        "resourceGroup": "RAM",                                                   <------------ 메모리 가격
+        "usageType": "Preemptible"
+      },      ...
+```
+
+<br>
+<br>
+
+-------------------------
+
+<br>
+
+### 참고: services.skus.list API와 Web 페이지 정보가 틀린 경우가 존재
+  - 차이가 나는 정보 예시는 아래를 참고
+  - 차이가 나는 경우엔 **API 가격 정보를 우선 준수**한다.
+    - 웹 페이지나 Cached json file의 경우 실시간 반영이 아니고, 반영 시점에 따라 차이가 나는 것으로 추정
+
+<br>
+
+**[SKU 가격 정보 차이]**
+  - us-east4 preemptibla, cpu 가격 정보가 모두 다름
+    - API 얻은 가격: 0.00668 USD per 1 hour
+    - 웹페이지 가격: $0.00712085 / vCPU hour
+    - cached json file: $0.00701
+    - 참고: Zurich(europe-west6)의 경우는 모두 동일함
+
+  - services.sku.list로 얻은 (resourceGroup="N1Standard") 정보 중 vCPU 관련 가격 정보가 다음과 같음
+
+```json
+  {
+    "name": "services/6F81-5844-456A/skus/023F-CB27-DC68",
+    "skuId": "023F-CB27-DC68",
+    "description": "Spot Preemptible N1 Predefined Instance Core running in Virginia",     <---------------- 'Core': CPU 정보 임을 참고
+    "category": {
+      "serviceDisplayName": "Compute Engine",
+      "resourceFamily": "Compute",
+      "resourceGroup": "N1Standard",                <---------------- N1 계열
+      "usageType": "Preemptible"                    <---------------- 가격 정책
+    },
+    "serviceRegions": [
+      "us-east4"                                    <---------------- 리전
+    ],
+    "pricingInfo": [
+      {
+        "summary": "",
+        "pricingExpression": {
+          "usageUnit": "h",                         <---------------- vCPU 가격 정보
+          "displayQuantity": 1,
+          "tieredRates": [
+            {
+              "startUsageAmount": 0,
+              "unitPrice": {
+                "currencyCode": "USD",
+                "units": "0",
+                "nanos": 6680000                   <---------------- 가격 정보: 0.00668 USD per 1 hour
+              }
+            }
+          ],
+          "usageUnitDescription": "hour",
+          "baseUnit": "s",
+          "baseUnitDescription": "second",
+          "baseUnitConversionFactor": 3600
+        },
+        "currencyConversionRate": 1,
+        "effectiveTime": "2024-01-07T21:00:52.562729Z"
+      }
+    ],
+    "serviceProviderName": "Google",
+    "geoTaxonomy": {
+      "type": "REGIONAL",
+      "regions": [
+        "us-east4"
+      ]
+    }
+  },
+```
+  - 웹 페이지에서 확인하면: $0.00712085 / vCPU hour 
+    - ![image](https://github.com/cloud-barista/cb-spider/assets/46367962/53467c74-7353-4c58-ba05-70a275204576)
+
+  - cached json file에서 확인하면: 0.00701
+
+**[SKU 제공 리전 차이]**
+  - service list API로 얻은 정보 중: N1 계열이 "europe-west10(Berlin)"에서 제공하는 걸로 나옴
+```
+  {
+    "name": "services/6F81-5844-456A/skus/007F-30EB-9169",
+    "skuId": "007F-30EB-9169",
+    "description": "Spot Preemptible N1 Predefined Instance Core running in Berlin",   <--------------
+    "category": {
+      "serviceDisplayName": "Compute Engine",
+      "resourceFamily": "Compute",
+      "resourceGroup": "N1Standard",             <-----------------------
+      "usageType": "Preemptible"
+    },
+    "serviceRegions": [
+      "europe-west10"                            <-----------------------
+    ],
+    "pricingInfo": [
+      
+   ... 중략
+```
+
+  - Console 상에서 확인해보면, N1 계열은 제공하지 않는 리전으로 나옴
+    - API 정보가 맞는 것인지, Console 정보가 맞는 것인지, 아니면 opt-in 설정 등의 계정 의존 문제인지 확인이 필요함
+    - ![image](https://github.com/cloud-barista/cb-spider/assets/46367962/9423641f-479b-45f8-a685-9d67560ef4da)     
+
+<br>
+
+  - 또한, Web 정보의 경우에는 전체 적으로 "europe-west10" 리전 정보는 제공하고 있지 않음
+    => 이유는 모르겠지만, 모든 가격 정보를 제공하고 있지 않는 것으로 생각됨.
+    => **드라이버 개발시 절대적인 레퍼런스 정보로 활용할 수 없고, 참고 정보로 활용**
+
