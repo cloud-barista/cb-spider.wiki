@@ -150,7 +150,7 @@ $ curl https://cloudbilling.googleapis.com/v1/services/6F81-5844-456A/skus?key={
   https://cloud.google.com/compute/docs/machine-resource?hl=ko#standard_machine_types
   ```
 - VM 인스턴스 가격 책정 제공 웹페이지
-  - #### ++++++++++++++++ 드라이버가 `Compute Engine` productFamily 가격 정보로 제공할 기본적인 정보로 레퍼런스 ++++++++++++++++
+  - #### ++++++++++ 드라이버가 `Compute Engine` productFamily 가격 정보로 제공할 기본적인 정보로 레퍼런스 ++++++++++
   ```
   https://cloud.google.com/compute/vm-instance-pricing?hl=ko
   ```
