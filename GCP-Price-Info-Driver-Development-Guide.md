@@ -796,7 +796,7 @@ cat get_https.cloudbilling.googleapis.com-v1-services-6F81-5844-456A-skus.json |
                         "zoneName": "NA",                 <====== NA
                         "instanceType": "c5d.2xlarge",    <====== description 정보
                         "vcpu": "8",                      <====== NA
-                        "memory": "16 GiB",               <====== NA
+                        "memory": "16 GiB",               <====== NA, 이하 제공하지 않는 정보는 NA로 설정
                         "storage": "1 x 200 NVMe SSD",
                         "gpu": "2", 
                         "gpuMemory": "NA",
