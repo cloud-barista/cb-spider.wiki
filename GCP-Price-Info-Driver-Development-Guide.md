@@ -740,7 +740,8 @@ cat get_https.cloudbilling.googleapis.com-v1-services-6F81-5844-456A-skus.json |
   - Web 페이지 제공 정보 예시
     - ![image](https://github.com/cloud-barista/cb-spider/assets/46367962/f3875f75-ffa7-481a-80b8-f132193ef186)
 
-**[세부 머신 타입 가격 정보 생성 가이드]**
+
+### [세부 머신 타입 가격 정보 생성 가이드]
 - 편의상 가이드 설명은 services.sku.list API를 사용하지 않고, Web 페이지 정보를 사용하여 설명
 - services.sku.list API가 제공하는 정보는 세부 머신 타입 정보(즉, VCPU 1개, Memory 16GB 등의 정보)가 없고, 
 - 다음과 같이 머신 유형별 CPU 기준 가격과 Memory 기분 가격을 제공
@@ -754,14 +755,19 @@ cat get_https.cloudbilling.googleapis.com-v1-services-6F81-5844-456A-skus.json |
 
 <br>
 
-#### 6. 개발 전 확인 사항
+- 위에서 확인한 인스턴스 타입 세부 정보 및 SKU 가격 정보 및 생성한 세부 머신 타입별 가격 정보를 활용하여,
+- CB-Spider 가격 정보 추상화 정보 Json을 생성
+
+<br>
+
+#### 6. 제안 방법으로 개발 전 확인 사항
 - 제안 방법은 일부 케이스에 대한 샘플링을 통한 가능성을 타진한 방법입니다. 
-- 실제 전체를 추진하는 데 문제가 없는 지 추가 점검이 필요합니다. 
-- N1 머신 유형은 resourceGroup에 "N1Standard"로 표시됨
-- N1 머신 외에는 "description" 정보에 머신 유형 정보가 포함되어 있는데, 
-  - 이 description 정보를 기반으로 가격 정보를 추출하는 것이 안정적인지 재점검 필요
-  - 예를 들어 C3D 머신 유형의 경우, 다음과 같이 description 정보와 resourceGrop(RAM|CPU) 등으로 해석 필요
-  - 다른 머신 유형 들도 대략 점검 후 개발 시작 필요
+- 실제 전체를 추진하는 데 문제가 없는 지 머신 유형별 추가 점검이 필요합니다. 
+- N1 머신 유형은 resourceGroup에 "N1Standard"로 표시되어 이 정보를 활용했지만,
+- N1 머신 외에는 "description" 정보에 머신 유형 정보가 포함되어 있습니다.
+  - 이 description 정보를 기반으로 가격 정보를 추출하는 것이 안정적인지 재점검 등이 필요합니다.
+  - 예를 들어 C3D 머신 유형의 경우, 다음과 같이 description 정보와 resourceGrop(RAM|CPU) 등으로 해석하는 방법이 필요합니다.
+  - 다른 머신 유형 들도 대략 점검 후 개발을 시작하는 것이 좋을 듯 합니다.
 ```json
     {
       "name": "services/6F81-5844-456A/skus/002F-AF8C-E90F",
@@ -774,6 +780,32 @@ cat get_https.cloudbilling.googleapis.com-v1-services-6F81-5844-456A-skus.json |
         "usageType": "Preemptible"
       },      ...
 ```
+
+#### 7. Plan B
+- 공수 및 난이도 등을 고려했을 때, 위 제안 방법의 검토 결과가 비관적일 경우 다음 방법으로 추진 부탁 드립니다. 
+- GCP가 제공하는 SKU 정보 체계로 제공
+  - 즉, serivces.skl.list API만 활용
+  - 즉, 인스턴스 세부 정보를 제공하지 않고, SKU 중심의 가격 정보 제공으로 변환
+  
+- 변환 예시
+```
+                    "productInfo": {
+                        "productId": "2223RRAP6Z3VBN3N",  <======  SKU Id
+                        "regionName": "us-east-1",        <====== Region 정보   
+                        "zoneName": "NA",                 <====== NA
+                        "instanceType": "c5d.2xlarge",    <====== description 정보
+                        "vcpu": "8",                      <====== NA
+                        "memory": "16 GiB",               <====== NA
+                        "storage": "1 x 200 NVMe SSD",
+                        "gpu": "2", 
+                        "gpuMemory": "NA",
+                        "operatingSystem": "RHEL",
+                        "preInstalledSw": "SQL Web",
+                        "description": "Any helpful information",     <====== description 정보
+                        + "cspProductInfo": { ... }                   <===== GCP 제공 정보 추가
+                        이하 priceInfo 정보는 가능한 변환해서 채움
+``` 
+
 
 <br>
 <br>
