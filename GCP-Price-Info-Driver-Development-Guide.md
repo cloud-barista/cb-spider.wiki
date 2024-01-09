@@ -21,6 +21,7 @@
 ---
 
 ### 1. GCP 가격 정보 제공 방법 관련 (Compute Engine 중심)
+- 더 많은 방법을 제공할 수 있지만, Spider 가격정보 제공과 관련 있는 3가지 방법으로 정리
 - **(1) SKU 기반 가격 정보 제공 방법**
 - **(2) Cost Estimation, Cost Calculator를 활용한 가격 정보 제공 방법**
 - **(3) 인스턴스 타입(머신 타입) 중심 가격 정보 제공 방법**
@@ -61,7 +62,7 @@
 **[활용 예시 및 제공 정보]**
 - service 목록(serviceId 포함) (관련 API: https://cloud.google.com/billing/docs/reference/rest/v1/services )
 ```
-$ curl https://cloudbilling.googleapis.com/v1/services?key={your API KEY}            # 한번에 전부 제공
+$ curl https://cloudbilling.googleapis.com/v1/services?key={your API KEY}  # 한번에 전부 제공
 {
   "services": [
     {
@@ -76,7 +77,7 @@ $ curl https://cloudbilling.googleapis.com/v1/services?key={your API KEY}       
 - Compute Engine 가격 목록(skus-based) (관련 API: https://cloud.google.com/billing/docs/reference/rest/v1/services.skus/list )
   - Compute engine의 경우 serviceId: 6F81-5844-456A
 ```
-$ curl https://cloudbilling.googleapis.com/v1/services/6F81-5844-456A/skus?key={your API KEY}     # 전체 제공 받으려면, Next Page 3번 정도 Call 해야 함(https://...&pageToken=xxx)
+$ curl https://cloudbilling.googleapis.com/v1/services/6F81-5844-456A/skus?key={your API KEY}   # Next Page 3번 정도 Call 해야 함(https://...&pageToken=xxx)
 {
   "skus": [
     {
@@ -153,7 +154,6 @@ $ curl https://cloudbilling.googleapis.com/v1/services/6F81-5844-456A/skus?key={
   ```
   https://cloud.google.com/compute/vm-instance-pricing?hl=ko
   ```
-
 
 - Cached json file
   - 첫줄 comment를 잘 봐야 함: update 되기 전 사이의 가격은 틀릴 수 있음
@@ -264,4 +264,152 @@ cat pricelist.json |jq '.gcp_price_list."CP-COMPUTEENGINE-VMIMAGE-N1-STANDARD-16
 <br>
 
 ### 5. 제안 방법
-- GetPriceInfo()는 사용 가능한 제품들에 대한 정보 및 각 제품에 대해 선택할 수 있는 가격 정책/정보를 제공하는 API입니다.
+- `머신 타입 상세 정보`와 위 방법 중 `(1) SKU 기반 가격 정보 제공 방법` 조합/변환하여 활용
+
+**['머신 타입 상세 정보' 활용 예시 및 제공 정보]**
+- getPriceInfo()가 제공하는 제품 정보를 제공하기 위해서 
+- GCP가 제공하는 머신 타입 상세 정보를 활용
+- 본 가이드에서는 편의상 cli를 활용
+- 편의상 일단 전체 머신 타입을 파일로 받기
+```shell
+gcloud compute machine-types list --format=json > gcloud.compute.machine-types.list-json.json
+```
+- Zone별로 제공하는 머신 타입과 관련된 규격 정보를 제공
+- 제공 정보 예시
+```json
+[
+  {
+    "accelerators": [
+      {
+        "guestAcceleratorCount": 1,
+        "guestAcceleratorType": "nvidia-tesla-a100"
+      }
+    ],
+    "creationTimestamp": "1969-12-31T16:00:00.000-08:00",
+    "description": "Accelerator Optimized: 1 NVIDIA Tesla A100 GPU, 12 vCPUs, 85GB RAM",
+    "guestCpus": 12,
+    "id": "1000012",
+    "imageSpaceGb": 0,
+    "isSharedCpu": false,
+    "kind": "compute#machineType",
+    "maximumPersistentDisks": 128,
+    "maximumPersistentDisksSizeGb": "263168",
+    "memoryMb": 87040,
+    "name": "a2-highgpu-1g",
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/powerkimhub/zones/us-central1-a/machineTypes/a2-highgpu-1g",
+    "zone": "us-central1-a"
+  },
+  ...
+```
+
+- 참고: 제공하는 머신 타입 종류 (243개)
+```
+grep name gcloud.compute.machine-types.list-json.json |sort |uniq
+    "name": "a2-highgpu-1g",
+    "name": "a2-highgpu-2g",
+    "name": "a2-highgpu-4g",
+    "name": "a2-highgpu-8g",
+    "name": "a2-megagpu-16g",
+```
+- 제공하는 머신 타입 정보는 대상 머신 타입을 제공하는 zone마다 중복 하여 제공
+  - zone 정보를 제외하고 모두 동일한 예시
+```
+cat gcloud.compute.machine-types.list-json.json | jq 'map(select(.name=="n1-standard-1"))'
+```
+```json
+[
+  {
+    "creationTimestamp": "1969-12-31T16:00:00.000-08:00",
+    "description": "1 vCPU, 3.75 GB RAM",
+    "guestCpus": 1,
+    "id": "3001",
+    "imageSpaceGb": 10,
+    "isSharedCpu": false,
+    "kind": "compute#machineType",
+    "maximumPersistentDisks": 128,
+    "maximumPersistentDisksSizeGb": "263168",
+    "memoryMb": 3840,
+    "name": "n1-standard-1",
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/powerkimhub/zones/us-central1-a/machineTypes/n1-standard-1",
+    "zone": "us-central1-a"
+  },
+
+  ... 중략
+
+  {
+    "creationTimestamp": "1969-12-31T16:00:00.000-08:00",
+    "description": "1 vCPU, 3.75 GB RAM",
+    "guestCpus": 1,
+    "id": "3001",
+    "imageSpaceGb": 10,
+    "isSharedCpu": false,
+    "kind": "compute#machineType",
+    "maximumPersistentDisks": 128,
+    "maximumPersistentDisksSizeGb": "263168",
+    "memoryMb": 3840,
+    "name": "n1-standard-1",
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/powerkimhub/zones/me-west1-c/machineTypes/n1-standard-1",
+    "zone": "me-west1-c"
+  }
+]
+```
+
+---
+
+**['(1) SKU 기반 가격 정보 제공 방법' 활용 예시 및 제공 정보]**
+
+
+- Compute Engine 가격 목록(skus-based) (관련 API: https://cloud.google.com/billing/docs/reference/rest/v1/services.skus/list )
+  - Compute engine의 경우 serviceId: 6F81-5844-456A
+```
+$ curl https://cloudbilling.googleapis.com/v1/services/6F81-5844-456A/skus?key={your API KEY}   # Next Page 3번 정도 Call 해야 함(https://...&pageToken=xxx)
+{
+  "skus": [
+    {
+      "name": "services/6F81-5844-456A/skus/0006-C9C8-BB6F",
+      "skuId": "0006-C9C8-BB6F",
+      "description": "Commitment v1: Memory-optimized Cpu in Phoenix for 1 Year",
+      "category": {
+        "serviceDisplayName": "Compute Engine",
+        "resourceFamily": "Compute",
+        "resourceGroup": "CPU",
+        "usageType": "Commit1Yr"
+      },
+      "serviceRegions": [
+        "us-west8"
+      ],
+      "pricingInfo": [
+        {
+          "summary": "",
+          "pricingExpression": {
+            "usageUnit": "h",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {
+                  "currencyCode": "USD",
+                  "units": "0",
+                  "nanos": 20550000
+                }
+              }
+            ],
+            "usageUnitDescription": "hour",
+            "baseUnit": "s",
+            "baseUnitDescription": "second",
+            "baseUnitConversionFactor": 3600
+          },
+          "currencyConversionRate": 1,
+          "effectiveTime": "2024-01-08T08:49:30.488759Z"
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {
+        "type": "REGIONAL",
+        "regions": [
+          "us-west8"
+        ]
+      }
+    },
+    ...
+```
