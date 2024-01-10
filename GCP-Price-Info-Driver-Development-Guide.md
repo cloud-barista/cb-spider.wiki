@@ -1,12 +1,12 @@
 <br>
 
 ```
-    * GCP Price Info 드라이버 개발관련 이슈를 위한 가이드
+    * GCP Price Info 드라이버 개발관련 이슈 및 추진 현황
 ```
 
 - 선수과목: [Price Info and Cloud Driver API](https://github.com/cloud-barista/cb-spider/wiki/Price-Info-and-Cloud-Driver-API)
 
-<br>
+----------------
 
 ### [이슈]
 - GetPriceInfo() 제공 형상을 위한 적합한 API 부재
@@ -16,9 +16,18 @@
 - 세부 내용: 다음 MSG 참고
   - ![image](https://github.com/cloud-barista/cb-spider/assets/46367962/d462ebbc-bd4a-488f-9228-18bffc363fbf)
 
-<br>
+---
+
+### [다음 방안으로 추진] 2024.01.10 이후
+- 1안) 대기중, best, 구글 응답 의존적
+- 3안) 추진중, Call Limit/소요시간 이슈 존재
+  - 구글 응답 결과에 따라 1안)으로 전환 가능성 있음
+
+- 참고: 1안)/2안) 세부 설명
+  - ![image](https://github.com/cloud-barista/cb-spider/assets/46367962/7418c822-deb6-4f4d-aae9-f53ed7a7be7a)
 
 ---
+### [이하 내용은 GCP 가격 정보 제공 관련 참고 용으로 활용] 2024.01.10 이전
 
 ### 1. GCP 가격 정보 제공 방법 관련 (Compute Engine 중심)
 - 더 많은 방법을 제공할 수 있지만, Spider 가격정보 제공과 관련 있는 3가지 방법으로 정리
