@@ -2,7 +2,8 @@
 
 ```
     * Tencent Price Info 드라이버 개발관련 이슈를 위한 가이드
-    * Tencent tccli filter 옵션 활용 예시
+    * 참고: Tencent tccli filter 옵션 활용 예시
+    * 참고: Tencent ProductFamily 제공 가이드
 ```
 
 - 선수과목: [Price Info and Cloud Driver API](https://github.com/cloud-barista/cb-spider/wiki/Price-Info-and-Cloud-Driver-API)
@@ -591,3 +592,12 @@ $ tccli cvm DescribeInstanceTypeConfigs --region ap-seoul --filter 'InstanceType
 - DescribeZoneInstanceConfigInfos: https://www.tencentcloud.com/document/product/213/33254?lang=en
 - DescribeReservedInstancesConfigInfos(Currently in Beta Test, 2023.12.): https://www.tencentcloud.com/document/product/213/38309?lang=en
 - TCCLI-Using Advanced Features: https://www.tencentcloud.com/document/product/1013/33467
+
+<br>
+
+---
+
+### 참고: ProductFamily 제공 가이드
+- ![image](https://github.com/cloud-barista/cb-spider/assets/46367962/a2d5695f-e072-4c90-8e27-b63f5720a920)
+- ![image](https://github.com/cloud-barista/cb-spider/assets/46367962/91d807f7-53cd-4831-8ef1-7f50a627fa85)
+
