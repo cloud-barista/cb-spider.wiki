@@ -54,9 +54,11 @@
   ```
 
   [Browser]
+  * REST API Endpoint
   ```
   http://{server}:1024/spider
   ```
+  * AdminWeb 접속
   ```
   http://{server}:1024/spider/adminweb
   ```
