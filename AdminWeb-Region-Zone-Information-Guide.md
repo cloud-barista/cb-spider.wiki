@@ -5,7 +5,7 @@
 
 ## [준비 단계]
 1. CB-Spider 서버 설치/가동(최신 소스): [가이드](https://github.com/cloud-barista/cb-spider/wiki/Quick-Start-Guide)
-2. AdminWeb 접속(W/ Browser): [가이드](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean))
+2. AdminWeb 접속 및 활용 가이드(W/ Browser): [가이드](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean))
 
 <br>
 
