@@ -1,9 +1,9 @@
 ```
   * AdminWeb은 쉽고 빠른 방법으로 CB-Spider의 기능을 경험해볼 수 있다. 
-  * 본 가이드는 AdminWeb을 이용하여 멀티 클라우드 가격 정보 조회 기능을 활용하는 방법을 기술 한다.
+  * 본 가이드는 AdminWeb 기반 멀티 클라우드 가격 정보 조회 방법을 기술 한다.
   * 용어 및 줄임말
-    - 제품 및 가격 정보(Product and Price Information)
-    - 가격 정보(Price Info)
+    - Cloud: 문맥상 CSP 의미로 활용될 수 있음
+    - 제품 및 가격 정보, Product and Price Information, 가격 정보, Price Info: 동일한 의미로 활용
 ```
 
 <br>
@@ -42,8 +42,8 @@
 
 <br>
 
-#### 2. 대상 리전 및 Product Family 선택 및 Fetch 요청
-- `Price` 메뉴 선택으로 열린 화면에서 대상 리전과 Product Family 설정 후 가격 정보 조회 요청
+#### 2. 대상 리전 및 Product Family 선택 및 Fetch(조회) 요청
+- `Price` 메뉴 선택으로 열린 아래 화면에서 대상 리전과 Product Family 설정 후 가격 정보 조회 요청
 - ① `Region` 선택
 - ② `Product Family` 선택 (Product Family는 CSP 및  Region별로 다름)
 - ③ `Fetch` 요청 (no filter 요청 예시)
@@ -57,7 +57,7 @@
 <br>
 
 #### 3. 클라우드 제품 및 가격 정보 Table View 제공
-- 제품 및 가격 정보 Table View 예시는 아래 그림과 같고 세부 내용은 다음과 같다.
+- 조회 결과 제공되는 제품 및 가격 정보 Table View 정보는 다음과 같다.
 - ① `Product Info`: 선택한 Product Family를 설명하는 제품 정보
 - ② `{Cloud} Product Info`: 대상 CSP가 제공하는 원본 제품 정보
   - {...} 클릭시 CSP가 제공하는 Json 형식의 원본 제품 정보가 표시/숨기기 토글됨
@@ -76,7 +76,7 @@
 <br>
 
 #### 4. 클라우드 제품 및 가격 정보 Json View 제공
-- ① `JSON View` 버튼: Table View에서 Json View 모드로 전환
+- ① `JSON View` 버튼: 클릭하면 Table View에서 Json View 모드로 전환
 
 <br>
 
@@ -138,3 +138,13 @@
 
 - ③ `Filter` 창: ① 입력 창에 의한 생성된 Json 형식 Filter 문자열 제공
 - ④ `복사` 버튼: ③ Json Filter 내용을 클립보드에 복사
+
+<br>
+
+<p align="center">
+<img width=1100 src="https://github.com/cloud-barista/cb-spider/assets/46367962/3888ca2c-6f51-4878-bc17-0b7bcda9c99d">
+<br>
+<b>[CB-Spider/AdminWeb: Cloud 가격 정보 Filter 생성 도구 화면]</b>
+</p>
+
+<br>
