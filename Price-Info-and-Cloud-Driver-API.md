@@ -713,8 +713,8 @@
 <br>
 <br>
 
-## [CB-Spider Price Info Rest API 참고]
-- REST API 규격: [v0.8.2](CB-Spider-User-Interface)
+## [CB-Spider Price Info Rest API 활용 참고]
+- REST API 규격: [CCTM v0.8.2](CB-Spider-User-Interface)
 - curl 활용 예시
   - List ProductFamily
       ```
