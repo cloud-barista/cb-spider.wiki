@@ -126,17 +126,15 @@
 <br>
 
 #### 6. Filter 생성 도구
-- AdminWeb은 Filter 작성의 편의성 및 json Validation 보장 제공을 위하여
-- 다음 그림과 같은 Filter 생성 도구를 제공한다.
-- ① Filter 입력 창에 선택하고자 하는 제품 및 가격 정보를 입력
+- AdminWeb은 Json 형식의 Filter 작성 편의성 제공 및 json Validation 보장을 위하여
+- 다음과 같은 Filter 생성 도구를 제공하며, 사용 방법은 다음과 같다. 
+- ① 제품 및 가격 정보 속성별 Filter 입력 창에 선택하고자 하는 제품 및 가격 정보를 입력
   - Filter 정보가 입력되면, ③ Filter 창에 유효한 Json Filter 정보가 생성된다.
 - ② `Clear`, `Confirm`, `Close` 버튼 제공
   - `Clear` 버튼: 작업 중인 입력 창 및 Filter 창의 정보를 지운다.
   - `Confirm` 버튼: 현재 Filter 생성 도구를 닫고, 
     - Filter 생성 도구 Filter 창의 내용을 `Cloud 가격 정보 조회 설정 화면`의 Filter 창의 Filter 값으로 설정
-  - `Close` 버튼: 
-- ③ `Pricing Policies`: 현재 제품에 대해 제공되는 가격 정책 및 가격 조건 등의 정보 제공
-- ④ `{Cloud} Price Info`: 대상 CSP가 제공하는 원본 가격 정책 및 가격 정보
-  - {...} 클릭시 CSP가 제공하는 Json 형식의 원본 가격 정책 및 가격 정보가 표시/숨기기 토글됨
+  - `Close` 또는 ⑤ `X` 버튼 : 현재 창을 닫고, `Cloud 가격 정보 조회 설정 화면`으로 돌아감 
 
-
+- ③ `Filter` 창: ① 입력 창에 의한 생성된 Json 형식 Filter 문자열 제공
+- ④ `복사` 버튼: ③ Json Filter 내용을 클립보드에 복사
