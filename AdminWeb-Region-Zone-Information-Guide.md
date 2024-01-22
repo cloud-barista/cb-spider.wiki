@@ -20,8 +20,7 @@
 
 ![image](https://github.com/cloud-barista/cb-spider/assets/46367962/921d975c-c75e-4eca-b6ba-dc3df449728c)
 
-- 다음처럼, 목록에 추가됩니다. 
-- 아니면, 서버 비정상 동작
+- 다음처럼, 목록에 추가됩니다.
 
 ![image](https://github.com/cloud-barista/cb-spider/assets/46367962/91b1040d-1a2b-4119-a0da-492038944b27)
 
