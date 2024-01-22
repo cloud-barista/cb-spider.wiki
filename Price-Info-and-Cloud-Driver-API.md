@@ -628,6 +628,7 @@
 <br>
 <br>
 
+
 ## [Filter Test Case 및 Filter에 따른 예상 결과]
 - Filter 적용 조건 및 결과에 대한 명확한 이해를 위해서 Mock Driver 기반 시험 케이스를 추가했습니다.
   - 위치: cb-spider/cloud-control-manager/cloud-driver/drivers/mock/test/priceinfo_test.go
@@ -709,6 +710,131 @@
   - 세부 내용: Price Info Driver GetPriceInfo() 구현 부분 참고
     - https://github.com/cloud-barista/cb-spider/blob/96cb46e615de9f6df55aa71999f4b4faf500e136/cloud-control-manager/cloud-driver/drivers/mock/resources/PriceInfoHandler.go#L122
 
+<br>
+<br>
+
+## [CB-Spider Price Info Rest API 참고]
+- REST API 규격: [v0.8.2](CB-Spider-User-Interface)
+- curl 활용 예시
+  - List ProductFamily
+      ```
+      curl -sX GET http://localhost:1024/spider/productfamily/mercury \
+           -H 'Content-Type: application/json' \
+           -d '{"ConnectionName": "mock-config-01"}' \
+           | json_pp
+      ```
+      ```
+      {
+         "productfamily" : [
+            "Compute Instance",
+            "Storage",
+            "Network Load Balancer"
+         ]
+      }
+      ```
+
+  - Get PriceInfo
+      ```
+      curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury" \
+           -H 'Content-Type: application/json' \
+           -d '{"ConnectionName": "mock-config-01"}' \
+           | jq -r
+      ```
+      ```
+      {
+        "meta": {
+          "version": "v0.1",
+          "description": "Multi-Cloud Price Info"
+        },
+        "cloudPriceList": [
+          {
+            "cloudName": "Mock",
+            "priceList": [
+              {
+                "productInfo": {
+                  "productId": "mock.enhnace1.mercury",
+                  "regionName": "mercury",
+                  "zoneName": "NA",
+                  "instanceType": "mock.enhnace1",
+                  "vcpu": "8",
+
+                  ... 중략 ...
+      ```
+
+
+- 위 [Filter Test Case](#filter-test-case-및-filter에-따른-예상-결과)에 대한 curl Test 예시(결과 생략)
+  - (1) filter가 nil 일때: 전체 제품/가격정책 포함한 출력
+  - (2) filter가 Empty Array 일때: 전체 제품/가격정책 포함한 출력 (nil일 경우와 동일)
+  -  => (1), (2) Case는 no Filter 요청 시험
+     ```
+     curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury" \
+          -H 'Content-Type: application/json' \
+          -d '{"ConnectionName": "mock-config-01"}' \
+          | jq -r
+     ```
+
+  - (3) productId key와 value 설정: Key-Value 값과 동일한 field를 포함하는 제품/가격정책을 포함한 출력
+    ```
+    curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury" \
+         -H 'Content-Type: application/json' \
+         -d '{
+               "ConnectionName": "mock-config-01", 
+               "FilterList": [
+                 {"Key":"productId", "Value":"mock.enhnace1.mercury"}
+               ]
+             }' \
+         | jq -r
+    ```
+
+  - (4) product 정보와 관련된 key와 value 설정: Key-Value 값과 동일한 field를 포함하는 제품/가격정책을 포함한 출력
+    ```
+    curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury" \
+         -H 'Content-Type: application/json' \
+         -d '{
+            "ConnectionName": "mock-config-01", 
+            "FilterList": [{"Key":"vcpu", "Value":"8"}
+            ]
+          }' \
+         | jq -r
+    ```
+
+  - (5) 존재하지 않는 key 설정: 제품/가격정책을 포함하지 않는 빈 `cloudPriceList`를 포함하는 결과 출력
+    ```
+    curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury" \
+         -H 'Content-Type: application/json' \
+         -d '{
+            "ConnectionName": "mock-config-01", 
+            "FilterList": [{"Key":"noField", "Value":"mock.enhnace1.mercury"}
+            ]
+          }' \
+         | jq -r
+    ```
+
+  - (6) price policy key와 value 설정: Key-Value 값과 동일한 제품/가격정책을 포함한 출력
+    ```
+    curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury" \
+         -H 'Content-Type: application/json' \
+         -d '{
+            "ConnectionName": "mock-config-01", 
+            "FilterList": [{"Key":"pricingPolicy", "Value":"OnDemand"}
+            ]
+          }' \
+         | jq -r
+    ```
+
+  - (7) lease contract length key와 value 설정: Key-Value 값과 동일한 제품/가격정책을 포함한 출력
+    ```
+    curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury" \
+         -H 'Content-Type: application/json' \
+         -d '{
+            "ConnectionName": "mock-config-01", 
+            "FilterList": [{"Key":"LeaseContractLength", "Value":"1 Year"}
+            ]
+          }' \
+         | jq -r
+    ```
+
+<br>
 
 - 그럼, 수고하세요~
 
