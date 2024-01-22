@@ -1,6 +1,6 @@
 ```
   * AdminWeb은 쉽고 빠른 방법으로 CB-Spider의 기능을 경험해볼 수 있다. 
-  * 본 가이드는 AdminWeb을 이용하여 멀티 클라우드 가격 정보 조회 기능을 활용하는 방법을 기술 한다.
+  * 본 가이드는 AdminWeb을 이용하여 멀티 클라우드 가격 정보 조회 기능을 활용하는 방법을 기술 한다.
   * 용어 및 줄임말
     - 제품 및 가격 정보(Product and Price Information)
     - 가격 정보(Price Info)
@@ -11,40 +11,132 @@
 - 본 가이드는 다음과 같이 3가지 단계로 구성된다.
   - **[선수 과목]** CB-Spider가 제공하는 제품 및 가격 정보의 기능 및 규격을 이해하는 단계
   - **[준비 단계]** CB-Spider 설치 및 대상 CSP 연결 설정 및 등록하는 단계
-  - **[기능 활용]** Price Info 조회 기능을 활용하는 단계
+  - **[기능 활용]** Price Info 조회 기능을 활용하는 단계
 
 ---
 
 ### [선수 과목]
-- [CB-Spider 제품 및 가격 정보 개요](Price-Info-and-Cloud-Driver-API)
+- [CB-Spider 제품 및 가격 정보 개요](Price-Info-and-Cloud-Driver-API)
 
 <br>
 
 ### [준비 단계]
 1. [CB-Spider 설치 및 AdminWeb 접속](Quick-Start-Guide)
-2. [대상 Cloud 연결 설정 및 등록](CB-Spider-AdminWeb-도구-소개-및-활용-가이드(Korean)#클라우드-연결-설정-정보-관리)
+2. [AdminWeb 기반 Cloud 연결 설정 및 등록](CB-Spider-AdminWeb-도구-소개-및-활용-가이드(Korean)#클라우드-연결-설정-정보-관리)
 
 <br>
 
 ### [기능 활용]
 
-#### 1. 대상 Cloud 연결 선택
-- 먼저, 가격 정보를 검색할 대상 Cloud 선택이 필요하며, 
-- Cloud 연결 선택 흐름은 다음과 같다.
-  - ① `2.CONNECTION` 메뉴 선택
-  - ② 등록한 Cloud 연결 중 원하는 Cloud 연결 선택 (CSP, Credential, Region 등이 선택되는 효과)
-  - ③ 현재 선택된 CSP, Region/Zone 정보가 표시됨
+#### 1. 대상 Cloud 연결 선택 및 `Price` 메뉴 선택
+- ① `2.CONNECTION` 메뉴 선택
+- ② 등록한 Cloud 연결 중 가격 정보를 원하는 Cloud 연결 선택
+- ③ 현재 선택된 CSP, Region/Zone 정보가 표시
+- ④ `Price` 메뉴 선택
 
 <p align="center">
-<img width=1150 src="https://user-images.githubusercontent.com/46367962/193960803-e77a4951-ddbc-42d5-a786-13eab26ef8ed.png">
+<img width=1100 src="https://github.com/cloud-barista/cb-spider/assets/46367962/b7f06c92-20cf-49c3-be76-0e3ba02b3826">
 <br>
-<b>[CB-Spider/AdminWeb: Cloud 연결 관리 화면]</b>
+<b>[CB-Spider/AdminWeb: Cloud 연결 관리 화면 및 Cloud 연결 선택]</b>
 </p>
 
 <br>
 
-#### 2. 대상 리전 및 Product Family 선택 (WIP)
-#### 3. 클라우드 제품 및 가격 정보 조회 (WIP)
-- 제품 및 가격 정보 Table View
-- 제품 및 가격 정보 Json View
-- Filter 활용한 조회
+#### 2. 대상 리전 및 Product Family 선택 및 Fetch 요청
+- `Price` 메뉴 선택으로 열린 화면에서 대상 리전과 Product Family 설정 후 가격 정보 조회 요청
+- ① `Region` 선택
+- ② `Product Family` 선택 (Product Family는 CSP 및  Region별로 다름)
+- ③ `Fetch` 요청 (no filter 요청 예시)
+
+<p align="center">
+<img width=1100 src="https://github.com/cloud-barista/cb-spider/assets/46367962/f904195c-b633-420a-8911-b7ae9771cbbe">
+<br>
+<b>[CB-Spider/AdminWeb: Cloud 가격 정보 조회 설정 화면]</b>
+</p>
+
+<br>
+
+#### 3. 클라우드 제품 및 가격 정보 Table View 제공
+- 제품 및 가격 정보 Table View 예시는 아래 그림과 같고 세부 내용은 다음과 같다.
+- ① `Product Info`: 선택한 Product Family를 설명하는 제품 정보
+- ② `{Cloud} Product Info`: 대상 CSP가 제공하는 원본 제품 정보
+  - {...} 클릭시 CSP가 제공하는 Json 형식의 원본 제품 정보가 표시/숨기기 토글됨
+- ③ `Pricing Policies`: 현재 제품에 대해 제공되는 가격 정책 및 가격 조건 등의 정보 제공
+- ④ `{Cloud} Price Info`: 대상 CSP가 제공하는 원본 가격 정책 및 가격 정보
+  - {...} 클릭시 CSP가 제공하는 Json 형식의 원본 가격 정책 및 가격 정보가 표시/숨기기 토글됨
+
+<br>
+
+<p align="center">
+<img width=1100 src="https://github.com/cloud-barista/cb-spider/assets/46367962/524490c4-4e75-433b-b242-91ad5c38fdfe">
+<br>
+<b>[CB-Spider/AdminWeb: Cloud 가격 정보 Table View 제공 화면]</b>
+</p>
+
+<br>
+
+#### 4. 클라우드 제품 및 가격 정보 Json View 제공
+- ① `JSON View` 버튼: Table View에서 Json View 모드로 전환
+
+<br>
+
+<p align="center">
+<img width=1100 src="https://github.com/cloud-barista/cb-spider/assets/46367962/1969b4fa-3420-4871-a5a7-d38766ab79bc">
+<br>
+<b>[CB-Spider/AdminWeb: Cloud 가격 정보 Json View 전환 방법]</b>
+</p>
+
+<br>
+
+- ① `Table View` 버튼: Json View에서 Table View 모드로 전환
+- ② `복사` 버튼: ③ Json 내용을 클립보드에 복사
+- ③ Json 문자열: CB-Spider Multi-Cloud Price Info JSON 규격을 준수하는 Json Price Info 가격 정보
+  - 참고: [CB-Spider 가격 정보 규격](Price-Info-and-Cloud-Driver-API#3-cb-spider-가격-정보-구조-및-추상화-개요)
+- ④ `X` 버튼: 현재 창을 닫고, `Cloud 가격 정보 조회 설정 화면`으로 돌아감
+
+<br>
+
+<p align="center">
+<img width=1100 src="https://github.com/cloud-barista/cb-spider/assets/46367962/cbd81228-4867-4132-bce4-2752d57275f0">
+<br>
+<b>[CB-Spider/AdminWeb: Cloud 가격 정보 Json View 제공 화면]</b>
+</p>
+
+<br>
+
+#### 5. Filter 활용한 클라우드 제품 및 가격 정보 조회
+- Cloud 가격 정보는 대체로 양이 방대하며, 사용자는 Filter를 걸어서 반환 되는 결과를 줄일 수 있다.
+- 사용자는 반환되는 결과 JSON 구조 및 값을 확인 후 Filter의 개선 및 재 요청하여 반환 결과의 양 및 만족도를 향상 시킬 수 있다.
+- Filter 관련 참고
+  - [API Filter 규격/조건](Price-Info-and-Cloud-Driver-API#api-filter-규격조건)
+  - [Filter Test Case 및 Filter에 따른 예상 결과](Price-Info-and-Cloud-Driver-API#filter-test-case-및-filter에-따른-예상-결과)
+- Filter 활용한 제품 및 가격 정보 조회 설정 방법
+  - ① `Gen...` 버튼: Filter 생성 도구 요청 (아래 Filter 생성 도구 참고)
+  - ② `Filter` 창: 사용자 입력 또는 Filter 생성 도구를 이용해 생성한 Json 형식의 Filter 문자열 입력
+    - `Filter` 창에 유효한 Filter 존재시 가격 정보 `fetch`시 `Filter` 조건에 만족하는 정보만 제공한다.
+
+<br>
+
+<p align="center">
+<img width=1100 src="https://github.com/cloud-barista/cb-spider/assets/46367962/9f2421ac-3743-423e-b8af-cadf84603d22">
+<br>
+<b>[CB-Spider/AdminWeb: Filter 활용한 Cloud 가격 정보 조회 설정 화면]</b>
+</p>
+
+<br>
+
+#### 6. Filter 생성 도구
+- AdminWeb은 Filter 작성의 편의성 및 json Validation 보장 제공을 위하여
+- 다음 그림과 같은 Filter 생성 도구를 제공한다.
+- ① Filter 입력 창에 선택하고자 하는 제품 및 가격 정보를 입력
+  - Filter 정보가 입력되면, ③ Filter 창에 유효한 Json Filter 정보가 생성된다.
+- ② `Clear`, `Confirm`, `Close` 버튼 제공
+  - `Clear` 버튼: 작업 중인 입력 창 및 Filter 창의 정보를 지운다.
+  - `Confirm` 버튼: 현재 Filter 생성 도구를 닫고, 
+    - Filter 생성 도구 Filter 창의 내용을 `Cloud 가격 정보 조회 설정 화면`의 Filter 창의 Filter 값으로 설정
+  - `Close` 버튼: 
+- ③ `Pricing Policies`: 현재 제품에 대해 제공되는 가격 정책 및 가격 조건 등의 정보 제공
+- ④ `{Cloud} Price Info`: 대상 CSP가 제공하는 원본 가격 정책 및 가격 정보
+  - {...} 클릭시 CSP가 제공하는 Json 형식의 원본 가격 정책 및 가격 정보가 표시/숨기기 토글됨
+
+
