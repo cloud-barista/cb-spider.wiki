@@ -20,24 +20,24 @@
 
 - ### CB-Spider REST API Documents and Guide
 
-	Version | CCIM REST API | CCTM REST API | Release Date | Added Features | AdminWeb Guide
-	|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
-	v0.8.2 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.8.2](https://documenter.getpostman.com/view/24786935/2s9YsT4nNC) | Jan-19 | [+PriceInfo](Price-Info-and-Cloud-Driver-API) | (TBD)
+  Version | CCIM REST API | CCTM REST API | Release Date | Added Features | AdminWeb Guide
+  |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
+  v0.8.2 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.8.2](https://documenter.getpostman.com/view/24786935/2s9YsT4nNC) | Jan-19 | [+PriceInfo](Price-Info-and-Cloud-Driver-API) | [PriceInfo Guide](AdminWeb-Product-and-Price-Information-Guide)
   v0.8.1 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.8.1](https://documenter.getpostman.com/view/24786935/2s9Ykq8Lpf) | Dec-21 |  | 
   v0.8.0 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.7.6](https://documenter.getpostman.com/view/24786935/2s9YJjSzUj) | Dec-15 |  | 
-  v0.7.6 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.7.6](https://documenter.getpostman.com/view/24786935/2s9YJjSzUj) | Oct-23 | [+RegionZone](Region-Zone-Driver-API) | [Region/Zone Guide](https://github.com/cloud-barista/cb-spider/wiki/AdminWeb-Region-Zone-Information-Guide)
-	v0.7.0 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.7.0](https://documenter.getpostman.com/view/24786935/2s8YzP24sD) | Nov-22 | [+PMKS](https://github.com/cloud-barista/cb-spider/wiki/Provider-Managed-Kubernetes-and-Driver-API) |  
-	v0.6.13 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.6.13](https://documenter.getpostman.com/view/9027676/2s83zpHfX3) | Oct-22 | [+MyImage](https://github.com/cloud-barista/cb-spider/wiki/MyImage-and-Driver-API) | [MyImage Guide](https://github.com/cloud-barista/cb-spider/wiki/AdminWeb-MyImage-Management-Guide)
-	v0.6.9 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.6.9](https://documenter.getpostman.com/view/9027676/2s7ZLgJXEK) | Sep-22 | [+Disk](https://github.com/cloud-barista/cb-spider/wiki/Disk-and-Driver-API), [+AnyCall](https://github.com/cloud-barista/cb-spider/wiki/AnyCall-API-Extension-Guide) | [Disk Guide](https://github.com/cloud-barista/cb-spider/wiki/AdminWeb-Disk-Management-Guide)
-	v0.6.6 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.6.6](https://documenter.getpostman.com/view/9027676/VUqmuK1E) | Aug-22 |   |  
-	v0.6.1 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.6.1](https://documenter.getpostman.com/view/9027676/UzQypiBx) | Jul-22 | [+NLB](https://github.com/cloud-barista/cb-spider/wiki/Network-Load-Balancer-and-Driver-API) |  
-	v0.6.0 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJLMFRR) | Jul-22 |   |  
-	v0.5.3 | [CCIM v0.5.0](https://documenter.getpostman.com/view/9027676/UV5ZBcCw) | [CCTM v0.5.3](https://documenter.getpostman.com/view/9027676/UVyvvuHm) | Apr-22 | +Root-Disk Type&Size |  
-	v0.5.0 | [CCIM v0.5.0](https://documenter.getpostman.com/view/9027676/UV5ZBcCw) | [CCTM v0.5.0](https://documenter.getpostman.com/view/9027676/UV5ZBcCz) | Dec-21 |   |  
-	v0.4.0 | [CCIM v0.4.0](https://cloud-barista.github.io/rest-api/v0.4.0/spider/ccim/) | [CCTM v0.4.0](https://cloud-barista.github.io/rest-api/v0.4.0/spider/cctm/) | Jun-21 |   |  
-	v0.3.0 | [CCIM v0.3.0](https://cloud-barista.github.io/rest-api/v0.3.0/spider/ccim/) | [CCTM v0.3.0](https://cloud-barista.github.io/rest-api/v0.3.0/spider/cctm/) | Dec-20 |   |  
-	v0.2.0 | [CCIM v0.2.0](https://cloud-barista.github.io/rest-api/v0.2.0/spider/ccim/) | [CCTM v0.2.0](https://cloud-barista.github.io/rest-api/v0.2.0/spider/cctm/) | Jun-20 |   |  
-	v0.1.0 | [CCIM v0.1.0](https://cloud-barista.github.io/rest-api/v0.1.0/spider/ccim/) | [CCTM v0.1.0](https://cloud-barista.github.io/rest-api/v0.1.0/spider/cctm/) | Dec-19 |   |
+  v0.7.6 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.7.6](https://documenter.getpostman.com/view/24786935/2s9YJjSzUj) | Oct-23 | [+RegionZone](Region-Zone-Driver-API) | [Region/Zone Guide](AdminWeb-Region-Zone-Information-Guide)
+  v0.7.0 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.7.0](https://documenter.getpostman.com/view/24786935/2s8YzP24sD) | Nov-22 | [+PMKS](https://github.com/cloud-barista/cb-spider/wiki/Provider-Managed-Kubernetes-and-Driver-API) |  
+  v0.6.13 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.6.13](https://documenter.getpostman.com/view/9027676/2s83zpHfX3) | Oct-22 | [+MyImage](https://github.com/cloud-barista/cb-spider/wiki/MyImage-and-Driver-API) | [MyImage Guide](https://github.com/cloud-barista/cb-spider/wiki/AdminWeb-MyImage-Management-Guide)
+  v0.6.9 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.6.9](https://documenter.getpostman.com/view/9027676/2s7ZLgJXEK) | Sep-22 | [+Disk](https://github.com/cloud-barista/cb-spider/wiki/Disk-and-Driver-API), [+AnyCall](https://github.com/cloud-barista/cb-spider/wiki/AnyCall-API-Extension-Guide) | [Disk Guide](https://github.com/cloud-barista/cb-spider/wiki/AdminWeb-Disk-Management-Guide)
+  v0.6.6 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.6.6](https://documenter.getpostman.com/view/9027676/VUqmuK1E) | Aug-22 |   |  
+  v0.6.1 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.6.1](https://documenter.getpostman.com/view/9027676/UzQypiBx) | Jul-22 | [+NLB](https://github.com/cloud-barista/cb-spider/wiki/Network-Load-Balancer-and-Driver-API) |  
+  v0.6.0 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJLMFRR) | Jul-22 |   |  
+  v0.5.3 | [CCIM v0.5.0](https://documenter.getpostman.com/view/9027676/UV5ZBcCw) | [CCTM v0.5.3](https://documenter.getpostman.com/view/9027676/UVyvvuHm) | Apr-22 | +Root-Disk Type&Size |  
+  v0.5.0 | [CCIM v0.5.0](https://documenter.getpostman.com/view/9027676/UV5ZBcCw) | [CCTM v0.5.0](https://documenter.getpostman.com/view/9027676/UV5ZBcCz) | Dec-21 |   |  
+  v0.4.0 | [CCIM v0.4.0](https://cloud-barista.github.io/rest-api/v0.4.0/spider/ccim/) | [CCTM v0.4.0](https://cloud-barista.github.io/rest-api/v0.4.0/spider/cctm/) | Jun-21 |   |  
+  v0.3.0 | [CCIM v0.3.0](https://cloud-barista.github.io/rest-api/v0.3.0/spider/ccim/) | [CCTM v0.3.0](https://cloud-barista.github.io/rest-api/v0.3.0/spider/cctm/) | Dec-20 |   |  
+  v0.2.0 | [CCIM v0.2.0](https://cloud-barista.github.io/rest-api/v0.2.0/spider/ccim/) | [CCTM v0.2.0](https://cloud-barista.github.io/rest-api/v0.2.0/spider/cctm/) | Jun-20 |   |  
+  v0.1.0 | [CCIM v0.1.0](https://cloud-barista.github.io/rest-api/v0.1.0/spider/ccim/) | [CCTM v0.1.0](https://cloud-barista.github.io/rest-api/v0.1.0/spider/cctm/) | Dec-19 |   |
 
   - CCIM(CLOUD CONNECTION INFO MGMT): 클라우드 연결 설정 정보 관리    
     - Cloud Driver Info, Cloud Credential Info, Cloud Region/Zone Info, Cloud Connection Configuration Info
