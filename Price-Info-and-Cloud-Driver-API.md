@@ -733,7 +733,7 @@
       }
       ```
 
-  - Get PriceInfo
+  - Get PriceInfo (no Filter)
       ```
       curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury" \
            -H 'Content-Type: application/json' \
@@ -760,6 +760,41 @@
 
                   ... 중략 ...
       ```
+
+
+  - Get PriceInfo (W/ Filter)
+      ```
+      curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury" \
+         -H 'Content-Type: application/json' \
+         -d '{
+            "ConnectionName": "mock-config-01", 
+            "FilterList": [{"Key":"vcpu", "Value":"8"}
+            ]
+          }' \
+         | jq -r
+      ```
+      ```
+      {
+        "meta": {
+          "version": "v0.1",
+          "description": "Multi-Cloud Price Info"
+        },
+        "cloudPriceList": [
+          {
+            "cloudName": "Mock",
+            "priceList": [
+              {
+                "productInfo": {
+                  "productId": "mock.enhnace1.mercury",
+                  "regionName": "mercury",
+                  "zoneName": "NA",
+                  "instanceType": "mock.enhnace1",
+                  "vcpu": "8",
+
+                  ... 중략 ...
+      ```
+
+<br>
 
 
 - 위 [Filter Test Case](#filter-test-case-및-filter에-따른-예상-결과)에 대한 curl Test 예시(결과 생략)
