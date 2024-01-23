@@ -88,8 +88,6 @@
   - `Region Name` : 등록한 Region 정보 이름
   - `Connection Config Name` : 등록하는 연결설정 정보를 대표하는 이름
 
-![image](https://user-images.githubusercontent.com/46367962/106743343-99047880-6661-11eb-84ca-2c19899fd879.png)
-
 ---------------
 
 ## 대상 클라우드 VM 이미지 및 VM 스펙 정보 제공
