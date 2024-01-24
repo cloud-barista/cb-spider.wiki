@@ -1,5 +1,5 @@
 - [ ] **상황**
-  - CB-Spider 서버 가동시(start.sh 실행) 다음과 같은 오류를 만났을 때
+  - 기존 설치된 Go 개발 환경에서 CB-Spider 서버 가동시(start.sh 실행) 다음과 같은 오류를 만났을 때
 
         ```
         panic: Failed to Connect to Database
