@@ -38,6 +38,10 @@
        - REST API: http://{server}:1024/spider
        - grpc://{server}:2048
     ```
+  ※ 참고: [Failed to Connect to Database 오류 발생시](How-to-Resolve-the-'Failed-to-Connect-to-Database'-Error)
+
+<br>
+
 - **check the health of CB-Spider Server**
 
   [Terminal]
