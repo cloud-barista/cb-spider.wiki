@@ -22,6 +22,7 @@
 
   Version | CCIM REST API | CCTM REST API | Release Date | Added Features | AdminWeb Guide
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
+  v0.8.4 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.8.4](https://documenter.getpostman.com/view/24786935/2s9YyweevP) | Fet-05 |  | 
   v0.8.2 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.8.2](https://documenter.getpostman.com/view/24786935/2s9YsT4nNC) | Jan-19 | [+PriceInfo](Price-Info-and-Cloud-Driver-API) | [PriceInfo Guide](AdminWeb-Product-and-Price-Information-Guide)
   v0.8.1 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.8.1](https://documenter.getpostman.com/view/24786935/2s9Ykq8Lpf) | Dec-21 |  | 
   v0.8.0 | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.7.6](https://documenter.getpostman.com/view/24786935/2s9YJjSzUj) | Dec-15 |  | 
