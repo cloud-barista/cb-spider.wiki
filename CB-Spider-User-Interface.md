@@ -14,7 +14,7 @@
     - CB-Spider는 REST(Representational State Transfer) 환경 개발자를 위한 REST API를 제공한다. 
     - REST API를 위한 별도 라이브러리를 제공하지 않으며, 개발 언어별 REST 표준 라이브러리를 활용할 수 있다.
       - ※ [v0.8.4](https://github.com/cloud-barista/cb-spider/releases/tag/v0.8.4) 이전: HTTP GET 호출시 GET-BODY 형식과 RFC7231 준수하는 도구 호환성을 위해서 [GET-QueryParam 형식](https://github.com/cloud-barista/cb-spider/issues/557#issuecomment-1021203744)을 추가 제공한다.
-      - ※ [v0.8.4](https://github.com/cloud-barista/cb-spider/releases/tag/v0.8.4) 부터: GET-BODY 형식은 GET-PARAM 또는 POST-BODY 형식으로 제공, 
+      - ※ [v0.8.4](https://github.com/cloud-barista/cb-spider/releases/tag/v0.8.4) 이후: GET-BODY 형식은 GET-PARAM 또는 POST-BODY 형식으로 제공, 
         - GET-BODY 형식은 하위 호환성(Backward Compatibility)을 위해서 유지
     - API 세부 규격: 아래 API Documents 참고
 
