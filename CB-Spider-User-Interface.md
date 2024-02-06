@@ -30,7 +30,7 @@
               }' | json_pp
          ```
     - ※ [v0.8.4](https://github.com/cloud-barista/cb-spider/releases/tag/v0.8.4) 이전: HTTP GET 호출시 GET-BODY 형식을 기본 제공
-      - 표준 기반 도구와의 호환성 위해 [GET-QueryParam 형식](https://github.com/cloud-barista/cb-spider/issues/557#issuecomment-1021203744) 비공식 제공
+      - 표준 기반 도구와의 호환성 위해 [GET-QueryParam 형식](https://github.com/cloud-barista/cb-spider/issues/557#issuecomment-1021203744)을 비공식 제공
       - GET-BODY 예시(비표준)  
         ```
         curl -sX GET "http://localhost:1024/spider/vpc" -H 'Content-Type: application/json'  \
