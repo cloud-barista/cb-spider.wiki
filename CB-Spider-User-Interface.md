@@ -15,7 +15,8 @@
     - REST API를 위한 별도 라이브러리를 제공하지 않으며, 개발 언어별 REST 표준 라이브러리를 활용할 수 있다.
     - ※ [v0.8.4](https://github.com/cloud-barista/cb-spider/releases/tag/v0.8.4) 이후: 기존 비표준 GET-BODY 형식을 GET-PARAM 또는 POST-BODY 형식으로 변경 제공
       - GET-BODY 형식은 하위 호환성(Backward Compatibility)을 위해서 현상 유지
-    - ※ [v0.8.4](https://github.com/cloud-barista/cb-spider/releases/tag/v0.8.4) 이전: HTTP GET 호출시 GET-BODY 형식을 기본 제공, 표준 준수 도구 호환성 제공 위해 [GET-QueryParam 형식](https://github.com/cloud-barista/cb-spider/issues/557#issuecomment-1021203744) 비공식 제공
+    - ※ [v0.8.4](https://github.com/cloud-barista/cb-spider/releases/tag/v0.8.4) 이전: HTTP GET 호출시 GET-BODY 형식을 기본 제공
+      - 표준 기반 도구와의 호환성 위해 [GET-QueryParam 형식](https://github.com/cloud-barista/cb-spider/issues/557#issuecomment-1021203744) 비공식 제공
     
     - API 세부 규격: 아래 API Documents 참고
 
