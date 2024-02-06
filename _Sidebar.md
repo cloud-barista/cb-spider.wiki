@@ -33,10 +33,6 @@
     * [Region/Zone Info Guide](REST-API-Region-Zone-Information-Guide)
     * [REST API Examples-WIP](REST-API-Examples)
     * [How to get Image List](How-to-get-Image-List-with-REST-API)
-  * Go API Guide
-    * [Go API Specs](CB-Spider-User-Interface)
-    * [Go API Examples-WIP](Go-API-Examples)
-    * [How to add a new API to the gRPC Go API](https://github.com/cloud-barista/docs/blob/master/technical_docs/cloud-barista/API/CB-User_gRPC-Go-API-update_guide.md)
 * Design
   * [CB-Spider Overview](CB-Spider-Overview)
   * [CB-Spider Architecture](CB-Spider-Architecture)
