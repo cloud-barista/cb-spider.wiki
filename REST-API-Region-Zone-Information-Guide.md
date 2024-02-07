@@ -328,7 +328,7 @@
   - 필요시 원하는 Region/Zone으로 변경 가능
   - 참고, 
     - https://github.com/cloud-barista/cb-spider/blob/3f6221123247bf9de5d9d32de748a83b37271014/cloud-driver-libs/cloudos_meta.yaml#L19
-
+    - https://github.com/cloud-barista/cb-spider/blob/3f6221123247bf9de5d9d32de748a83b37271014/cloud-control-manager/CloudDriverHandler_common.go#L182
 <br>
 
 ## [RegionZone API 활용 예시 및 시험 결과]
