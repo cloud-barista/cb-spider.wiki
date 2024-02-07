@@ -324,7 +324,7 @@
   - AWS, Alibaba: CSP의 API 실행 요청 대상 Region 설정이 필수
   - Tencent: Driver에서 Connection 설정 전에 Zone 설정 여부를 검증(Tencent API에서는 없어도 무관, Driver 안정성 위해 존중)
 - ### => cloudos_meta.yaml: Default Region To Query 설정 추가
-  - 현재, AWS, Alibaba, Tencent의 경우 default Region/Zone을 각 CSP의 Seoul Region 첫번째 Zone으로 설정함
+  - 현재, AWS, Alibaba, Tencent의 경우 default Region/Zone을 각 CSP의 Seoul Region과 첫번째 Zone으로 설정함
   - 필요시 원하는 Region/Zone으로 변경 가능
   - 참고, 
     - https://github.com/cloud-barista/cb-spider/blob/3f6221123247bf9de5d9d32de748a83b37271014/cloud-driver-libs/cloudos_meta.yaml#L19
