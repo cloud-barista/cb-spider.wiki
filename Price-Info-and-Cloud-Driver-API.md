@@ -718,10 +718,7 @@
 - curl 활용 예시
   - List ProductFamily
       ```
-      curl -sX GET http://localhost:1024/spider/productfamily/mercury \
-           -H 'Content-Type: application/json' \
-           -d '{"ConnectionName": "mock-config-01"}' \
-           | json_pp
+      curl -sX GET "http://localhost:1024/spider/productfamily/mercury?ConnectionName=mock-config-01" | json_pp
       ```
       ```
       {
@@ -735,10 +732,7 @@
 
   - Get PriceInfo (no Filter)
       ```
-      curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury" \
-           -H 'Content-Type: application/json' \
-           -d '{"ConnectionName": "mock-config-01"}' \
-           | jq -r
+      curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury?ConnectionName=mock-config-01" | jq -r
       ```
       ```
       {
@@ -764,10 +758,9 @@
 
   - Get PriceInfo (W/ Filter)
       ```
-      curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury" \
+      curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury?ConnectionName=mock-config-01" \
          -H 'Content-Type: application/json' \
          -d '{
-            "ConnectionName": "mock-config-01", 
             "FilterList": [{"Key":"vcpu", "Value":"8"}
             ]
           }' \
@@ -802,18 +795,14 @@
   - (2) filter가 Empty Array 일때: 전체 제품/가격정책 포함한 출력 (nil일 경우와 동일)
   -  => (1), (2) Case는 no Filter 요청 시험
      ```
-     curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury" \
-          -H 'Content-Type: application/json' \
-          -d '{"ConnectionName": "mock-config-01"}' \
-          | jq -r
+     curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury?ConnectionName=mock-config-01" | jq -r
      ```
 
   - (3) productId key와 value 설정: Key-Value 값과 동일한 field를 포함하는 제품/가격정책을 포함한 출력
     ```
-    curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury" \
+    curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury?ConnectionName=mock-config-01" \
          -H 'Content-Type: application/json' \
          -d '{
-               "ConnectionName": "mock-config-01", 
                "FilterList": [
                  {"Key":"productId", "Value":"mock.enhnace1.mercury"}
                ]
@@ -823,10 +812,9 @@
 
   - (4) product 정보와 관련된 key와 value 설정: Key-Value 값과 동일한 field를 포함하는 제품/가격정책을 포함한 출력
     ```
-    curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury" \
+    curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury?ConnectionName=mock-config-01" \
          -H 'Content-Type: application/json' \
          -d '{
-            "ConnectionName": "mock-config-01", 
             "FilterList": [{"Key":"vcpu", "Value":"8"}
             ]
           }' \
@@ -835,10 +823,9 @@
 
   - (5) 존재하지 않는 key 설정: 제품/가격정책을 포함하지 않는 빈 `cloudPriceList`를 포함하는 결과 출력
     ```
-    curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury" \
+    curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury?ConnectionName=mock-config-01" \
          -H 'Content-Type: application/json' \
          -d '{
-            "ConnectionName": "mock-config-01", 
             "FilterList": [{"Key":"noField", "Value":"mock.enhnace1.mercury"}
             ]
           }' \
@@ -847,10 +834,9 @@
 
   - (6) price policy key와 value 설정: Key-Value 값과 동일한 제품/가격정책을 포함한 출력
     ```
-    curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury" \
+    curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury?ConnectionName=mock-config-01" \
          -H 'Content-Type: application/json' \
          -d '{
-            "ConnectionName": "mock-config-01", 
             "FilterList": [{"Key":"pricingPolicy", "Value":"OnDemand"}
             ]
           }' \
@@ -859,10 +845,9 @@
 
   - (7) lease contract length key와 value 설정: Key-Value 값과 동일한 제품/가격정책을 포함한 출력
     ```
-    curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury" \
+    curl -sX GET "http://localhost:1024/spider/priceinfo/Compute%20Instance/mercury?ConnectionName=mock-config-01" \
          -H 'Content-Type: application/json' \
          -d '{
-            "ConnectionName": "mock-config-01", 
             "FilterList": [{"Key":"LeaseContractLength", "Value":"1 Year"}
             ]
           }' \
