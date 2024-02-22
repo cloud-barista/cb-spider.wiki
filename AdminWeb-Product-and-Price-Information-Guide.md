@@ -12,7 +12,7 @@
   - **[선수 과목]** CB-Spider가 제공하는 제품 및 가격 정보의 기능 및 규격을 이해하는 단계
   - **[준비 단계]** CB-Spider 설치 및 대상 CSP 연결 설정 및 등록하는 단계
   - **[기능 활용]** Price Info 조회 기능을 활용하는 단계
-
+- **※ 참고**: 대규모 PriceInfo의 AdminWeb 제공 방법
 ---
 
 ### [선수 과목]
@@ -149,8 +149,7 @@
 
 <br>
 
-### [기타 활용]
-#### [대규모 PriceInfo의 AdminWeb 제공 방법]
+### [참고] 대규모 PriceInfo의 AdminWeb 제공 방법
 - 대규모 PriceInfo의 경우 Browser에서 표시 불가능함
 - AdminWeb에서는 다음과 같은 방법으로 축약하여 제공
 - Browser로는 200 product 정보만 제공(아래 그림 참고)
@@ -159,7 +158,7 @@
   - `JSON Veiw` 또는 `Table View`는 200개 까지의 제품/가격 정보만 제공
   - 전체 제품/가격 정보를 원할 경우 Json 파일 다운로드하여 활용(`JSON Download` 버튼 클릭)
   - ※ 200개 기준은 변경/저정될 수 있음
-- 참고: 200개 이상의 AWS 제공 예시
+- 200개 이상을 제공하는 AWS 제공 화면 예시
   - ![image](https://github.com/cloud-barista/cb-spider/assets/46367962/af597a85-7f1c-41d0-8ea5-2c759f7171d1)
 
 <br>
