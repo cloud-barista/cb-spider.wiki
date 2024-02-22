@@ -148,3 +148,24 @@
 </p>
 
 <br>
+
+### [기타 활용]
+#### [대규모 PriceInfo의 AdminWeb 제공 방법]
+- 대규모 PriceInfo의 경우 Browser에서 표시 불가능함
+- AdminWeb에서는 다음과 같은 방법으로 축약하여 제공
+- Browser로는 200 product 정보만 제공(아래 그림 참고)
+  - Fetch 결과로 얻은 전체 제품/가격 개수를 제공
+  - 결과가 200개 이상일 경우에는 관련 가이드 메시지 제공 
+  - `JSON Veiw` 또는 `Table View`는 200개 까지의 제품/가격 정보만 제공
+  - 전체 제품/가격 정보를 원할 경우 Json 파일 다운로드하여 활용(`JSON Download` 버튼 클릭)
+  - ※ 200개 기준은 변경/저정될 수 있음
+- 참고: 200개 이상의 AWS 제공 예시
+  - ![image](https://github.com/cloud-barista/cb-spider/assets/46367962/af597a85-7f1c-41d0-8ea5-2c759f7171d1)
+
+<br>
+
+- 참고: 필요시, Caching된 PriceInfo json 파일 참고 가능(유지:1Day)
+  - 캐시 위치: cb-spider/cache/priceinfo 
+    - ![image](https://github.com/cloud-barista/cb-spider/assets/46367962/615be4bf-dbe7-4197-9c70-a78cdc14c063)
+
+  - 캐싱 파일 저장할 때 마다, 하루 이상 지난 모든 캐시 파일은 삭제됨
