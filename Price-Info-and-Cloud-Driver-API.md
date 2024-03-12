@@ -344,7 +344,7 @@
 
 - #### 제품 종류별(Product Family or Category 등) `productInfo` 추상화 정보 구조
   - 제품 Family 대상에 따라 제공되는 정보가 다르며, 그 구조가 다음과 같다.
-  - `Computing Instance` Family(Category) 추상화 정보 구조
+  - `Compute Instance` Family(Category) 추상화 정보 구조
     ```JSON
     "productInfo": {
         "productId": "2223RRAP6Z3VBN3N",
