@@ -1,4 +1,4 @@
-#### ※ CB-Spider Price Information Documentation
+#### ※ CB-Spider Multi-Cloud Price Information Documentation
 
 - ##### 분석: [CSP별 Price Info 제공 현황 분석](https://docs.google.com/spreadsheets/d/1n-XzAeUZXOw59Xmb7Ihxc4lMF_rElUUC/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 - ##### 개요: [CB-Spider Multi-Cloud Price Info 개요](Price-Info-and-Cloud-Driver-API)
