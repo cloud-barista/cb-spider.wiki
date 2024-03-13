@@ -1,7 +1,7 @@
 ### [REST API 기반 Region/Zone 정보 활용 방법]
 
-- #### 참고: [Region/Zone REST API 규격(since v0.8.5)](CB-Spider-User-Interface)
-- #### 참고: [AdminWeb Region/Zone 활용 가이드](AdminWeb-Region-Zone-Information-Guide)
+- ##### 참고: [Region/Zone REST API 규격(since v0.8.5)](CB-Spider-User-Interface)
+- ##### 참고: [AdminWeb Region/Zone 활용 가이드](AdminWeb-Region-Zone-Information-Guide)
 
 ---
 
