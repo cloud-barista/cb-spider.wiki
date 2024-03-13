@@ -28,8 +28,8 @@
     * [CLI Examples](CLI-Examples)
     * [CLI Test](CLI-Test)
   * REST API Guide
-    * [Price Info Guide](RestAPI-Multi‐Cloud-Price-Information-Guide)
     * [Region/Zone Info Guide](REST-API-Region-Zone-Information-Guide)
+    * [Price Info Guide](RestAPI-Multi‐Cloud-Price-Information-Guide)
     * [REST API Examples-WIP](REST-API-Examples)
     * [How to get Image List](How-to-get-Image-List-with-REST-API)
     * [GET-BODY and GET-PARAM History](GET‐BODY-Method-History)
