@@ -26,7 +26,7 @@
 
 ### [선수 과목]
 - [CB-Spider Multi-Cloud Price Info 개요](Price-Info-and-Cloud-Driver-API)
-- [CB-Spider Multi-Cloud Price Info 지원 현황](Price-Information-Support-Status)
+- [CB-Spider Multi-Cloud Price Info 지원 현황(대상 CSP 등)](Price-Information-Support-Status)
 - [CB-Spider Multi-Cloud Price Info REST API(since v0.8.9)](CB-Spider-User-Interface)
 
 <br>
