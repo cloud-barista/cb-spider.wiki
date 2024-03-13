@@ -8,7 +8,7 @@
 ### 1. 연결 설정 이전에 활용 가능한 API
 - 연결 설정 전에 Driver Name과 Credential Name으로 Region/Zone 정보를 얻는 API
   - ※ 연결 설정(Connection Config): DriverName + CredentialName + RegionName으로 구성된 연결 이름(Connection ID)
-#### (준비) 등록된 클라우드 드라이버 및 크리덴셜 정보 확인(`DriverName`, `CredentialName` 얻기)
+- #### (준비) 등록된 클라우드 드라이버 및 크리덴셜 정보 확인(`DriverName`, `CredentialName` 얻기)
   ```
   curl -sX GET http://localhost:1024/spider/driver |json_pp;
   ```
