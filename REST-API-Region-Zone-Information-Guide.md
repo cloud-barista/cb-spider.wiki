@@ -332,9 +332,8 @@
 <br>
 
 ## [RegionZone API 활용 예시 및 시험 결과]
-- ### 시험 결과 (2024.02.27 현재)
-  - KT: 오류
-  - KTVPC:시험 제외 
+- ### 시험 결과 (2024.03.13 현재)
+  - KTVPC:시험전 
   - 그외 CSP 성공
 
 - ### CSP별 활용 예시
@@ -473,17 +472,17 @@ curl -sX GET "http://localhost:1024/spider/orgregion?ConnectionName=nhncloud-kor
 curl -sX GET "http://localhost:1024/spider/orgzone?ConnectionName=nhncloud-korea-pangyo-config" | json_pp
 ```
 
-[KT] Issue(#1052) 해결시 성공 예상
+[KT]
 ```
 curl -sX GET "http://localhost:1024/spider/preconfig/regionzone?DriverName=ktcloud-driver01&CredentialName=ktcloud-credential01" | json_pp
-(Erorr) curl -sX GET "http://localhost:1024/spider/preconfig/regionzone/KOR-Seoul?DriverName=ktcloud-driver01&CredentialName=ktcloud-credential01" | json_pp
+curl -sX GET "http://localhost:1024/spider/preconfig/regionzone/KOR-Seoul?DriverName=ktcloud-driver01&CredentialName=ktcloud-credential01" | json_pp
 curl -sX GET "http://localhost:1024/spider/preconfig/orgregion?DriverName=ktcloud-driver01&CredentialName=ktcloud-credential01" | json_pp
 ```
 ```
 curl -sX GET "http://localhost:1024/spider/regionzone?ConnectionName=ktcloud-korea-seoul1-config" | json_pp
-(Erorr) curl -sX GET "http://localhost:1024/spider/regionzone/KOR-Seoul?ConnectionName=ktcloud-korea-seoul1-config" | json_pp
+curl -sX GET "http://localhost:1024/spider/regionzone/KOR-Seoul?ConnectionName=ktcloud-korea-seoul1-config" | json_pp
 curl -sX GET "http://localhost:1024/spider/orgregion?ConnectionName=ktcloud-korea-seoul1-config" | json_pp
-(Erorr) curl -sX GET "http://localhost:1024/spider/orgzone?ConnectionName=ktcloud-korea-seoul1-config" | json_pp
+curl -sX GET "http://localhost:1024/spider/orgzone?ConnectionName=ktcloud-korea-seoul1-config" | json_pp
 ```
 
 [KTVPC] 
