@@ -5,7 +5,7 @@
 - ##### 현황: [CB-Spider Multi-Cloud Price Info 지원 현황](Price-Information-Support-Status) ······· (현재 문서)
 - ##### 활용: [AdminWeb: Multi-Cloud Price Info 활용 가이드](AdminWeb-Product-and-Price-Information-Guide)
 ---
-## CB-Spider Price Information Support Status
+# [CB-Spider Price Information Support Status]
 
 - ### CB-Spider Price Info 지원 대상 CSP 및 제공 현황 ([Latest](https://docs.google.com/spreadsheets/d/1YVp6yoC09dO3ZzN-OvmwdA_eZ1Hqh0owK2_Y5Mp4TT8/edit#gid=0))
 
