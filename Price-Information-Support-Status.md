@@ -13,11 +13,11 @@
   Provider | Product Family | Price Info (ComputeInstance) | 이슈/비고
   :--: | :--: | :--: | --
   AWS | O | O | ※ GetPriceInfo: 약 2분30초 소요
-  Azure | O | △ | 일부 Spec 정보 미지원 <br> Spec 정보 제공 방법 확인 중
-  GCP | O | - | MSP관리 => 권한 이슈로 통합 시험 전 <br> 권한 설정 방안 확인 중
+  Azure | O | △ | - 일부 Spec 정보 미지원 <br> - Spec 정보 제공 방법 확인 중
+  GCP | O | - | - MSP관리=>권한 이슈로 통합 시험 전 <br> - 권한 설정 방안 확인 중
   Alibaba | O | O | ※ GetPriceInfo: 약 8분 소요
   Tencent | O | O |
-  IBM VPC | O | △ | ※ GetPriceInfo: 약 1분 소요 <br> 일부 Spec 정보 미지원 <br> Spec 정보 제공 방법 확인 중
+  IBM VPC | O | △ | ※ GetPriceInfo: 약 1분 소요 <br> - 일부 Spec 정보 미지원 <br> - Spec 정보 제공 방법 확인 중
   NCP | O | 통합 시험 중 |
   NCP VPC | O | 통합 시험 중 |
 
