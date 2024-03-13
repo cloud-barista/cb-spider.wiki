@@ -113,6 +113,47 @@
 
   ```
 
+<br>
+
+- [Tencent] `ap-beijing` Region 대상, `ComputeInstance`(or `cvm`) ProductFamily의 Price Info 조회 예시
+   ```json
+   curl -sX GET http://localhost:1024/spider/priceinfo/ComputeInstance/ap-beijing?ConnectionName=tencent-beijing3-config | json_pp | more
+   {
+      "cloudPriceList" : [
+         {
+            "cloudName" : "TENCENT",
+            "priceList" : [
+               {
+                  "priceInfo" : {
+                     "cspPriceInfo" : null,
+                     "pricingPolicies" : [
+                        {
+                           "currency" : "USD",
+                           "description" : "NA",
+                           "price" : "0.46",
+                           "pricingId" : "NA",
+                           "pricingPolicy" : "POSTPAID_BY_HOUR",
+                           "pricingPolicyInfo" : {
+                              "LeaseContractLength" : "NA",
+                              "OfferingClass" : "NA",
+                              "PurchaseOption" : "NA"
+                           },
+                           "unit" : "HOUR"
+                        },
+                        {
+                           "currency" : "USD",
+                           "description" : "NA",
+                           "price" : "0.46",
+                           "pricingId" : "NA",
+                           "pricingPolicy" : "SPOTPAID",
+                           "pricingPolicyInfo" : {
+                              "LeaseContractLength" : "NA",
+                              "OfferingClass" : "NA",
+                              "PurchaseOption" : "NA"
+                           },
+   --More--
+   ```
+
 ---
 ### [참고]
 
