@@ -53,6 +53,6 @@ logfileinfo:
 - Log Level Options
   ```
   * SPIDER_LOG_LEVEL: trace | debug | info | warn/warning | error | fatal | panic
-  * SPIDER_HISCALL_LOG_LEVEL: info | error
+  * SPIDER_HISCALL_LOG_LEVEL: info | error     # HisCall Log Level 설정
   ```
 
