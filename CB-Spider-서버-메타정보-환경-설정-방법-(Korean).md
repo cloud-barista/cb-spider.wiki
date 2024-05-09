@@ -1,4 +1,8 @@
-### CB-Spider 서버 메타정보 환경 설정 방법
+### * Deprecated since [v0.7.6](https://github.com/cloud-barista/cb-spider/releases/tag/v0.7.6)
+
+---
+
+### ~~CB-Spider 서버 메타정보 환경 설정 방법~~
 -------------
 CB-Spider 메타 정보 관리는 [cb-store](https://github.com/cloud-barista/cb-store) (Key-Value 저장 관리를 위한 공통 인터페이스 제공) 를 활용하고 있으며, 관리하는 메타 정보 종류는 다음과 같다. 
 - 클라우드 연결 관련 정보: 클라우드 연결 드라이버 정보, 클라우드 크리덴셜 정보, 클라우드 리젼 정보 등
