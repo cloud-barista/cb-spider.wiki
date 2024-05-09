@@ -51,7 +51,7 @@ logfileinfo:
   export SPIDER_HISCALL_LOG_LEVEL=error     # HisCall Log Level 설정
   ```
 
-- Log Level Options
+- 사용 가능한 Log Level Options
   ```
   * SPIDER_LOG_LEVEL: trace | debug | info | warn/warning | error | fatal | panic
   * SPIDER_HISCALL_LOG_LEVEL: info | error     # HisCall Log Level 설정
