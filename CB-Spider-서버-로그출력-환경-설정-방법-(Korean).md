@@ -41,3 +41,18 @@ logfileinfo:
   maxbackups: 50
   maxage: 31 # days
 ```
+
+### 5. 환경 변수 이용한 설정 예시
+- `Log Level`은 환경 변수 설정을 이용하여 다음과 같이 설정 가능하다.
+  - 환경 변수 설정은 `log_conf.yaml` 설정보다 우선순위가 높다.
+  ```
+  export SPIDER_LOG_LEVEL=panic
+  export SPIDER_HISCALL_LOG_LEVEL=error     # HisCall Log Level 설정
+  ```
+
+- Log Level Options
+  ```
+  * SPIDER_LOG_LEVEL: trace | debug | info | warn/warning | error | fatal | panic
+  * SPIDER_HISCALL_LOG_LEVEL: info | error
+  ```
+
