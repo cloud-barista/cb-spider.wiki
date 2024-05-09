@@ -9,7 +9,7 @@
   * [Docker-based Start Guide](Docker-based-Start-Guide)
   * [CB-Spider Server Configurations](CB-Spider-%EC%84%9C%EB%B2%84-%EC%9A%B4%EC%98%81-%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95-%EB%B0%A9%EB%B2%95-(Korean))
   * [Service Address Configuration](CB-Spider-Service-Address-Configuration)
-  * [ID Transformation ON OFF Guide](https://github.com/cloud-barista/cb-spider/wiki/ID-Transformation-ON-OFF-Guide)
+  * [ID Transformation ON/OFF Guide](https://github.com/cloud-barista/cb-spider/wiki/ID-Transformation-ON-OFF-Guide)
 * Features & Usage
   * [Features & Usages](features-and-usages)
   * [Function Menu](CB-Spider-Menu)
