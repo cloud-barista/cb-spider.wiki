@@ -52,7 +52,7 @@ v0.8.15부터 사용 가능하다.
 - 제약 예시
   - 최대 길이 제약: [참고](https://github.com/cloud-barista/cb-spider/blob/75c7183874e7b268adc46c22103faf9cd9f5d7a8/cloud-driver-libs/cloudos_meta.yaml#L19)
   - 사용 불가 문자: AWS SecurityGroup은 `-` 사용 불가능(`sg-01`: Fail, `sg_01`: OK)
-
+- UUID 처리가 없기 때문에, Connection이 달라도 NameID가 동일하다면 자원 생성 시에 NameID 중복 오류가 발생할 수도 있다.
 
 ### 4. 활용 예시
 
