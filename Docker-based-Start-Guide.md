@@ -23,7 +23,7 @@
   sudo docker run --rm -p 1024:1024 -p 2048:2048 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
   --name cb-spider \
-  -e SPIDER_LOG_LEVEL="error" -e SPIDER_HISCALL_LOG_LEVEL="error"
+  -e SPIDER_LOG_LEVEL="error" -e SPIDER_HISCALL_LOG_LEVEL="error" \
   cloudbaristaorg/cb-spider:0.8.14
   ```
   - Log Level Options
