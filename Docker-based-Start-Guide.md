@@ -18,7 +18,7 @@
   cloudbaristaorg/cb-spider:0.7.0
   ```
 
-- **Start CB-Spider Server with the Log Level Setup**
+- **Start CB-Spider Server with the Log Level Setup** 
   ```
   sudo docker run --rm -p 1024:1024 -p 2048:2048 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
@@ -26,6 +26,11 @@
   -e SPIDER_LOG_LEVEL="error" -e SPIDER_HISCALL_LOG_LEVEL="error"
   cloudbaristaorg/cb-spider:0.8.14
   ```
+  - Log Level Options
+    ``` 
+    * SPIDER_LOG_LEVEL: trace | debug | info | warn/warning | error | fatal | panic
+    * SPIDER_HISCALL_LOG_LEVEL: info | error
+    ```
 
 - **Start CB-Spider Server with Service Address Configuration**
   - cf) [Service Address Configuration](CB-Spider-Service-Address-Configuration)
