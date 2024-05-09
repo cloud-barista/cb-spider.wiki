@@ -3,7 +3,7 @@ CB-Spider는 CSP별 ID 관리 체계 및 naming 제약 등을 해결 하기 위�
 과정에서 사용자가 입력한 ID(NameID)를 내부 ID 체계로 변형(뒷부분을 UUID화)하여 제공한다.
 
 간혹, 변형된 ID는 CSP 콘솔 및 CSP API 등을 통해서 확인할 때 매칭이 어려운 경우가 있어 
-사용자가 ID 변형 여부를 설정할 수 있도록 `ID_TRANSFORM_MODE`를 제공하며 활용 방법은 다음과 같다.
+사용자가 ID 유지 및 변형 여부를 설정할 수 있도록 `ID 변형 모드`를 제공하며 활용 방법은 다음과 같다.
 ```
 - ※ [IID 관련 참고](https://github.com/cloud-barista/cb-spider/wiki/Why-and-how-to-upgrade-Spider-Integrated-ID-Manager(IID2-Design))
 - v0.8.15부터 사용 가능
@@ -12,7 +12,7 @@ CB-Spider는 CSP별 ID 관리 체계 및 naming 제약 등을 해결 하기 위�
 
 ---
 
-## ID_TRANSFORM_MODE는 다음과 같이 2가지 방법으로 설정 가능하다.
+## `ID 변형 모드`는 다음과 같이 2가지 방법으로 설정 가능하다.
 
 <br>
 
@@ -28,7 +28,7 @@ CB-Spider는 CSP별 ID 관리 체계 및 naming 제약 등을 해결 하기 위�
   ```
 
 ### 2. 자원 생성 API 호출시 설정
-- 자원 생성 호출시 `ID_TRANSFORM_MODE` 인자를 설정(`ON|OFF`)한다. 
+- 자원 생성 호출시 `IDTransformMode` 인자를 설정(`ON|OFF`)한다. 
 - API 호출시 설정은 시스템 운영 환경 설정보다 우선순위가 높다.
 - API 호출시 별도 설정이 없으면, `ON`과 동일한 효과를 갖는다.
 - Disk 생성시 ID 변환을 `OFF` 시키는 예시는 다음과 같다. 
@@ -37,7 +37,7 @@ CB-Spider는 CSP별 ID 관리 체계 및 naming 제약 등을 해결 하기 위�
    -H 'Content-Type: application/json' \
    -d '{
          "ConnectionName": "aws-config01",
-         "ID_TRANSFORM_MODE" : "OFF",         # <==================
+         "IDTransformMode" : "OFF",         # <==================
          "ReqInfo": {
            "Name": "spider-disk-01",
            "Zone": "us-east-2a",
@@ -91,7 +91,7 @@ CB-Spider는 CSP별 ID 관리 체계 및 naming 제약 등을 해결 하기 위�
 
 - (3) API 설정 활용 케이스
   - setup.env: ID_TRANSFORM_MODE=OFF 설정 후 
-  - Disk 생성 API 호출시 ON 설정으로 요청
+  - Disk 생성 API 호출시 `IDTransformMode`를 ON 설정으로 요청
   - API 호출시 설정이 우선
   - ⇒ ID 변환 실행
     ```
@@ -99,7 +99,7 @@ CB-Spider는 CSP별 ID 관리 체계 및 naming 제약 등을 해결 하기 위�
      -H 'Content-Type: application/json' \
      -d '{
            "ConnectionName": "aws-config01",
-           "ID_TRANSFORM_MODE" : "ON",         # <==================
+           "IDTransformMode" : "ON",         # <==================
            "ReqInfo": {
              "Name": "spider-disk-03",
              "Zone": "us-east-2a",
