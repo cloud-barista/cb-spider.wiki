@@ -43,17 +43,17 @@ logfileinfo:
 ```
 
 ### 5. 환경 변수 이용한 설정 예시
+- [v0.8.14](https://github.com/cloud-barista/cb-spider/releases/tag/v0.8.14)부터 활용 가능
+- 환경 변수 설정은 `log_conf.yaml` 설정보다 우선순위가 높다.
 - `Log Level`은 환경 변수 설정을 이용하여 다음과 같이 설정 가능하다.
-  - 환경 변수 설정은 `log_conf.yaml` 설정보다 우선순위가 높다.
-  - [v0.8.14](https://github.com/cloud-barista/cb-spider/releases/tag/v0.8.14)부터 활용 가능
   ```
   export SPIDER_LOG_LEVEL=panic
   export SPIDER_HISCALL_LOG_LEVEL=error     # HisCall Log Level 설정
   ```
-
-- 사용 가능한 Log Level Options
-  ```
-  * SPIDER_LOG_LEVEL: trace | debug | info | warn/warning | error | fatal | panic
-  * SPIDER_HISCALL_LOG_LEVEL: info | error     # HisCall Log Level 설정
-  ```
-
+  - 사용 가능한 Log Level Options
+    ```
+    * SPIDER_LOG_LEVEL: trace | debug | info | warn/warning | error | fatal | panic
+    * SPIDER_HISCALL_LOG_LEVEL: info | error     # HisCall Log Level 설정
+    ```
+- Docker 기반 Spider 활용시 Log Level 설정 방법 참고
+  -  [Docker-based Start Guide](https://github.com/cloud-barista/cb-spider/wiki/Docker-based-Start-Guide): `Start CB-Spider Server with the Log Level Setup`
