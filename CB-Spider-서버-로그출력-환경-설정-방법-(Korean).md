@@ -42,7 +42,7 @@ logfileinfo:
   maxage: 31 # days
 ```
 
-### 5. 환경 변수 이용한 설정 예시
+### 5. 환경 변수 이용한 Log Level 설정
 - [v0.8.14](https://github.com/cloud-barista/cb-spider/releases/tag/v0.8.14)부터 활용 가능
 - 환경 변수 설정은 `log_conf.yaml` 설정보다 우선순위가 높다.
 - `Log Level`은 환경 변수 설정을 이용하여 다음과 같이 설정 가능하다.
