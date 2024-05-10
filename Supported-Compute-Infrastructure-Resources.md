@@ -8,6 +8,7 @@
 
     | Resources \ Features| Create | List | Get | Delete |
     |:---------:|:---------:|:---------:|:---------:|:---------:|
+    | Price Info | - | O | O | - |
     | Region/Zone | - | O | O | - |
     | Public Image | - | O | O | - |
     | VM Spec | - | O | O | - |
