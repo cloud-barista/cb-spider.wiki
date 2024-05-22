@@ -156,6 +156,14 @@
 <br>
 <br>
 
+### [AnyCall API Extension AWS Driver 적용 사례]
+- 본 예시는 AWS Driver에 `createTags`, `associateIamInstanceProfile`, `getRegionInfo` 등의 적용 사례다. 
+- 세부 내용은 다음을 참고 한다.
+  - [cb-spider/cloud-control-manager/cloud-driver/drivers/aws/resources/AnyCallHandler.go](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/drivers/aws/resources/AnyCallHandler.go)
+
+<br>
+<br>
+
 ---
 
 - 만일, 대상 Driver에 AnyCallHandler가 존재하지 않는다면 다음을 참고하여 추가한다. 
