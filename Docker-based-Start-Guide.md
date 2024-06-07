@@ -54,11 +54,14 @@
 
 - **check CB-Spider Server**
   ```
-  <Browser> http://{server}:1024/spider/adminweb
+  $ curl -sX GET http://{server}:1024/spider/readyz
+      or
+  $ curl -sX GET http://{server}:1024/spider/cloudos |json_pp
       or
   <Browser> http://{server}:1024/spider
       or
-  $ curl -sX GET http://{server}:1024/spider/cloudos |json_pp
+  <Browser> http://{server}:1024/spider/adminweb
+
   ```
 
 - **stop CB-Spider Server**
