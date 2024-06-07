@@ -17,7 +17,7 @@
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
   --name cb-spider \
   -e API_USERNAME="default" -e API_PASSWORD="default" \
-  cloudbaristaorg/cb-spider
+  cloudbaristaorg/cb-spider:0.8.19
   ```
 
 - **Start CB-Spider Server with the specific Tag Version**
