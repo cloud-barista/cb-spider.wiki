@@ -50,11 +50,7 @@
   ```
 
   ```
-  cd $CBSPIDER_ROOT/interface; ./spctl os list;
-  ```
-
-  ```
-  curl -sX GET http://localhost:1024/spider/cloudos |json_pp
+  curl -sX GET http://localhost:1024/spider/readyz
   ```
 
   [Browser]
