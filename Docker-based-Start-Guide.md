@@ -10,6 +10,16 @@
   cloudbaristaorg/cb-spider
   ```
 
+- **Start CB-Spider Server with Authorization Mode**
+
+  ```
+  sudo docker run --rm -p 1024:1024 -p 2048:2048 \
+  -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
+  --name cb-spider \
+  -e API_USERNAME="default" -e API_PASSWORD="default" \
+  cloudbaristaorg/cb-spider
+  ```
+
 - **Start CB-Spider Server with the specific Tag Version**
   ```
   sudo docker run --rm -p 1024:1024 -p 2048:2048 \
