@@ -1,14 +1,7 @@
 <br>
 
-- ### Roadmap
+- ### [CB-Spider: Resource Extension Roadmap](https://github.com/orgs/cloud-barista/projects/7)
 
-<br>
-<br>
-
-![image](https://user-images.githubusercontent.com/46367962/208382298-a7549f85-9e7a-41dc-83ec-bb09aa5a85d4.png)
-
-
-<br>
 <br>
 
 ----
