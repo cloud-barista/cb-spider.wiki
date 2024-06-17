@@ -1,0 +1,3 @@
+- 다음 이슈 참고
+  - [Can we provide a VM with a GPU in GCP ?](https://github.com/cloud-barista/cb-spider/issues/1124)
+  - [[GCP:GPU] Unable to Provision VMs with GPU Accelerators](https://github.com/cloud-barista/cb-spider/issues/1125)
