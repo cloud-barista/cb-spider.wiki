@@ -4,7 +4,6 @@
 
 ```
 - CB-Spider PMKS(Provider Managed Kubernetes) Specification V0.5
-- V0.5 : WebTool(CB-Waterstrider) 통합 개발 용
 ```
 
 - 검토의견: https://github.com/cloud-barista/cb-spider/issues/716
