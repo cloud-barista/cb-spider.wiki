@@ -151,7 +151,7 @@
         |-- RegionZoneHandler.go
         |-- ResourceType.go
         |-- SecurityHandler.go
-        |-- TagHandler.go              <================= Region/Zone Driver API
+        |-- TagHandler.go              <================= Tag Driver API
         |-- VMHandler.go
         |-- VMSpecHandler.go
         `-- VPCHandler.go
