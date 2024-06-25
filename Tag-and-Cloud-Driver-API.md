@@ -114,12 +114,12 @@
   - ※ 참고: [CSP별 Tag 기능 제공 현황 분석](https://docs.google.com/spreadsheets/d/1dtx-bfEuNGiCF9x8VL9pRCitKWnR14AN/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
 
 - 드라이버별 DriverCapabilityInfo 설정
-  - https://github.com/cloud-barista/cb-spider/blob/f6c364491a14e50275a87e5cc2efaed745c665f7/cloud-control-manager/cloud-driver/interfaces/CloudDriver.go#L33
-  - https://github.com/cloud-barista/cb-spider/blob/f6c364491a14e50275a87e5cc2efaed745c665f7/cloud-control-manager/cloud-driver/interfaces/CloudDriver.go#L35
+  - cf) https://github.com/cloud-barista/cb-spider/blob/f6c364491a14e50275a87e5cc2efaed745c665f7/cloud-control-manager/cloud-driver/interfaces/CloudDriver.go#L33
+  - cf) https://github.com/cloud-barista/cb-spider/blob/f6c364491a14e50275a87e5cc2efaed745c665f7/cloud-control-manager/cloud-driver/interfaces/CloudDriver.go#L35
 
 - 지원하는 모든 자원별로 자원 생성 입력 정보(XXXReqInfo or XXXInfo)에 `TagList` 값 존재시 Tag 추가 기능 개발 
-  - 예시) https://github.com/cloud-barista/cb-spider/blob/f6c364491a14e50275a87e5cc2efaed745c665f7/cloud-control-manager/cloud-driver/interfaces/resources/VPCHandler.go#L20
-  - 예시) https://github.com/cloud-barista/cb-spider/blob/f6c364491a14e50275a87e5cc2efaed745c665f7/cloud-control-manager/cloud-driver/interfaces/resources/NLBHandler.go#L31
+  - cf) https://github.com/cloud-barista/cb-spider/blob/f6c364491a14e50275a87e5cc2efaed745c665f7/cloud-control-manager/cloud-driver/interfaces/resources/VPCHandler.go#L20
+  - cf) https://github.com/cloud-barista/cb-spider/blob/f6c364491a14e50275a87e5cc2efaed745c665f7/cloud-control-manager/cloud-driver/interfaces/resources/NLBHandler.go#L31
 
 - TagHandler 인터페이스 개발 
 
