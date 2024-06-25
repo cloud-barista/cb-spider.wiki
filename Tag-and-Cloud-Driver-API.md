@@ -118,6 +118,7 @@
   - cf) [interfaces/CloudDriver.go#L35](https://github.com/cloud-barista/cb-spider/blob/f6c364491a14e50275a87e5cc2efaed745c665f7/cloud-control-manager/cloud-driver/interfaces/CloudDriver.go#L35)
 
 - 지원하는 모든 자원별로 자원 생성 입력 정보(XXXReqInfo or XXXInfo)에 `TagList` 값 존재시 Tag 추가 기능 개발 
+  - 또한, 자원의 반환 정보(XXXInfo)에 `TagList` 값 설정 필요
   - cf) [interfaces/resources/VPCHandler.go#L20](https://github.com/cloud-barista/cb-spider/blob/f6c364491a14e50275a87e5cc2efaed745c665f7/cloud-control-manager/cloud-driver/interfaces/resources/VPCHandler.go#L20)
   - cf) [interfaces/resources/NLBHandler.go#L31](https://github.com/cloud-barista/cb-spider/blob/f6c364491a14e50275a87e5cc2efaed745c665f7/cloud-control-manager/cloud-driver/interfaces/resources/NLBHandler.go#L31)
 
