@@ -80,5 +80,5 @@
 
 - **Initialize Meta Info**
   ```
-  cd $CBSPIDER_ROOT/bin; ./stop.sh; rm -rf $CBSPIDER_ROOT/meta_db/*; rm -rf $CBSPIDER_ROOT/cloud-driver-libs/.ssh-*;
+  cd $CBSPIDER_ROOT/bin; ./stop.sh; rm -rf $CBSPIDER_ROOT/meta_db/*;
   ```
