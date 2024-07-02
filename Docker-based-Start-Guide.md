@@ -1,13 +1,26 @@
-- **CB-Spider Docker Image Registry**
+- **Docker Image Registry**
   - https://hub.docker.com/r/cloudbaristaorg/cb-spider/tags
 
-- **Start CB-Spider Server**
+- **Supported Tag Types**
+  - `latest`: Tag for the latest stable and pre-release versions.
+  - `0.8.21`: Semantic versioning tag for releases.
+  - `edge`: Tag for Merged PRs.
+
+---
+
+- **Start CB-Spider Server(latest)**
 
   ```
   sudo docker run --rm -p 1024:1024 -p 2048:2048 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
   --name cb-spider \
   cloudbaristaorg/cb-spider
+  ```
+  ```
+  sudo docker run --rm -p 1024:1024 -p 2048:2048 \
+  -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
+  --name cb-spider \
+  cloudbaristaorg/cb-spider:latest
   ```
 
 - **Start CB-Spider Server with Authorization Mode**
@@ -77,7 +90,6 @@
 - **Initialize Meta Info**
   ```
   - stop Server
-  - $ rm -rf cb-spider/cloud-driver-libs/.ssh-*
   - $ rm -rf cb-spider/meta_db/*
   - start Server
   ```
