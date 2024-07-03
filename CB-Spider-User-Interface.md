@@ -21,6 +21,7 @@
 
   Version | CCIM REST API | CCTM REST API | Release Date | Added Features | AdminWeb Guide
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
+  [v0.9.0](https://github.com/cloud-barista/cb-spider/releases/tag/v0.9.0) | [CCIM v0.7.0](https://documenter.getpostman.com/view/24786935/2sA3BheuZX) | [CCTM v0.9.0](https://documenter.getpostman.com/view/24786935/2sA3dxDXEy) | Jul-03 | [+Destroy All](https://documenter.getpostman.com/view/24786935/2sA3dxDXEy#725129bc-c2c6-48b9-bc99-dd43a4171a43) | 
   [v0.8.13](https://github.com/cloud-barista/cb-spider/releases/tag/v0.8.13) | [CCIM v0.7.0](https://documenter.getpostman.com/view/24786935/2sA3BheuZX) | [CCTM v0.8.13](https://documenter.getpostman.com/view/24786935/2sA3JFA44u) | May-02 | | 
   [v0.8.11](https://github.com/cloud-barista/cb-spider/releases/tag/v0.8.11) | [CCIM v0.7.0](https://documenter.getpostman.com/view/24786935/2sA3BheuZX) | [CCTM v0.8.9](https://documenter.getpostman.com/view/24786935/2sA2xk1BqU) | Feb-12 | | 
   [v0.8.9](https://github.com/cloud-barista/cb-spider/releases/tag/v0.8.9) | [CCIM v0.6.0](https://documenter.getpostman.com/view/9027676/UzJJvJAB) | [CCTM v0.8.9](https://documenter.getpostman.com/view/24786935/2sA2xk1BqU) | Mar-13 | [+PriceInfo UP](Price-Info-and-Cloud-Driver-API) | [PriceInfo Guide UP](AdminWeb-Product-and-Price-Information-Guide)
