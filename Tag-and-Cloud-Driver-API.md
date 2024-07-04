@@ -72,20 +72,20 @@
     ```
 
 - **[Tag 추가]**
-  - API: _AddTag(resTyp RSType, resIID IID, tag KeyValue) (TagInfo, error)_
+  - API: _AddTag(resType RSType, resIID IID, tag KeyValue) (TagInfo, error)_
   - 특정 자원 타입의 특정 자원을 대상으로 Tag 추가 가능
     - ex) AddTag(VPC, vpc-01, {tag01, value01})
   - ※ 동일 자원에 동일 이름의 Key는 중복 추가할 수 없음
   - ※ AddTag()의 resType은 ALL 타입 사용 불가
 
 - **[Tag 목록]**
-  - API: _ListTag(resTyp RSType, resIID IID) ([]*TagInfo, error)_
+  - API: _ListTag(resType RSType, resIID IID) ([]*TagInfo, error)_
   - 특정 자원 타입의 특정 자원에 포함된 모든 Tag 정보 목록 제공
     - ex) ListTag(VPC, vpc-01)
   - ※ ListTag()의 resType은 ALL 타입 사용 불가
 
 - **[Tag 정보]**
-  - API: _GetTag(resTyp RSType, resIID IID, key string) (TagInfo, error)_
+  - API: _GetTag(resType RSType, resIID IID, key string) (TagInfo, error)_
   - 특정 자원 타입의 특정 자원에 포함된 특정 Tag 정보 제공
     - ex) GetTag(VPC, vpc-01, tag01)
   - ※ GetTag()의 resType은 ALL 타입 사용 불가
@@ -179,9 +179,9 @@
         }
 
         type TagHandler interface {
-                AddTag(resTyp RSType, resIID IID, tag KeyValue) (TagInfo, error)
-                ListTag(resTyp RSType, resIID IID) ([]*TagInfo, error)
-                GetTag(resTyp RSType, resIID IID, key string) (TagInfo, error)
+                AddTag(resType RSType, resIID IID, tag KeyValue) (TagInfo, error)
+                ListTag(resType RSType, resIID IID) ([]*TagInfo, error)
+                GetTag(resType RSType, resIID IID, key string) (TagInfo, error)
                 RemoveTag(resType RSType, resIID IID, key string) (bool, error)
 
                 // Find tags by tag key or value
