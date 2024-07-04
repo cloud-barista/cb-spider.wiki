@@ -122,6 +122,14 @@
   - cf) [interfaces/resources/VPCHandler.go#L20](https://github.com/cloud-barista/cb-spider/blob/f6c364491a14e50275a87e5cc2efaed745c665f7/cloud-control-manager/cloud-driver/interfaces/resources/VPCHandler.go#L20)
   - cf) [interfaces/resources/NLBHandler.go#L31](https://github.com/cloud-barista/cb-spider/blob/f6c364491a14e50275a87e5cc2efaed745c665f7/cloud-control-manager/cloud-driver/interfaces/resources/NLBHandler.go#L31)
 
+- 자원 생성시 Tag 추가의 경우 Tag 생성 오류 발생시 처리 가이드
+  - 다음처럼 Info와 에러 둘다 설정/반환 부탁 드립니다.
+    - (1) 생성된 자원 유지
+    - (2) 생성 성공한 Tag들은 반환 Info의 TagList 정보에 설정 후 반환
+    - (3) 생성 오류 Tag들은 다음 에러 메시지 형식으로 error 반환
+      - "TaggingError: {Key01, Value01},  {Key05, Value05}: CSP 에러 메시지"
+  - `TaggingError` 활용하여 서버에서 대응하도록 하겠습니다.
+
 - TagHandler 인터페이스 개발 
 
 - 드라이버 개발시 부족한 부분이나 이슈 존재시 공유 부탁 드립니다.
