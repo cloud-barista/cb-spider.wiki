@@ -94,7 +94,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
          ],
          ... 중략 ...
       ```
-- API 활용 예시
+- API 활용 예시(Type-2)
   - REST API: Register Cloud Credential Info
     ```
     curl -sX POST http://localhost:1024/spider/credential \
@@ -104,11 +104,11 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
         "ProviderName": "AWS",
         "KeyValueInfoList": [
             {
-                "Key": "ClientId",
+                "Key": "aws_access_key_id",
                 "Value": "AKIAR4XXXXX"
             },
             {
-                "Key": "ClientSecret",
+                "Key": "aws_secret_access_key",
                 "Value": "QOumDIA4XXXXXXXX"
             }
         ]
