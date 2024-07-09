@@ -76,19 +76,19 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
   - 대상 클라우드 종류: 예시) "AWS" ([제공 CSP 참고](Supported-CloudOS))
   - 대상 클라우드 크리덴셜 정보(Key-Value 형식, 클라우드 별로 다름): 
     - 클라우드 별로 2가지 타입 제공
-      - (1) 타입: Spider 타입 
-      - (2) 타입: CSP 타입
-        - AWS (1) 타입 예시: ```[{"Key":"ClientId", "Value":"AKIAR4XXXXX"}, {"Key":"ClientSecret", "Value":"QOumDIA4XXXXXXXX"}]```
-        - AWS (2) 타입 예시: ```[{"Key":"aws_access_key_id", "Value":"AKIAR4XXXXX"}, {"Key":"aws_secret_access_key", "Value":"QOumDIA4XXXXXXXX"}]```
+      - (1) Type-1: Spider 타입 
+      - (2) Type-2: CSP 타입
+        - AWS Type-1 예시: ```[{"Key":"ClientId", "Value":"AKIAR4XXXXX"}, {"Key":"ClientSecret", "Value":"QOumDIA4XXXXXXXX"}]```
+        - AWS Type-2 예시: ```[{"Key":"aws_access_key_id", "Value":"AKIAR4XXXXX"}, {"Key":"aws_secret_access_key", "Value":"QOumDIA4XXXXXXXX"}]```
     - 대상 클라우드 별 크리덴셜 정보 Key Name 확인 방법(예시: `AWS` 경우)
       ```batch
       curl -sX GET http://localhost:1024/spider/cloudos/metainfo/AWS -H 'Content-Type: application/json' |json_pp |more
       {
-         "Credential" : [           <========== (1) 타입
+         "Credential" : [           <========== Type-1
             "ClientId",
             "ClientSecret"
          ],
-         "CredentialCSP" : [        <========== (2) 타입
+         "CredentialCSP" : [        <========== Type-2
             "aws_access_key_id",
             "aws_secret_access_key"
          ],
