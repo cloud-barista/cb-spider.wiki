@@ -11,6 +11,10 @@
   git clone https://github.com/cloud-barista/cb-spider.git $HOME/cb-spider;
   ```
 
+  ```
+  git clone https://github.com/cloud-barista/cb-spider.git $HOME/cb-spider --branch v0.9.1;
+  ```
+
 - **build CB-Spider Source**
   ```
   cd $HOME/cb-spider; make; 
