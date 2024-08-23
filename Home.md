@@ -1,7 +1,7 @@
 Welcome to the CB-Spider wiki!
 ------------------------------
 
------------------- ![Spider, the CB-Spider mascot](https://github.com/cloud-barista/cb-spider/blob/master/api-runtime/rest-runtime/admin-web/images/logo.png)------------------
+------------------ <img width=70 src="https://github.com/cloud-barista/cb-spider/blob/master/api-runtime/rest-runtime/admin-web/images/logo.png"> ------------------
 
 ## What is CB-Spider?
 CB-Spider is a sub-Framework of the Cloud-Barista Multi-Cloud Project.
