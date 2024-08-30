@@ -157,9 +157,13 @@
 <br>
 
 ### [AnyCall API Extension AWS Driver 적용 사례]
-- 본 예시는 AWS Driver에 `createTags`, `associateIamInstanceProfile`, `getRegionInfo` 등의 적용 사례다. 
-- 세부 내용은 다음을 참고 한다.
-  - [cb-spider/cloud-control-manager/cloud-driver/drivers/aws/resources/AnyCallHandler.go](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/drivers/aws/resources/AnyCallHandler.go)
+- AWS Driver에 `createTags`, `associateIamInstanceProfile`, `getRegionInfo` 등의 적용 사례 
+  - 세부 내용: [cb-spider/cloud-control-manager/cloud-driver/drivers/aws/resources/AnyCallHandler.go](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/drivers/aws/resources/AnyCallHandler.go)
+
+<br>
+
+- AWS Driver에 `aws cost explorer:getCostAndUsageWithResources()` 적용 사례
+  - 세부 내용: https://github.com/cloud-barista/cb-spider/pull/1309
 
 <br>
 <br>
