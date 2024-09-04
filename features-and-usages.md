@@ -246,6 +246,8 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
   - VPC 이름: 예시) "vpc-01"
   - VPC CIDR 정보: 예시) "192.168.0.0/16"
   - Subnet 정보(1개 이상): 예시) [{"Subnet Name":"subnet-01", "Subnet CIDR":"192.168.1.0/24"}, {"Subnet Name":"subnet-02", "Subnet CIDR":"192.168.2.0/24"}]
+- 특이 사항
+  - [제공 자원](https://github.com/cloud-barista/cb-spider?tab=readme-ov-file#3-%EC%A0%9C%EA%B3%B5-%EC%9E%90%EC%9B%90) VPC 특이사항 참고
 - API 활용 예시
   - REST API: Create VPC/Subnet
     ```
