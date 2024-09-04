@@ -285,6 +285,8 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
   - 보안규칙 정보(1개 이상): 예시) [{"From Port 번호":"1", "To Port 번호":"65535", "IPProtocol":"tcp", "Direction":"inbound", "CIDR":"1.2.3.4/32"}] <br>
     ※ CIDR: VM 접근 허용 대상 IP 주소 범위 설정 <br>
     ※ CIDR 설정의 생략은 default 값인 0.0.0.0/0 설정과 동일 <br>
+- 특이 사항
+  - [제공 자원](https://github.com/cloud-barista/cb-spider?tab=readme-ov-file#3-%EC%A0%9C%EA%B3%B5-%EC%9E%90%EC%9B%90) Security Group 특이사항 참고
 - API 활용 예시
   - REST API: Create SecurityGroup
     ```
