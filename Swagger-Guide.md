@@ -3,6 +3,12 @@
 ### [CB-Spider Swagger 정보]
 - CB-Spider는 Swagger 기반의 REST API Documentation 제공
   - Swagger Docs: [https://github.com/cloud-barista/cb-spider/tree/master/api](https://github.com/cloud-barista/cb-spider/tree/master/api)
+    ```
+    https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml
+    ```
+    ```
+    https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.json
+    ```
   - Swagger UI: [With Your Spider](http://localhost:1024/spider/api) (`http://localhost:1024/spider/api` or `http://server_ip:1024/spider/api`)
   - Swagger UI: [Without Your Spider](https://cloud-barista.github.io/api?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml) (`https://cloud-barista.github.io/api`)
 
