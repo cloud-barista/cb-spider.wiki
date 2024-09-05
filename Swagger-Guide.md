@@ -18,3 +18,19 @@
 <br>
 
 - **(3) Browser(Swagger UI): Spider Test**
+
+<br>
+
+### [참고: API 관련 개요 및 활용 가이드 제공]
+- User Guide, Concept Guide 등 API 관련된 Guide 제공
+- 주로 자원 생성을 위한 Create API 문서에서 제공
+
+<br>
+
+<p align="center">
+<img width=900 src="https://github.com/user-attachments/assets/75849bba-34fe-45dc-9c8b-a05c4bd38adb">
+<br>
+<b>[Swagger UI: API 관련 개요 및 활용 가이드 제공 예시]</b>
+
+<br>
+<br> 
