@@ -30,6 +30,7 @@
     * [CLI Test](CLI-Test)
   * REST API Guide
     * [Swagger Guide](Swagger-Guide)
+    * [Simple/Sample API Guide](Simple-Sample-API-Guide)
     * [Readiness Check Guide](Readiness-Check-Guide)
     * [Region/Zone Info Guide](REST-API-Region-Zone-Information-Guide)
     * [Price Info Guide](RestAPI-Multi‐Cloud-Price-Information-Guide)
