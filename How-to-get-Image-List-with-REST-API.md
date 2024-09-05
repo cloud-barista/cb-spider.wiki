@@ -11,7 +11,14 @@ export CONN_CONFIG=alibaba-tokyo-config;
 curl -sX GET http://localhost:1024/spider/vmimage -H 'Content-Type: application/json' -d '{ "ConnectionName": "'${CONN_CONFIG}'"}' |json_pp;
 ```
 
-#### 3. 응용: ubuntu를 제공하는 VM Image의 Name ID 정보 리스트 얻기
+#### 3. 특정 VM Image 정보 얻기
+```
+export CONN_CONFIG=alibaba-tokyo-config;
+curl -sX GET http://localhost:1024/spider/vmimage/ubuntu_20_04_x64_20G_alibase_20240819.vhd -H 'Content-Type: application/json' -d '{ "ConnectionName":
+"'${CONN_CONFIG}'"}' |json_pp
+```
+
+#### 4. 응용: ubuntu를 제공하는 VM Image의 Name ID 정보 리스트 얻기
 ```
 export CONN_CONFIG=alibaba-tokyo-config;
 curl -sX GET http://localhost:1024/spider/vmimage -H 'Content-Type: application/json' -d '{ "ConnectionName":
