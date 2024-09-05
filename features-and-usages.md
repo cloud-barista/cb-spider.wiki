@@ -225,11 +225,11 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
     ```
 - API 활용 예시
   - REST API: Get VM Spec
-    ```
-    curl -sX GET http://localhost:1024/spider/vmspec/p3.2xlarge?ConnectionName=aws-ohio-config | json_pp
-    ```
-   ```json
-   {
+      ```
+      curl -sX GET http://localhost:1024/spider/vmspec/p3.2xlarge?ConnectionName=aws-ohio-config | json_pp
+      ```
+      ```json
+      {
       "Gpu" : [
          {
             "Count" : "1",
@@ -243,10 +243,8 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
             "Key" : "EbsInfo",
             "Value" : "map[EbsOptimizedInfo:map[BaselineBandwidthInMbps:1750 BaselineIops:10000 BaselineThroughputInMBps:218.75 MaximumBandwidthInMbps:1750 MaximumIops:10000 MaximumThroughputInMBps:218.75] EbsOptimizedSupport:default EncryptionSupport:supported NvmeSupport:unsupported]"
          },
-   ... 중략 ...
-   ```
-
-
+      ... 중략 ...
+      ```
 #### (3) VPC/Subnet 생성 및 제어
 - VPC/Subnet 자원은 연동 대상 클라우드(CSP Regin/Zone)에 사용자의 가상 네트워크 환경을 제공하기 위한 자원이다. <br>
   ※ VPC: Virtual Private Cloud (https://en.wikipedia.org/wiki/Virtual_private_cloud)
