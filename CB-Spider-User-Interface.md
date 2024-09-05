@@ -13,11 +13,17 @@
   - *CB-Spider REST API* 
     - CB-Spider는 REST(Representational State Transfer) 환경 개발자를 위한 REST API를 제공한다. 
     - REST API를 위한 별도 라이브러리를 제공하지 않으며, 개발 언어별 REST 표준 라이브러리를 활용할 수 있다.
-    - API 세부 규격: 아래 버전별 API Documents 참고
+    - 참고: Swagger API Guide
+      - Swagger Spec.: https://github.com/cloud-barista/cb-spider/tree/master/api
+      - Swagger UI: [On Your Local Spider](http://localhost:1024/spider/api)
+      - Swagger UI: [Without Your Spider](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml)
 
 <br>
 
 - ### CB-Spider REST API Documents and Guide
+  Version | REST API | Release Date | Added Features | AdminWeb Guide
+  |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
+  [v0.9.4](https://github.com/cloud-barista/cb-spider/releases/tag/v0.9.4) | [Swagger Spec](https://github.com/cloud-barista/cb-spider/tree/v0.9.4/api) / [Swagger UI](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/v0.9.4/api/swagger.yaml) | Sep-05 | +Swagger API |
 
   Version | CCIM REST API | CCTM REST API | Release Date | Added Features | AdminWeb Guide
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
@@ -51,8 +57,8 @@
     - Cloud Driver Info, Cloud Credential Info, Cloud Region/Zone Info, Cloud Connection Configuration Info
 
   - CCTM(CLOUD CONTROL MGMT): 클라우드 인프라 제어 관리
-    - Region/Zone info
-    - VM Image, MyImage, VM Spec, VPC/Subnet, SecurityGroup, VM KeyPair, VM, Disk, NLB 
+    - Region/Zone info, Price Info, VM Image Info, VM Spec Info
+    - VPC/Subnet, SecurityGroup, VM KeyPair, VM, Disk, MyImage, NLB 
     - Kubernetes 등
 
 <br>
