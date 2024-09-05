@@ -23,7 +23,9 @@
 - ### CB-Spider REST API Documents and Guide
   Version | REST API | Release Date | Added Features | AdminWeb Guide
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
-  [v0.9.4](https://github.com/cloud-barista/cb-spider/releases/tag/v0.9.4) | [Swagger Spec](https://github.com/cloud-barista/cb-spider/tree/v0.9.4/api) / [Swagger UI](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/v0.9.4/api/swagger.yaml) | Sep-05 | +Swagger API |
+  [v0.9.4](https://github.com/cloud-barista/cb-spider/releases/tag/v0.9.4) | [Swagger Spec](https://github.com/cloud-barista/cb-spider/tree/v0.9.4/api) / [Swagger UI](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/v0.9.4/api/swagger.yaml) | Sep-05 | +Swagger-based API Docs |
+
+  - Previous API Documentation (Postman-based)
 
   Version | CCIM REST API | CCTM REST API | Release Date | Added Features | AdminWeb Guide
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
