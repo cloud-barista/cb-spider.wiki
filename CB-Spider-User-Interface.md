@@ -13,8 +13,8 @@
   - *CB-Spider REST API* 
     - CB-Spider는 REST(Representational State Transfer) 환경 개발자를 위한 REST API를 제공한다. 
     - REST API를 위한 별도 라이브러리를 제공하지 않으며, 개발 언어별 REST 표준 라이브러리를 활용할 수 있다.
-    - 참고: Swagger API Guide
-      - Swagger Spec.: https://github.com/cloud-barista/cb-spider/tree/master/api
+    - Swagger 기반의 REST API Documentation을 제공한다.
+      - Swagger Docs: [API Documentations](https://github.com/cloud-barista/cb-spider/tree/master/api)
       - Swagger UI: [On Your Local Spider](http://localhost:1024/spider/api)
       - Swagger UI: [Without Your Spider](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml)
 
@@ -23,7 +23,7 @@
 - ### CB-Spider REST API Documents and Guide
   Version | REST API | Release Date | Added Features | AdminWeb Guide
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
-  [v0.9.4](https://github.com/cloud-barista/cb-spider/releases/tag/v0.9.4) | [Swagger Spec](https://github.com/cloud-barista/cb-spider/tree/v0.9.4/api) / [Swagger UI](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/v0.9.4/api/swagger.yaml) | Sep-05 | +Swagger-based API Docs |
+  [v0.9.4](https://github.com/cloud-barista/cb-spider/releases/tag/v0.9.4) | [Swagger Docs](https://github.com/cloud-barista/cb-spider/tree/v0.9.4/api) / [Swagger UI](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/v0.9.4/api/swagger.yaml) | Sep-05 | +Swagger-based API Docs |
 
   - Previous API Documentation (Postman-based)
 
