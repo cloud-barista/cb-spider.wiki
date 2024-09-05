@@ -23,6 +23,8 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
     5. 멀티클라우드 네트워크 로드벨런서 제어(Multi-Cloud NLB; Network LoadBalancer Control)
     6. 멀티클라우드 VM Snapnot/MyImage 제어(Multi-Cloud VM Snapshot/MyImage Control)
     7. 멀티클라우드 Kubernetes 제어(Multi-Cloud Kubernetes Control)
+    8. 멀티클라우드 Region/Zone 정보(Multi-Cloud Region/Zone Info)
+    9. 멀티클라우드 Price 정보(Multi-Cloud Price Info)
 
 ```
 
@@ -438,6 +440,10 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
 
 ### 8. 멀티클라우드 Region/Zone 정보(Multi-Cloud Region/Zone Info)
 - [Region/Zone 정보 및 API 참고](Region-Zone-Driver-API)
+
+### 9. 멀티클라우드 Price 정보(Multi-Cloud Price Info)
+- [Price 정보 및 API 참고](Price-Info-and-Cloud-Driver-API)
+
  
 <br>
 
