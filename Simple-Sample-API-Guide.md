@@ -1,4 +1,4 @@
-## [CB-Spider Simple/Sample Guide]
+## [CB-Spider Simple/Sample API Guide]
 
 * 목적: CB-Spider API 처음 사용자의 이해를 위한 간단한 활용 가이드 
 * 개요: CB-Spider API를 이용한 curl 기반 스크립트를 실행하여 자원을 생성, 상태 확인, 삭제한다.
