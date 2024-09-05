@@ -29,6 +29,7 @@
     * [CLI Examples](CLI-Examples)
     * [CLI Test](CLI-Test)
   * REST API Guide
+    * [Swagger Guide](Swagger-Guide)
     * [Readiness Check Guide](Readiness-Check-Guide)
     * [Region/Zone Info Guide](REST-API-Region-Zone-Information-Guide)
     * [Price Info Guide](RestAPI-Multi‐Cloud-Price-Information-Guide)
