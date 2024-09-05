@@ -15,7 +15,6 @@
     - REST API를 위한 별도 라이브러리를 제공하지 않으며, 개발 언어별 REST 표준 라이브러리를 활용할 수 있다.
     - CB-Spider는 Swagger 기반의 REST API Documentation을 제공한다.
       - [Swagger Documentaions](https://github.com/cloud-barista/cb-spider/tree/master/api)
-      - [Swagger Guide](https://github.com/cloud-barista/cb-spider/wiki/Swagger-Guide)
  
 
 <br>
