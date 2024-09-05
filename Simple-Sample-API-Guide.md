@@ -156,3 +156,7 @@
 		   "Result" : "true"
 		}
 		```
+
+### [추가 정보]
+- [CB-Spider Swagger Guide](https://github.com/cloud-barista/cb-spider/wiki/Swagger-Guide)
+- [CB-Spider User Guide](https://github.com/cloud-barista/cb-spider/wiki/features-and-usages)
