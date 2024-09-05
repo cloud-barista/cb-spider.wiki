@@ -200,16 +200,31 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
     ```
 - API 활용 예시
   - REST API: Get VM Image
-    ```
-    curl -sX GET http://localhost:1024/spider/vmimage/ami-0bbe28eb2173f6167 \
-    -H 'Content-Type: application/json' \
-    -d '{
-        "ConnectionName": "aws-ohio-config"
-    }'
-    ```
-  - ※ HTTP GET 호출시 Get-Body 형식과 RFC7231 준수하는 도구 호환성을 위해서 [Get QueryParam 형식](https://github.com/cloud-barista/cb-spider/issues/557#issuecomment-1021203744)도 제공
-
-
+      ```
+      curl -sX GET http://localhost:1024/spider/vmimage/ami-0bbe28eb2173f6167?ConnectionName=aws-ohio-config | json_pp
+      ```
+      ```json
+      {
+         "GuestOS" : "Linux/UNIX",
+         "IId" : {
+            "NameId" : "ami-0bbe28eb2173f6167",
+            "SystemId" : "ami-0bbe28eb2173f6167"
+         },
+         "KeyValueList" : [
+            {
+               "Key" : "CreationDate",
+               "Value" : "2020-08-10T20:29:49.000Z"
+            },
+            {
+               "Key" : "Architecture",
+               "Value" : "x86_64"
+            },
+            {
+               "Key" : "OwnerId",
+               "Value" : "099720109477"
+            },
+      ... 중략 ...
+      ```
 
 #### (2) VM Spec 정보 제공
 - VM Spec은 연동 대상 클라우드(CSP Regin/Zone)에서 제공하는 VM 사양 목록 및 정보를 제공한다.  
