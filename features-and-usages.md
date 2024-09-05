@@ -226,13 +226,25 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
 - API 활용 예시
   - REST API: Get VM Spec
     ```
-    curl -sX GET http://localhost:1024/spider/vmspec/p3.2xlarge \
-    -H 'Content-Type: application/json' \
-    -d '{
-        "ConnectionName": "aws-ohio-config"
-    }'
+    curl -sX GET http://localhost:1024/spider/vmspec/p3.2xlarge?ConnectionName=aws-ohio-config | json_pp
     ```
-  - ※ HTTP GET 호출시 Get-Body 형식과 RFC7231 준수하는 도구 호환성을 위해서 [Get QueryParam 형식](https://github.com/cloud-barista/cb-spider/issues/557#issuecomment-1021203744)도 제공
+   ```json
+   {
+      "Gpu" : [
+         {
+            "Count" : "1",
+            "Mem" : "16384",
+            "Mfr" : "NVIDIA",
+            "Model" : "V100"
+         }
+      ],
+      "KeyValueList" : [
+         {
+            "Key" : "EbsInfo",
+            "Value" : "map[EbsOptimizedInfo:map[BaselineBandwidthInMbps:1750 BaselineIops:10000 BaselineThroughputInMBps:218.75 MaximumBandwidthInMbps:1750 MaximumIops:10000 MaximumThroughputInMBps:218.75] EbsOptimizedSupport:default EncryptionSupport:supported NvmeSupport:unsupported]"
+         },
+   ... 중략 ...
+   ```
 
 
 #### (3) VPC/Subnet 생성 및 제어
