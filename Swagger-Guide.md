@@ -30,7 +30,7 @@
 <br>
 
 <p align="center">
-<img width=900 src="https://github.com/user-attachments/assets/75849bba-34fe-45dc-9c8b-a05c4bd38adb">
+<img width=850 src="https://github.com/user-attachments/assets/9230ef55-4345-4fd2-94eb-692f95635444">
 <br>
 <b>[Swagger UI: API 관련 개요 및 활용 가이드 제공 예시]</b>
 
