@@ -5,8 +5,9 @@ CB-Spider는 CSP별 ID 관리 체계 및 naming 제약 등을 해결 하기 위�
 간혹, 변형된 ID는 CSP 콘솔 및 CSP API 등을 통해서 확인할 때 매칭이 어려운 경우가 있어 
 사용자가 ID 유지 및 변형 여부를 설정할 수 있도록 `ID 변형 모드`를 제공하며 활용 방법은 다음과 같다.
 ```
-- ※ [IID 관련 참고](https://github.com/cloud-barista/cb-spider/wiki/Why-and-how-to-upgrade-Spider-Integrated-ID-Manager(IID2-Design))
 - v0.8.15부터 사용 가능
+- ※ [IID 관련 참고](https://github.com/cloud-barista/cb-spider/wiki/Why-and-how-to-upgrade-Spider-Integrated-ID-Manager(IID2-Design))
+
 
 <br>
 
