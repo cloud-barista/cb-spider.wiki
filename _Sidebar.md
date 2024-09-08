@@ -11,7 +11,7 @@
   * [Service Address Configuration](CB-Spider-Service-Address-Configuration)
   * [ID Transformation ON/OFF Guide](https://github.com/cloud-barista/cb-spider/wiki/ID-Transformation-ON-OFF-Guide)
 * Features & Usage
-  * [Features & Usages](features-and-usages)
+  * [User Guide](features-and-usages)
   * [Function Menu](CB-Spider-Menu)
   * [How to get CSP Credentials](How-to-get-CSP-Credentials)
 * [User Interface](CB-Spider-User-Interface)
