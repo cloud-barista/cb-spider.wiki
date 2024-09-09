@@ -7,8 +7,11 @@
 * 그 외 CSP 및 자원에 대한 활용은 다음 User Guide 및 API 문서 등을 참고하여 유사한 방법으로 적용 가능합니다. 
 ```
 
-- [CB-Spider User Guide](https://github.com/cloud-barista/cb-spider/wiki/features-and-usages)
-- [CB-Spider Swagger API Documentations](https://github.com/cloud-barista/cb-spider/wiki/Swagger-Guide)
+- ##### [관련 정보]
+  - [CB-Spider User Guide](features-and-usages)
+  - [CB-Spider Interface](CB-Spider-User-Interface)
+  - [CB-Spider API Simple Guide](Simple-Sample-API-Guide)
+  - [CB-Spider Swagger API Documentations](Swagger-Guide)
 
 ---------
 
