@@ -160,5 +160,5 @@
 ### [관련 정보]
 - [CB-Spider User Guide](features-and-usages)
 - [CB-Spider Interface](CB-Spider-User-Interface)
-- [CB-Spider REST API Example](REST-API-Examples)
+- [CB-Spider API Guide](REST-API-Examples)
 - [CB-Spider Swagger API Documentations](Swagger-Guide)
