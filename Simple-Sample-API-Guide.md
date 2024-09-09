@@ -157,7 +157,7 @@
 		}
 		```
 
-### [추가 정보]
-- [CB-Spider User Guide](https://github.com/cloud-barista/cb-spider/wiki/features-and-usages)
-- [CB-Spider REST API Example](https://github.com/cloud-barista/cb-spider/wiki/REST-API-Examples)
-- [CB-Spider Swagger API Documentations](https://github.com/cloud-barista/cb-spider/wiki/Swagger-Guide)
+### [관련 정보]
+- [CB-Spider User Guide](features-and-usages)
+- [CB-Spider REST API Example](REST-API-Examples)
+- [CB-Spider Swagger API Documentations](Swagger-Guide)
