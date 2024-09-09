@@ -447,7 +447,10 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
  
 <br>
 
-### ※ 참고: [인터페이스 규격 및 예시](CB-Spider-User-Interface)
 
-
+### [관련 정보]
+- [CB-Spider Interface](CB-Spider-User-Interface)
+- [CB-Spider API Simple Guide](Simple-Sample-API-Guide)
+- [CB-Spider REST API Example](REST-API-Examples)
+- [CB-Spider Swagger API Documentations](Swagger-Guide)
 ***
