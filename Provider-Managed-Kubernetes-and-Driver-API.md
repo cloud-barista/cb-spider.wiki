@@ -91,7 +91,7 @@
     - 대상 CSP: Tencent, Alibaba 등
   - Type-II: 최초 Cluster 생성시 최소 1개 이상의 NodeGroup을 함께 생성
     - 이후 NodeGroup 추가/삭제 가능
-    - 대상 CSP: Azure, NHN 등
+    - 대상 CSP: Azure, NHN, GCP 등
   
 - Version 관련
   - 1.21(AWS), 1.21.6-gke.1500(GCP), v1.23.3(NHN) 등 CSP별로 차이가 있음
