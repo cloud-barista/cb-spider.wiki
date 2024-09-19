@@ -1,4 +1,4 @@
-## CB-Spider CLI 도구 `spctl` 활용 예시
+## CB-Spider CLI 도구 `spctl` 활용 가이드
 ---------
 
 ```
