@@ -88,7 +88,7 @@
 
 - Cluster 생성과 NodeGroup 추가 관련
   - Type-I: Cluster 생성 후 NodeGroup 별도 추가/삭제
-    - 대상 CSP: Tencent, Alibaba 등
+    - 대상 CSP: AWS, Tencent, Alibaba 등
   - Type-II: 최초 Cluster 생성시 최소 1개 이상의 NodeGroup을 함께 생성
     - 이후 NodeGroup 추가/삭제 가능
     - 대상 CSP: Azure, NHN, GCP 등
