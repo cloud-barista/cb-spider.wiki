@@ -1,11 +1,12 @@
+---
+
+## `spctl` Specification
+
 - ##### ※ CB-Spider CLI spctl Documentations
   - ##### [CB-Spider CLI Install Guide](CLI-Tool-Install-Guide)
   - ##### [CB-Spider CLI Specifications](spctl-specs) ············· (현재 문서)
   - ##### [CB-Spider CLI User Guide](spctl-user-guide)
 
----
-
-## `spctl` Specification
 
 ***
 
