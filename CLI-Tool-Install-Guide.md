@@ -6,9 +6,9 @@
 * 본 가이드는 Ubuntu 20.04.2 LTS 또는 Ubuntu 22.04.2 LTS 중심으로 시험 되었다.
 ```
 
-- ##### ※ 관련 정보
-  - ##### [CB-Spider Install Guide](CLI-Tool-Install-Guide) ············· (현재 문서)
-  - ##### [CB-Spider CLI Specifications](spctl-specs)
+- ##### ※ CB-Spider CLI spctl Documentations
+  - ##### [CB-Spider CLI Install Guide](CLI-Tool-Install-Guide) ············· (현재 문서)
+  - ##### [CB-Spider CLI Specifications](spctl-specs) 
   - ##### [CB-Spider CLI User Guide](spctl-user-guide)
 
 ***
