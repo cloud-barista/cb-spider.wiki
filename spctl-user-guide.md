@@ -411,7 +411,7 @@
     ```
 
 #### (3) VPC/Subnet 생성 및 제어
-- CLI 활용 예시 ([※참고: 자원별 생성시 필요한 json 입력 확인 방법](https://github.com/cloud-barista/cb-spider/wiki/CLI-Tool-Install-Guide#-%EC%B0%B8%EA%B3%A0-%EC%9E%90%EC%9B%90%EB%B3%84-%EC%83%9D%EC%84%B1%EC%8B%9C-%ED%95%84%EC%9A%94%ED%95%9C-json-%EC%9E%85%EB%A0%A5-%EC%A0%9C%EA%B3%B5))
+- CLI 활용 예시 ([※ 참고: 자원별 생성시 필요한 json 입력 확인 방법](https://github.com/cloud-barista/cb-spider/wiki/CLI-Tool-Install-Guide#-%EC%B0%B8%EA%B3%A0-%EC%9E%90%EC%9B%90%EB%B3%84-%EC%83%9D%EC%84%B1%EC%8B%9C-%ED%95%84%EC%9A%94%ED%95%9C-json-%EC%9E%85%EB%A0%A5-%EC%A0%9C%EA%B3%B5))
   - *Create Cloud VPC/Subnet Info*
     ```
     ./spctl vpc create -d \
