@@ -10,7 +10,7 @@
 - ##### [관련 정보]
   - [CB-Spider Install Guide](CLI-Tool-Install-Guide)
   - [CB-Spider CLI Specifications](spctl-specs)
-  - [CB-Spider User Guide](features-and-usages)
+  - [CB-Spider CLI User Guide](spctl-user-guide)
 ***
 
 ### [목 차]
