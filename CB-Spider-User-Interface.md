@@ -7,7 +7,7 @@
 
   - *CB-Spider CLI Tool*
     - CB-Spider는 터미널 환경 사용자를 위한 CLI 도구인 spctl을 제공한다. 
-    - spctl은 yaml 또는 json 형식의 입출력을 선택적으로 활용이 가능하다.
+    - spctl은 json 형식의 입출력을 제공한다.
     - 참고: [CLI Specs](spctl-specs), [CLI User Guide](spctl-user-guide)
 
   - *CB-Spider REST API* 
