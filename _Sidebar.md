@@ -26,6 +26,7 @@
     * [Dangling Resource Management Guide](Dangling-Resource-Management-Guide)
   * CLI Tool Guide
     * [CLI Install Guide](CLI-Tool-Install-Guide)
+    * [CLI Specs](spctl-specs)
     * [CLI User Guide](spctl-user-guide)
     * [CLI Test](CLI-Test)
   * REST API Guide
