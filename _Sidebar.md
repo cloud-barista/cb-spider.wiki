@@ -25,10 +25,9 @@
     * [How to get Image List](How-to-get-Image-List-with-AdminWeb)
     * [Dangling Resource Management Guide](Dangling-Resource-Management-Guide)
   * CLI Tool Guide
-    * [CLI Install Guide](CLI-Tool-Install-Guide)
-    * [CLI Specs](spctl-specs)
-    * [CLI User Guide](spctl-user-guide)
-    * [CLI Test](CLI-Test)
+    * [`spctl` Install Guide](CLI-Tool-Install-Guide)
+    * [`spctl` Specs](spctl-specs)
+    * [`spctl` User Guide](spctl-user-guide)
   * REST API Guide
     * [Swagger Guide](Swagger-Guide)
     * [REST API Examples](REST-API-Examples)
