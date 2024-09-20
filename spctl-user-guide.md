@@ -7,10 +7,11 @@
 * 그 외 CSP 및 자원에 대한 활용은 다음 User Guide 및 CLI 규격 문서 등을 참고하여 유사한 방법으로 적용 가능합니다.
 ```
 
-- ##### ※ 관련 정보
-  - ##### [CB-Spider Install Guide](CLI-Tool-Install-Guide)
-  - ##### [CB-Spider CLI Specifications](spctl-specs)
-  - ##### [CB-Spider CLI User Guide](spctl-user-guide) ············· (현재 문서) 
+- ##### ※ CB-Spider CLI spctl Documentations
+  - ##### [CB-Spider CLI Install Guide](CLI-Tool-Install-Guide)
+  - ##### [CB-Spider CLI Specifications](spctl-specs) 
+  - ##### [CB-Spider CLI User Guide](spctl-user-guide) ············· (현재 문서)
+
 ***
 
 ### [목 차]
