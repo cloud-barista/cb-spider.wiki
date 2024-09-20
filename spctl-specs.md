@@ -332,6 +332,7 @@ $ spctl vpc create -d '{
 }'
 ```
 
+#### ※ For detailed usage examples and more information, please refer to the [spctl User Guide](https://github.com/cloud-barista/cb-spider/wiki/spctl-user-guide).
 ---
 
 This document outlines the command structure, available flags, and the complete set of resources based on the provided Swagger specification from CB-Spider.
