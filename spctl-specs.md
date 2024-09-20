@@ -19,6 +19,7 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 
 | Flag                 | Description                                   |
 |----------------------|-----------------------------------------------|
+| `-v, --version`      | Print the version information                 |
 | `-s, --server string` | Spider server URL (default `"localhost:1024"`)|
 | `-h, --help`          | Help for `spctl`                              |
 
