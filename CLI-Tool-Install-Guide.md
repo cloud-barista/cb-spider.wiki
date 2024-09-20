@@ -32,7 +32,15 @@
   ```
   cd $CBSPIDER_ROOT/cli;
   ```
-
+- version 확인(-v, --version)
+  ```
+  ./spctl -v
+  ``` 
+  ``` 
+  Version:    v0.9.4-70
+  Commit SHA: 1740b5e3
+  Build Time: Fri Sep 20 16:43:02 KST 2024
+  ``` 
 - help 출력(-h, --help 또는 무옵션 가능)
   ```
   ./spctl
@@ -96,3 +104,83 @@
       },
       ...
   ```
+
+#### ※ 참고: 자원별 생성시 필요한 json 입력 제공
+- ##### 예시: VPC 생성
+```bash
+./spctl vpc create
+```
+```
+Usage:
+  spctl vpc create [flags]
+
+Flags:
+  -d, --data string   JSON Body/Form parameter: VPCCreateRequest
+  -h, --help          help for create
+
+Global Flags:
+  -s, --server string   Spider server URL (default "localhost:1024")
+
+Examples:
+    Example JSON for VPCCreateRequest with all fields:
+    '{
+        "ConnectionName": "aws-connection",
+        "IDTransformMode": "ON",
+        "ReqInfo": {
+          "IPv4_CIDR": "10.0.0.0/16",
+          "Name": "vpc-01",
+          "SubnetInfoList": [
+            {
+              "IPv4_CIDR": "10.0.8.0/22",
+              "Name": "subnet-01",
+              "TagList": [
+                {
+                  "Key": "key1",
+                  "Value": "value1"
+                }
+              ],
+              "Zone": "us-east-1b"
+            }
+          ],
+          "TagList": [
+            {
+              "Key": "key1",
+              "Value": "value1"
+            }
+          ]
+        }
+      }'
+
+    Example JSON for VPCCreateRequest with required fields only:
+    '{
+        "ConnectionName": "aws-connection",
+        "ReqInfo": {
+          "IPv4_CIDR": "10.0.0.0/16",
+          "Name": "vpc-01",
+          "SubnetInfoList": [
+            {
+              "IPv4_CIDR": "10.0.8.0/22",
+              "Name": "subnet-01"
+            }
+          ]
+        }
+      }'
+```
+
+- ##### VPC 생성 명령에 활용
+
+```bash
+$ spctl vpc create -d '{
+        "ConnectionName": "aws-connection",
+        "ReqInfo": {
+          "IPv4_CIDR": "10.0.0.0/16",
+          "Name": "vpc-01",
+          "SubnetInfoList": [
+            {
+              "IPv4_CIDR": "10.0.8.0/22",
+              "Name": "subnet-01"
+            }
+          ]
+        }
+      }'
+```
