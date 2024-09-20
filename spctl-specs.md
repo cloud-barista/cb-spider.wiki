@@ -324,19 +324,19 @@ Examples:
 #### Create VPC Example
 
 ```bash
-$ spctl vpc create -d '{
-  "ConnectionName": "aws-ohio-config",
-  "ReqInfo": {
-    "Name": "sp-vpc-1",
-    "IPv4_CIDR": "192.168.0.0/16",
-    "SubnetInfoList": [
-      {
-        "Name": "sp-subnet-1",
-        "IPv4_CIDR": "192.168.1.0/24"
-      }
-    ]
-  }
-}'
+$ spctl vpc create -d     '{
+        "ConnectionName": "aws-connection",
+        "ReqInfo": {
+          "IPv4_CIDR": "10.0.0.0/16",
+          "Name": "vpc-01",
+          "SubnetInfoList": [
+            {
+              "IPv4_CIDR": "10.0.8.0/22",
+              "Name": "subnet-01"
+            }
+          ]
+        }
+      }'
 ```
 
 #### ※ For detailed usage examples and more information, please refer to the [spctl User Guide](https://github.com/cloud-barista/cb-spider/wiki/spctl-user-guide).
