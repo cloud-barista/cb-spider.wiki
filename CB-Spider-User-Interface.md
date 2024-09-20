@@ -23,7 +23,7 @@
   Version | REST API | Release Date | Added Features | AdminWeb Guide
   |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
   [v0.9.5](https://github.com/cloud-barista/cb-spider/releases/tag/v0.9.5) | [Swagger Docs](https://github.com/cloud-barista/cb-spider/tree/v0.9.5/api) / [Swagger UI](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/v0.9.5/api/swagger.yaml) | Sep-20 | [+Swagger-based CLI(spctl)](spctl-specs) |
-  [v0.9.4](https://github.com/cloud-barista/cb-spider/releases/tag/v0.9.4) | [Swagger Docs](https://github.com/cloud-barista/cb-spider/tree/v0.9.4/api) / [Swagger UI](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/v0.9.4/api/swagger.yaml) | Sep-05 | +Swagger-based API Docs |
+  [v0.9.4](https://github.com/cloud-barista/cb-spider/releases/tag/v0.9.4) | [Swagger Docs](https://github.com/cloud-barista/cb-spider/tree/v0.9.4/api) / [Swagger UI](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/v0.9.4/api/swagger.yaml) | Sep-05 | [+Swagger-based API Docs](Swagger-Guide) |
 
   - Previous API Documentation (Postman-based)
 
