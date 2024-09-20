@@ -8,10 +8,9 @@
 ```
 
 - ##### [관련 정보]
-  - [CB-Spider User Guide](features-and-usages)
+  - [CB-Spider Install Guide](CLI-Tool-Install-Guide)
   - [CB-Spider CLI Specifications](spctl-specs)
-  - [CB-Spider Interface](CB-Spider-User-Interface)
-
+  - [CB-Spider User Guide](features-and-usages)
 ***
 
 ### [목 차]
