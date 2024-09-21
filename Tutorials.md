@@ -1,6 +1,13 @@
 
 ### [CB-Spider Tutorials]
 
+- Jun. 2024: **[PPT](https://github.com/cloud-barista/docs/blob/master/openseminar/v0.9.0-cinnamon/ppt_files/02_Multi-cloud_infrastructure_federation.pdf) / [Video](https://youtu.be/UEyhLRcVytQ)** in Cloud-Barista 9th Open Conference
+  - CB-Spider 프레임워크 개요 및 활용 방법
+  - CB-Spider 프레임워크 시나몬 추가 기능
+  - CB-Spider 프레임워크 개발 로드맵
+  - CB-Spider 프레임워크 활용 시연(One-Code, Multi-Cloud)
+    - ChatGPT에게 Spider를 묻다.
+
 - Nov. 2022: **[PPT](https://www.slideshare.net/cloud-barista/cloudbarista-7-cbspider) / [Video](https://www.youtube.com/watch?v=1WG7DMUbBHI)** in Cloud-Barista 7th Open Conference
   - CB-Spider 프레임워크 개요 및 활용 방법
   - CB-Spider 프레임워크 코르타도 추가 기능
