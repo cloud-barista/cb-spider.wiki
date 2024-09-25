@@ -1,21 +1,11 @@
 - ### CB-Spider User Interface 종류
 
-  - *CB-Spider AdminWeb Tool*
-    - AdminWeb Tool은 웹 기반 자원 관리 및 Spider와 CSP 사이의 자원 맵핑 관리 등을 제공하는 GUI 도구이다.
-    - AdminWeb Tool은 자원 생성 시 기본 입력 값을 제공함으로써 처음 사용자에게 편의성을 제공한다. 
-    - 참고: [AdminWeb Guide](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean))
 
-  - *CB-Spider CLI Tool*
-    - CB-Spider는 터미널 환경 사용자를 위한 CLI 도구인 spctl을 제공한다. 
-    - spctl은 json 형식의 입출력을 제공한다.
-    - 참고: [CLI Specs](spctl-specs), [CLI User Guide](spctl-user-guide)
-
-  - *CB-Spider REST API* 
-    - CB-Spider는 REST(Representational State Transfer) 환경 개발자를 위한 REST API를 제공한다. 
-    - REST API를 위한 별도 라이브러리를 제공하지 않으며, 개발 언어별 REST 표준 라이브러리를 활용할 수 있다.
-    - CB-Spider는 Swagger 기반의 REST API Documentation을 제공한다.
-      - [Swagger Guide](https://github.com/cloud-barista/cb-spider/wiki/Swagger-Guide)
- 
+	| **인터페이스** | **요약** | **참고 자료** |
+	|----------------------------------|------------------------------------------------|---------------------------------------------------------|
+	| **GUI:AdminWeb**.         | - AdminWeb Tool은 웹 기반의 편리한 자원 관리 도구이다.<br>- 자원 생성 시 기본 입력 값을 제공하여 처음 사용자에게 편의성을 제공한다. | [AdminWeb Guide](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean)) |
+	| **CLI:spctl**           | - CB-Spider는 터미널 환경 사용자를 위한 spctl을 제공한다.<br>- spctl은 JSON 형식의 입출력을 지원한다. | [CLI Specs](spctl-specs), [CLI User Guide](spctl-user-guide) |
+	| **REST API**           | - CB-Spider는 REST 환경 개발자를 위한 REST API를 제공한다.<br>- 별도 라이브러리를 제공하지 않으며, REST 표준 라이브러리를 활용할 수 있다.<br>- Swagger 기반 REST API Documentation을 제공한다. | [Swagger Guide](https://github.com/cloud-barista/cb-spider/wiki/Swagger-Guide) |
 
 <br>
 
