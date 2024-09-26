@@ -1,11 +1,11 @@
 - ### CB-Spider User Interface 종류
 
 
-	| **인터페이스** | **요약** | **참고 자료** |
-	|----------------------------------|------------------------------------------------|---------------------------------------------------------|
-	| **GUI:AdminWeb**.         | - AdminWeb Tool은 웹 기반의 편리한 자원 관리 도구이다.<br>- 자원 생성 시 기본 입력 값을 제공하여 처음 사용자에게 편의성을 제공한다. | [AdminWeb Guide](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean)) |
-	| **CLI:spctl**           | - CB-Spider는 터미널 환경 사용자를 위한 spctl을 제공한다.<br>- spctl은 JSON 형식의 입출력을 지원한다. | [CLI Specs](spctl-specs) <br> [CLI User Guide](spctl-user-guide) |
-	| **REST API**           | - CB-Spider는 REST 환경 개발자를 위한 REST API를 제공한다.<br>- 별도 라이브러리를 제공하지 않으며, REST 표준 라이브러리를 활용할 수 있다.<br>- Swagger 기반 REST API Documentation을 제공한다. | [Swagger Guide](https://github.com/cloud-barista/cb-spider/wiki/Swagger-Guide) <br> [Swagger UI](https://cloud-barista.github.io/api?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml)|
+	| **Type**    | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Summary** | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **Reference** |
+	|:-----------:|------------------------------------------------------------------------------|-------------|
+	| **AdminWeb**  | - Web 기반 편리한 자원 관리<br>- 자원 생성 시 기본 입력 값 제공                         | [AdminWeb Guide](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean)) |
+	| **spctl**     | - Terminal 환경의 CLI 도구 제공<br>- JSON 형식의 입출력 지원          | [CLI Specs](spctl-specs)<br>[CLI User Guide](spctl-user-guide) |
+	| **REST API**  | - Developer를 위한 REST API<br>- Swagger 기반의 API Documentation 제공 | [Swagger Guide](https://github.com/cloud-barista/cb-spider/wiki/Swagger-Guide)<br>[Swagger UI](https://cloud-barista.github.io/api?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml) |
 
 <br>
 
