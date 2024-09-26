@@ -5,9 +5,9 @@
 
 | **CB-Spider Swagger Info** | **Link** |
 |----------------------------|---------------------------------------------------|
-| API documentation | - [https://github.com/cloud-barista/cb-spider/tree/master/api](https://github.com/cloud-barista/cb-spider/tree/master/api) |
-| Public Swagger UI | - [Public Swagger UI](https://cloud-barista.github.io/api?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml) |
-| Your Swagger UI | - [http://localhost:1024/spider/api](http://localhost:1024/spider/api)<br> - http://spider_server_ip:1024/spider/api |
+| API documentation | • [https://github.com/cloud-barista/cb-spider/tree/master/api](https://github.com/cloud-barista/cb-spider/tree/master/api) |
+| Public Swagger UI | • [Public Swagger UI](https://cloud-barista.github.io/api?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml) |
+| Your Swagger UI | • [http://localhost:1024/spider/api](http://localhost:1024/spider/api)<br> • http://spider_server_ip:1024/spider/api |
 
 <br>
 
