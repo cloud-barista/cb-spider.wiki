@@ -3,9 +3,9 @@
 
 	| **Type**    | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Summary** | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **Reference** |
 	|:-----------:|------------------------------------------------------------------------------|-------------|
-	| **AdminWeb**  | - Web 기반 편리한 자원 관리<br>- 자원 생성 시 기본 입력 값 제공                         | [AdminWeb Guide](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean)) |
-	| **spctl**     | - Terminal 환경의 CLI 도구 제공<br>- JSON 형식의 입출력 지원          | [CLI Specs](spctl-specs)<br>[CLI User Guide](spctl-user-guide) |
-	| **REST API**  | - Developer를 위한 REST API<br>- Swagger 기반의 API Documentation 제공 | [Swagger Guide](https://github.com/cloud-barista/cb-spider/wiki/Swagger-Guide)<br>[Swagger UI](https://cloud-barista.github.io/api?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml) |
+	| **AdminWeb**  | - Web 기반 편리한 자원 관리<br>- 자원 생성 시 기본 입력 값 제공                         | • [AdminWeb Guide](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-AdminWeb-%EB%8F%84%EA%B5%AC-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C(Korean)) |
+	| **spctl**     | - Terminal 환경의 CLI 도구 제공<br>- JSON 형식의 입출력 지원          | • [CLI Specs](spctl-specs)<br>• [CLI User Guide](spctl-user-guide) |
+	| **REST API**  | - Developer를 위한 REST API<br>- Swagger 기반의 API Documentation 제공 | • [Swagger Guide](https://github.com/cloud-barista/cb-spider/wiki/Swagger-Guide)<br> • [Swagger UI](https://cloud-barista.github.io/api?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml) |
 
 <br>
 
