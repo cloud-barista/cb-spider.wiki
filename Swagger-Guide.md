@@ -11,7 +11,7 @@
 
 <br>
 
-#### ※ 참고: Swagger UI 원격 Spider 서버 활용 가이드
+#### ※ 참고: Swagger UI에서 원격 Spider 서버 활용 가이드
 - **(1) Terminal: Port forwarding 설정 (local -> Spider Server)**
   ```
   ssh -L 1024:localhost:1024 ubuntu@{server_ip}
