@@ -3,8 +3,8 @@
 <br>
 
 ```
-- CB-Spider Tag Specification V0.1
-- V0.1 : CSP Tag 기능의 추상화 제공, 추후 필요시 Spider-Managed Tag 제공
+- CB-Spider Tag Specification V0.5
+- V0.5 : CSP Tag 기능의 추상화 제공(FindTag 보류)
 ```
 
 - **분석현황:** [CSP별 Tag 기능 제공 현황 분석 및 제공 정보 예시](https://docs.google.com/spreadsheets/d/1dtx-bfEuNGiCF9x8VL9pRCitKWnR14AN/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
@@ -20,20 +20,35 @@
   - Key 값은 필수이나, Value는 옵션으로 생략 가능하다.
 - 사용자는 다음과 같이 두 가지 방법으로 자원에 Tag를 추가 할 수 있다. 
   * (1) 자원 생성 요청 시 Tag 리스트를 설정함으로써 여러 개의 Tag 추가 가능
-  * (2) Tag 관리 전용 API를 활용한 Tag 추가 가능
-- Spider는 다음과 같이 두 가지 Tag 타입을 지원한다. 
-  * (1) **CLOUD-TAG**: 클라우드의 대상 자원에 Tag를 직접 저장/관리
-    - 장점: Spider API를 통하지 않는 경우에도 대상 자원의 Tag 활용 가능
-    - 단점: 대상 Cloud가 Tag를 제공하는 자원만 제공 가능
-      - ※ 참고: [CSP별 Tag 기능 제공 현황 분석](https://docs.google.com/spreadsheets/d/1dtx-bfEuNGiCF9x8VL9pRCitKWnR14AN/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
-
-  * (2) **SPIDER-TAG**: Driver와 무관하며, 서버에서 메타 정보로 관리 제공
-    - 장점: 빠른 Tag 검색, 모든 자원에 대한 Tag 제공 등
-    - 단점: Spider API를 통하지 않는 경우 Tag 활용 불가
+  * (2) Tag 관리 전용 REST API를 활용한 Tag 추가 가능: [Swagger UI: [Tag Management]](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BTag%20Management%5D) 참고
 
 <br>
 
-### 2. CB-Spider Tag Driver 규격(CLOUD-TAG 타입)
+### 2. CB-Spider Tag 제공 현황
+- CSP별 자원별 Tag 제공 현황이 다음과 같다. 
+
+	| Provider     | VPC   | Subnet | SecurityGroup | VM KeyPair | VM   | Disk | MyImage | NLB  | Cluster |
+	|:------------:|:-----:|:------:|:-------------:|:----------:|:----:|:----:|:-------:|:----:|:-------:|
+	| AWS          | O     | O      | O             | O          | O    | O    | O       | O    | O       |
+	| Azure        | O     | N/A    | O             | O          | O    | O    | O       | O    | O       |
+	| GCP          | N/A   | N/A    | N/A           | N/A        | O    | O    | N/A     | N/A  | O       |
+	| Alibaba      | △     | △      | O             | O          | O    | O    | O       | O    | N/A     |
+	| Tencent      | O     | O      | O             | O          | O    | O    | O       | O    | WIP     |
+	| IBM VPC      | O     | O      | O             | O          | O    | O    | O       | O    | O       |
+	| OpenStack    | O     | O      | O             | N/A        | O    | N/A  | N/A     | O    | N/A     |
+	| NCP Classic  | N/A   | N/A    | N/A           | N/A        | O    | N/A  | N/A     | N/A  | N/A     |
+	| KT Classic   | N/A   | N/A    | N/A           | N/A        | O    | O    | O       | N/A  | N/A     |
+
+  ```
+  ※ △: 대상 자원 생성시에만 Tagging 제공
+  ※ WIP: Work In Progress
+  ※ N/A: Not Applicable (CSP가 제공하지 않는 자원)
+  ※ NHN, NCPVPC, KTVPC: Tagging Not Supported
+  ```
+
+<br>
+
+### 3. CB-Spider Tag Driver 규격
 - **[자원 타입]**
   - 자원 타입별로 자원 생성 시 추가 또는 생성한 자원에 Tag를 관리할 수 있으며,
   - 지원 대상 자원 타입의 종류는 다음과 같다.([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/ResourceType.go))
@@ -98,7 +113,7 @@
   - ※ RemoveTag()의 resType은 ALL 타입 사용 불가
   - ※ RemoveTag()의 key는 strict match 지원
 
-- **[Tag 찾기]**
+- **[Tag 찾기] 추후 필요시 제공**
   - API: _FindTag(resType RSType, keyword string) ([]*TagInfo, error)_
   - 모든 자원 타입의 모든 자원에 포함된 Tag 정보 중 Key나 Value에 keyword를 포함하는 Tag 정보 목록 제공
     - ex) FindTag(ALL, tag0)
@@ -170,12 +185,14 @@
   ```go
         package resources
 
+        // TagInfo represents the tagging information for a cloud resource.
+        // @description Tag Information for a Cloud Resource.
         type TagInfo struct {
-                ResType RSType // VPC, SUBNET, VM, etc.,.)
-                ResIId  IID    // {NameId, SystemId}
+                ResType RSType `json:"ResType" validate:"required" example:"VPC"`
+                ResIId  IID    `json:"ResIId" validate:"required"`
 
-                TagList      []KeyValue
-                KeyValueList []KeyValue // reserved for optinal usage
+                TagList      []KeyValue `json:"TagList,omitempty" validate:"omitempty"`
+                KeyValueList []KeyValue `json:"KeyValueList,omitempty" validate:"omitempty"`
         }
 
         type TagHandler interface {
@@ -188,37 +205,8 @@
                 // resType: ALL | VPC, SUBNET, etc.,.
                 // keyword: The keyword to search for in the tag key or value.
                 // if you want to find all tags, set keyword to "" or "*".
-                FindTag(resType RSType, keyword string) ([]*TagInfo, error)
+                FindTag(resType RSType, keyword string) ([]*TagInfo, error) -------- @ToDO
         }
   ```
-  ```go
-        package resources
 
-        type RSType string
-
-        const (
-                ALL       RSType = "all"
-                IMAGE     RSType = "image"
-                VPC       RSType = "vpc"
-                SUBNET    RSType = "subnet"
-                SG        RSType = "sg"
-                KEY       RSType = "keypair"
-                VM        RSType = "vm"
-                NLB       RSType = "nlb"
-                DISK      RSType = "disk"
-                MYIMAGE   RSType = "myimage"
-                CLUSTER   RSType = "cluster"
-                NODEGROUP RSType = "nodegroup"
-        )
-  ```
-
-<br>
-
-### 5. CB-Spider SPIDER-TAG 타입 Tag 규격
-  - TBD
-
-### 6. CB-Spider Tag REST API 규격
-  - TBD
-
-<br>
 
