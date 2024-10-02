@@ -201,6 +201,10 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 |                         | remove        | Remove an existing Subnet from a VPC.                                                                                  |
 |                         | unregister    | Unregister a Subnet from a specified VPC.                                                                              |
 | subnet-by-connection    | count         | Get the total number of Subnets for a specific connection.                                                             |
+| tag                     | add           | Add a tag to a specified resource.                                                                                     |
+|                         | get           | Retrieve a specific tag for a specified resource.                                                                      |
+|                         | list          | Retrieve a list of tags for a specified resource.                                                                      |
+|                         | remove        | Remove a specific tag from a specified resource.                                                                       |
 | tcp-port                | check         | Verifies whether a given TCP port is open on the specified host.                                                       |
 | udp-port                | check         | Verifies whether a given UDP port is open on the specified host.                                                       |
 | vm                      | control       | Control the state of a Virtual Machine (VM) such as suspend, resume, or reboot.                                        |
