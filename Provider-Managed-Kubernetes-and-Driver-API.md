@@ -3,7 +3,7 @@
 <br>
 
 ```
-- CB-Spider PMKS(Provider Managed Kubernetes) Specification V0.5
+- CB-Spider PMKS(Provider Managed Kubernetes) Specification V0.6
 ```
 
 - 검토의견: https://github.com/cloud-barista/cb-spider/issues/716
@@ -11,9 +11,9 @@
 
 ---
 
-### 1. CB-Spider PMKS Overview
-- CB-Spider는 연동 대상 클라우드(CSP)가 제공하는 관리형 K8S(Provider Managed K8S 또는 Managed K8S)를 
-  - 동일한 인터페이스를 사용하여 제어할 수 있는 PMKS 제어 기능을 제공한다.
+### 1. CB-Spider Kubernetes Cluster Overview
+- CB-Spider는 연동 대상 클라우드(CSP)가 제공하는 관리형 Kubernetes(Provider Managed K8S 또는 Managed K8S)를 
+  - 동일한 인터페이스를 사용하여 제어할 수 있는 Cluster(Kubernetes Cluster 또는 PMKS Cluster) 제어 기능을 제공한다.
 - K8S가 필요한 CB-Spider 사용자(인프라 관리자 또는 서비스 개발자)는 아래 그림과 같이,
   - ① CB-Spider 인터페이스를 활용하여 동일한 방법으로 
     - 원하는 대상 클라우드에 K8S 인스턴스 생성을 요청할 수 있다.
@@ -71,6 +71,14 @@
     #### (4) 엔드포인트(Endpoint)
       - 외부에서 Cluster에 접근할 수 있는 URL을 제공한다.
 
+<br>
+
+### 3. CB-Spider Cluster 타입
+- Cluster 생성과 NodeGroup 추가 순서에 따라 다음과 같이 2가지 타입으로 구분된다.
+- #### (1) Type-I: Cluster 생성 후 NodeGroup 별도 추가/삭제
+  - **대상 CSP: AWS, Alibaba, Tencent 등**
+- #### (2) Type-II: 최초 Cluster 생성시 최소 1개 이상의 NodeGroup을 함께 생성 이후 NodeGroup 추가/삭제 가능
+  - **대상 CSP: Azure, GCP, IBM, NHN 등**
 
 <br>
 
@@ -80,7 +88,40 @@
     - Tencent: 다음 목록에서 `OS Name`을 ImageId로 설정
       - https://www.tencentcloud.com/document/product/457/46750
 
-### 3. 드라이버 개발 노트
+<br>
+
+### 4. CB-Spider Cluster 제공 현황 (CB-Spider v0.9.6 기준)
+- 제공 기능: Cluster 생성/삭제, NodeGroup 추가/삭제, Kubeconfig 제공 및 OpenLens 연동(=kubectl 활용 가능) ----- 현재 배포 기능
+- 검증 필요 기능: AutoScaling 설정 변경, Upgrade (전체 또는 일부 CSP 지원, 전체 검증 필요한 기능)
+- 추후 제공 고려: Addons(구현 안됨)
+
+#### [시험 방법]
+- (1) CSP별 Version, VMSpec 등의 입력 설정 값은 AdminWeb 초기 설정 값으로 Cluster 및 NodeGroup 생성
+- (2) Kubeconfig OpenLens 등록 및 연동 확인
+
+
+#### [제공 현황]
+
+| CSP       | AdminWeb 통합 시험 | KubeConfig: OpenLens 연동 시험 | 특이사항                     |
+|:---------:|:-----------------:|:----------------------------:|:---------------------------|
+| AWS       | O                 | O                            | * 서로 다른 Zone의 2개 이상 Subnet 필요 |
+| Alibaba   | O                 | O                            |                             |
+| Tencent   | O                 | O                            |                             |
+| Azure     | O                 | O                            | * Subnet CIDR 조건: 333 Addresses |
+| GCP       | O                 | O                            |                             |
+| NHNCloud  | O                 | O                            |                             |
+| IBM       | -                 | -                            | 추후 통합 예정               |
+
+
+<br>
+
+### 5. CB-Spider Cluster Rest API
+- [Swagger UI: Cluster Management](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BCluster%20Management%5D) 참고
+- ※ CSP별 Custer 생성 및 NodeGroup 생성 시 필요 인자는 AdminWeb 관련 default 설정 값 참고
+
+<br>
+
+### 6. 드라이버 개발 노트
 - PMKS Driver API는 Async 호출 방식으로 제공
   - 예시) CSP Create API 호출 후 Running 상태 기다림 없이 Driver API도 반환
 - Zonal vs Regional 관련 선택 옵션 제공하는 경우
@@ -137,7 +178,7 @@
 
 <br>
 
-### 4. PMKS Driver Common API
+### 7. PMKS Driver Common API
 - Source Tree
     ```
     $tree cb-spider/cloud-control-manager/cloud-driver/interfaces/
@@ -276,16 +317,12 @@
 
 <br>
 
-### 5. CB-Spider PMKS(Provider Managed Kubernetes) REST API 규격
-  - [v0.7.0+ API Spec 참고](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-User-Interface)
-
-
-<br>
-
 
 ### History
 
 ```
+- V0.5 => V0.6
+  - CB-Spider Cluster 제공 현황 추가
 - V0.4 => V0.5
   - ClusterInfo.AccessInfo 추가
 - V0.3 => V0.4
@@ -304,6 +341,7 @@
   - NodeGroup AutoScaling On/Off 설정 API 추가
 
 ```
+- [Version 0.5](https://github.com/cloud-barista/cb-spider/wiki/Provider-Managed-Kubernetes-and-Driver-API/47e2c25d1b63c61371d482467c945c3260109ad0) 
 - [Version 0.4](https://github.com/cloud-barista/cb-spider/wiki/Provider-Managed-Kubernetes-and-Driver-API/9e447ec3615737f9dc8221561668540f516a6383) 
 - [Version 0.3](https://github.com/cloud-barista/cb-spider/wiki/Provider-Managed-Kubernetes-and-Driver-API/c0b9d7a4e42585ef57c3a85e3786263a38497c6b) 
 - [Version 0.2](https://github.com/cloud-barista/cb-spider/wiki/Provider-Managed-Kubernetes-and-Driver-API/cca06c9ea840a2cc44c4deae88655ce15256be00) 
