@@ -102,15 +102,15 @@
 
 #### [제공 현황]
 
-| CSP       | AdminWeb 통합 시험 | KubeConfig: OpenLens 연동 시험 | 특이사항                   |
-|:---------:|:-----------------:|:----------------------------:|:---------------------------|
-| AWS       | O                 | O                            | * Type-I Cluster <br> * 관련 Role 설정 필요 <br> * 서로 다른 Zone의 2개 이상 Subnet 필요 |
-| Azure     | O                 | O                            | * Type-II Cluster <br> * 관련 Role 설정 필요 <br> * Subnet CIDR 조건: 333 Addresses |
-| GCP       | O                 | O                            | * Type-II Cluster <br> * GCP Note 참고 |
-| Alibaba   | O                 | O                            | * Type-I Cluster            |
-| Tencent   | O                 | O                            | * Type-I Cluster <br> * 관련 Role 설정 필요 |
-| NHNCloud  | O                 | O                            | * Type-II Cluster           |
-| IBM       | -                 | -                            | * Type-II Cluster <br> * 추후 통합 예정(Driver 1차 개발 완료) |
+| CSP<br>(test region)    | AdminWeb 통합 시험 | KubeConfig: OpenLens 연동 시험 | 특이사항                   |
+|:-----------------------:|:-----------------:|:----------------------------:|:---------------------------|
+| AWS<br>(us-east2)       | O                 | O                            | * Type-I Cluster <br> * 관련 Role 설정 필요 <br> * 서로 다른 Zone의 2개 이상 Subnet 필요 |
+| Azure<br>(northeurope)  | O                 | O                            | * Type-II Cluster <br> * 관련 Role 설정 필요 <br> * Subnet CIDR 조건: 333 Addresses |
+| GCP<br>(us-central1)    | O                 | O                            | * Type-II Cluster <br> * GCP Note 참고 |
+| Alibaba<br>(cn-beijing) | O                 | O                            | * Type-I Cluster            |
+| Tencent<br>(ap-seoul)   | O                 | O                            | * Type-I Cluster <br> * 관련 Role 설정 필요 |
+| NHNCloud<br>(KR1)       | O                 | O                            | * Type-II Cluster           |
+| IBM                     | -                 | -                            | * Type-II Cluster <br> * 추후 통합 예정(Driver 1차 개발 완료) |
 
   ```
   ※ GCP Note: OpenLens, kubectl 등에서 Kubeconfig 활용한 외부 접근 시 참고
