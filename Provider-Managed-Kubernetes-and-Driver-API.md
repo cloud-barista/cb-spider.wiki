@@ -110,7 +110,7 @@
 | Alibaba   | O                 | O                            | * Type-I Cluster            |
 | Tencent   | O                 | O                            | * Type-I Cluster <br> * 관련 Role 설정 필요 |
 | NHNCloud  | O                 | O                            | * Type-II Cluster           |
-| IBM       | -                 | -                            | * Type-II Cluster <br> * 추후 통합 예정 |
+| IBM       | -                 | -                            | * Type-II Cluster <br> * 추후 통합 예정(Driver 1차 개발 완료) |
 
 
 <br>
