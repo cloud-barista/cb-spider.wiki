@@ -30,20 +30,20 @@
 	| Provider     | VPC   | Subnet | SecurityGroup | VM KeyPair | VM   | Disk | MyImage | NLB  | Cluster |
 	|:------------:|:-----:|:------:|:-------------:|:----------:|:----:|:----:|:-------:|:----:|:-------:|
 	| AWS          | O     | O      | O             | O          | O    | O    | O       | O    | O       |
-	| Azure        | O     | N/A    | O             | O          | O    | O    | O       | O    | O       |
-	| GCP          | N/A   | N/A    | N/A           | N/A        | O    | O    | N/A     | N/A  | O       |
-	| Alibaba      | △     | △      | O             | O          | O    | O    | O       | O    | N/A     |
+	| Azure        | O     | -    | O             | O          | O    | O    | O       | O    | O       |
+	| GCP          | -   | -    | -           | -        | O    | O    | -     | -  | O       |
+	| Alibaba      | △     | △      | O             | O          | O    | O    | O       | O    | -     |
 	| Tencent      | O     | O      | O             | O          | O    | O    | O       | O    | WIP     |
 	| IBM VPC      | O     | O      | O             | O          | O    | O    | O       | O    | O       |
-	| OpenStack    | O     | O      | O             | N/A        | O    | N/A  | N/A     | O    | N/A     |
-	| NCP Classic  | N/A   | N/A    | N/A           | N/A        | O    | N/A  | N/A     | N/A  | N/A     |
-	| KT Classic   | N/A   | N/A    | N/A           | N/A        | O    | O    | O       | N/A  | N/A     |
+	| OpenStack    | O     | O      | O             | -        | O    | -  | -     | O    | -     |
+	| NCP Classic  | -   | -    | -           | -        | O    | -  | -     | -  | -     |
+	| KT Classic   | -   | -    | -           | -        | O    | O    | O       | -  | -     |
 
   ```
-  ※ △: 대상 자원 생성시에만 Tagging 제공
+  ※ △: 자원 생성 시에만 Tagging 제공
   ※ WIP: Work In Progress
-  ※ N/A: Not Applicable (CSP가 제공하지 않는 자원)
-  ※ NHN, NCPVPC, KTVPC: Tagging Not Supported
+  ※  - : CSP가 Tagging을 제공하지 않는 자원
+  ※ NHN, NCPVPC, KTVPC: Tagging을 제공하지 않음
   ```
 
 <br>
