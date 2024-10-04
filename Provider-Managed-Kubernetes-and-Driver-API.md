@@ -102,15 +102,15 @@
 
 #### [제공 현황]
 
-| CSP       | AdminWeb 통합 시험 | KubeConfig: OpenLens 연동 시험 | 특이사항                     |
+| CSP       | AdminWeb 통합 시험 | KubeConfig: OpenLens 연동 시험 | 특이사항                   |
 |:---------:|:-----------------:|:----------------------------:|:---------------------------|
-| AWS       | O                 | O                            | * 서로 다른 Zone의 2개 이상 Subnet 필요 |
-| Alibaba   | O                 | O                            |                             |
-| Tencent   | O                 | O                            |                             |
-| Azure     | O                 | O                            | * Subnet CIDR 조건: 333 Addresses |
-| GCP       | O                 | O                            |                             |
-| NHNCloud  | O                 | O                            |                             |
-| IBM       | -                 | -                            | 추후 통합 예정               |
+| AWS       | O                 | O                            | * Type-I Cluster <br> * 관련 Role 설정 필요 <br> * 서로 다른 Zone의 2개 이상 Subnet 필요 |
+| Azure     | O                 | O                            | * Type-II Cluster <br> * 관련 Role 설정 필요 <br> * Subnet CIDR 조건: 333 Addresses |
+| GCP       | O                 | O                            | * Type-II Cluster           |
+| Alibaba   | O                 | O                            | * Type-I Cluster            |
+| Tencent   | O                 | O                            | * Type-I Cluster <br> * 관련 Role 설정 필요 |
+| NHNCloud  | O                 | O                            | * Type-II Cluster           |
+| IBM       | -                 | -                            | * Type-II Cluster <br> * 추후 통합 예정 |
 
 
 <br>
