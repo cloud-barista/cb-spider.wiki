@@ -105,7 +105,7 @@
 | CSP<br>(test region)    | AdminWeb 통합 시험 | KubeConfig: OpenLens 연동 시험 | 특이사항                   |
 |:-----------------------:|:-----------------:|:----------------------------:|:---------------------------|
 | **AWS**<br>(us-east2)       | O                 | O                            | * Type-I Cluster <br> * 관련 Role 설정 필요 <br> * 서로 다른 Zone의 2개 이상 Subnet 필요 |
-| **Azure**<br>(northeurope)  | O                 | O                            | * Type-II Cluster <br> * 관련 Role 설정 필요 <br> * Subnet CIDR 조건: 333 Addresses |
+| **Azure**<br>(northeurope)  | O                 | O                            | * Type-II Cluster <br> * 관련 Role 설정 필요 <br> * Subnet CIDR 조건: 333 Address 이상<br>&nbsp;&nbsp;• `/24`=256개`,/23`=510개 |
 | **GCP**<br>(us-central1)    | O                 | O                            | * Type-II Cluster <br> * GCP Note 참고 |
 | **Alibaba**<br>(cn-beijing) | O                 | O                            | * Type-I Cluster            |
 | **Tencent**<br>(ap-seoul)   | O                 | O                            | * Type-I Cluster <br> * 관련 Role 설정 필요 |
