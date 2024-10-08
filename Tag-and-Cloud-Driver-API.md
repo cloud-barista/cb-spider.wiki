@@ -47,10 +47,10 @@
   ```
   ```
   ※ Tag 지원하지 않는 자원에 API 호출시 대응
-    (1) 자원 생성 요청 시 Tag 요청: 자원은 생성되고, Tag는 추가되지 않음
-    (2) 기존 자원에 Tag 관리 API를 활용한 Tag 추가 요청: 다음 에러 메시지 반환
-       • format: "[{CSP}] tagging is not supported for resource type: {ResourceType}"
-       • example: "[AZURE] tagging is not supported for resource type: subnet"
+    (1) 자원 생성 요청 시 Tag 설정: 자원은 생성되고, Tag는 추가되지 않음(Log 출력 없음)
+    (2) 기존 자원에 Tag 추가 요청: 다음 공통 형식의 에러 메시지 반환
+       • format: "[TAG_NOT_SUPPORTED] Tagging is not supported for the resource: {CSP}-{RESOURCE}"
+       • example: "[TAG_NOT_SUPPORTED] Tagging is not supported for the resource: GCP-keypair"
   ```
 
 <br>
