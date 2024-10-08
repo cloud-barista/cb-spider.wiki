@@ -20,7 +20,7 @@
   - Key 값은 필수이나, Value는 옵션으로 생략 가능하다.
 - 사용자는 다음과 같이 두 가지 방법으로 자원에 Tag를 추가 할 수 있다. 
   * (1) 자원 생성 요청 시 Tag 리스트를 설정함으로써 여러 개의 Tag 추가 가능
-  * (2) Tag 관리 전용 REST API를 활용한 Tag 추가 가능: [Swagger UI: [Tag Management]](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BTag%20Management%5D) 참고
+  * (2) 기존 자원에 Tag 관리 API를 사용한 Tag 추가 가능: [Swagger UI: [Tag Management]](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BTag%20Management%5D) 참고
 
 <br>
 
@@ -44,6 +44,13 @@
   ※ WIP: Work In Progress
   ※  - : CSP가 Tagging을 제공하지 않는 자원
   ※ NHN, NCPVPC, KTVPC: Tagging을 제공하지 않음
+  ```
+  ```
+  ※ Tag 지원하지 않는 자원에 API 호출시 대응
+    (1) 자원 생성 요청 시 Tag 요청: 자원은 생성되고, Tag는 추가되지 않음
+    (2) 기존 자원에 Tag 관리 API를 활용한 Tag 추가 요청: 다음 에러 메시지 반환
+       • format: "[{CSP}] tagging is not supported for resource type: {ResourceType}"
+       • example: "[AZURE] tagging is not supported for resource type: subnet"
   ```
 
 <br>
