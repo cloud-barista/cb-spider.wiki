@@ -40,8 +40,7 @@ $ cd $CBSPIDER_ROOT/bin; ./start.sh;
 
         <CB-Spider> Multi-Cloud Infrastructure Federation Framework
            - AdminWeb: http://121.183.128.96:1024/spider/adminweb
-           - REST API: http://121.183.128.96:1024/spider
-           - Go   API: grpc://121.183.128.96:2048
+           - Swagger UI: http://121.183.128.96.123:1024/spider/api
 ```
 
 - [ ] **check the health of CB-Spider server**
@@ -117,9 +116,8 @@ $ cd $CBSPIDER_ROOT/bin; ./stop.sh;
 $ cd $CBSPIDER_ROOT/bin; ./start.sh;
       ... 중략...
      <CB-Spider> Multi-Cloud Infrastructure Federation Framework
-        - AdminWeb: http://172.28.107.143:1024/spider/adminweb
-        - REST API: http://172.28.107.143:1024/spider
-        - Go   API: grpc://172.28.107.143:2048
+        - AdminWeb: http://121.183.128.96:1024/spider/adminweb
+        - Swagger UI: http://121.183.128.96.123:1024/spider/api
 ```
 
 - [ ] **AdminWeb 접속 테스트**
