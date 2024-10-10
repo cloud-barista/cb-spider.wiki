@@ -96,8 +96,6 @@
   * [How to get Azure available Regions](How-to-get-Azure-available-Regions)
   * [How to profile memory usage in Golang](How-to-profile-memory-usage-in-Golang)
   * [Deprecated:How to install protoc and plugins](How-to-install-protoc-and-plugins)
-  * [Deprecated:Spider Start time is too long, How to?](Start-time-is-too-long)
-  * [Deprecated:How to use etcd as Spider meta info](How-to-use-etcd-as-Spider-meta-info)
 ***
 * **[For Cloud-Migrator]**
   * [Cloud‐Migrator and CB‐Spider Relationship](Cloud‐Migrator-and-CB‐Spider-Relationship)
