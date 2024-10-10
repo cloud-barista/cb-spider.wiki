@@ -33,7 +33,7 @@
 	| Azure        | O     | -    | O             | O          | O    | O    | O       | O    | O       |
 	| GCP          | -   | -    | -           | -        | O    | O    | -     | -  | O       |
 	| Alibaba      | △     | △      | O             | O          | O    | O    | O       | O    | -     |
-	| Tencent      | O     | O      | O             | O          | O    | O    | O       | O    | WIP     |
+	| Tencent      | O     | O      | O             | O          | O    | O    | O       | O    | O     |
 	| IBM VPC      | O     | O      | O             | O          | O    | O    | O       | O    | O       |
 	| OpenStack    | O     | O      | O             | -        | O    | -  | -     | O    | -     |
 	| NCP Classic  | -   | -    | -           | -        | O    | -  | -     | -  | -     |
@@ -41,7 +41,6 @@
 
   ```
   ※ △: 자원 생성 시에만 Tagging 제공
-  ※ WIP: Work In Progress
   ※  - : CSP가 Tagging을 제공하지 않는 자원
   ※ NHN, NCPVPC, KTVPC: Tagging을 제공하지 않음
   ```
