@@ -12,8 +12,7 @@
 
 ### Spider Server
 - Rest Server: Echo framework
-- gRPC Server: gRPC Protobuf, gRPC Stub, GoGo, ...
-- Meta info: cb-store(Key-Value store common wrapper, etcd or nutsdb, ...) 활용
+- Meta info: Gorm 활용
 - encryption/decryption: 주요 정보 암호화/복호화 
 - Locking
 - logger: cb-log(Cloud-Barista logger) 활용
@@ -28,8 +27,7 @@
 
 ### Spider Client
 - REST API
-- Go API(gRPC-based)
-- CLI(Go API-based)
+- CLI(Swagger-based)
 - AdminWeb(embedded web, REST): http, cgi, javascript
 
 ### Spider Test
@@ -45,7 +43,7 @@
 
 ### Documentations
 - Markdown: readme, install guide, design, ...
-- PostMan: API Docs
+- Swagger: API Docs
 
 ## [TO-BE]
 ### Improve the current version
@@ -57,6 +55,3 @@
 - ...
 
 ### more Drivers
-
-### Documentations
-- Swagger: API Docs
