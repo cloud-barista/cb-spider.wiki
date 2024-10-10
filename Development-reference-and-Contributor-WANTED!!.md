@@ -36,10 +36,6 @@
 
 ### Spider Server run environments
 - Go module (go.mod)
-- Docker
-- Kubernetes
-- etcd
-- ...
 
 ### Documentations
 - Markdown: readme, install guide, design, ...
