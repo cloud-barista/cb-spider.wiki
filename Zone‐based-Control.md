@@ -51,9 +51,9 @@ CB-Spider는 기본적으로 연결 기반 제어(Connection-based Control)를 �
 	IBM VPC | O |  
 	OpenStack | O |  
 	NHN | O | 2 Zone
-	NCP   Classic | O(?) | 1, 2 Zone
+	NCP   Classic | O | 1, 2 Zone
 	NCP VPC | O | 2 Zone
-	KT   Classic | WIP(?) | 2 Zone
+	KT   Classic | N/A | 2 Zone, Zone이 Region 개념과 혼용됨(ex: Keypair Zone간 공유 불가)
 	KT VPC | N/A | 단일 Zone
 
   ```
