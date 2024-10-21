@@ -3,7 +3,7 @@
 - **install Go dev-env.**
 
   ```
-  sudo apt update; sudo apt install -y make gcc; sudo apt install -y snapd; sudo snap install go --channel=1.23/stable --classic; go install github.com/swaggo/swag/cmd/swag@v1.16.3; sudo apt install -y git;
+  sudo apt update; sudo apt install -y make gcc; sudo apt install -y snapd; sudo snap install go --channel=1.23/stable --classic; go install github.com/swaggo/swag/cmd/swag@latest; sudo apt install -y git;
   ```
 
 - **install CB-Spider Source**
