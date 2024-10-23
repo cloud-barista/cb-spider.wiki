@@ -59,6 +59,7 @@
     * [AWS Price Info Driver Development Guide](https://github.com/cloud-barista/cb-spider/issues/1055#issuecomment-1945043075)
     * [Tencent Price Info Driver Development Guide](Tencent-Price-Info-Driver-Development-Guide)
     * [GCP Price Info Driver Development Guide](GCP-Price-Info-Driver-Development-Guide)
+  * [(StartVM TerminateVM) API Call Counts and Waiting]((StartVM-TerminateVM)-API-Call-Counts-and-Waiting-Status)
   * [StartVM and TerminateVM Main Flow of drivers](StartVM-and-TerminateVM-Main-Flow-of-Cloud-Drivers)
   * [VM Root Disk Configuration Guide](VM-Root-Disk-Configuration-Guide)
     * [CSP's VM Root Disk type and size](API-and-features-of-VM-rootfs-volume-configuration)
