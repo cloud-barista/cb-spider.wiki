@@ -29,7 +29,7 @@ GCP | Start VM | 15회 | 목적: PublicIP 정보 제공 상태 기다림 <br> �
   ```
   export CALL_COUNT=ON
   ```
-- 단일 API 호출 권장: StartVM, TerminateVM를 동시 호출 시 제공되는 API 호출 값 보장 안됨
+- 단일 API 호출 필요: StartVM, TerminateVM를 동시 호출 시 제공되는 API 호출 값 보장 안됨
   - 예시) AWS:StartVM(vm-1), AWS:StartVM(vm-2) 동시 호출 => API 호출 수 보장 안됨
   - 동시 호출해도 API 기능은 정상 동작
   - StartVM, TerminateVM 외에 GetVM(), GetVMStatus() 등 다른 API 동시 호출은 무관함.
