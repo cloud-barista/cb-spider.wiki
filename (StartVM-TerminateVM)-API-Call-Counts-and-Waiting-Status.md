@@ -13,7 +13,7 @@ Azure | Start VM | 9회 | 목적: PublicIP 정보 제공 상태 기다림 <br> �
   |  |  |   | 목적: Running 상태 기다림 <br> 주기: 15초 간격으로 Azure SDK InstanceView() 호출 <br> Timeout: 600초 |
   | Terminate VM | 6회 | 목적: Terminated 상태 기다림 <br> 주기: 15초 간격으로 GetVMStatus() 호출 <br> Timeout: 600초 | VM 삭제 호출 후 PollUntilDone() 호출 후 대기 | 목적: context의 endpoint가 terminal 상태 도달 때까지 대기 <br> 주기: 30초 간격으로 Azure SDK 호출 <br> Timeout: 미확인
   |   |   |   | 관련 자원 삭제 시: 전체 600초 timeout<br>(1) vNic 삭제 후 15초 주기로 PollUntilDone() 호출 <br> (2) Public IP 삭제 후 15초 주기로 PollUntilDone() 호출 <br> (3) Disk 삭제 후 15초 주기로 PollUntilDone() 호출 |  
-GCP | Start VM | 14회 | 목적: PublicIP 정보 제공 상태 기다림 <br> 주기: 15초 간격으로 GCP SDK InstanceView() 호출 <br> Timeout: 600초 | 목적: 비동기 Operation 완료 상태 기다림 <br> 주기: 15초 간격으로 ZoneOperations.Get 호출 <br> Timeout: 무한 루프 가능성 있음 | 해당 없음
+GCP | Start VM | 14회 | 목적: PublicIP 정보 제공 상태 기다림 <br> 주기: 15초 간격으로 GCP SDK InstanceView() 호출 <br> Timeout: 600초 | 목적: 비동기 Operation 완료 상태 기다림 <br> 주기: 15초 간격으로 ZoneOperations.Get 호출 <br> Timeout: 1시간 | 해당 없음
   |   |   |   | 목적: Operation 완료 후 VM running 상태 기다림 <br> 주기: 15초 간격으로 Instances.Get 호출 <br> Timeout: 600초 |  
   | Terminate VM | 5회| 목적: Terminated 상태 기다림 <br> 주기: 15초 간격으로 GetVMStatus() 호출 <br> Timeout: 600초 | VM 삭제 호출 후 별도 waiting 없이 반환 | 해당 없음
 
