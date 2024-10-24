@@ -1,21 +1,21 @@
 <br>
 
 ### ■ Start VM / Terminate VM 동작시 CSP API 호출 수 및 Waiting 현황
-- [v0.9.7](https://github.com/cloud-barista/cb-spider/releases/tag/v0.9.7) 기준
+- [v0.9.8](https://github.com/cloud-barista/cb-spider/releases/tag/v0.9.8) 기준
 - 대상: AWS, Azure, GCP
 - Waiting이 길어지면 CSP API 호출 수는 증가할 수 있음
 
 CSP | 호출 API | CSP API 호출 수 | Server Waiting | Driver Waiting | CSP SDK Waiting
 -- | -- | -- | -- | -- | --
 AWS | Start VM | 14 회 | 목적: PublicIP 정보 제공 상태 기다림 <br> 주기: 5초 간격으로 GetVM() 호출 <br> Timeout: 240초 | 없음. AWS SDK WaitUntilInstanceRunning() 호출 후 대기 | 목적: running 상태 기다림 <br> 주기: 15초마다 상태 확인 <br> Timeout: 600초 (15초 X 40회)
-  | Terminate VM | 12회 | 목적: Terminated 상태 기다림 <br> 주기: 5초 간격으로 GetVMStatus() 호출 <br> Timeout: 600초 | 없음. TerminateInstances() 호출 후 바로 반환 | 해당 없음
-Azure | Start VM | 8회, 9회 | 목적: PublicIP 정보 제공 상태 기다림 <br> 주기: 5초 간격으로 Azure SDK InstanceView() 호출 <br> Timeout: 240초 | VM 생성 호출 후 PollUntilDone() 호출 후 대기 | 목적: context의 endpoint가 terminal 상태 도달 때까지 대기 <br> 주기: 30초 간격으로 Azure SDK 호출 <br> Timeout: 미확인
+  | Terminate VM | 8회 | 목적: Terminated 상태 기다림 <br> 주기: 5초 간격으로 GetVMStatus() 호출 <br> Timeout: 600초 | 없음. TerminateInstances() 호출 후 바로 반환 | 해당 없음
+Azure | Start VM | 9회 | 목적: PublicIP 정보 제공 상태 기다림 <br> 주기: 5초 간격으로 Azure SDK InstanceView() 호출 <br> Timeout: 240초 | VM 생성 호출 후 PollUntilDone() 호출 후 대기 | 목적: context의 endpoint가 terminal 상태 도달 때까지 대기 <br> 주기: 30초 간격으로 Azure SDK 호출 <br> Timeout: 미확인
   |  |  |   | 목적: Running 상태 기다림 <br> 주기: 1초 간격으로 Azure SDK InstanceView() 호출 <br> Timeout: 120초 |
   | Terminate VM | 6회 | 목적: Terminated 상태 기다림 <br> 주기: 5초 간격으로 GetVMStatus() 호출 <br> Timeout: 600초 | VM 삭제 호출 후 PollUntilDone() 호출 후 대기 | 목적: context의 endpoint가 terminal 상태 도달 때까지 대기 <br> 주기: 30초 간격으로 Azure SDK 호출 <br> Timeout: 미확인
   |   |   |   | 관련 자원 삭제 시:<br>(1) vNic 삭제 후 1초 주기로 PollUntilDone(), timeout: 120초 <br> (2) Public IP 삭제 후 1초 주기로 PollUntilDone(), timeout: 120초 <br> (3) Disk 삭제 후 1초 주기로 PollUntilDone(), timeout: 120초 |  
-GCP | Start VM | 15회 | 목적: PublicIP 정보 제공 상태 기다림 <br> 주기: 5초 간격으로 GCP SDK InstanceView() 호출 <br> Timeout: 240초 | 목적: 비동기 Operation 완료 상태 기다림 <br> 주기: 5초 간격으로 ZoneOperations.Get 호출 <br> Timeout: 무한 루프 가능성 있음 | 해당 없음
+GCP | Start VM | 14회 | 목적: PublicIP 정보 제공 상태 기다림 <br> 주기: 5초 간격으로 GCP SDK InstanceView() 호출 <br> Timeout: 240초 | 목적: 비동기 Operation 완료 상태 기다림 <br> 주기: 5초 간격으로 ZoneOperations.Get 호출 <br> Timeout: 무한 루프 가능성 있음 | 해당 없음
   |   |   |   | 목적: Operation 완료 후 VM running 상태 기다림 <br> 주기: 1초 간격으로 Instances.Get 호출 <br> Timeout: 120번 |  
-  | Terminate VM | 10회| 목적: Terminated 상태 기다림 <br> 주기: 5초 간격으로 GetVMStatus() 호출 <br> Timeout: 600초 | VM 삭제 호출 후 별도 waiting 없이 반환 | 해당 없음
+  | Terminate VM | 5회| 목적: Terminated 상태 기다림 <br> 주기: 5초 간격으로 GetVMStatus() 호출 <br> Timeout: 600초 | VM 삭제 호출 후 별도 waiting 없이 반환 | 해당 없음
 
 
 <br>
@@ -31,6 +31,7 @@ GCP | Start VM | 15회 | 목적: PublicIP 정보 제공 상태 기다림 <br> �
   ```
 - 단일 API 호출 필요: StartVM, TerminateVM를 동시 호출 시 제공되는 API 호출 값 보장 안됨
   - 예시) AWS:StartVM(vm-1), AWS:StartVM(vm-2) 동시 호출 => API 호출 수 보장 안됨
+  - 예시) AWS:StartVM(vm-1), GCP:StartVM(vm-2) 동시 호출 => API 호출 수 보장 안됨
   - 동시 호출해도 API 기능은 정상 동작
   - StartVM, TerminateVM 외에 GetVM(), GetVMStatus() 등 다른 API 동시 호출은 무관함.
 
