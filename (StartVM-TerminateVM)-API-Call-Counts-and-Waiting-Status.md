@@ -23,7 +23,7 @@ GCP | Start VM | 14회 | 목적: PublicIP 정보 제공 상태 기다림 <br> �
 
 ### ■ 참고: Start VM / Terminate VM시 CSP API 호출 수 제공
 - [v0.9.8](https://github.com/cloud-barista/cb-spider/releases/tag/v0.9.8) 부터 제공
-- Spider API 중 StartVM / TerminateVM 호출 시 CSP API 호출 수(API 종류 무관)
+- Spider API 중 StartVM / TerminateVM 호출 시 내부에서 CSP API 호출 수 제공(CSP API 종류 무관)
 - 대상 CSP: AWS, Azure, GCP
 - 환경 변수 CALL_COUNT 설정 후 Spider 실행
   ```
