@@ -3,7 +3,7 @@
 ### ■ Start VM / Terminate VM 동작시 CSP API 호출 수 및 Waiting 현황
 - 대상: AWS, Azure, GCP
 - Waiting이 길어지면 CSP API 호출 수는 증가할 수 있음
-- [v0.9.8](https://github.com/cloud-barista/cb-spider/releases/tag/v0.9.8) 현황 ([참고:이전 버전 현황](https://github.com/cloud-barista/cb-spider/wiki/(StartVM-TerminateVM)-API-Call-Counts-and-Waiting-Status/380e8ad82a7e0e6da7aa696e5b9b0a2adb8158c6))
+- [v0.9.8](https://github.com/cloud-barista/cb-spider/releases/tag/v0.9.8) 현황 ([참고:이전 버전 현황](https://github.com/cloud-barista/cb-spider/wiki/(StartVM-TerminateVM)-API-Call-Counts-and-Waiting-Status/380e8ad82a7e0e6da7aa696e5b9b0a2adb8158c6)) (관련이슈:[#1373](https://github.com/cloud-barista/cb-spider/issues/1373))
 
 CSP | 호출 API | CSP API 호출 수 | Server Waiting | Driver Waiting | CSP SDK Waiting
 -- | -- | -- | -- | -- | --
