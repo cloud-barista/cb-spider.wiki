@@ -168,6 +168,29 @@
 <br>
 <br>
 
+### [AnyCall API Extension GCP Driver 적용 사례]
+- GCP Driver에 `TPU` 적용 사례
+  - GCP/TPU 제공을 위한 확장 API
+
+<p align="center">
+<img width=800 src="https://github.com/user-attachments/assets/99e88553-49c5-4a06-96c2-e78f555c3eb4">
+<br>
+</p>
+
+  - - CB-Spider를 활용한 TPU 기반 AI 인프라 활용 흐름
+
+<p align="center">
+<img width=800 src="https://github.com/user-attachments/assets/750afcc1-ac55-458e-9b20-6b63fa22bc15">
+<br>
+</p>
+
+  - - 코드 참고: &nbsp; [2c74d37](https://github.com/cloud-barista/cb-spider/commit/2c74d3745df7107e989fda6f618ffcc52168b781#diff-e2613be4f2f5d5274d05b62337c7347ed3138191235f886beadd16a99ce173d5R90)
+
+
+<br>
+<br>
+
+
 ---
 
 - 만일, 대상 Driver에 AnyCallHandler가 존재하지 않는다면 다음을 참고하여 추가한다. 
