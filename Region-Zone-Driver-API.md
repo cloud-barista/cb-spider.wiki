@@ -2,11 +2,6 @@
 
 <br>
 
-```
-- CB-Spider Region/Zone Specification V0.5
-- V0.5 : 실시간 목록 제공, 추후 필요시 캐싱 보완
-```
-
 ---
 
 ### 1. CB-Spider Region/Zone 개요
@@ -14,6 +9,8 @@
 - [CSP별 Region/Zone 제공 현황 분석 및 제공 정보 예시](https://docs.google.com/spreadsheets/d/1X0IV4p4FdF3PDD1VpBlZXTi4VHhADHJC/edit#gid=1180727129)
 - [Region/Zone 추상화/규격 정의, Driver 개발 가이드](https://docs.google.com/spreadsheets/d/1DeEOcJZLBe3wJbb_e9A7DY3O3sITwoXp/edit#gid=748266323)
 - [CSP별 Region/Zone 정보 제공 특이사항](https://github.com/cloud-barista/cb-spider/issues/905#issuecomment-1723298454)
+- [RegionZone 제공 정보 개선 작업 완료](https://docs.google.com/presentation/d/1pe8SG-e6OJjMjGv2rhq6zmUFUApzsFl6/edit#slide=id.p1)
+
 
 <br>
 
@@ -46,45 +43,10 @@
 
 - Driver API Spec ([latest](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/interfaces/resources/RegionZoneHandler.go))
 
-  ```go
-    package resources
-
-    // -------- Const
-    type ZoneStatus string
-
-    const (
-            ZoneAvailable   ZoneStatus = "Available"
-            ZoneUnavailable ZoneStatus = "Unavailable"
-            NotSupported    ZoneStatus = "StatusNotSupported"
-    )
-
-    type RegionZoneInfo struct {
-            Name        string
-            DisplayName string
-            ZoneList    []ZoneInfo
-
-            KeyValueList []KeyValue
-    }
-
-    type ZoneInfo struct {
-            Name        string
-            DisplayName string
-            Status      ZoneStatus // Available | Unavailable | NotSupported
-
-            KeyValueList []KeyValue
-    }
-
-    type RegionZoneHandler interface {
-            ListRegionZone() ([]*RegionZoneInfo, error)
-            GetRegionZone(Name string) (RegionZoneInfo, error)
-
-            ListOrgRegion() (string, error) // return string: json format
-            ListOrgZone() (string, error)   // return string: json format
-  ```
 
 <br>
 
 ### 3. CB-Spider Region/Zone REST API 규격
-  - [v0.7.6+ API Spec 참고](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-User-Interface)
+  - [최신 API Spec 참고](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-User-Interface)
 
 <br>
