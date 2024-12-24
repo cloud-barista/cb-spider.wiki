@@ -12,56 +12,34 @@
 ## [기능 활용]
 
 ### -------------------------------- AdminWeb 기반 Region/Zone 정보 활용 절차
-(Mock 드라이버 중심으로 설명)
- 
-**1. Driver 등록: Mock 선택 => '+' 클릭**
+
+**1. Connection 선택**
+- 다음 그림처럼 AWS Connection을 선택
+
+![image](https://github.com/user-attachments/assets/613601d9-03d8-4021-9fb1-e29501748d49)
 
 <br>
 
-![image](https://github.com/cloud-barista/cb-spider/assets/46367962/921d975c-c75e-4eca-b6ba-dc3df449728c)
-
-- 다음처럼, 목록에 추가됩니다.
-
-![image](https://github.com/cloud-barista/cb-spider/assets/46367962/91b1040d-1a2b-4119-a0da-492038944b27)
+![image](https://github.com/user-attachments/assets/2052e035-e807-4992-8ec2-9d0f308a3455)
 
 <br>
 
-**2. Credential 등록, Region 등록**
-- 생략: '1. Driver 등록'과 동일
-- 대상 CSP가 다르면, Credential 입력 정보가 다릅니다.
-- Combo Box에서 CSP 선택하면, 제공되는 기본 양식 참고해서 입력
+- 좌측 상단에 선택한 CSP 및 Region / Zone (Connection Name) 표시되면 OK
 
-<br>
+<br> 
 
-**3. Connection 등록**
-- 'Provider Name'에서 'MOCK'을 선택하면, 
-- 앞 단계에서 등록한 값들로 기본 설정됨
-- '+' 클릭해서 Connection 등록
+![image](https://github.com/user-attachments/assets/91208cd2-01d7-4497-b8b6-1414d8f88126)
 
 <br>
 
 
-**4. Connection 선택**
-- 다음 그림처럼 앞 단계에서 등록한 Mock Connection을 선택
-![image](https://github.com/cloud-barista/cb-spider/assets/46367962/49b5cd4f-df69-4069-a9f7-da72795ab579)
-
-- 우측 상단에 선택한 CSP 표시되면 OK
-![image](https://github.com/cloud-barista/cb-spider/assets/46367962/c2549782-aa2a-4a53-b96a-b7371a95143e)
-
-<br>
-
-
-**5. Region/Zone 정보 확인**
-- 'Region/Zone 메뉴 클릭
+**2. Region/Zone 정보 확인**
+- 상단에 Region/Zone 메뉴 클릭
 - 다음처럼 테이블 보이면 OK
 -  => **Region/Zone 목록 상태 등 정보 확인**
 
-![image](https://github.com/cloud-barista/cb-spider/assets/46367962/061f0d99-bc67-4657-94b4-e0f65e4c15ff)
-
 <br>
 
+![image](https://github.com/user-attachments/assets/681141c5-12e2-4843-b932-faabc4bc359f)
 
-**6. 예시: Tencent Region/Zone 현황**
-
-![image](https://github.com/cloud-barista/cb-spider/assets/46367962/5f729002-6c32-4904-bf54-fd4a877cae34)
-
+<br>
