@@ -64,5 +64,5 @@ Credential 정보를 얻는 방법 또한 CSP별로 상이하며, 주요 CSP의 
   - Project -> API Access -> View Credentials
 
 ### [상세 버전]
-- [Step by Step Guide in cb-coffeehouse](https://github.com/cloud-barista/cb-coffeehouse/wiki/A-step-by-step-guide-to-creating-credentials-of-each-cloud-service-provider)
+- [Step by Step Guide in cb-coffeehouse](https://github.com/cloud-barista/cb-coffeehouse/blob/main/docs/Public-Cloud/A-step-by-step-guide-to-creating-credentials-of-each-cloud-service-provider.md)
 
