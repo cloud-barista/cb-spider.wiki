@@ -87,6 +87,7 @@
 * [History](CB-Spider-History)
 ***
 * How to ...
+  * [How to Use Alibaba ECS i1.* Instance Types](How-to-Use-Alibaba-ECS-i1.*-Instance-Types)
   * [How to provision GPU VMs](How-to-provision-VMs-with-GPU-Accelerators)
   * [How to Resolve the 'Failed to Connect to Database' Error](How-to-Resolve-the-'Failed-to-Connect-to-Database'-Error)
   * [How to test CB Spider with Mock Driver](How-to-test-CB-Spider-with-Mock-Driver)
