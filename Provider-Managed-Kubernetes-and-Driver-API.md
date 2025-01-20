@@ -91,14 +91,22 @@
 <br>
 
 ### 4. CB-Spider Cluster 제공 현황 (CB-Spider v0.9.6 기준)
-- 제공 기능: Cluster 생성/삭제, NodeGroup 추가/삭제, Kubeconfig 제공 및 OpenLens 연동(=kubectl 활용 가능) ----- 현재 배포 기능
+- 제공 기능: Cluster 생성/삭제, NodeGroup 추가/삭제, Kubeconfig 제공 및 OpenLens 연동(=kubectl 활용 가능)
 - 검증 필요 기능: AutoScaling 설정 변경, Upgrade (전체 또는 일부 CSP 지원, 전체 검증 필요한 기능)
 - 추후 제공 고려: Addons(구현 안됨)
 
 #### [시험 방법]
 - (1) CSP별 Version, VMSpec 등의 입력 설정 값은 AdminWeb 초기 설정 값으로 Cluster 및 NodeGroup 생성
+  - ※ Notices: AdminWeb의 CSP별 Kubernetes Version 및 Image 정보 등은 CSP에서 Deprecated 될 수 있으며,
+       이 경우 수정 필요
 - (2) Kubeconfig OpenLens 등록 및 연동 확인
-
+  - 다음 영상 중 해당 부분 참고: https://youtu.be/1WG7DMUbBHI?t=1530
+  - 특이 사항: 일부 CSP의 경우 외부에서 Cluster 접근시 다음과 같은 추가 설정 필요
+    ```
+    ※ GCP Note: OpenLens, kubectl 등에서 Kubeconfig 활용한 외부 접근 시 설정 방법 참고
+       - gcloud 및 gke-gcloud-auth-plugin 사전 설치 필요
+       - OpenLens 설치 이후 설치 시에는 System Reboot 필요
+    ```
 
 #### [제공 현황]
 
@@ -112,11 +120,6 @@
 | **NHNCloud**<br>(KR1)       | O                 | O                            | * Type-II Cluster           |
 | **IBM**                     | -                 | -                            | * Type-II Cluster <br> * 추후 통합 예정(Driver 1차 개발 완료) |
 
-  ```
-  ※ GCP Note: OpenLens, kubectl 등에서 Kubeconfig 활용한 외부 접근 시 참고
-     - gcloud 및 gke-gcloud-auth-plugin 사전 설치 필요
-     - OpenLens 설치 이후 설치 시에는 System Reboot 필요
-  ```
 
 <br>
 
