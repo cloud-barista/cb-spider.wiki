@@ -99,9 +99,9 @@
 - (1) CSP별 Version, VMSpec 등의 입력 설정 값은 AdminWeb 초기 설정 값으로 Cluster 및 NodeGroup 생성
   - ※ Notices: AdminWeb의 CSP별 Kubernetes Version 및 Image 정보 등은 CSP에서 Deprecated 될 수 있으며,
        이 경우 수정 필요
-- (2) Kubeconfig OpenLens 등록 및 연동 확인
-  - 다음 영상 중 해당 부분 참고: https://youtu.be/1WG7DMUbBHI?t=1530
-  - 특이 사항: 일부 CSP의 경우 외부에서 Cluster 접근시 다음과 같은 추가 설정 필요
+- (2) 생성된 Cluster의 Kubeconfig 정보를 OpenLens에 등록 후 연동/Pod 배포 등 확인
+  - Cluster 연동 및 Pod 배포 시험 가이드: [다음 영상](https://youtu.be/1WG7DMUbBHI?t=1530) 중 해당 부분 참고
+  - OpenLens 연동 설정 특이 사항: 일부 CSP의 경우 외부에서 Cluster 접근시 다음과 같은 추가 설정 필요
     ```
     ※ GCP Note: OpenLens, kubectl 등에서 Kubeconfig 활용한 외부 접근 시 설정 방법 참고
        - gcloud 및 gke-gcloud-auth-plugin 사전 설치 필요
