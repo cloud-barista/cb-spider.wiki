@@ -1,6 +1,14 @@
 
 ### [CB-Spider Tutorials]
 
+- Nov. 2024: **[PPT](https://github.com/cloud-barista/docs/blob/master/openseminar/v0.10.0-darjeeling/ppt_files/06_(Session4)_One_Code_Multi_Cloud-Multi_cloud_infrastructure_interworking.pdf) / [Video](https://youtu.be/XPIzffrImeM)** in Cloud-Barista 10th Open Conference
+  - 멀티 클라우드 인프라 연동 기술이란?
+  - One Code, Multi-Cloud CB-Spider 프레임워크 소개
+  - CB-Spider 프레임워크 자원 확장 로드맵
+  - CB-Spider 프레임워크 시연
+    - (1) 공통 확장: One Code, Multi-Cloud 기능 시연
+    - (2) 개별 확장: GCP TPU 제어 시연
+
 - Jun. 2024: **[PPT](https://github.com/cloud-barista/docs/blob/master/openseminar/v0.9.0-cinnamon/ppt_files/02_Multi-cloud_infrastructure_federation.pdf) / [Video](https://youtu.be/UEyhLRcVytQ)** in Cloud-Barista 9th Open Conference
   - CB-Spider 프레임워크 개요 및 활용 방법
   - CB-Spider 프레임워크 시나몬 추가 기능
