@@ -50,10 +50,6 @@ export ID_MGMT_MODE=ON
 # root path of cb-log
 export CBLOG_ROOT=$CBSPIDER_ROOT
 
-# docker test option
-# default: OFF
-export DOCKER_POC_TEST=OFF
-
 # If the value is empty, REST Auth disabed.
 export API_USERNAME=
 export API_PASSWORD=
