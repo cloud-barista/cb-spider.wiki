@@ -2,14 +2,14 @@
 
 ## Table of Contents
 
-- [What is Zone-Based Control?](#what-is-zone-based-control?)
+- [What is Zone-Based Control?](#what-is-zone-based-control)
 - [Environment Setup](#environment-setup)
 - [Test Cases](#test-cases)
   - [Case 1: Check Resource Zone Information](#case-1-check-resource-zone-information)
   - [Case 2: Default Zone Test](#case-2-default-zone-test)
   - [Case 3: Target Zone Test](#case-3-target-zone-test)
   - [Case 4: Verify Zone Mismatch Error Message](#case-4-verify-zone-mismatch-error-message)
-
+- [Test Result](#test-result)
 ---
 
 ## What is Zone-Based Control?
@@ -174,6 +174,12 @@ Validate error handling when there is a zone mismatch.
   "message": "InvalidVolume.ZoneMismatch: The volume 'vol-0fb0eede632787658' is not in the same availability zone as instance 'i-08bdefda0ac12fef5'\nstatus code: 400, request id: 60e134ec-8477-4679-88a8-a70d057a62c8"
 }
 ```
+
+---
+
+## Test Result
+You can view the **Zone-Based Control Test** results for each CSP's resources at the link below:  
+🔗 [View Google Spreadsheet](https://docs.google.com/spreadsheets/d/1U_xZA9MkV6zrLyPDSw2WlbJ03jFcvGNp5zPrJ_hkSoc/edit?gid=0#gid=0)
 
 ---
 
