@@ -2,7 +2,7 @@
 
 ## Table of Contents
 
-- [What is Zone-Based Control?](https://github.com/cloud-barista/cb-spider/wiki/Zone%E2%80%90based-Control)
+- [What is Zone-Based Control?](#what-is-zone-based-control?)
 - [Environment Setup](#environment-setup)
 - [Test Cases](#test-cases)
   - [Case 1: Check Resource Zone Information](#case-1-check-resource-zone-information)
@@ -11,6 +11,11 @@
   - [Case 4: Verify Zone Mismatch Error Message](#case-4-verify-zone-mismatch-error-message)
 
 ---
+
+## What is Zone-Based Control?
+<p align=center><img src="https://github.com/user-attachments/assets/b2f49feb-ab2d-4625-925a-977bddd7aabc" width=60%></p>
+
+> Zone-Based Control is a feature provided by CB-Spider in Cloud-Barista, allowing resource creation and management not only in the Default Zone within a single Connection but also in other Target Zones. For more, Check the [Zone-based Control wiki document](https://github.com/cloud-barista/cb-spider/wiki/Zone%E2%80%90based-Control).
 
 ## Environment Setup
 
