@@ -16,6 +16,7 @@
 - #### Zone 기반 제어(Zone-based Control)
   - 아래 그림 우측처럼 연결 설정에 포함된 Zone(Z1) 뿐만 아니라, 
   - 사용자가 자원 생성 요청시 설정을 통해서 Z2, Z3에도 자원을 생성 및 관리할 수 있다.
+
 - #### Default Zone & Target Zone
   - 연결 설정시 지정한 Zone Z1을 `default Zone`이라 하고, 
   - 아래 그림 우측에서 Z2, Z3와 같이 자원 생성 시에 사용자가 지정하는 Zone을 `Target Zone`이라 한다.
@@ -26,10 +27,11 @@
 
 ### 2. CB-Spider Zone 기반 자원 제어 대상
 
-- 자원 생성 시 Zone 기반 제어(Zone 선택)가 가능한 대상 자원은 다음과 같다. 
+- #### 자원 생성 시 Zone 기반 제어(Zone 선택) 가능 자원 
   - Subnet
   - Disk
-- Zone 기반 제어와 영향이 있는 자원 및 기타 참고 사항 
+
+- #### Zone 기반 제어 영향 자원 및 기타 참고 사항 
   - VM: VM은 생성 요청시 설정한 Subnet이 위치한 Zone에 생성된다.
   - Disk: Z1의 VM에 Z3의 Disk를 마운트 할 수 없다.
   - MyImage: Snapshot 대상 VM이 존재하는 Zone에 MyImage가 생성된다. 
