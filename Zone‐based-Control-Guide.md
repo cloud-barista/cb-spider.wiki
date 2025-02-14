@@ -4,7 +4,7 @@
 
   ```
   CB-Spider는 기본적으로 연결 기반 제어(Connection-based Control)를 제공하며, 
-  특정 자원에 대해서는 Zone 기반 제어(Zone-based control)가 가능하다.
+  특정 자원에 대해서는 Zone 기반 제어(Zone-based control)가 가능하다.----------------- Since v0.10.2
   연결 기반 제어, Zone 기반 제어 Default Zone, Target Zone 등의 개념은 다음과 같다. 
   ```
 - #### 연결 기반 제어(Connection-based Control)
