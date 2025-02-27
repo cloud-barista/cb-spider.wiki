@@ -89,8 +89,9 @@
 
 <p align="center"><image src="https://github.com/user-attachments/assets/4f9b7778-f2c3-4f69-92e9-47188c94c60e" width=40%></p>
 
-- 또한 우측 상단의 메뉴를 통해 대상 클라우드의 Region/Zone, Price, VM Image, VM Spec 정보를 확인할 수 있다.
-![image](https://github.com/user-attachments/assets/bf2d62eb-38b7-46b9-bdf1-cb73297ff8dc)
+- 또한 우측 상단의 메뉴를 통해 대상 클라우드가 제공하는 Region/Zone, Price, VM Image, VM Spec 정보를 확인할 수 있다.
+
+<p align="center"><image src="https://github.com/user-attachments/assets/c901bd73-7fb2-4641-b0e2-f4a3c6f2c3ce"></p>
 
 
 ---
@@ -108,11 +109,22 @@
 - 생성 시 하나의 Rule을 추가할 수 있고, 생성 후 Rule을 추가할 수 있다.
 - Rule은 Inbound / Outbound를 각각 설정 할 수 있다.
 
-![image](https://github.com/user-attachments/assets/0a8df9f0-d9af-4fb9-9ff9-bc261287455a)
+<p align="center"><image src="https://github.com/user-attachments/assets/0a8df9f0-d9af-4fb9-9ff9-bc261287455a" width="70%"></p>
 
-### 5. 
+---
 
+### 5. KeyPair
+- VM SSH 접속에 필요한 KeyPair를 생성 및 관리할 수 있다.
+- Keypair Name 입력 후 생성 시 해당 KeyPair 다운로드 여부를 묻게된다.
 
+---
+
+### 6. VM 
+- 2~5에서 생성한 VPC, Subnet, Security Group, KeyPair를 이용하여 VM을 생성할 수 있다.
+- 원하는 VM Image, VM Spec의 Name을 골라 작성해주어야 한다.
+- 한 번에 여러 개의 VM을 만드는 것도 가능하다.
+
+<p align="center"><image src="https://github.com/user-attachments/assets/4e770856-09d0-43e6-bf7f-1a54bde5c2b1" width="40%"></p>
 
 
 ---------------
