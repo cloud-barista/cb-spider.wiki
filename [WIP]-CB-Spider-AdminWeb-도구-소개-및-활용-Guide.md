@@ -78,11 +78,12 @@
 
 ### 1-4. CONNECTION 생성<image src="https://github.com/user-attachments/assets/94c1b891-d20f-463c-bfa8-9cb2df553ae2" width=2%> :클라우드 연결 설정 정보 관리
 
-연동 대상 클라우드에 대해 사전에 등록한 Driver, Credential 및 Region 정보를 조합하여 Connection을 등록 및 관리할 수 있습니다.  
+연동 대상 클라우드에 대해 사전에 등록한 Driver, Credential 및 Region 정보를 조합하여 Connection을 등록 및 관리할 수 있ek.  
 
 <p align=center><image src="https://github.com/user-attachments/assets/0a9a8944-947b-47ff-933d-008025caeaa4" width=30%></p>
 
 ---
+
 ### 2. Connection 선택
 - 이하의 모든 클라우드 자원을 관리하기 위해서는 1에서 생성한 **Connection을 선택**해야 한다. 
 - Connection 선택 시, 좌측 상단에 Region/Zone이 표시된다.
@@ -100,7 +101,8 @@
 - VPC / Subnet을 생성 및 관리할 수 있다
 - VPC 생성 시 반드시 하나의 Subnet을 생성하여야 하고, 이후 Add 버튼을 이용하여 Subnet을 추가할 수 있다. Del 버튼을 통해 Subnet 삭제도 가능하다.
 
-![image](https://github.com/user-attachments/assets/b9593fa6-5325-4245-9000-a7f4c63fa3b9)
+
+<p align="center"><image src="https://github.com/user-attachments/assets/b9593fa6-5325-4245-9000-a7f4c63fa3b9" width="50%"></p>
 
 ---
 
@@ -125,7 +127,6 @@
 - 한 번에 여러 개의 VM을 만드는 것도 가능하다.
 
 <p align="center"><image src="https://github.com/user-attachments/assets/4e770856-09d0-43e6-bf7f-1a54bde5c2b1" width="40%"></p>
-
 
 ---------------
 
