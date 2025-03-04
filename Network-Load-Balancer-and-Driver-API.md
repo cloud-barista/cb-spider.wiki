@@ -3,8 +3,7 @@
 <br>
 
 ```
-- CB-Spider Network Load Balancer(NLB) Specification V0.5
-- V0.5 : CB-Tumblebug 검토/개발 용
+- CB-Spider Network Load Balancer(NLB) Specification V0.6
 ```
 
 - 검토의견: https://github.com/cloud-barista/cb-spider/issues/587
@@ -226,7 +225,68 @@
   - 현재 아래 시험 도구 가이드 및 결과로 검증된 설정 외의 설정 동작은 보장할 수 없다.
 - [NLB Test Tool Guide](NLB-Test-Tool-Guide)
   - [NLB 시험 항목 및 시험 결과(엑셀)](https://docs.google.com/spreadsheets/d/1z4-H-rmbuPLS93JxQwY4prmT9CFLr2TT/edit#gid=1051610479)
+
+### 7. NLB Health Checking Interval/Timeout/Threshold Default 설정
+- **[TCP]**
+  - Interval: 10
+  - Timeout: 10 (예외: IBM은 `Interval > Timeout` 설정 필요)
+  - Threshold: 3
+- **[HTTP]**
+  - Interval: 10
+  - Timeout: 6 (예외: Azure는 `설정불가`, 동작은 10)
+  - Threshold: 3
+
+<br>
+
+**※ 참고: CSP 설정 조건 및 범위**
+- ref) https://docs.google.com/spreadsheets/d/1z4-H-rmbuPLS93JxQwY4prmT9CFLr2TT/edit#gid=1754708736 
+
+
+- **[Interval]**
+
+  CSP | 지원여부 | default   값 | 조건,   범위 및 특이사항
+  -- | -- | -- | --
+  AWS | O     (조건부) | 30 | *   범위: 10 \| 30만 가능
+  Azure | O | 5 | *   범위: 5 이상 <br>    * 조건: Interval * Threshold < 2147483647
+  GCP | O | 5 | *   범위: 1~300   <br>  * 조건: Timeout <= Interval
+  Alibaba | O | 2 | *   범위: 1~50
+  Tencent | O | 5 | *   범위: 2~300  <br>   * 조건: Timeout <= Interval
+  IBM | O | 5 | *   범위: 2~60
+  OpenStack | O | 5 | *범위:   2147483647(int 최대값)  <br>   * 조건: Timeout <= Interval
+  NHN | O | - | * 범위: 1~5000 <br> * 조건: Timeout < Interval
+
+
+- **[Timeout]**
+
+  CSP | 지원여부 | default   값 | 조건,   범위 및 특이사항
+  -- | -- | -- | --
+  AWS | X | 10 \| 6 | * 설정   불가  <br>   * TCP: 10s, HTTP: 6s로 고정
+  Azure | X | 30 | * 설정 불가 <br> * [실험값] Interval과 default Timeout (30초) 중 minimum (#791)
+  GCP | O | 5 | *   범위: 1 이상  <br>   * 조건: Timeout <= Interval
+  Alibaba | O | 5 | *   범위: 1~300
+  Tencent | O | 2 | *   범위: 2~60  <br>   * 조건: Timeout <= Interval
+  IBM | O | 2 | *   범위: 1~59
+  OpenStack | O | 5 | *범위:   2147483647(int 최대값)  <br>   * 조건: Timeout <= Interval
+  NHN | O | - | * 범위 : 1~5000 <br> * 조건: Timeout < Interval
+
+
+
+- **[Threshold]**
+
+  CSP | 지원여부 | default   값 | 조건,   범위 및 특이사항
+  -- | -- | -- | --
+  AWS | O | 3 | *   범위: 2~10
+  Azure | O | 1 | *   범위: 1 이상 <br>    * 조건: Interval * Threshold < 2147483647
+  GCP | O | 2 | *   범위: 1~10
+  Alibaba | O | 3 | *   범위: 2~10
+  Tencent | O | 3 | *   범위: 2~10
+  IBM | O | 2 | *   범위: 1~10
+  OpenStack | O | 3 | *   범위: 1~10
+  NHN | O | - | *   범위: 1~10
+
+
 ---
+
 
 ### 관련 분석
 - [주요 CSP NLB 서비스 및 인터페이스 분석](https://docs.google.com/document/d/1QaGK7j4n8bnLhX-ugB4xFdSqdQp9FVyK/edit?usp=sharing&ouid=108635813398159139552&rtpof=true&sd=true)
@@ -235,6 +295,8 @@
 ### History
 
 ```
+- V0.5 => V0.6
+  - HealthCheck관련 설정 값 및 조건 추가
 - V0.4 => V0.5
   - NLB 설정 예시 및 시험 결과 별도 페이지로 분리 및 링크 추가
 - V0.3.1 => V0.4
@@ -255,6 +317,7 @@
   - API: 단순화
 ```
 
+- [Version 0.5](https://github.com/cloud-barista/cb-spider/wiki/Network-Load-Balancer-and-Driver-API/32f3387baad8f2ab91261b45ddee845b9e279269)
 - [Version 0.4](https://github.com/cloud-barista/cb-spider/wiki/Network-Load-Balancer-and-Driver-API/252d7b01d048d35155769e2e5db81a3063d24d1d)
 - [Version 0.3.1](https://github.com/cloud-barista/cb-spider/wiki/Network-Load-Balancer-and-Driver-API/6af75f21d9a9ca22b264441e1451a6c95626d3a2)
 - [Version 0.3](https://github.com/cloud-barista/cb-spider/wiki/Network-Load-Balancer-and-Driver-API/e3f2f8076d0b565fbfe461a6f62edca31493241e)
