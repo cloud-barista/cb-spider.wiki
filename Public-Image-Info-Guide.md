@@ -5,7 +5,7 @@
 - CB-Spider가 제공하는 Public Image 정보 및 제공 이미지로부터 생성된 VM의 OS 정보와의 관계가 아래 그림과 같다. 
 - 사용자는 추상화된 CB-Spider Public Image 정보들을 활용하여 원하는 운영 환경(Arm, Ubuntu 22.04 등)의 VM을 생성 요청할 수 있다. 
 
-  <img width="900" alt="image" src="https://github.com/user-attachments/assets/df4c4303-2099-4dcd-984d-9aed604fd0dc">
+  <img width="850" alt="image" src="https://github.com/user-attachments/assets/df4c4303-2099-4dcd-984d-9aed604fd0dc">
 
 <br>
 
