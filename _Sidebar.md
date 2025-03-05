@@ -13,6 +13,7 @@
 * Features & Usage
   * [User Guide](features-and-usages)
   * [Public Image Info Guide](Public-Image-Info-Guide)
+  * [VM Spec Info Guide](VM-Spec-Info-Guide)
   * [Zone-based Control Guide](Zone‐based-Control-Guide)
   * [Function Menu](CB-Spider-Menu)
   * [How to get CSP Credentials](How-to-get-CSP-Credentials)
