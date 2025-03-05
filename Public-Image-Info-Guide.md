@@ -26,7 +26,7 @@
 	OSDiskType | Image로 생성되는 VM의 OS Disk Type 정보 | ● `ebs`, `Common BlockStorage 1` 등<br> ● `NA`:   CSP가   값을 제공하지 않음
 	OSDiskSizeGB | Image로 생성되는 VM의 OS Disk Size 또는 최소 Size 정보, CSP에 따라 OS에 필요한 임시 Disk 영역 등을 포함 가능 | ● `10`, `30` 등<br> ● `-1`:   CSP가   값을 제공하지 않음
 	ImageStatus | 현재 Image 사용 가능 상태 정보 | ● `Available`   또는 `Unavailable`<br> ● `NA`:   CSP가   값을 제공하지 않음
-	KeyValueList | CSP가 제공하는 원본 Image 정보를 Key/Value List 형태로 제공 | "KeyValueList" : [ <br>         { <br>            "Key" :   "Architecture",<br>            "Value" :   "x86_64"<br>         },<br>         {<br>            "Key" :   "Hypervisor",<br>            "Value" : "xen"<br>         },<br>         …<br>
+	KeyValueList | CSP가 제공하는 원본 Image 정보를 Key/Value List 형태로 제공 | ● "KeyValueList" : [ <br>         { <br>            "Key" :   "Architecture",<br>            "Value" :   "x86_64"<br>         },<br>         {<br>            "Key" :   "Hypervisor",<br>            "Value" : "xen"<br>         },<br>         …<br>
 
 <br>
 
@@ -70,7 +70,7 @@
 <br>
 
 ### 4. CB-Spider Public Image Info AdminWeb 제공 예시
-- 다음 순서로 대상 CSP 및 Image 정보를 요청한다.
+- 다음 순서로 대상 CSP 선택 및 Image 정보를 요청한다.
 
   <img alt="image" src="https://github.com/user-attachments/assets/4c6d291b-0d0c-43aa-bb24-ad78ad66c4f2">
 
