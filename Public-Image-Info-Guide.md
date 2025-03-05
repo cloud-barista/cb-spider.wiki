@@ -19,7 +19,7 @@
 
 	속성 명칭 | 제공 정보 | 제공 값 예시
 	-- | -- | --
-	IId(NameId, SystemId) | CSP가 관리 및 제공하는 Image id | ● `ami-00edcba5512df4d24`,   `img-pi0ii46r`   등
+	IId(NameId, SystemId) | CSP가 관리 및 제공하는 Image ID(NameId=SystemId) | ● `ami-00edcba5512df4d24`,   `img-pi0ii46r`   등
 	OSArchitecture | Image로 생성되는 VM의 OS Architecture 정보 | ● `arm32`, `arm64`, `arm64_mac`, `x86_32`, `x86_32_mac`, `x86_64`, `x86_64_mac` 중 한가지 값<br> ● `NA`:   CSP가   값을 제공하지 않음
 	OSPlatform | Image로 생성되는 VM의 OS Platform 정보 | ● `Linux/UNIX`   또는   `Windows`<br> ● `NA`:   CSP가   값을 제공하지 않음
 	OSDistribution | Image로 생성되는 VM의 OS Distribution 정보 | ● `Deep Learning Base Neuron AMI (Ubuntu 22.04)` 등, CSP가 정의한 값
