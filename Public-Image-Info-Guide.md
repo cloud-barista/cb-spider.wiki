@@ -1,15 +1,15 @@
 <br>
 
-### 1. CB-Spider Public Image 정보 개요
+### 1. CB-Spider Public Image Info 개요
 - 사용자는 Public Image ID를 설정하여 해당 Image의 속성(arch., OS 등)을 준수하는 VM을 생성 요청할 수 있다.
 - CB-Spider가 제공하는 Public Image 정보 및 제공 이미지로부터 생성된 VM의 OS 정보와의 관계가 아래 그림과 같다. 
-- 사용자는 추상화된 CB-Spider Public Image 정보들을 활용하여 원하는 운영 환경(Arm, Ubuntu 22.04 등)의 VM을 생성 요청할 수 있다. 
+- 사용자는 추상화된 CB-Spider Public Image 정보를 활용하여 원하는 운영 환경(Arm, Ubuntu 22.04 등)의 VM을 생성 요청할 수 있다. 
 
   <img width="850" alt="image" src="https://github.com/user-attachments/assets/df4c4303-2099-4dcd-984d-9aed604fd0dc">
 
 <br>
 
-### 2. CB-Spider Public Image 제공 정보 규격
+### 2. CB-Spider Public Image Info API 및 제공 정보 규격
 - 사용자는 다음과 같은 [CB-Spider REST API](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BCloud%20Metadata%5D%20Public%20VM%20Image)를 이용하여 Public Image 정보를 JSON 규격으로 제공 받는다. 
   ```
   GET /vmimage        - List Public Images
@@ -30,7 +30,7 @@
 
 <br>
 
-### 3. CB-Spider Public Image 제공 API 및 제공 정보 예시
+### 3. CB-Spider Public Image Info API 및 제공 정보 예시
 - AWS `ami-00edcba5512df4d24` Image 정보 호출 API 및 제공 정보 예시가 다음과 같다.
   ```
   curl -sX 'GET' 'http://localhost:1024/spider/vmimage/ami-00edcba5512df4d24?ConnectionName=aws-config01' -H 'accept: application/json' | json_pp
@@ -66,3 +66,16 @@
    }
 
    ```
+
+<br>
+
+### 4. CB-Spider Public Image Info AdminWeb 제공 예시
+- 다음 순서로 대상 CSP 및 Image 정보를 요청한다.
+
+  <img alt="image" src="https://github.com/user-attachments/assets/4c6d291b-0d0c-43aa-bb24-ad78ad66c4f2">
+
+- AWS Image Info 제공 정보 예시가 다음과 같다.
+
+  <img alt="image" src="https://github.com/user-attachments/assets/ab0ca2b9-143c-41d5-a496-608ebdbda300">
+
+
