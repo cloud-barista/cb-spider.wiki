@@ -33,7 +33,7 @@
 ### 3. CB-Spider Public Image Info API 및 제공 정보 예시
 - AWS `ami-00edcba5512df4d24` Image 정보 호출 API 및 제공 정보 예시가 다음과 같다.
   ```
-  curl -sX 'GET' 'http://localhost:1024/spider/vmimage/ami-00edcba5512df4d24?ConnectionName=aws-config01' -H 'accept: application/json' | json_pp
+  curl -sX 'GET' 'http://localhost:1024/spider/vmimage/ami-00edcba5512df4d24?ConnectionName=aws-config01' | json_pp
   ```
 
    ```
