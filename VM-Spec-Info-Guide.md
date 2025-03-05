@@ -5,7 +5,7 @@
 - CB-Spider가 제공하는 VM Spec 정보 및 제공 VM Spec으로부터 생성된 VM의 정보와의 관계가 아래 그림과 같다. 
 - 사용자는 추상화된 CB-Spider VM Spec 정보를 활용하여 원하는 운영 환경(CPU 개수, Memory 크기 등)의 VM을 생성 요청할 수 있다. 
 
-  <img width="850" alt="image" src="https://github.com/user-attachments/assets/855f9600-4b5b-47bc-a6d3-d389bd6e69e5">
+  <img width="850" alt="image" src="https://github.com/user-attachments/assets/78521712-35f9-43ed-b534-c9d330b39674">
 
 <br>
 
