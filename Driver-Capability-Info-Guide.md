@@ -9,7 +9,7 @@
 <br>
 
 ### 2. CB-Spider Driver Capability Info API 및 제공 정보 규격
-- 사용자는 다음과 같은 [CB-Spider REST API](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BCloud%20Metadata%5D%20Public%20VM%20Image)를 이용하여 Public Image 정보를 JSON 규격으로 제공 받는다. 
+- 사용자는 다음과 같은 [CB-Spider REST API](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BCloud%20Driver%5D%20Capability/get-driver-capability)를 이용하여 Public Image 정보를 JSON 규격으로 제공 받는다. 
   ```
   GET /driver/capability     - Get Driver Capability Information
   ```
