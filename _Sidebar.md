@@ -12,6 +12,7 @@
   * [ID Transformation ON/OFF Guide](https://github.com/cloud-barista/cb-spider/wiki/ID-Transformation-ON-OFF-Guide)
 * Features & Usage
   * [User Guide](features-and-usages)
+  * [Cloud Driver Capability Info Guide](Cloud-Driver-Capability-Info-Guide)
   * [Public Image Info Guide](Public-Image-Info-Guide)
   * [VM Spec Info Guide](VM-Spec-Info-Guide)
   * [Zone-based Control Guide](Zone‐based-Control-Guide)
