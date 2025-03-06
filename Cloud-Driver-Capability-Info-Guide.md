@@ -1,6 +1,6 @@
 <br>
 
-### 1. CB-Spider Driver Capability Info 개요
+### 1. CB-Spider Cloud Driver Capability Info 개요
 - 사용자는 Driver Capability 정보를 활용하여 현재 Connection의 Driver가 제공 가능한 자원 및 기능에 대한 지원 여부를 확인할 수 있다.
 - CB-Spider를 활용하는 코드 내에서 현재 Connection의 특정 자원 제공 여부를 조건으로 제공하지 않는 CSP에 대한 대응 처리가 가능하다.
 
@@ -8,7 +8,7 @@
 
 <br>
 
-### 2. CB-Spider Driver Capability Info API 및 제공 정보 규격
+### 2. CB-Spider Cloud Driver Capability Info API 및 제공 정보 규격
 - 사용자는 다음과 같은 [CB-Spider REST API](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BCloud%20Driver%5D%20Capability/get-driver-capability)를 이용하여 Public Image 정보를 JSON 규격으로 제공 받는다. 
   ```
   GET /driver/capability     - Get Driver Capability Information
@@ -35,7 +35,7 @@
 
 <br>
 
-### 3. CB-Spider Driver Capability Info API 및 제공 정보 예시
+### 3. CB-Spider Cloud Driver Capability Info API 및 제공 정보 예시
 - AWS `aws-config01` Connection에 설정된 Driver의 Capability 정보 호출 API 및 제공 정보 예시가 다음과 같다.
   ```
   curl -sX 'GET' 'http://localhost:1024/spider/driver/capability?ConnectionName=aws-config01' | json_pp
