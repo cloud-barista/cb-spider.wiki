@@ -22,7 +22,7 @@
 	ImageHandler | Driver가 Image 정보 목록을 제공하는 핸들러 제공 여부 | `true`   or `false`
 	VMSpecHandler | Driver가 VM Spec 정보 목록을 제공하는 핸들러 제공 여부 | `true`   or `false`
 	ZoneBasedControl | Driver가 자원들의 Zone-based Control 기능 제공 여부 | `true`   or `false`
-	VPCHandler<br>   VPC_CIDR<br>   SINGLE_VPC<br>   EMULATED_VPC | Driver가 VPC 제어를 제공하는 핸들러 제공 여부<br>	 Driver가 VPC의 CIDR 정보를 제공하는 지 여부<br>   Driver가 단일 VPC를 제공하는 지 여부<br>   Driver가 Classic CSP 호환성을 위한 VPC Emulation 지원 여부 | `true`   or `false`<br>   `true`   or `false`<br>   `true`   or `false`<br>   `true`   or `false`
+	VPCHandler<br>   VPC_CIDR<br>   SINGLE_VPC<br>   EMULATED_VPC | Driver가 VPC 제어를 제공하는 핸들러 제공 여부<br>	 Driver가 VPC의 CIDR 정보를 제공하는 지 여부<br>   Driver가 단일 VPC를 제공하는 지 여부<br>   Driver가 Classic CSP 호환성을 위한 VPC Emulation 여부 | `true`   or `false`<br>   `true`   or `false`<br>   `true`   or `false`<br>   `true`   or `false`
 	SecurityHandler | Driver가 Security Group 제어를 제공하는 핸들러 제공 여부 | `true`   or `false`
 	KeyPairHandler | Driver가 KeyPair 제어를 제공하는 핸들러 제공 여부 | `true`   or `false`
 	VMHandler | Driver가 VM 제어를 제공하는 핸들러 제공 여부 | `true`   or `false`
