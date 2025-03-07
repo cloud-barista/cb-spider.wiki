@@ -1,6 +1,6 @@
 <br>
 
-## CB-Spider AI-Agent 개요
+## CB-Spider AI-Agent Beta 개요
 
 * CB-Spider 활용을 도와 주는 상용 AI 기반 AI-Agent 도구를 실험용으로 제공한다.
   - `Experimental Features`
