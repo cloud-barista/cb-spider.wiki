@@ -4,7 +4,7 @@
 - 사용자는 Driver Capability 정보를 활용하여 현재 Connection의 Driver가 제공 가능한 자원 및 기능에 대한 지원 여부를 확인할 수 있다.
 - CB-Spider를 활용하는 코드 내에서 현재 Connection의 특정 자원 제공 여부를 조건으로 제공하지 않는 CSP에 대한 대응 처리가 가능하다.
 
-  <img width="750" alt="image" src="https://github.com/user-attachments/assets/b099cf48-6d0c-417d-ad7c-328005fce0a9">
+  <img width="750" alt="image" src="https://github.com/user-attachments/assets/9590b938-9ebf-451f-aa8a-0afa072617da">
 
 <br>
 
