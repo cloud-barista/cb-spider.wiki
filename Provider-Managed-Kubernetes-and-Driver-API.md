@@ -156,7 +156,9 @@
 - 사용자는 PMKS 생성 요청 전에 필요한 VPC/Subnet 및 Security Group을 적절하게 생성 하여 인자로 함께 호출함을 가정한다.
   - AWS의 경우 사전에 Role의 생성이 필요하며, 현재는 role 이름을 다음 이름으로 일치 시킨다.(추후 필요시 개선)
     - Cluster: cloud-barista-spider-eks-cluster-role
+      - 허용 권한: AmazonEKSClusterPolicy
     - NodeGroup: cloud-barista-spider-eks-nodegroup-role
+      - 허용 권한: AmazonEKSWorkerNodePolicy, AmazonEC2ContainerRegistryPullOnly, AmazonEKSWorkerNodePolicy, AmazonEKS_CNI_Policy, AmazonEBSCSIDriverPolicy
   - 추가로 사전 생성이 필요한 자원이 있는 CSP는 상단 링크의 이슈에 현황을 공유 부탁드립니다. 
 - IP Address Family의 경우 Driver 내부에서 IPv4로 설정한다. (IPv6 필요시 추후 고려)
 - 공통 API에서 제공되지 않는 설정일 경우는 상단 링크의 이슈에 현황을 공유하고, 
