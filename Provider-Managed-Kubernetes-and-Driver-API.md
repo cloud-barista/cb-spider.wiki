@@ -184,6 +184,13 @@
     - `#CB-SPIDER:PMKS:SECURITYGROUP:sg-01`
     - 참고: https://github.com/cloud-barista/cb-spider/blob/cea4014f20da0c793537c9e03469ffc8fd080190/cloud-control-manager/cloud-driver/drivers/tencent/resources/ClusterHandler.go#L400
 
+- 볼륨의 동적 프로비저닝 ([현황](https://github.com/cloud-barista/cb-spider/issues/1487#issuecomment-2774219898))
+  - GCP, Azure: 기본 StorageClass를 제공하고 있으므로 바로 PVC 생성 가능
+  - AWS: 적절한 StorageClass를 제공하고 있지 않으므로, 기본 StorageClass를 등록([ebs-sc.yaml](https://github.com/cloud-barista/cb-tumblebug/blob/main/src/testclient/scripts/sequentialFullTest/ebs-sc.yaml))하면 가능
+  - NHNCloud: 적절한 StorageClass를 제공하고 있지 않으므로, 기본 StorageClass를 등록([cinder-sc.yaml](https://github.com/cloud-barista/cb-tumblebug/blob/main/src/testclient/scripts/sequentialFullTest/cinder-sc.yaml))하면 가능
+  - Alibaba: StorageClass를 제공하므로 PVC 생성시 명시하고 20GB 이상 지정 필요
+  - Tencent: 기본 StorageClass를 제공하므로 바로 PVC 생성 가능하나 10GB 이상 지정 필요
+
 - 그 외에 대상 CSP Driver 개발시 부족한 부분이 있으시면 이슈에 공유 부탁 드립니다. 
 
 <br>
