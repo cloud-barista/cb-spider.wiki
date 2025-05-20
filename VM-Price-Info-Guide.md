@@ -25,8 +25,8 @@
 	|-----|-------------|-----------|------|
 	| **AWS** | 정확 | Web과 동일 |  |
 	| **Azure** | 정확 | Web보다 50여개 많음 |  |
-	| **GCP** | 정확 | 일부 제공 안됨 | 사용자 환경에 따라 KRW 등 USD 가격이 아닐 수 있음, USD로 개선 예정 |
-	| **Alibaba** | 정확 | 변동 가능 | Available Instance Type(VM Spec) 기준 |
+	| **GCP** | 정확 | 일부 제공 안됨 | 통화: KRW 등 환경 설정 의존 ⇒ USD로 개선 예정 |
+	| **Alibaba** | 정확 | 변동 가능 | 가격 개수: Available Instance Type 기준 |
 	| **Tencent** | 정확 | Web 보다 10여개 많음 |  |
 	| **IBM VPC** | 정확 | Web 보다 10여개 적음 | API 미제공 항목 존재 |
 	| **NCP VPC** | 정확 | 동일 | Web 대신 API 기준 검증 |
