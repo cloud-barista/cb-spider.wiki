@@ -21,15 +21,15 @@
 ### 2. CB-Spider VM Price Info 제공 현황
 - 지원 대상 CSP별 검증 현황 및 특이 사항이 다음과 같다. 
 
-	| CSP | 가격 정확도 | 제공 개수 | 비고 |
-	|-----|-------------|-----------|------|
-	| **AWS** | 정확 | Web과 동일 |  |
-	| **Azure** | 정확 | Web보다 50여개 많음 |  |
-	| **GCP** | 정확 | 일부 제공 안됨 | 통화: KRW 등 환경 설정 의존 ⇒ USD로 개선 예정 |
-	| **Alibaba** | 정확 | 변동 가능 | 가격 개수: Available Instance Type 기준 |
-	| **Tencent** | 정확 | Web 보다 10여개 많음 |  |
-	| **IBM VPC** | 정확 | Web 보다 10여개 적음 | API 미제공 항목 존재 |
-	| **NCP VPC** | 정확 | 동일 | Web 대신 API 기준 검증 |
+	| CSP | 가격 정확도 | 제공 개수 | 공식 가격 정보 | 비고 |
+	|-----|-------------|-----------|--------------|------|
+	| **AWS** | 정확 | Web과 동일 | [AWS EC2 Pricing](https://aws.amazon.com/ec2/pricing/on-demand/) |  |
+	| **Azure** | 정확 | Web보다 50여개 많음 | [Azure VM Pricing](https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/#pricing) |  |
+	| **GCP** | 정확 | 일부 제공 안됨 | [GCP Compute Pricing](https://cloud.google.com/compute/all-pricing?hl=en) | 통화: KRW 등 환경 설정 의존 ⇒ USD로 개선 예정 |
+	| **Alibaba** | 정확 | 변동 가능 | [Alibaba ECS Pricing](https://www.alibabacloud.com/en/product/ecs?_p_lc=1&spm=a3c0i.7938564.8215766810.1.27fe441e3kyo5w) | 가격 개수: Available Instance Type 기준 |
+	| **Tencent** | 정확 | Web 보다 10여개 많음 | [Tencent CVM Pricing](https://intl.cloud.tencent.com/pricing/cvm/overview) |  |
+	| **IBM VPC** | 정확 | Web 보다 10여개 적음 | [IBM VPC Pricing](https://cloud.ibm.com/infrastructure/provision/vs) | API 미제공 항목 존재 |
+	| **NCP VPC** | 정확 | 동일 | [NCP Server Pricing](https://www.ncloud.com/product/compute/server#pricing) | Web 대신 API 기준 검증 |
 
 
 <br>
