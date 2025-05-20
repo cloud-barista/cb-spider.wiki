@@ -44,6 +44,7 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
   ```
   - Cloud Driver, Credential, Region/Zone 정보의 등록은 순서에 무관하며, 
   - Cloud Connection Configuration 정보 등록은 앞의 3가지 정보를 등록한 후에 등록이 가능하다.
+  - ※ (1)~(4) 과정은 편리한 **자동 연결 설정 지원 도구**([Default Connection Helper](https://github.com/cloud-barista/cb-spider/tree/master/utils/default-connection-helper#readme)) 활용이 가능하다.
 
 #### (1) Cloud Driver 정보 등록 및 관리
 - CB-Spider는 동적 Plug-in이 가능한 Cloud Driver 기반으로 CSP 연동 대상을 확장 가능한 구조이다. 
