@@ -39,7 +39,7 @@
   - ※ 현재 Filter 기능은 정상 동작하지 않음
 
   ```http
-  GET /priceinfo/vm/{RegionName}
+  POST /priceinfo/vm/{RegionName}
   ```
 
 - AWS `ap-northeast-2`(seoul) 리전 VM 가격 정보 조회 API 및 제공 정보 예시가 다음과 같다. 
@@ -47,8 +47,10 @@
 	#### [요청 예시]
 
 	```bash
-	  curl -sX 'GET' 'http://localhost:1024/spider/priceinfo/vm/ap-northeast-2?ConnectionName=aws-config01' \
-	  -H 'accept: application/json' | json_pp
+       curl -sX 'POST' 'http://localhost:1024/spider/priceinfo/vm/ap-northeast-2' \
+       -H 'accept: application/json' \
+       -H 'Content-Type: application/json' \
+       -d '{ "connectionName": "aws-config01"}' | json_pp
 	```
 
 	#### [응답 예시]
