@@ -107,7 +107,8 @@
 
 <br>
 
-- 대상 Region 선택 및 VM Price 정보를 요청한다.
+- 대상 Region 선택 및 VM Price 정보를 요청한다. ( ※ 현재 Filter 기능은 정상 동작하지 않음 )
+
 ![image](https://github.com/user-attachments/assets/8bf58348-3b35-4fc1-bd5b-17b4d7cf0f77)
 
 <br>
