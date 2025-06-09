@@ -1,0 +1,88 @@
+<br>
+
+### 1. CB-Spider File Storage 개요
+- CB-Spider는 연동 대상 클라우드(CSP)가 제공하는 File Storage(File System, EFS, NAS 등)를
+  - 동일한 인터페이스를 사용하여 제어할 수 있는 File Storage 제어 기능을 제공한다.
+
+- CB-Spider가 제공하는 File Storage 제공 형상은 다음 그림과 같다.
+  - 사용자는 동일한 VPC 내부 자원(VM 등)에서 File System을 생성 및 제어 요청할 수 있다.
+  - CB-Spider File Storage는 파일을 저장 관리하는 `File System`과 File System에 접근 할 수 있는 `Mount Target`으로 구성된다.
+  - CB-Spider를 통한 File System 활용 방법은 다음과 같다. 
+  - **(1) Create File System**: File System을 생성한다.
+    - File System을 생성 요청하면, File System과 Mount Target이 함께 생성된다.
+    - Mount Target은 생성된 파일 시스템을 Mount할 수 있는 연결 포인트를 제공하며, 
+    - NFS v3 또는 v4 프로토콜을 지원한다.(※ SMB 프로토콜은 미제공)
+  - **(2) Mount File System**: 생성된 File System에 Mount 및 활용 한다. 
+    - 생성된 File System의 Mount Target 정보 및 Mount 실행 정보 등은 CB-Spider API를 통해서 제공되며, 
+    - 제공되는 Mount Target 정보를 이용하여 생성된 File System에 Mount하여 파일을 저장 및 관리할 수 있다. 
+    - 이때 제공되는 Mount Target 정보 포맷 및 관련 정보는 대상 CSP별로 다를 수 있다. 
+
+  <br>
+
+  <img width="650" alt="image" src="https://github.com/user-attachments/assets/8fe55edc-fc91-4a11-8269-d002a6ea4405">
+
+  <br>
+
+
+### 2. CB-Spider File Storage: Basic 배포 및 Advanced 배포
+- File Storage는 CSP별로 서로 다른 복잡한 생성 옵션(access control, performance 설정 등) 설정을 제공한다. 
+- Spider에서는 추상화된 공통 옵션을 통해 간단히 File System을 생성하는 `Basic 배포` 방법과
+- CSP별로 특화된 설정이 가능한 `Advanced 배포` 방법을 제공한다. 
+- Basic 배포는 추상화 되지 않은 나머지 복잡한 옵션은 default 값으로 설정된다. 
+- Spider는 CSP별 특화된 Advanced 배포를 제공하기 위해서, `Discovery API`를 제공한다. 
+- 사용자는 Discovery API를 사용하여 다음 그림에서 보는 바와 같이,
+  - 특정 CSP에 특화된 File System 옵션 설정 및 배포가 가능하다.
+  - (1) 대상 CSP의 기능 제공 여부를 확인한다.
+  - (2) 대상 CSP의 설정 가능한 옵션 정보를 얻는다.
+  - (3) 대상 CSP에 특화된 옵션 설정으로 File System 생성을 요청한다.
+
+  <br>
+
+  <img width="500" alt="image" src="https://github.com/user-attachments/assets/9a83a84a-0e0e-4d81-bec8-dcd01dc11a46">
+
+  <br>
+
+
+### 3. CB-Spider File Storage: Region Type 및 Zone Type 설정
+- Spider File Storage는 `Zone Type` 또는 `Region Type` 설정이 가능하다.
+- Zone Type: `Basic 배포`
+  - 설정 Zone에 File System이 생성되며, 
+  - 해당 Zone에 생성된 Subnet에 포함된 자원(VM 등)에서만 접근이 가능하다.
+- Region Type: `Advanced 배포`
+  - Shared Type: Mount Target을 동일 VPC 내 모든 Subnet에 포함된 자원(VM 등)에서 접근 가능하다.
+  - Zone-based Shared Type: Zone당 한 개의 Mount Target을 제공하며, 동일 VPC 내 동일 Zone에 대한 모든 Subnet에 포함된 자원(VM 등)에서 공유 접근 가능하다.
+    - Mount Target을 생성할 Subnet 추가/삭제 관련 Discovery API 필요
+- Discovery API 제공:
+  - Region Type 및 Zone Type 등 지원 종류 제공 API
+  - Zone-based Shared File Storage의 경우: Mount Point 생성할 Subnet 추가/삭제 제공 API
+
+  <br>
+
+  <img width="1250" alt="image" src="https://github.com/user-attachments/assets/07bcaa35-f022-4762-8aab-b48358aeaf7c">
+
+  <br>
+
+
+### 4. CB-Spider File Storage: Access Control 설정
+- Spider File Storage는 별도의 `Access Control` 설정을 제공하지 않는다.
+- Spider는 다음 그림과 같이,
+  - (1) 영역과 같이 File System과 동일 VPC 내의 자원(VM 등)은 모두 접근 가능하며,
+  - (2),(3) 영역과 같이 VPC 외부에서는 접근이 불가능하다.
+  - ※ File System의 외부 접근이 필요한 경우: 사용자는 각 CSP가 제공하는 방법으로 VPC Peering, VPN 등의 별도 설정 필요
+
+  <br>
+
+  <img width="400" alt="image" src="https://github.com/user-attachments/assets/22c21782-aa76-46ba-a0e6-3854dff911d2">
+
+  <br>
+
+
+### 5. CB-Spider File Storage: Capacity 설정
+
+### 6. CB-Spider File Storage: Performance 설정
+
+### 7. CB-Spider File Storage: Encryption 설정
+
+### 8. CB-Spider File Storage: Backup 설정
+
+
