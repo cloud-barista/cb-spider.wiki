@@ -78,8 +78,37 @@
 
 
 ### 5. CB-Spider File Storage: Capacity 설정
+- Spider File System은 용량 설정 필요 없이 자동으로 관리 되는 `Elastic Size Type`과 용량 설정이 필요한 `Fixed Size Type`으로 구분된다.
+- Elastic Size Type의 경우 Size를 설정해도 설정 효과가 없다.
+- Fixed Size Type의 경우 CSP별, File System 별로 설정 가능한 Size의 범위가 다르다.
+- 사용자가 용량을 별도 설정 없이 File System 생성 요청하면, default 값으로 생성된다.
+- Meta API 제공 정보
+  - File Storage의 Capacity Type 정보 
+  - 용량 설정 필요한 경우 설정 가능한 Size 범위 등
+
+  <br>
+
+  <img width="400" alt="image" src="https://github.com/user-attachments/assets/8d24b9e0-1d5c-4dab-be1b-c3fb2086edc3">
+
+  <br>
+
 
 ### 6. CB-Spider File Storage: Performance 설정
+- CSP에 따라 File System 성능은 bandwidth, throughput 등의 설정을 제공하거나 제공하지 않을 수 있다. 
+- Spider File System 성능 설정을 지원하지 않는 `Elastic Size Type`과 용량 설정이 필요한 `Fixed Size Type`으로 구분된다.
+- 기본 배포(Abstraction 설정)
+  - 각 CSP의 default 설정으로 제공
+- 고급 배포(Advanced 설정, CSP별 설정)
+  - Meta API를 활용하여 CSP별 제공 옵션으로 설정 
+- Meta API 제공 정보
+  - 성능 설정 제공 여부 및 제공 성능 옵션 등
+
+  <br>
+
+  <img width="400" alt="image" src="https://github.com/user-attachments/assets/6a2f6fe8-688d-4864-9b29-3cf5a50acba0">
+
+  <br>
+
 
 ### 7. CB-Spider File Storage: Encryption 설정
 
