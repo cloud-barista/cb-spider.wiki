@@ -107,24 +107,34 @@
 
   <br>
 
-  <img width="400" alt="image" src="https://github.com/user-attachments/assets/6a2f6fe8-688d-4864-9b29-3cf5a50acba0">
+  <img width="450" alt="image" src="https://github.com/user-attachments/assets/6a2f6fe8-688d-4864-9b29-3cf5a50acba0">
 
   <br>
 
 
 ### 7. CB-Spider File Storage: Encryption 설정
-- File System의 암호화(Encrypiton)는 그림에서와 같이 
+- File System의 암호화(Encryption)는 아래 그림과 같이 
   - (1) 네트워크 암호화(Encryption in transit)와 
   - (2) 데이터 암호화(Encryption at rest)로 구분할 수 있으며,
 - Spider File System 암호화 설정은 (1), (2) 구분 없이 암호화 여부 설정을 제공한다. 
 
   <br>
 
-  <img width="400" alt="image" src="https://github.com/user-attachments/assets/5cd2e090-c240-4d9f-982e-8021287461e8">
+  <img width="500" alt="image" src="https://github.com/user-attachments/assets/5cd2e090-c240-4d9f-982e-8021287461e8">
 
   <br>
 
 
-### 8. CB-Spider File Storage: Backup 설정
+### 8. CB-Spider File Storage: Backup 설정/실행
+- File System은 백업은 아래 그림과 같이 
+  - (1) File System 생성시 자동 백업(Auto Backup) 설정과
+  - (2) File System 운영시 수동 백업(On-demand Backup) 실행이 가능하다. 
+- 자동 백업 설정의 경우 default 백업 주기는 매일 새벽 5시이며, 최초 설정시 변경이 가능하다.
+- ※ 참고: 현재 Azure는 NFS 지원 File System의 경우 백업을 제공하지 않음
 
+  <br>
+
+  <img width="550" alt="image" src="https://github.com/user-attachments/assets/2e87d184-7d48-498c-8710-d26241bf3a3b">
+
+  <br>
 
