@@ -94,14 +94,16 @@
 
 
 ### 6. CB-Spider File Storage: Performance 설정
-- CSP에 따라 File System 성능은 bandwidth, throughput 등의 설정을 제공하거나 제공하지 않을 수 있다. 
-- Spider File System 성능 설정을 지원하지 않는 `Elastic Size Type`과 용량 설정이 필요한 `Fixed Size Type`으로 구분된다.
+- File System 성능 설정은 대상 CSP에 따라 bandwidth, throughput 등의 설정을 제공하거나, 성능 설정을 제공하지 않을 수 있다. 
+- Spider File System은 다음과 같이 기본 배포 및 고급 배포를 통해서 성능 설정을 지원한다.
 - 기본 배포(Abstraction 설정)
-  - 각 CSP의 default 설정으로 제공
+  - 사용자는 별도의 성능 옵션을 설정하지 않으며,
+  - 각 CSP의 default 성능 설정으로 File System을 생성 및 제공한다. 
 - 고급 배포(Advanced 설정, CSP별 설정)
-  - Meta API를 활용하여 CSP별 제공 옵션으로 설정 
-- Meta API 제공 정보
-  - 성능 설정 제공 여부 및 제공 성능 옵션 등
+  - 사용자는 성능 설정이 가능한 CSP에 대해서, 
+  - Meta API를 활용하여 CSP에서 제공하는 성능 옵션으로 설정 가능하다. 
+- Meta API
+  - 대상 CSP의 성능 설정 제공 여부 및 CSP가 제공하는 성능 옵션 정보 등을 제공한다.
 
   <br>
 
@@ -111,6 +113,17 @@
 
 
 ### 7. CB-Spider File Storage: Encryption 설정
+- File System의 암호화(Encrypiton)는 그림에서와 같이 
+  - (1) 네트워크 암호화(Encryption in transit)와 
+  - (2) 데이터 암호화(Encryption at rest)로 구분할 수 있으며,
+- Spider File System 암호화 설정은 (1), (2) 구분 없이 암호화 여부 설정을 제공한다. 
+
+  <br>
+
+  <img width="400" alt="image" src="https://github.com/user-attachments/assets/5cd2e090-c240-4d9f-982e-8021287461e8">
+
+  <br>
+
 
 ### 8. CB-Spider File Storage: Backup 설정
 
