@@ -78,13 +78,19 @@
 
 
 ### 5. CB-Spider File Storage: Capacity 설정
-- Spider File System은 용량 설정 필요 없이 자동으로 관리 되는 `Elastic Size Type`과 용량 설정이 필요한 `Fixed Size Type`으로 구분된다.
-- Elastic Size Type의 경우 Size를 설정해도 설정 효과가 없다.
-- Fixed Size Type의 경우 CSP별, File System 별로 설정 가능한 Size의 범위가 다르다.
-- 사용자가 용량을 별도 설정 없이 File System 생성 요청하면, default 값으로 생성된다.
-- Meta API 제공 정보
-  - File Storage의 Capacity Type 정보 
-  - 용량 설정 필요한 경우 설정 가능한 Size 범위 등
+- File Storage는 CSP에 따라 사용자가 File System 용량(최대 Size)을 설정하지 않고 자동 관리해주거나, 
+- 사용자가 활용하고자 하는 최대 Size를 설정해야 할 수 있다. 
+  - 이 경우 CSP별, File System 타입 별로 설정 가능한 Size 범위가 다르다.
+- CB-Spider File Storage는 다음과 같이 기본 설정(Basic Setup) 및 고급 설정(Advanced Setup)를 통하여 용량 설정을 지원한다.
+- **Basic Setup(Common)**
+  - 사용자는 별도의 용량 옵션을 설정하지 않으며,
+  - Spider는 각 CSP의 Default Size 설정으로 File System을 생성 및 제공한다. 
+- **Advanced Setup(CSP-Specific)**
+  - 사용자는 Meta API를 활용하여 용량 설정이 가능한 CSP를 확인할 수 있으며, 
+  - Meta API를 활용하여 대상 CSP에서 제공하는 Size 범위 옵션을 획득하여 CSP에 특화된 최대 Size 설정이 가능하다. 
+- **Meta API 제공 정보**
+  - 대상 CSP의 Size 설정 제공 여부
+  - 대상 CSP의 설정 가능한 Size 범위 정보 등
 
   <br>
 
@@ -94,16 +100,18 @@
 
 
 ### 6. CB-Spider File Storage: Performance 설정
-- File System 성능 설정은 대상 CSP에 따라 bandwidth, throughput 등의 설정을 제공하거나, 성능 설정을 제공하지 않을 수 있다. 
-- Spider File System은 다음과 같이 기본 배포 및 고급 배포를 통해서 성능 설정을 지원한다.
-- 기본 배포(Abstraction 설정)
+- File Storage는 CSP에 따라 File System 성능 설정을 제공하지 않거나, 
+- Bandwidth, Throughput 등과 같은 성능 속성에 대한 설정을 제공할 수 있다. 
+- CB-Spider File Storage는 다음과 같이 기본 설정(Basic Setup) 및 고급 설정(Advanced Setup)를 통하여 성능 관련 옵션 설정을 지원한다.
+- **Basic Setup(Common)**
   - 사용자는 별도의 성능 옵션을 설정하지 않으며,
-  - 각 CSP의 default 성능 설정으로 File System을 생성 및 제공한다. 
-- 고급 배포(Advanced 설정, CSP별 설정)
-  - 사용자는 성능 설정이 가능한 CSP에 대해서, 
-  - Meta API를 활용하여 CSP에서 제공하는 성능 옵션으로 설정 가능하다. 
-- Meta API
-  - 대상 CSP의 성능 설정 제공 여부 및 CSP가 제공하는 성능 옵션 정보 등을 제공한다.
+  - Spider는 각 CSP의 Default 성능 설정으로 File System을 생성 및 제공한다. 
+- **Advanced Setup(CSP-Specific)**
+  - 사용자는 Meta API를 활용하여 성능 설정이 가능한 CSP를 확인할 수 있으며, 
+  - Meta API를 활용하여 대상 CSP에서 제공하는 성능 옵션을 획득하여 CSP에 특화된 성능 옵션 설정이 가능하다. 
+- **Meta API 제공 정보**
+  - 대상 CSP의 성능 설정 제공 여부
+  - 대상 CSP가 제공하는 성능 옵션 정보 등
 
   <br>
 
