@@ -1,21 +1,21 @@
 <br>
 
 ### 1. CB-Spider File Storage 개요
-- CB-Spider는 연동 대상 클라우드(CSP)가 제공하는 File Storage(File System, EFS, NAS 등)를
+- CB-Spider는 연동 대상 클라우드(CSP)가 제공하는 File Storage(AWS EFS, Azure Files, GCP Filestore 등)를
   - 동일한 인터페이스를 사용하여 제어할 수 있는 File Storage 제어 기능을 제공한다.
 
-- CB-Spider가 제공하는 File Storage 제공 형상은 다음 그림과 같다.
-  - 사용자는 동일한 VPC 내부 자원(VM 등)에서 File System을 생성 및 제어 요청할 수 있다.
+- CB-Spider가 제공하는 File Storage 제공 형상은 다음 그림과 같고, 세부 내용은 다음과 같다. 
   - CB-Spider File Storage는 파일을 저장 관리하는 `File System`과 File System에 접근 할 수 있는 `Mount Target`으로 구성된다.
-  - CB-Spider를 통한 File System 활용 방법은 다음과 같다. 
+  - 생성된 File System은 동일한 VPC 내부에 존재하는 VM에서 접근 및 활용 가능하다.
+  - CB-Spider를 통한 File Storage 활용 방법은 다음과 같다.
   - **(1) Create File System**: File System을 생성한다.
     - File System을 생성 요청하면, File System과 Mount Target이 함께 생성된다.
     - Mount Target은 생성된 파일 시스템을 Mount할 수 있는 연결 포인트를 제공하며, 
-    - NFS v3 또는 v4 프로토콜을 지원한다.(※ SMB 프로토콜은 미제공)
+    - NFS 프로토콜 버전3 또는 버전4를 지원하며, 제공 버전 종류는 CSP마다 차이가 있다.(※ SMB 프로토콜은 미제공)
   - **(2) Mount File System**: 생성된 File System에 Mount 및 활용 한다. 
     - 생성된 File System의 Mount Target 정보 및 Mount 실행 정보 등은 CB-Spider API를 통해서 제공되며, 
-    - 제공되는 Mount Target 정보를 이용하여 생성된 File System에 Mount하여 파일을 저장 및 관리할 수 있다. 
-    - 이때 제공되는 Mount Target 정보 포맷 및 관련 정보는 대상 CSP별로 다를 수 있다. 
+    - 제공되는 Mount Target 정보를 이용하여 생성된 File System에 Mount하여 파일을 저장 및 관리할 수 있다.
+    - 이때 제공되는 Mount Target 정보 형식 및 관련 정보는 대상 CSP별로 다를 수 있다.
 
   <br>
 
@@ -29,7 +29,7 @@
 - CB-Spider는 다음과 같이 `Basic Setup(기본 설정)` 또는 `Advanced Setup(고급 설정)` 방법으로 File System 생성을 요청할 수 있다.
   - **1. Basic Setup(Common)**
     - 추상화된 공통 옵션을 사용하여 동일한 방법으로 File System을 생성 요청할 수 있다.
-    - 설정되지 않는 나머지 복잡한 옵션은 각 CSP의 default 값으로 설정된다.
+    - 설정되지 않는 나머지 복잡한 옵션은 각 CSP의 Default 값으로 설정된다.
   - **2. Advanced Setup(CSP-Specific)**
     - CSP별로 특화된 설정으로 File System을 생성 요청할 수 있다. 
     - CSP별로 서로 다른 설정 옵션을 제공하기 위해서 표준화된 `Meta API`를 제공한다.
@@ -47,31 +47,41 @@
 
 
 ### 3. CB-Spider File Storage: Region Type 및 Zone Type 설정
-- Spider File Storage는 `Zone Type` 또는 `Region Type` 설정이 가능하다.
-- Zone Type: `Basic 배포`
-  - 설정 Zone에 File System이 생성되며, 
-  - 해당 Zone에 생성된 Subnet에 포함된 자원(VM 등)에서만 접근이 가능하다.
-- Region Type: `Advanced 배포`
-  - Shared Type: Mount Target을 동일 VPC 내 모든 Subnet에 포함된 자원(VM 등)에서 접근 가능하다.
-  - Zone-based Shared Type: Zone당 한 개의 Mount Target을 제공하며, 동일 VPC 내 동일 Zone에 대한 모든 Subnet에 포함된 자원(VM 등)에서 공유 접근 가능하다.
-    - Mount Target을 생성할 Subnet 추가/삭제 관련 Discovery API 필요
-- Discovery API 제공:
-  - Region Type 및 Zone Type 등 지원 종류 제공 API
-  - Zone-based Shared File Storage의 경우: Mount Point 생성할 Subnet 추가/삭제 제공 API
+- File Storage는 Region에 File System을 배포하는 Region Type과 Zone에 배포하는 Zone Type을 선택 가능하며,
+  - CSP에 따라 Region Type과 Zone Type 둘 다 설정 가능하거나, 둘 중 한가지 Type만 설정 가능할 수도 있다. 
+- CB-Spider File Storage는 다음과 같이 Basic Setup(기본 설정) 또는 Advanced Setup(고급 설정) 방법으로 File System Type 설정을 지원한다.
+  - **1. Basic Setup(Common)**
+    - 사용자는 별도의 Region 또는 Zone Type 옵션을 설정하지 않으며,
+    - Spider는 각 CSP의 Default Type 설정으로 File System을 생성 및 제공한다.
+    - 단, 생성된 File System의 Type 종류에 따라 File System에 접근 가능한 VM의 범위가 
+      - 동일 VPC(Region Type) 또는 동일 Zone(Zone Type)으로 한정된다. 
+  - **2. Advanced Setup(CSP-Specific)**
+    - CB-Spider 제공 Type은 그림에서 보는 바와 같이, `Region Type`과 `Zone Type`으로 구분되며, 
+      - Region Type: Mount Target을 Region 내 동일 VPC에 포함된 VM에서 접근 가능하다.
+      - Zone Type: Mount Target을 동일한 Zone 내에 포함된 VM에서 접근 가능하다. 
+    - `Region Type`은 다시 `VPC-based Shared File Storage`와 `Zone-based Shared File Storage`로 구분된다. 
+      - VPC-based Shared File Storage: VPC 내에 하나의 Mount Target을 공유한다.
+      - Zone-based Shared File Storage: VPC 내에 Zone 당 하나의 Mount Target을 공유한다.
+    - 사용자는 Meta API를 활용하여 대상 CSP가 제공하는 File Storage Type 종류를 확인할 수 있으며,
+    - Meta API를 활용하여 대상 CSP에서 제공하는 Type별 옵션을 획득하여 CSP에 특화된 Type 설정이 가능하다.
+- **Meta API 제공 정보**
+  - 대상 CSP가 제공하는 File Storage Type 정보
+  - 대상 CSP가 제공하는 File Storage Type 설정 관련 정보 등
 
   <br>
 
-  <img width="1250" alt="image" src="https://github.com/user-attachments/assets/07bcaa35-f022-4762-8aab-b48358aeaf7c">
+  <img width="1250" alt="image" src="https://github.com/user-attachments/assets/8499abde-0831-46d4-b31b-8f95011d655e">
 
   <br>
 
 
 ### 4. CB-Spider File Storage: Access Control 개요
-- Spider File Storage는 별도의 `Access Control` 설정을 제공하지 않는다.
-- Spider는 다음 그림과 같이,
+- File Storage는 CSP에 따라 서로 다른 복잡한 Access Control 방법 및 옵션들을 제공한다. 
+- CB-Spider File Storage는 별도의 `Access Control` 설정을 제공하지 않는다.
+- CB-Spider는 다음 그림과 같이,
   - (1) 영역과 같이 File System과 동일 VPC 내의 자원(VM 등)은 모두 접근 가능하며,
   - (2),(3) 영역과 같이 VPC 외부에서는 접근이 불가능하다.
-  - ※ File System의 외부 접근이 필요한 경우: 사용자는 각 CSP가 제공하는 방법으로 VPC Peering, VPN 등의 별도 설정 필요
+  - ※ File System이 배포된 VPC의 외부로부터 접근이 필요한 경우: 사용자는 각 CSP가 제공하는 방법으로 VPC Peering, VPN 등의 별도 설정 필요
 
   <br>
 
@@ -84,13 +94,13 @@
 - File Storage는 CSP에 따라 사용자가 File System 용량(최대 Size)을 설정하지 않고 자동 관리해주거나, 
 - 사용자가 활용하고자 하는 최대 Size를 설정해야 할 수 있다. 
   - 이 경우 CSP별, File System 타입 별로 설정 가능한 Size 범위가 다르다.
-- CB-Spider File Storage는 다음과 같이 기본 설정(Basic Setup) 및 고급 설정(Advanced Setup)를 통하여 용량 설정을 지원한다.
-- **Basic Setup(Common)**
-  - 사용자는 별도의 용량 옵션을 설정하지 않으며,
-  - Spider는 각 CSP의 Default Size 설정으로 File System을 생성 및 제공한다. 
-- **Advanced Setup(CSP-Specific)**
-  - 사용자는 Meta API를 활용하여 용량 설정이 가능한 CSP를 확인할 수 있으며, 
-  - Meta API를 활용하여 대상 CSP에서 제공하는 Size 범위 옵션을 획득하여 CSP에 특화된 최대 Size 설정이 가능하다. 
+- CB-Spider File Storage는 다음과 같이 Basic Setup(기본 설정) 또는 Advanced Setup(고급 설정) 방법으로 File System 용량 설정을 지원한다.
+  - **1. Basic Setup(Common)**
+    - 사용자는 별도의 용량 옵션을 설정하지 않으며,
+    - Spider는 각 CSP의 Default Size 설정으로 File System을 생성 및 제공한다. 
+  - **2. Advanced Setup(CSP-Specific)**
+    - 사용자는 Meta API를 활용하여 용량 설정이 가능한 CSP를 확인할 수 있으며, 
+    - Meta API를 활용하여 대상 CSP에서 제공하는 Size 범위 옵션을 획득하여 CSP에 특화된 최대 Size 설정이 가능하다. 
 - **Meta API 제공 정보**
   - 대상 CSP의 Size 설정 제공 여부
   - 대상 CSP의 설정 가능한 Size 범위 정보 등
@@ -105,13 +115,13 @@
 ### 6. CB-Spider File Storage: Performance 설정
 - File Storage는 CSP에 따라 File System 성능 설정을 제공하지 않거나, 
 - Bandwidth, Throughput 등과 같은 성능 속성에 대한 설정을 제공할 수 있다. 
-- CB-Spider File Storage는 다음과 같이 기본 설정(Basic Setup) 및 고급 설정(Advanced Setup)를 통하여 성능 관련 옵션 설정을 지원한다.
-- **Basic Setup(Common)**
-  - 사용자는 별도의 성능 옵션을 설정하지 않으며,
-  - Spider는 각 CSP의 Default 성능 설정으로 File System을 생성 및 제공한다. 
-- **Advanced Setup(CSP-Specific)**
-  - 사용자는 Meta API를 활용하여 성능 설정이 가능한 CSP를 확인할 수 있으며, 
-  - Meta API를 활용하여 대상 CSP에서 제공하는 성능 옵션을 획득하여 CSP에 특화된 성능 옵션 설정이 가능하다. 
+- CB-Spider File Storage는 다음과 같이 Basic Setup(기본 설정) 또는 Advanced Setup(고급 설정) 방법으로 File System 성능 옵션 설정을 지원한다.
+  - **1. Basic Setup(Common)**
+    - 사용자는 별도의 성능 옵션을 설정하지 않으며,
+    - Spider는 각 CSP의 Default 성능 설정으로 File System을 생성 및 제공한다. 
+  - **2. Advanced Setup(CSP-Specific)**
+    - 사용자는 Meta API를 활용하여 성능 설정이 가능한 CSP를 확인할 수 있으며, 
+    - Meta API를 활용하여 대상 CSP에서 제공하는 성능 옵션을 획득하여 CSP에 특화된 성능 옵션 설정이 가능하다. 
 - **Meta API 제공 정보**
   - 대상 CSP의 성능 설정 제공 여부
   - 대상 CSP가 제공하는 성능 옵션 정보 등
@@ -140,7 +150,7 @@
 - File System은 백업은 아래 그림과 같이 
   - (1) File System 생성시 자동 백업(Auto Backup) 설정과
   - (2) File System 운영시 수동 백업(On-demand Backup) 실행이 가능하다. 
-- 자동 백업 설정의 경우 default 백업 주기는 매일 새벽 5시이며, 최초 설정시 변경이 가능하다.
+- 자동 백업 설정의 경우 Default 백업 주기는 매일 새벽 5시이며, 최초 설정시 변경이 가능하다.
 - ※ 참고: 현재 Azure는 NFS 지원 File System의 경우 백업을 제공하지 않음
 
   <br>
