@@ -95,7 +95,7 @@ export READONLY_CONN_NAME=aws-readonly-conn
 export NON_PERMISSION_CONN_NAME=aws-non-permission-conn
 
 export VM_IMAGE=ami-00978328f54e31526
-export VM_SPEC=t2.micro%
+export VM_SPEC=t2.micro
 ```
 
 이후 `source setup.env`를 실행하여 환경 변수를 적용해야 합니다.
