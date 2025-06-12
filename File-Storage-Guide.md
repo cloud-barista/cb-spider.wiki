@@ -4,7 +4,7 @@
 - CB-Spider는 연동 대상 클라우드(CSP)가 제공하는 File Storage(AWS EFS, Azure Files, GCP Filestore 등)를
   - 동일한 인터페이스를 사용하여 제어할 수 있는 File Storage 제어 기능을 제공한다.
 
-- CB-Spider가 제공하는 File Storage 제공 형상은 다음 그림과 같고, 세부 내용은 다음과 같다. 
+- CB-Spider가 제공하는 File Storage 제공 형상은 아래 그림과 같고, 세부 내용은 다음과 같다. 
   - CB-Spider File Storage는 파일을 저장 관리하는 `File System`과 File System에 접근 할 수 있는 `Mount Target`으로 구성된다.
   - 생성된 File System은 동일한 VPC 내부에 존재하는 VM에서 접근 및 활용 가능하다.
   - CB-Spider를 통한 File Storage 활용 방법은 다음과 같다.
