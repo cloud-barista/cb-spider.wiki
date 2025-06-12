@@ -52,7 +52,7 @@
   - CSP에 따라 Region Type과 Zone Type 둘 다 설정 가능하거나, 둘 중 한가지 Type만 설정 가능할 수도 있다. 
 - CB-Spider File Storage는 다음과 같이 Basic Setup(기본 설정) 또는 Advanced Setup(고급 설정) 방법으로 File System Type 설정을 지원한다.
   - **1. Basic Setup(Common)**
-    - 사용자는 별도의 Region 또는 Zone Type 옵션을 설정하지 않으며,
+    - 사용자는 별도의 Region Type 또는 Zone Type을 설정하지 않으며,
     - Spider는 각 CSP의 Default Type 설정으로 File System을 생성 및 제공한다.
     - 단, 생성된 File System의 Type 종류에 따라 File System에 접근 가능한 VM의 범위가 
       - 동일 VPC(Region Type) 또는 동일 Zone(Zone Type)으로 한정된다. 
