@@ -57,17 +57,17 @@
     - 단, 생성된 File System의 Type 종류에 따라 File System에 접근 가능한 VM의 범위가 
       - 동일 VPC(Region Type) 또는 동일 Zone(Zone Type)으로 한정된다. 
   - **2. Advanced Setup(CSP-Specific)**
-    - CB-Spider 제공 Type은 그림에서 보는 바와 같이, `Region Type`과 `Zone Type`으로 구분되며, 
+    - CB-Spider 제공 Type은 그림에서 보는 바와 같이, `Region Type`과 `Zone Type`으로 구분된다. 
       - Region Type: Mount Target을 Region 내 동일 VPC에 포함된 VM에서 접근 가능하다.
       - Zone Type: Mount Target을 동일한 Zone 내에 포함된 VM에서 접근 가능하다. 
-    - `Region Type`은 다시 `VPC-based Shared File Storage`와 `Zone-based Shared File Storage`로 구분된다. 
+    - Region Type은 다시 `VPC-based Shared File Storage`와 `Zone-based Shared File Storage`로 구분된다. 
       - VPC-based Shared File Storage: VPC 내에 하나의 Mount Target을 공유한다.
       - Zone-based Shared File Storage: VPC 내에 Zone 당 하나의 Mount Target을 공유한다.
     - 사용자는 Meta API를 활용하여 대상 CSP가 제공하는 File Storage Type 종류를 확인할 수 있으며,
     - Meta API를 활용하여 대상 CSP에서 제공하는 Type별 옵션을 획득하여 CSP에 특화된 Type 설정이 가능하다.
-- **Meta API 제공 정보**
-  - 대상 CSP가 제공하는 File Storage Type 정보
-  - 대상 CSP가 제공하는 File Storage Type 설정 관련 정보 등
+  - **Meta API 제공 정보**
+    - 대상 CSP가 제공하는 File Storage Type 정보
+    - 대상 CSP가 제공하는 File Storage Type 설정 관련 정보 등
 
   <br>
 
@@ -102,9 +102,9 @@
   - **2. Advanced Setup(CSP-Specific)**
     - 사용자는 Meta API를 활용하여 용량 설정이 가능한 CSP를 확인할 수 있으며, 
     - Meta API를 활용하여 대상 CSP에서 제공하는 Size 범위 옵션을 획득하여 CSP에 특화된 최대 Size 설정이 가능하다. 
-- **Meta API 제공 정보**
-  - 대상 CSP의 Size 설정 제공 여부
-  - 대상 CSP의 설정 가능한 Size 범위 정보 등
+  - **Meta API 제공 정보**
+    - 대상 CSP의 Size 설정 제공 여부
+    - 대상 CSP의 설정 가능한 Size 범위 정보 등
 
   <br>
 
@@ -123,9 +123,9 @@
   - **2. Advanced Setup(CSP-Specific)**
     - 사용자는 Meta API를 활용하여 성능 설정이 가능한 CSP를 확인할 수 있으며, 
     - Meta API를 활용하여 대상 CSP에서 제공하는 성능 옵션을 획득하여 CSP에 특화된 성능 옵션 설정이 가능하다. 
-- **Meta API 제공 정보**
-  - 대상 CSP의 성능 설정 제공 여부
-  - 대상 CSP가 제공하는 성능 옵션 정보 등
+  - **Meta API 제공 정보**
+    - 대상 CSP의 성능 설정 제공 여부
+    - 대상 CSP가 제공하는 성능 옵션 정보 등
 
   <br>
 
@@ -135,10 +135,11 @@
 
 
 ### 7. CB-Spider File Storage: Encryption 설정
-- File System의 암호화(Encryption)는 아래 그림과 같이 
+- File Storage의 암호화(Encryption)는 아래 그림과 같이 
   - (1) 네트워크 암호화(Encryption in transit)와 
   - (2) 데이터 암호화(Encryption at rest)로 구분할 수 있으며,
-- Spider File System 암호화 설정은 (1), (2) 구분 없이 암호화 여부 설정을 제공한다. 
+- CB-Spider File System 암호화 설정은 (1), (2) 구분 없이 암호화 여부 설정 만을 제공한다.
+  - CSP 지원 여부에 따라, (1)+(2) 암호화 또는 (2) 암호화만 제공될 수 있다.
 
   <br>
 
@@ -151,7 +152,8 @@
 - File System은 백업은 아래 그림과 같이 
   - (1) File System 생성시 자동 백업(Auto Backup) 설정과
   - (2) File System 운영시 수동 백업(On-demand Backup) 실행이 가능하다. 
-- 자동 백업 설정의 경우 Default 백업 주기는 매일 새벽 5시이며, 최초 설정시 변경이 가능하다.
+- 자동 백업 설정의 경우 Default 백업 주기는 매일 새벽 5시이며, 최초 설정시 백업 주기 설정이 가능하다.
+- ※ 참고: Restore는 추후 제공 고려, 사용자는 필요 시점에 대상 CSP 콘솔 활용
 - ※ 참고: 현재 Azure는 NFS 지원 File System의 경우 백업을 제공하지 않음
 
   <br>
@@ -161,3 +163,11 @@
   <br>
 
 
+### 9. CB-Spider File Storage: Replication 설정/실행 - TBD
+- ※ CB-Spider 현재 버전에서는 제공하지 않으며, 추후 제공 여부 고려
+
+  <br>
+
+  <img width="550" alt="image" src="https://github.com/user-attachments/assets/9b922cfe-ea22-4407-90e9-9a038b73967c">
+
+  <br>
