@@ -168,6 +168,6 @@
 
   <br>
 
-  <img width="550" alt="image" src="https://github.com/user-attachments/assets/9b922cfe-ea22-4407-90e9-9a038b73967c">
+  <img width="450" alt="image" src="https://github.com/user-attachments/assets/9b922cfe-ea22-4407-90e9-9a038b73967c">
 
   <br>
