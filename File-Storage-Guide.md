@@ -11,7 +11,8 @@
   - **(1) Create File System**: File System을 생성한다.
     - File System을 생성 요청하면, File System과 Mount Target이 함께 생성된다.
     - Mount Target은 생성된 파일 시스템을 Mount할 수 있는 연결 포인트를 제공하며, 
-    - NFS 프로토콜 버전3 또는 버전4를 지원하며, 제공 버전 종류는 CSP마다 차이가 있다.(※ SMB 프로토콜은 미제공)
+    - NFS 프로토콜 버전3 또는 버전4를 지원하며, 제공 버전 종류는 CSP마다 차이가 있다.
+    - ※ 현재 Spider는 SMB 프로토콜은 미제공
   - **(2) Mount File System**: 생성된 File System에 Mount 및 활용 한다. 
     - 생성된 File System의 Mount Target 정보 및 Mount 실행 정보 등은 CB-Spider API를 통해서 제공되며, 
     - 제공되는 Mount Target 정보를 이용하여 생성된 File System에 Mount하여 파일을 저장 및 관리할 수 있다.
