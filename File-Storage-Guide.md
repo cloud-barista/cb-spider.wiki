@@ -19,26 +19,29 @@
 
   <br>
 
-  <img width="650" alt="image" src="https://github.com/user-attachments/assets/8fe55edc-fc91-4a11-8269-d002a6ea4405">
+  <img width="600" alt="image" src="https://github.com/user-attachments/assets/e67ee91b-d997-4849-a15e-5f58a688d286">
 
   <br>
 
 
-### 2. CB-Spider File Storage: Basic 배포 및 Advanced 배포
-- File Storage는 CSP별로 서로 다른 복잡한 생성 옵션(access control, performance 설정 등) 설정을 제공한다. 
-- Spider에서는 추상화된 공통 옵션을 통해 간단히 File System을 생성하는 `Basic 배포` 방법과
-- CSP별로 특화된 설정이 가능한 `Advanced 배포` 방법을 제공한다. 
-- Basic 배포는 추상화 되지 않은 나머지 복잡한 옵션은 default 값으로 설정된다. 
-- Spider는 CSP별 특화된 Advanced 배포를 제공하기 위해서, `Discovery API`를 제공한다. 
-- 사용자는 Discovery API를 사용하여 다음 그림에서 보는 바와 같이,
-  - 특정 CSP에 특화된 File System 옵션 설정 및 배포가 가능하다.
-  - (1) 대상 CSP의 기능 제공 여부를 확인한다.
+### 2. CB-Spider File Storage: File System 설정 방법
+- File Storage는 CSP에 따라 서로 다른 복잡한 생성 옵션(access control, performance 설정 등)들을 제공한다. 
+- CB-Spider는 다음과 같이 `Basic Setup(기본 설정)` 또는 `Advanced Setup(고급 설정)` 방법으로 File System 생성을 요청할 수 있다.
+  - **1. Basic Setup(Common)**
+    - 추상화된 공통 옵션을 사용하여 동일한 방법으로 File System을 생성 요청할 수 있다.
+    - 설정되지 않는 나머지 복잡한 옵션은 각 CSP의 default 값으로 설정된다.
+  - **2. Advanced Setup(CSP-Specific)**
+    - CSP별로 특화된 설정으로 File System을 생성 요청할 수 있다. 
+    - CSP별로 서로 다른 설정 옵션을 제공하기 위해서 표준화된 `Meta API`를 제공한다.
+
+- 사용자는 다음과 같이 Meta API를 사용하여 CSP에 특화된 File System 배포가 가능하다.
+  - (1) 대상 CSP의 설정 기능 제공 여부를 확인한다.
   - (2) 대상 CSP의 설정 가능한 옵션 정보를 얻는다.
-  - (3) 대상 CSP에 특화된 옵션 설정으로 File System 생성을 요청한다.
+  - (3) 대상 CSP에 특화된 옵션 설정으로 File System을 생성 요청한다.
 
   <br>
 
-  <img width="500" alt="image" src="https://github.com/user-attachments/assets/9a83a84a-0e0e-4d81-bec8-dcd01dc11a46">
+  <img width="800" alt="image" src="https://github.com/user-attachments/assets/1b0b6b59-02db-4915-b8d4-f7b0ea41c427">
 
   <br>
 
@@ -63,7 +66,7 @@
   <br>
 
 
-### 4. CB-Spider File Storage: Access Control 설정
+### 4. CB-Spider File Storage: Access Control 개요
 - Spider File Storage는 별도의 `Access Control` 설정을 제공하지 않는다.
 - Spider는 다음 그림과 같이,
   - (1) 영역과 같이 File System과 동일 VPC 내의 자원(VM 등)은 모두 접근 가능하며,
@@ -72,7 +75,7 @@
 
   <br>
 
-  <img width="400" alt="image" src="https://github.com/user-attachments/assets/22c21782-aa76-46ba-a0e6-3854dff911d2">
+  <img width="400" alt="image" src="https://github.com/user-attachments/assets/66caaded-b28f-45ec-a03f-d8f30e96c15a">
 
   <br>
 
