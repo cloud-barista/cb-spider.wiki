@@ -18,7 +18,7 @@ Permission Based Cointrol Test에서는 각 리소스에 대해 <strong>읽기/�
 ## 📂 **프로젝트 구조**
 
 ```
-cloud-permission-test/
+cb-spider/test/permissionTest/
 │── main.go
 │── test_runner.go
 │── request/
