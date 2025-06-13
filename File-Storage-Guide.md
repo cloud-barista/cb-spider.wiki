@@ -150,15 +150,15 @@
 
 ### 8. CB-Spider File Storage: Backup 설정/실행
 - File System은 백업은 아래 그림과 같이 
-  - (1) File System 생성시 자동 백업(Auto Backup) 설정과
-  - (2) File System 운영시 수동 백업(On-demand Backup) 실행이 가능하다. 
-- 자동 백업 설정의 경우 Default 백업 주기는 매일 새벽 5시이며, 최초 설정시 백업 주기 설정이 가능하다.
+  - (1) File System 생성시 또는 운영시 `Scheduled Backup` 설정과
+  - (2) File System 운영시 현재 시점의 `On-demand Backup` 실행이 가능하다. 
+- Scheduled Backup 설정의 경우 Default 백업 주기는 매일 새벽 5시이며, Cron 형식의 백업 주기 설정이 가능하다.
 - ※ 참고: Restore는 추후 제공 고려, 사용자는 필요 시점에 대상 CSP 콘솔 활용
 - ※ 참고: 현재 Azure는 NFS 지원 File System의 경우 백업을 제공하지 않음
 
   <br>
 
-  <img width="550" alt="image" src="https://github.com/user-attachments/assets/e3c839f5-ca7b-4647-bd60-3cf108cd9baf">
+  <img width="550" alt="image" src="https://github.com/user-attachments/assets/2e0750e7-2f14-47eb-8aeb-e48ea2fa523c">
 
   <br>
 
