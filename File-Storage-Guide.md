@@ -23,7 +23,7 @@
 
   <br>
 
-  <img width="600" alt="image" src="https://github.com/user-attachments/assets/e67ee91b-d997-4849-a15e-5f58a688d286">
+  <img width="600" alt="image" src="https://github.com/user-attachments/assets/a5e91a4f-3e04-42f4-97dd-dda150d46e07">
 
   <br>
 
