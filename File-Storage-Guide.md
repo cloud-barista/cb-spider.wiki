@@ -6,11 +6,14 @@
 
 - CB-Spider가 제공하는 File Storage 제공 형상은 아래 그림과 같고, 세부 내용은 다음과 같다. 
   - CB-Spider File Storage는 파일을 저장 관리하는 `File System`과 File System에 접근 할 수 있는 `Mount Target`으로 구성된다.
-  - 생성된 File System은 동일한 VPC 내부에 존재하는 VM에서 접근 및 활용 가능하다.
+  - 사용자는 File System 생성 요청시에 생성된 File System에 접근할 수 있는 `AccessSubnet`을 설정할 수 있다. 
+  - AccessSubnet는 File System과 동일한 VPC 내부에 생성된 Subnet으로 한정되며, File System 생성 후에도 추가/삭제가 가능하다.
+  - 생성된 File System은 AccessSubnet에 존재하는 모든 VM에서 접근 및 활용 가능하다.
+  - CB-Spider는 각 CSP의 File System 제공 형상에 따라 AccessSubnet 목록에 한개 이상의 `Mount Target`을 자동 생성 관리한다.
   - CB-Spider를 통한 File Storage 활용 방법은 다음과 같다.
   - **(1) Create File System**: File System을 생성한다.
-    - File System을 생성 요청하면, File System과 Mount Target이 함께 생성된다.
-    - Mount Target은 생성된 파일 시스템을 Mount할 수 있는 연결 포인트를 제공하며, 
+    - File System을 생성 요청하면, File System과 AccessSubnet 목록에 한개 이상의 Mount Target이 함께 생성된다.
+    - Mount Target은 생성된 파일 시스템을 AccessSubnet에 존재하는 VM에서 Mount할 수 있는 연결 포인트를 제공하며, 
     - NFS 프로토콜 버전3 또는 버전4를 지원하며, 제공 버전 종류는 CSP마다 차이가 있다.
     - ※ 현재 Spider는 SMB 프로토콜은 미제공
   - **(2) Mount File System**: 생성된 File System에 Mount 및 활용 한다. 
@@ -58,16 +61,14 @@
       - 동일 VPC(Region Type) 또는 동일 Zone(Zone Type)으로 한정된다. 
   - **2. Advanced Setup(CSP-Specific)**
     - CB-Spider 제공 Type은 그림에서 보는 바와 같이, `Region Type`과 `Zone Type`으로 구분된다. 
-      - Region Type: Mount Target을 Region 내 동일 VPC에 포함된 VM에서 접근 가능하다.
-      - Zone Type: Mount Target을 동일한 Zone 내에 포함된 VM에서 접근 가능하다. 
+      - Region Type: Mount Target을 Region 내 동일 VPC의 `Access Subnet`들에 포함된 VM에서 접근 가능하다.
+      - Zone Type: Mount Target을 동일한 Zone의 `Access Subnet`들에 포함된 VM에서 접근 가능하다. 
     - Region Type은 다시 `VPC-based Shared File Storage`와 `Zone-based Shared File Storage`로 구분된다. 
       - VPC-based Shared File Storage: VPC 내에 하나의 Mount Target을 공유한다.
       - Zone-based Shared File Storage: VPC 내에 Zone 당 하나의 Mount Target을 공유한다.
     - 사용자는 Meta API를 활용하여 대상 CSP가 제공하는 File Storage Type 종류를 확인할 수 있으며,
-    - Meta API를 활용하여 대상 CSP에서 제공하는 Type별 옵션을 획득하여 CSP에 특화된 Type 설정이 가능하다.
   - **Meta API 제공 정보**
-    - 대상 CSP가 제공하는 File Storage Type 정보
-    - 대상 CSP가 제공하는 File Storage Type 설정 관련 정보 등
+    - 대상 CSP가 제공하는 File Storage Type 정보 등
 
   <br>
 
