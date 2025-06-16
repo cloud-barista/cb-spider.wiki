@@ -61,8 +61,8 @@
       - 동일 VPC(Region Type) 또는 동일 Zone(Zone Type)으로 한정된다. 
   - **2. Advanced Setup(CSP-Specific)**
     - CB-Spider 제공 Type은 그림에서 보는 바와 같이, `Region Type`과 `Zone Type`으로 구분된다. 
-      - Region Type: Mount Target을 Region 내 동일 VPC의 `Access Subnet`들에 포함된 VM에서 접근 가능하다.
-      - Zone Type: Mount Target을 동일한 Zone의 `Access Subnet`들에 포함된 VM에서 접근 가능하다. 
+      - Region Type: Region 내 File System과 동일 VPC의 `Access Subnet`들에 포함된 VM에서 Mount Target을 Mount하여 접근 가능하다.
+      - Zone Type: 동일한 Zone의 `Access Subnet`들에 포함된 VM에서 Mount Target을 Mount하여 접근 가능하다. 
     - Region Type은 다시 `VPC-based Shared File Storage`와 `Zone-based Shared File Storage`로 구분된다. 
       - VPC-based Shared File Storage: VPC 내에 하나의 Mount Target을 공유한다.
       - Zone-based Shared File Storage: VPC 내에 Zone 당 하나의 Mount Target을 공유한다.
