@@ -157,6 +157,12 @@
 <br>
 
 ### [AnyCall API Extension AWS Driver 적용 사례]
+- AWS Driver에 `CPU Monitoring` 적용 사례
+  - 세부 내용: [cb-spider/cloud-control-manager/cloud-driver/drivers/aws/resources/AnyCallHandler.go:fetchMonitoringData()](https://github.com/cloud-barista/cb-spider/blob/a44f09e3ed7d92bb1ada226e62bdd608057c7e76/cloud-control-manager/cloud-driver/drivers/aws/resources/AnyCallHandler.go#L426)
+  - 활용 방법: [AnyCall Usecase ‐ AWS CPU Monitoring](AnyCall-Usecase-‐-AWS-CPU-Monitoring)
+
+<br>
+
 - AWS Driver에 `createTags`, `associateIamInstanceProfile`, `getRegionInfo` 등의 적용 사례 
   - 세부 내용: [cb-spider/cloud-control-manager/cloud-driver/drivers/aws/resources/AnyCallHandler.go](https://github.com/cloud-barista/cb-spider/blob/master/cloud-control-manager/cloud-driver/drivers/aws/resources/AnyCallHandler.go)
 
