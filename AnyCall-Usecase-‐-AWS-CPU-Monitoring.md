@@ -7,8 +7,9 @@
 
 ### 2. VM CPU 모니터링 정보 확인 방법
 - VM 생성 후 최소 5분 정도 지난 후에
-- 생성시 사용한 `ConnectionName`과 생성된 VM의 `CSP Id`를 이용하여 
-- 다음처럼 AnyCall을 이용한 모니터링 정보 요청
+- 다음처럼 AnyCall API를 이용한 모니터링 정보 요청
+  - VM 생성시 사용한 `ConnectionName`과 
+  - 생성된 VM의 `CSP Id`를 이용한 `vmId`-`Value` 설정
 
   ```
   watch -n 1 'curl -sX POST http://localhost:1024/spider/anycall -H "Content-Type: application/json" -d '\''{
