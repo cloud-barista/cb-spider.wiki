@@ -81,7 +81,7 @@
   * [Tag and Cloud Driver API](Tag-and-Cloud-Driver-API)
   * [AnyCall API Extension Guide](AnyCall-API-Extension-Guide)
     * [AWS CPU Monitoring](AnyCall-Usecase-‐-AWS-CPU-Monitoring)
-    * [GCP TPU](AnyCall-API-Extension-Guide#anycall-api-extension-gcp-driver-적용-사례)
+    * [GCP TPU Infra](AnyCall-API-Extension-Guide#anycall-api-extension-gcp-driver-적용-사례)
 
 * Test Reports
   * [v0.2.8-for-espresso-release](Test-Reports-of-v0.2.8-for-espresso-release)
