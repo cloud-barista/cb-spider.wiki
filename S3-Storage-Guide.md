@@ -226,3 +226,25 @@ KTCloud VPC | obj-e-1.ktcloud.com | 별도 발급 | 별도 발급 | true | false
 <div align="center">
   <img width="612" alt="image" src="https://github.com/user-attachments/assets/4eea1864-d632-40d1-baf6-831727b9d84b" />
 </div>
+
+### 7. 제공 기능 및 지원 CSP 현황
+- 배포 기능: Bucket 생성/삭제, 멀티 파일 업로드/다운로드/삭제, Object Version 관리
+- 배포 CSP: AWS, IBM VPC, KT VPC
+- CSP별 시험 현황
+
+|        | **Bucket 생성** | **멀티 파일 업로드**<br>(5MB, 1GB) | **파일 다운로드**<br>(1GB) | **멀티 파일 삭제** | **Versioning** | **Bucket 삭제** | **v0.11.0<br>배포 CSP** |
+|:------:|:---------------:|:----------------------------------:|:--------------------------:|:------------------:|:--------------:|:----------------:|:-------------------------:|
+| **AWS**      |      O       |                O                 |            O             |         O         |       O        |        O         |            O            |
+| **IBM VPC**  |      O       |                O                 |            O             |         O         |       O        |        O         |            O            |
+| **KT VPC**   |      O       |                O                 |            O             |         O         |       O        |        O         |            O            |
+| **GCP**      |      O       |                O                 |            O             | X (한개씩만 삭제가능) | X (version 목록 안보임) |        O         |                         |
+| **Alibaba**  |      O       |                O                 |            O             |         O         | X (empty 완료 후, bucket 삭제가 안됨) |        O         |                         |
+| **NCP VPC**  |      O       |                O                 |            O             |         O         | X (enable 설정 안됨)     |        O         |                         |
+| **NHN**      |      O       |                O                 |            O             |         O         | X (enable 설정 안됨)     |        O         |                         |
+
+- 대기 중인 CSP
+
+
+  - Azure: S3 비호환 => Driver 구현 예정
+  - Tencent: S3 일부 호환 => ListObjects, Delete Bucket 등 일부 API 오류 분석중
+  - OpenStack: 환경 부재로 테스트 불가 => 환경 준비 중
