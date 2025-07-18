@@ -24,6 +24,9 @@
   ```
   curl -X PUT "http://localhost:1024/spider-bucket-112?ConnectionName=aws-config01"
   ```
+- API 반환 포맷
+  - 현재 XML 형식 제공 
+  - 추후 JSON 옵션 제공 예정
 
 ### 3. CB-Spider S3 Storage 설정 가이드
 - 연동 대상 CSP Console에서 Object Storage 사용 enable 및 권한 설정
