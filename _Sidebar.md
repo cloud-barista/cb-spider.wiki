@@ -18,6 +18,7 @@
   * [VM Spec Info Guide](VM-Spec-Info-Guide)
   * [VM Price Info Guide](VM-Price-Info-Guide)
   * [Zone-based Control Guide](Zone‐based-Control-Guide)
+  * [S3 Storage Guide](S3-Storage-Guide)
   * [Function Menu](CB-Spider-Menu)
   * [How to get CSP Credentials](How-to-get-CSP-Credentials)
 * [User Interface](CB-Spider-User-Interface)
