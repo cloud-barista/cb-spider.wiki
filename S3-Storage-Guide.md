@@ -151,7 +151,7 @@ KTCloud VPC | obj-e-1.ktcloud.com | 별도 발급 | 별도 발급 | true | false
   - (9) 현재 Bucket의 CORS 설정 및 삭제
 
 <div align="center">
-  <img width="900" alt="image" src="https://github.com/user-attachments/assets/d131e48c-23b3-4940-9d87-afb6739dee69" />
+  <img width="1100" alt="image" src="https://github.com/user-attachments/assets/d131e48c-23b3-4940-9d87-afb6739dee69" />
 </div>
 
 
