@@ -265,6 +265,6 @@ KTCloud VPC | obj-e-1.ktcloud.com | 별도 발급 | 별도 발급 | true | false
 
 -----------
 
-### 참고: AWS S3 Reference
+### ※ 참고: AWS S3 Reference
 - #### [AWS S3 User Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/)
 - #### [AWS S3 REST API Reference](https://docs.aws.amazon.com/AmazonS3/latest/API/Welcome.html)
