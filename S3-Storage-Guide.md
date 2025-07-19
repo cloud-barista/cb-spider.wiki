@@ -55,8 +55,8 @@
 
 - #### [AWS S3 표준 API와 CB-Spider S3 표준 API 비교
   - ##### [AWS S3 API List](AWS-S3-API-List)
-  - ##### [CB-Spider S3 API List](CB-Spider-S3-API-List)
-  - ##### [AWS S3 API vs. CB-Spider S3 API](AWS-S3-Standard-API-vs.-CB-Spider-S3-API)
+  - ##### [CB-Spider S3 API List](CB%E2%80%90Spider-S3-API-List)
+  - ##### [AWS S3 API vs. CB-Spider S3 API](AWS-S3-Standard-API-vs.-CB%E2%80%90Spider-S3-API)
 
 
 <br>
