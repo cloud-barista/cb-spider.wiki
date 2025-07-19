@@ -10,7 +10,7 @@
   <img width="350" alt="image" src="https://github.com/user-attachments/assets/7c64d864-f75e-4fab-80eb-a2bae962db4c" />
 </div>
 
-## 2. S3 Storage 제공 기능 및 지원 CSP 현황 (v0.10.0 기준)
+## 2. S3 Storage 제공 기능 및 지원 CSP 현황 ([v0.11.0](https://github.com/cloud-barista/cb-spider/tree/v0.11.0) 기준)
 - 배포 기능: Bucket 생성/삭제, 멀티 파일 업로드/다운로드/삭제, Object Version 관리
 - 배포 CSP: AWS, IBM VPC, KT VPC
 - CSP별 시험 현황
@@ -34,7 +34,7 @@
 
 <br>
 
-## 3. S3 Storage API (v0.10.0 기준)
+## 3. S3 Storage API ([v0.11.0](https://github.com/cloud-barista/cb-spider/tree/v0.11.0) 기준)
 - CB-Spider S3 Storage API는 AWS S3 표준 API를 준수한다. 
 - CB-Spider S3 Storage API는 Spider Connection 설정을 이용한 인증을 제공한다.
   - 사전 설정으로 Connection 설정이 사용하는 Credential에 S3 인증 정보를 추가해야 한다.
@@ -61,7 +61,7 @@
 
 <br>
 
-## 4. S3 Storage 설정 가이드 (v0.10.0 기준)
+## 4. S3 Storage 설정 가이드 ([v0.11.0](https://github.com/cloud-barista/cb-spider/tree/v0.11.0) 기준)
 - 연동 대상 CSP Console에서 Object Storage 사용 enable 및 권한 설정
 - 기존 CB-Spider Connection의 Credential 정보에 다음 S3 관련 정보 추가 필요
   ``` 
