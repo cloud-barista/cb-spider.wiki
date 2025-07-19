@@ -24,7 +24,6 @@
 
 - ### Supported Emulator and Drivers:
   - Mock Driver: used for testing and getting started guides.
-  - Cloud-Twin Driver: The Cloud-Twin used for monitoring test and performance testing(now, private Repos).
 
 <br>
 
