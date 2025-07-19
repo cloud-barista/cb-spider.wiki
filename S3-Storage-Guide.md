@@ -7,7 +7,7 @@
 <br>
 
 <div align="center">
-  <img width="256" height="195" alt="image" src="https://github.com/user-attachments/assets/7c64d864-f75e-4fab-80eb-a2bae962db4c" />
+  <img width="350" alt="image" src="https://github.com/user-attachments/assets/7c64d864-f75e-4fab-80eb-a2bae962db4c" />
 </div>
 
 ## 2. S3 Storage 제공 기능 및 지원 CSP 현황 (v0.10.0 기준)
