@@ -1,4 +1,3 @@
-<br>
 
 ## 1. CB-Spider S3 Storage 개요
 - CB-Spider는 멀티 클라우드 Object Storage를 AWS S3 표준 방법 및 API를 이용하여 동일한 형상으로 관리할 수 있다.
