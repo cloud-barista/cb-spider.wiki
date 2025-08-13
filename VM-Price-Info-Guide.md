@@ -10,8 +10,8 @@
 
 	| 항목 | 설명 |
 	|------|------|
-	| **제공 정보** | VM Spec 기준 OnDemand 가격 정보 (USD / Hour) <br> ※ VM Spec Price:  CSP별 Disk, Network 포함 여부 상이함 |
-	| **제공 방법** | 각 CSP API 기반의 최신 가격 정보 제공 |
+	| **제공 정보** | VM Spec 기준 OnDemand 가격 정보 (USD / Hour) <br> ※ VM Spec Price:  CSP별 Root Disk, Network 포함 여부 상이함 |
+	| **제공 방법** | 각 CSP API 기반의 최신 가격 정보 제공 <br> ※ 예외: GCP 경우 [Compute Pricing Page](https://cloud.google.com/compute/all-pricing?hl=en) 기반 최신 가격 정보 제공  |
 	| **정확도** | 가격: 100% 정확 / 개수: 약간의 오차 허용 |
 	| **검증 기준** | 각 CSP 공식 웹사이트 가격 정보 기준 |
 	| **지원 CSP** | AWS, Azure, GCP, Alibaba, Tencent, IBM VPC, NCP VPC|
@@ -25,7 +25,7 @@
 	|-----|-------------|-----------|--------------|------|
 	| **AWS** | 정확 | Web과 동일 | [AWS EC2 Pricing](https://aws.amazon.com/ec2/pricing/on-demand/) |  |
 	| **Azure** | 정확 | Web보다 50여개 많음 | [Azure VM Pricing](https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/#pricing) |  |
-	| **GCP** | 정확 | 일부 제공 안됨 | [GCP Compute Pricing](https://cloud.google.com/compute/all-pricing?hl=en) | 통화: KRW 등 환경 설정 의존 ⇒ USD로 개선 예정 |
+	| **GCP** | 정확 | Web과 일부 차이 | [GCP Compute Pricing](https://cloud.google.com/compute/all-pricing?hl=en) | API로 제공하는 VM Spec 기준으로 가격 제공 <br> ※ `API 제공 VM Spec 목록` != `Compute Pricing Page 제공 VM Spec 목록`  |
 	| **Alibaba** | 정확 | 변동 가능 | [Alibaba ECS Pricing](https://www.alibabacloud.com/en/product/ecs?_p_lc=1&spm=a3c0i.7938564.8215766810.1.27fe441e3kyo5w) | 가격 개수: Available Instance Type 기준 |
 	| **Tencent** | 정확 | Web 보다 10여개 많음 | [Tencent CVM Pricing](https://intl.cloud.tencent.com/pricing/cvm/overview) |  |
 	| **IBM VPC** | 정확 | Web 보다 10여개 적음 | [IBM VPC Pricing](https://cloud.ibm.com/infrastructure/provision/vs) | API 미제공 항목 존재 |
@@ -36,7 +36,7 @@
 
 ### 3. CB-Spider VM Price Info API 및 제공 정보 예시
 - 사용자는 다음과 같은 [CB-Spider REST API](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BCloud%20Metadata%5D%20Price%20Info)를 이용하여 VM Price 정보를 JSON 규격으로 제공 받는다.
-  - ※ 현재 Filter 기능은 정상 동작하지 않음
+  - **※ 현재 Filter 기능은 정상 동작하지 않음**
 
   ```http
   POST /priceinfo/vm/{RegionName}
@@ -107,7 +107,7 @@
 
 <br>
 
-- 대상 Region 선택 및 VM Price 정보를 요청한다. ( ※ 현재 Filter 기능은 정상 동작하지 않음 )
+- 대상 Region 선택 및 VM Price 정보를 요청한다. ( **※ 현재 Filter 기능은 정상 동작하지 않음** )
 
 ![image](https://github.com/user-attachments/assets/8bf58348-3b35-4fc1-bd5b-17b4d7cf0f77)
 
