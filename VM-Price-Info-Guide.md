@@ -11,7 +11,7 @@
 	| 항목 | 설명 |
 	|------|------|
 	| **제공 정보** | VM Spec 기준 OnDemand 가격 정보 (USD / Hour) <br> ※ VM Spec Price:  CSP별 Root Disk, Network 포함 여부 상이함 |
-	| **제공 방법** | 각 CSP API 기반의 최신 가격 정보 제공 <br> ※ 예외: GCP 경우 [Compute Pricing Page](https://cloud.google.com/compute/all-pricing?hl=en) 기반 최신 가격 정보 제공  |
+	| **제공 방법** | 각 CSP API 기반의 최신 가격 정보 제공 <br> ※ 예외: GCP 경우 [Compute Pricing Page](https://cloud.google.com/compute/all-pricing?hl=en) 기반 최신 가격 정보 제공([사유](GCP-Price-Info-Driver-Development-Guide))  |
 	| **정확도** | 가격: 100% 정확 / 개수: 약간의 오차 허용 |
 	| **검증 기준** | 각 CSP 공식 웹사이트 가격 정보 기준 |
 	| **지원 CSP** | AWS, Azure, GCP, Alibaba, Tencent, IBM VPC, NCP VPC|
