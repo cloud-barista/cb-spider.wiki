@@ -4,9 +4,44 @@
     * GCP Price Info 드라이버 개발관련 이슈 및 추진 현황
 ```
 
-- 선수과목: [Price Info and Cloud Driver API](https://github.com/cloud-barista/cb-spider/wiki/Price-Info-and-Cloud-Driver-API)
-
 ----------------
+### [다음 (2) 방법으로 개발됨] 2025.08.13.
+
+* **GCP VM 가격 구하는 방법 2가지**
+  - (1) GCP API 조합으로만 구하는 방법
+  - (2) [GCP Compute Pricing](https://cloud.google.com/compute/all-pricing?hl=en) 웹 페이지 fetch/분석으로 구하는 방법
+
+<br>
+
+* **(1) GCP API 조합으로만 구하는 방법 흐름**
+  - (a) GCP API로 Region의 VMspec List 구하기
+  - (b) GCP API로 SKUs 조회를 통해서 Compute Family 목록을 구함
+  - (c) Compute Family별로 vCPU, Mem, GPU, Local SSD 등 구성 자원들의 시간당 단가 혹은 GB당 단가 등 구하기
+  - (d) `(a)`에서 구한 VMSpec 목록을 순회하면서, VMSpec별 소속 Family 찾고, Family 단가를 이용해서 VM 가격 구하기 
+    - 예시: (vCPU 가격 × 2) + (메모리 가격 × 8)
+  - (e) Region의 전체 VMSpec 가격 정보 제공
+  - ※ 이슈: 전체 흐름이 복잡함
+  - ※ 이슈: VMSpec별 Compute Family를 구하는 방법이 Compute Family Description 정보에서 string pattern으로 찾아야함(불안정)
+  - ※ 이슈: local SSD를 제공하는 VMSpec(*-lssd) 가격의 경우 {단가 X 용량}인데, API로 얻은 SKUs 정보에서는 포함된 SSD의 용량을 구할수 없음. 
+    - 결국 용량이 제공되는 웹페이지를 추가로 파싱해서 얻어와야 함.
+    - GPU를 기본 제공하는 VMSpec의 경우에도 GPU 단가를 구해야 하는데, 쉬운 일이 아님
+
+<br>
+
+* **(2) [GCP Compute Pricing](https://cloud.google.com/compute/all-pricing?hl=en) 웹 페이지 fetch/분석으로 구하는 방법 흐름**
+  - (a) GCP API로 Region의 VMspec List 구하기
+  - (b) url(https://cloud.google.com/compute/all-pricing?hl=en)을 fetch해옴
+  - (c) 모든 Region의 모든 MachineType(VMSpec)에 대한 가격 정보를 포함하는 데이터 구조를 파싱해서 보관함
+  - (d) `(a)`에서 구한 VMSpec 목록을 순회하면서, `(c)`에서 조회
+  - (e) Region의 전체 VMSpec 가격 정보 제공
+  - ※ 이슈: 데이터 구조 분석/파싱이 복잡함
+  - ※ 장점: VMSpec별 정확한 가격이 제공됨. 
+  - ※ 장점: fetch해온 페이지에는 마치 API로 얻은 가격 정보와 같이 실시간 가격이며, 모든 가격 정보가 데이터 구조에 포함되어 있음
+
+------
+
+이하 Old data
+
 
 ### [이슈]
 - GetPriceInfo() 제공 형상을 위한 적합한 API 부재
