@@ -25,7 +25,6 @@
   * AdminWeb Tool Guide
     * [AdminWeb Guide](CB-Spider-AdminWeb-Guide)
       * [Region/Zone Info Guide](AdminWeb-Region-Zone-Information-Guide)
-      * [Price Info Guide](AdminWeb-Product-and-Price-Information-Guide)
       * [Disk Management Guide](AdminWeb-Disk-Management-Guide)
       * [MyImage Management Guide](AdminWeb-MyImage-Management-Guide)
       * [API Call Log Page guide](%5BAdminWeb%5D-API-Call-Log-Page-Guide)
@@ -41,7 +40,6 @@
     * [Simple/Sample API Guide](Simple-Sample-API-Guide)
     * [Readiness Check Guide](Readiness-Check-Guide)
     * [Region/Zone Info Guide](REST-API-Region-Zone-Information-Guide)
-    * [Price Info Guide](RestAPI-Multi‐Cloud-Price-Information-Guide)
     * [How to get Image List](How-to-get-Image-List-with-REST-API)
     * [GET-BODY and GET-PARAM History](GET‐BODY-Method-History)
   * NLI Guide
@@ -64,10 +62,6 @@
   * [VM User Development Guide](CB-Spider-VM-User-Guide)
   * [What is the CSP SDK API Version of drivers](What-is-the-CSP-SDK-API-Version-of-drivers)
   * [Region Zone Info and Driver API](Region-Zone-Driver-API)
-  * [Price Info and Driver API](Price-Info-and-Cloud-Driver-API)
-    * [AWS Price Info Driver Development Guide](https://github.com/cloud-barista/cb-spider/issues/1055#issuecomment-1945043075)
-    * [Tencent Price Info Driver Development Guide](Tencent-Price-Info-Driver-Development-Guide)
-    * [GCP Price Info Driver Development Guide](GCP-Price-Info-Driver-Development-Guide)
   * [(StartVM TerminateVM) API Call Counts and Waiting]((StartVM-TerminateVM)-API-Call-Counts-and-Waiting-Status)
   * [StartVM and TerminateVM Main Flow of drivers](StartVM-and-TerminateVM-Main-Flow-of-Cloud-Drivers)
   * [VM Root Disk Configuration Guide](VM-Root-Disk-Configuration-Guide)
