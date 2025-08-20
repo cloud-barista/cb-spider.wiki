@@ -12,17 +12,17 @@
 
 ## 2. S3 Storage 제공 기능 및 지원 CSP 현황 ([v0.11.0](https://github.com/cloud-barista/cb-spider/tree/v0.11.0) 기준)
 - 배포 기능: Bucket 생성/삭제, 멀티 파일 업로드/다운로드/삭제, Object Version 관리
-- 배포 CSP: AWS, IBM VPC, KT VPC
+- 배포 CSP: AWS, IBM, KT
 - CSP별 시험 현황
 
 |        | **Bucket 생성** | **멀티 파일 업로드**<br>(5MB, 1GB) | **파일 다운로드**<br>(1GB) | **멀티 파일 삭제** | **Versioning** | **Bucket 삭제** | **v0.11.0<br>배포 CSP** |
 |:------:|:---------------:|:----------------------------------:|:--------------------------:|:------------------:|:--------------:|:----------------:|:-------------------------:|
 | **AWS**      |      O       |                O                 |            O             |         O         |       O        |        O         |            O            |
-| **IBM VPC**  |      O       |                O                 |            O             |         O         |       O        |        O         |            O            |
-| **KT VPC**   |      O       |                O                 |            O             |         O         |       O        |        O         |            O            |
+| **IBM**  |      O       |                O                 |            O             |         O         |       O        |        O         |            O            |
+| **KT**   |      O       |                O                 |            O             |         O         |       O        |        O         |            O            |
 | **GCP**      |      O       |                O                 |            O             | X (한개씩만 삭제가능) | X (version 목록 안보임) |        O         |                         |
 | **Alibaba**  |      O       |                O                 |            O             |         O         | X (empty 완료 후, bucket 삭제가 안됨) |        O         |                         |
-| **NCP VPC**  |      O       |                O                 |            O             |         O         | X (enable 설정 안됨)     |        O         |                         |
+| **NCP**  |      O       |                O                 |            O             |         O         | X (enable 설정 안됨)     |        O         |                         |
 | **NHN**      |      O       |                O                 |            O             |         O         | X (enable 설정 안됨)     |        O         |                         |
 
 <br>
@@ -111,10 +111,10 @@ CSP | S3Endpoint   Format | S3AccessKey | S3SecretKey | S3UseSSL | S3RegionRequi
 AWS | s3.{region}.amazonaws.com | aws_access_key_id와 동일 | aws_secret_access_key와 동일 | true | true  
 GCP | storage.googleapis.com | 별도 발급 | 별도 발급 | true | true  
 Alibaba | oss-{region}.aliyuncs.com | ClientId와 동일 | ClientSecret와 동일 | true | false  
-IBM VPC | s3.{region}.cloud-object-storage.appdomain.cloud | 별도 발급 | 별도 발급 | true | false  
-NCP VPC | {region}.object.ncloudstorage.com | ClientId와 동일 | ClientSecret와 동일 | true | false  
-NHNCloud | {region}-api-object-storage.nhncloudservice.com | 별도 발급 | 별도 발급 | true | true  
-KTCloud VPC | obj-e-1.ktcloud.com | 별도 발급 | 별도 발급 | true | false  
+IBM | s3.{region}.cloud-object-storage.appdomain.cloud | 별도 발급 | 별도 발급 | true | false  
+NCP | {region}.object.ncloudstorage.com | ClientId와 동일 | ClientSecret와 동일 | true | false  
+NHN | {region}-api-object-storage.nhncloudservice.com | 별도 발급 | 별도 발급 | true | true  
+KT | obj-e-1.ktcloud.com | 별도 발급 | 별도 발급 | true | false  
 
 
 - 참고: CSP별 S3 인증 설정시 활용 포맷
@@ -140,28 +140,28 @@ KTCloud VPC | obj-e-1.ktcloud.com | 별도 발급 | 별도 발급 | true | false
         {"Key": "S3UseSSL", "Value": "true"}, 
         {"Key": "S3RegionRequired", "Value": "false"}
 
-    [IBM VPC]
+    [IBM]
         {"Key": "S3Endpoint", "Value": "s3.{region}.cloud-object-storage.appdomain.cloud"},
         {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급
         {"Key": "S3SecretKey", "Value": "***"},  // 별도 발급
         {"Key": "S3UseSSL", "Value": "true"},
         {"Key": "S3RegionRequired", "Value": "false"}]}'
 
-    [NCP VPC]
+    [NCP]
         {"Key": "S3Endpoint", "Value": "{region}.object.ncloudstorage.com"},
         {"Key": "S3AccessKey", "Value": "***"}, // ClientId와 동일
         {"Key": "S3SecretKey", "Value": "***"}, // ClientSecret과 동일
         {"Key": "S3UseSSL", "Value": "true"},
         {"Key": "S3RegionRequired", "Value": "false"}
 
-     [NHNCloud]
+     [NHN]
         {"Key": "S3Endpoint", "Value": "{region}-api-object-storage.nhncloudservice.com"},
         {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급
         {"Key": "S3SecretKey", "Value": "***"},  // 별도 발급
         {"Key": "S3UseSSL", "Value": "true"},
         {"Key": "S3RegionRequired", "Value": "true"}
 
-    [KTCloud VPC]
+    [KT]
         {"Key": "S3Endpoint", "Value": "obj-e-1.ktcloud.com"},
         {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급
         {"Key": "S3SecretKey", "Value": "***"},  // 별도 발급
