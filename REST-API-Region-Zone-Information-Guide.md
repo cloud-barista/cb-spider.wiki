@@ -433,57 +433,45 @@ curl -sX GET "http://localhost:1024/spider/orgregion?ConnectionName=openstack-co
 curl -sX GET "http://localhost:1024/spider/orgzone?ConnectionName=openstack-config01" | json_pp
 ```
 
-[NCP]
+
+[ncp]
 ```
 curl -sX GET "http://localhost:1024/spider/preconfig/regionzone?DriverName=ncp-driver01&CredentialName=ncp-credential01" | json_pp
-curl -sX GET "http://localhost:1024/spider/preconfig/regionzone/USWN?DriverName=ncp-driver01&CredentialName=ncp-credential01" | json_pp
+curl -sX GET "http://localhost:1024/spider/preconfig/regionzone/SGN?DriverName=ncp-driver01&CredentialName=ncp-credential01" | json_pp
 curl -sX GET "http://localhost:1024/spider/preconfig/orgregion?DriverName=ncp-driver01&CredentialName=ncp-credential01" | json_pp
 ```
 ```
 curl -sX GET "http://localhost:1024/spider/regionzone?ConnectionName=ncp-korea1-config" | json_pp
-curl -sX GET "http://localhost:1024/spider/regionzone/USWN?ConnectionName=ncp-korea1-config" | json_pp
+curl -sX GET "http://localhost:1024/spider/regionzone/SGN?ConnectionName=ncp-korea1-config" | json_pp
 curl -sX GET "http://localhost:1024/spider/orgregion?ConnectionName=ncp-korea1-config" | json_pp
 curl -sX GET "http://localhost:1024/spider/orgzone?ConnectionName=ncp-korea1-config" | json_pp
 ```
 
-[NCPVPC]
+[NHN]
 ```
-curl -sX GET "http://localhost:1024/spider/preconfig/regionzone?DriverName=ncpvpc-driver01&CredentialName=ncpvpc-credential01" | json_pp
-curl -sX GET "http://localhost:1024/spider/preconfig/regionzone/SGN?DriverName=ncpvpc-driver01&CredentialName=ncpvpc-credential01" | json_pp
-curl -sX GET "http://localhost:1024/spider/preconfig/orgregion?DriverName=ncpvpc-driver01&CredentialName=ncpvpc-credential01" | json_pp
-```
-```
-curl -sX GET "http://localhost:1024/spider/regionzone?ConnectionName=ncpvpc-korea1-config" | json_pp
-curl -sX GET "http://localhost:1024/spider/regionzone/SGN?ConnectionName=ncpvpc-korea1-config" | json_pp
-curl -sX GET "http://localhost:1024/spider/orgregion?ConnectionName=ncpvpc-korea1-config" | json_pp
-curl -sX GET "http://localhost:1024/spider/orgzone?ConnectionName=ncpvpc-korea1-config" | json_pp
-```
-
-[HNH]
-```
-curl -sX GET "http://localhost:1024/spider/preconfig/regionzone?DriverName=nhncloud-driver01&CredentialName=nhncloud-credential01" | json_pp
-curl -sX GET "http://localhost:1024/spider/preconfig/regionzone/JP1?DriverName=nhncloud-driver01&CredentialName=nhncloud-credential01" | json_pp
-curl -sX GET "http://localhost:1024/spider/preconfig/orgregion?DriverName=nhncloud-driver01&CredentialName=nhncloud-credential01" | json_pp
+curl -sX GET "http://localhost:1024/spider/preconfig/regionzone?DriverName=nhn-driver01&CredentialName=nhn-credential01" | json_pp
+curl -sX GET "http://localhost:1024/spider/preconfig/regionzone/JP1?DriverName=nhn-driver01&CredentialName=nhn-credential01" | json_pp
+curl -sX GET "http://localhost:1024/spider/preconfig/orgregion?DriverName=nhn-driver01&CredentialName=nhn-credential01" | json_pp
 ```
 ```
-curl -sX GET "http://localhost:1024/spider/regionzone?ConnectionName=nhncloud-korea-pangyo-config" | json_pp
-curl -sX GET "http://localhost:1024/spider/regionzone/JP1?ConnectionName=nhncloud-korea-pangyo-config" | json_pp
-curl -sX GET "http://localhost:1024/spider/orgregion?ConnectionName=nhncloud-korea-pangyo-config" | json_pp
-curl -sX GET "http://localhost:1024/spider/orgzone?ConnectionName=nhncloud-korea-pangyo-config" | json_pp
+curl -sX GET "http://localhost:1024/spider/regionzone?ConnectionName=nhn-korea-pangyo-config" | json_pp
+curl -sX GET "http://localhost:1024/spider/regionzone/JP1?ConnectionName=nhn-korea-pangyo-config" | json_pp
+curl -sX GET "http://localhost:1024/spider/orgregion?ConnectionName=nhn-korea-pangyo-config" | json_pp
+curl -sX GET "http://localhost:1024/spider/orgzone?ConnectionName=nhn-korea-pangyo-config" | json_pp
 ```
 
-[KT]
+[KTCLASSIC]
 ```
-curl -sX GET "http://localhost:1024/spider/preconfig/regionzone?DriverName=ktcloud-driver01&CredentialName=ktcloud-credential01" | json_pp
-curl -sX GET "http://localhost:1024/spider/preconfig/regionzone/KOR-Seoul?DriverName=ktcloud-driver01&CredentialName=ktcloud-credential01" | json_pp
-curl -sX GET "http://localhost:1024/spider/preconfig/orgregion?DriverName=ktcloud-driver01&CredentialName=ktcloud-credential01" | json_pp
+curl -sX GET "http://localhost:1024/spider/preconfig/regionzone?DriverName=ktclassic-driver01&CredentialName=ktclassic-credential01" | json_pp
+curl -sX GET "http://localhost:1024/spider/preconfig/regionzone/KOR-Seoul?DriverName=ktclassic-driver01&CredentialName=ktclassic-credential01" | json_pp
+curl -sX GET "http://localhost:1024/spider/preconfig/orgregion?DriverName=ktclassic-driver01&CredentialName=ktclassic-credential01" | json_pp
 ```
 ```
-curl -sX GET "http://localhost:1024/spider/regionzone?ConnectionName=ktcloud-korea-seoul1-config" | json_pp
-curl -sX GET "http://localhost:1024/spider/regionzone/KOR-Seoul?ConnectionName=ktcloud-korea-seoul1-config" | json_pp
-curl -sX GET "http://localhost:1024/spider/orgregion?ConnectionName=ktcloud-korea-seoul1-config" | json_pp
-curl -sX GET "http://localhost:1024/spider/orgzone?ConnectionName=ktcloud-korea-seoul1-config" | json_pp
+curl -sX GET "http://localhost:1024/spider/regionzone?ConnectionName=ktclassic-korea-seoul1-config" | json_pp
+curl -sX GET "http://localhost:1024/spider/regionzone/KOR-Seoul?ConnectionName=ktclassic-korea-seoul1-config" | json_pp
+curl -sX GET "http://localhost:1024/spider/orgregion?ConnectionName=ktclassic-korea-seoul1-config" | json_pp
+curl -sX GET "http://localhost:1024/spider/orgzone?ConnectionName=ktclassic-korea-seoul1-config" | json_pp
 ```
 
-[KTVPC] 
-- 시험 제외: KTVPC Driver Repos의 Spider Repos 통합 진행중 
+[KT] 
+- 시험 제외: KT Cloud Driver Repos의 Spider Repos 통합 진행중 
