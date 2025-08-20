@@ -117,7 +117,7 @@
 | **GCP**<br>(us-central1)    | O                 | O                            | * Type-II Cluster <br> * GCP Note 참고 |
 | **Alibaba**<br>(cn-beijing) | O                 | O                            | * Type-I Cluster            |
 | **Tencent**<br>(ap-seoul)   | O                 | O                            | * Type-I Cluster <br> * 관련 Role 설정 필요 |
-| **NHNCloud**<br>(KR1)       | O                 | O                            | * Type-II Cluster           |
+| **NHN**<br>(KR1)       | O                 | O                            | * Type-II Cluster           |
 | **IBM**                     | -                 | -                            | * Type-II Cluster <br> * 추후 통합 예정(Driver 1차 개발 완료) |
 
 
@@ -187,7 +187,7 @@
 - 볼륨의 동적 프로비저닝 ([현황](https://github.com/cloud-barista/cb-spider/issues/1487#issuecomment-2774219898))
   - GCP, Azure: 기본 StorageClass를 제공하고 있으므로 바로 PVC 생성 가능
   - AWS: 적절한 StorageClass를 제공하고 있지 않으므로, 기본 StorageClass를 등록([ebs-sc.yaml](https://github.com/cloud-barista/cb-tumblebug/blob/main/src/testclient/scripts/sequentialFullTest/ebs-sc.yaml))하면 가능
-  - NHNCloud: 적절한 StorageClass를 제공하고 있지 않으므로, 기본 StorageClass를 등록([cinder-sc.yaml](https://github.com/cloud-barista/cb-tumblebug/blob/main/src/testclient/scripts/sequentialFullTest/cinder-sc.yaml))하면 가능
+  - NHN: 적절한 StorageClass를 제공하고 있지 않으므로, 기본 StorageClass를 등록([cinder-sc.yaml](https://github.com/cloud-barista/cb-tumblebug/blob/main/src/testclient/scripts/sequentialFullTest/cinder-sc.yaml))하면 가능
   - Alibaba: StorageClass를 제공하므로 PVC 생성시 명시하고 20GB 이상 지정 필요
   - Tencent: 기본 StorageClass를 제공하므로 바로 PVC 생성 가능하나 10GB 이상 지정 필요
 
