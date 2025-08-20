@@ -34,15 +34,14 @@
 	| GCP          | -   | -    | -           | -        | O    | O    | -     | -  | O       |
 	| Alibaba      | △     | △      | O             | O          | O    | O    | O       | O    | -     |
 	| Tencent      | O     | O      | O             | O          | O    | O    | O       | O    | O     |
-	| IBM VPC      | O     | O      | O             | O          | O    | O    | O       | O    | O       |
+	| IBM          | O     | O      | O             | O          | O    | O    | O       | O    | O       |
 	| OpenStack    | O     | O      | O             | -        | O    | -  | -     | O    | -     |
-	| NCP Classic  | -   | -    | -           | -        | O    | -  | -     | -  | -     |
 	| KT Classic   | -   | -    | -           | -        | O    | O    | O       | -  | -     |
 
   ```
   ※ △: 자원 생성 시에만 Tagging 제공
   ※  - : CSP가 Tagging을 제공하지 않는 자원
-  ※ NHN, NCPVPC, KTVPC: Tagging을 제공하지 않음
+  ※ NHN, NCP, KT VPC: Tagging을 제공하지 않음
      - Tag API 호출시 다음 오류 메시지 반환: "nhn-config does not support TagHandler"
   ```
   ```
