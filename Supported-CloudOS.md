@@ -12,13 +12,12 @@
   | Google Cloud Platform      | GCP      | gcp-driver-v1.0.so   | |
   | Alibaba Cloud | ALIBABA      |  alibaba-driver-v1.0.so  | |
   | Tencent Cloud | TENCENT | tencent-driver-v1.0.so  | |
-  | IBM VPC Cloud | IBM| ibmvpc-driver-v1.0.so   | |
+  | IBM Cloud | IBM| ibm-driver-v1.0.so   | |
   | OpenStack Platform | OPENSTACK     | openstack-driver-v1.0.so  | |
-  | NCP VPC Cloud | NCPVPC | ncpvpc-driver-v1.0.so   | |
-  | NHN Cloud | NHNCLOUD | nhncloud-driver-v1.0.so   | |
-  | KT VPC Cloud | KTCLOUDVPC | ktcloudvpc-driver-v1.0.so   | |
-  | KT Classic Cloud | KTCLOUD | ktcloud-driver-v1.0.so   | |
-  | NCP Classic Cloud | NCP | ncp-driver-v1.0.so   | |
+  | NCP Cloud | NCP | ncp-driver-v1.0.so   | |
+  | NHN Cloud | NHN | nhn-driver-v1.0.so   | |
+  | KT Cloud | KT | kt-driver-v1.0.so   | |
+  | KT Classic Cloud | KTCLASSIC | ktclassic-driver-v1.0.so   | |
 
 <br>
 
