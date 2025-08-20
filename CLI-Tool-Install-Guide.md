@@ -73,10 +73,9 @@
       "IBM",
       "OPENSTACK",
       "NCP",
-      "NCPVPC",
-      "NHNCLOUD",
-      "KTCLOUD",
-      "KTCLOUDVPC",
+      "NHN",
+      "KT",
+      "KTCLASSIC",
       "MOCK"
     ]
   }
