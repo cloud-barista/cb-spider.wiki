@@ -241,14 +241,12 @@ Azure | inbound: ALL Pass <br> outbound: 재시험 필요 | OK | - export SLEEP=
 GCP | All Pass | OK | 
 Alibaba | All Pass | OK |  
 Tencent | [issue ](https://github.com/cloud-barista/cb-spider/issues/650)| OK |  
-IBM(VPC) | All Pass | OK | - Region별로 Image ID 다름 <br> - 필요시 Image ID 변경
+IBM | All Pass | OK | - Region별로 Image ID 다름 <br> - 필요시 Image ID 변경
 OpenStack | All Pass| OK | - Driver팀 시험 결과로 대체 <br> - 사유: [ETRI 환경 이슈 존재](https://github.com/cloud-barista/cb-spider/issues/643)
-CloudIt | All Pass(ICMP제외) | OK | - Driver팀 시험 결과로 대체 <br> - 사유: [ssh 접속 이슈](https://github.com/cloud-barista/cb-spider/issues/615#issuecomment-1113951934) <br> - ICMP 비지원
   |   |   |  
-NCPVPC | WIP | - |  
 NCP | WIP | - |  
-NHNCloud | WIP | - |  
-KT(VPC) | 개발 예정 |   |  
+NHN | WIP | - |  
+KT | 개발 예정 |   |  
 
 
 ---
