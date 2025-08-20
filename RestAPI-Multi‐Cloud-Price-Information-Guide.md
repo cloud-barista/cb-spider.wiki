@@ -234,7 +234,7 @@ curl -sX GET "http://localhost:1024/spider/productfamily/ap-guangzhou?Connection
 }
 
 [IBM VPC]
-curl -sX GET "http://localhost:1024/spider/productfamily/us-south?ConnectionName=ibmvpc-us-south-1-config" | json_pp
+curl -sX GET "http://localhost:1024/spider/productfamily/us-south?ConnectionName=ibm-us-south-1-config" | json_pp
 {
    "productfamily" : [
       "is.backup-policy",
