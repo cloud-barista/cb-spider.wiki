@@ -1,3 +1,7 @@
+## [AnyCall:Alibaba] Instance Type and Disk Availability API Guide
+
+<br>
+
 ```
   * Alibaba는 `Zone`에서 활용 가능한 `Instance Type`이 가변적이다. 
   * `Instance Type`에 따라 선택 가능한 `System Disk Type`이 다르다.
@@ -6,6 +10,8 @@
 ```
 - cf) [Expose API for Alibaba DescribeAvailableResource(#1540)](https://github.com/cloud-barista/cb-spider/issues/1540)
 - cf) [AnyCall API Guide](AnyCall-API-Extension-Guide)
+
+<br>
 
 ### [CheckInstanceTypeAvailability API]
 - 현재 Connection의 Region/Zone에서 `InstanceType` 가용성 제공
