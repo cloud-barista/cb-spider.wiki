@@ -75,6 +75,7 @@
   * [Kubernetes and Driver API(PMKS, K8S)](Provider-Managed-Kubernetes-and-Driver-API)
   * [Tag and Cloud Driver API](Tag-and-Cloud-Driver-API)
   * [AnyCall API Extension Guide](AnyCall-API-Extension-Guide)
+    * [Alibaba Availability](AnyCall:-Alibaba-Availability-APIs-Guide)
     * [AWS CPU Monitoring](AnyCall-Usecase-‐-AWS-CPU-Monitoring)
     * [GCP TPU Infra](AnyCall-API-Extension-Guide#anycall-api-extension-gcp-driver-적용-사례)
 
