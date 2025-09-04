@@ -44,9 +44,9 @@
 
 ## 3. S3 Storage API 활용 (since [v0.11.6](https://github.com/cloud-barista/cb-spider/tree/v0.11.6))
 - [CB-Spider Object Storage API Guide](CB‐Spider-Object-Storage-API-Guide)
-  - Spider S3 Full Test 통과: AWS, Alibaba, KT
+  - 연동 CSP: **AWS, Alibaba, KT**
 - [CB-Spider Object Storage API Guide (JSON Format)](CB‐Spider-Object-Storage-API-Guide-(JSON-Format))
-  - Spider S3 Full Test 통과: AWS, KT
+  - 연동 CSP: **AWS, KT**
 
 <br>
 
