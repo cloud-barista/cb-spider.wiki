@@ -64,109 +64,66 @@
 ## 4. S3 Storage 설정 가이드 ([v0.11.0](https://github.com/cloud-barista/cb-spider/tree/v0.11.0) 기준)
 - 연동 대상 CSP Console에서 Object Storage 사용 enable 및 권한 설정
 - 기존 CB-Spider Connection의 Credential 정보에 다음 S3 관련 정보 추가 필요
-  ``` 
-  S3Endpoint
-  S3AccessKey
-  S3SecretKey
-  S3UseSSL
-  S3RegionRequired
-  ```
-- **기존 Compute Credential 설정 방법 예시**
+  - 기존과 동일한 CSP: AWS, Alibaba, NCP
+  - Storage Credential 추가 필요 CSP: GCP, IBM, NHN
+    ``` 
+    S3AccessKey
+    S3SecretKey
     ```
-    curl -X POST http://$RESTSERVER:1024/spider/credential \
-        -H 'Content-Type: application/json' \
-        -d '{
-            "CredentialName": "aws-credential01",
-            "ProviderName": "AWS",
-            "KeyValueInfoList": [
-                {"Key": "aws_access_key_id", "Value": "***"},
-                {"Key": "aws_secret_access_key", "Value": "***"}
-            ]
-        }'
+  - **기존 Compute Credential 설정 방법 예시**
+    ```
+    curl -X POST http://localhost:1024/spider/credential -H 'Content-Type: application/json' -d '{
+        "CredentialName":"nhn-credential01",
+        "ProviderName":"NHN",
+        "KeyValueInfoList": [
+            {"Key":"IdentityEndpoint", "Value":"https://api-identity-infrastructure.nhncloudservice.com"},
+            {"Key":"Username", "Value":"****"},
+            {"Key":"Password", "Value":"****"},
+            {"Key":"DomainName", "Value":"default"},
+            {"Key":"TenantId", "Value":"****"}
+    ]}'
     ```
 
-- **신규 S3 Credential 포함한 설정 방법 예시**
+  - **신규 S3 Credential 포함한 설정 방법 예시**
     ```
-    curl -X POST http://$RESTSERVER:1024/spider/credential \
-        -H 'Content-Type: application/json' \
-        -d '{
-            "CredentialName": "aws-credential01",
-            "ProviderName": "AWS",
-            "KeyValueInfoList": [
-                {"Key": "aws_access_key_id", "Value": "***"},
-                {"Key": "aws_secret_access_key", "Value": "***"},
+    curl -X POST http://localhost:1024/spider/credential -H 'Content-Type: application/json' -d '{
+        "CredentialName":"nhn-credential01",
+        "ProviderName":"NHN",
+        "KeyValueInfoList": [
+            {"Key":"IdentityEndpoint", "Value":"https://api-identity-infrastructure.nhncloudservice.com"},
+            {"Key":"Username", "Value":"****"},
+            {"Key":"Password", "Value":"****"},
+            {"Key":"DomainName", "Value":"default"},
+            {"Key":"TenantId", "Value":"****"},
 
-                {"Key": "S3Endpoint", "Value": "s3.{region}.amazonaws.com"},
-                {"Key": "S3AccessKey", "Value": "***"},
-                {"Key": "S3SecretKey", "Value": "***"},
-                {"Key": "S3UseSSL", "Value": "true"},
-                {"Key": "S3RegionRequired", "Value": "true"}
-            ]
-        }'
+            {"Key": "S3AccessKey", "Value": "****"},  // 신규 발급 추가
+            {"Key": "S3SecretKey", "Value": "****"}   // 신규 발급 추가
+    ]}'
     ```
-- **CSP별 S3 인증 정보 참고** (`별도 발급`: 대상 CSP Console Object Storage에서 발급)
-
-CSP | S3Endpoint   Format | S3AccessKey | S3SecretKey | S3UseSSL | S3RegionRequired
--- | -- | -- | -- | -- | --
-AWS | s3.{region}.amazonaws.com | aws_access_key_id와 동일 | aws_secret_access_key와 동일 | true | true  
-GCP | storage.googleapis.com | 별도 발급 | 별도 발급 | true | true  
-Alibaba | oss-{region}.aliyuncs.com | ClientId와 동일 | ClientSecret와 동일 | true | false  
-IBM | s3.{region}.cloud-object-storage.appdomain.cloud | 별도 발급 | 별도 발급 | true | false  
-NCP | {region}.object.ncloudstorage.com | ClientId와 동일 | ClientSecret와 동일 | true | false  
-NHN | {region}-api-object-storage.nhncloudservice.com | 별도 발급 | 별도 발급 | true | true  
-KT | obj-e-1.ktcloud.com | 별도 발급 | 별도 발급 | true | false  
-
 
 - 참고: CSP별 S3 인증 설정시 활용 포맷
     ```
-    [AWS]
-        {"Key": "S3Endpoint", "Value": "s3.{region}.amazonaws.com"},
-        {"Key": "S3AccessKey", "Value": "***"},  // aws_access_key_id와 동일
-        {"Key": "S3SecretKey", "Value": "***"},  // aws_secret_access_key와 동일
-        {"Key": "S3UseSSL", "Value": "true"},
-        {"Key": "S3RegionRequired", "Value": "true"}
+    [AWS] 전과 동일
 
     [GCP]
-        {"Key": "S3Endpoint", "Value": "storage.googleapis.com"}, 
         {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급
-        {"Key": "S3SecretKey", "Value": "***"},  // 별도 발급
-        {"Key": "S3UseSSL", "Value": "true"}, 
-        {"Key": "S3RegionRequired", "Value": "true"}
+        {"Key": "S3SecretKey", "Value": "***"}  // 별도 발급
 
-    [Alibaba]
-        {"Key": "S3Endpoint", "Value": "oss-{region}.aliyuncs.com"}, 
-        {"Key": "S3AccessKey", "Value": "***"},     // ClientId와 동일
-        {"Key": "S3SecretKey", "Value": "***"},     // ClientSecret과 동일
-        {"Key": "S3UseSSL", "Value": "true"}, 
-        {"Key": "S3RegionRequired", "Value": "false"}
+    [Alibaba] 전과 동일
 
     [IBM]
-        {"Key": "S3Endpoint", "Value": "s3.{region}.cloud-object-storage.appdomain.cloud"},
         {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급
-        {"Key": "S3SecretKey", "Value": "***"},  // 별도 발급
-        {"Key": "S3UseSSL", "Value": "true"},
-        {"Key": "S3RegionRequired", "Value": "false"}]}'
+        {"Key": "S3SecretKey", "Value": "***"}  // 별도 발급
 
-    [NCP]
-        {"Key": "S3Endpoint", "Value": "{region}.object.ncloudstorage.com"},
-        {"Key": "S3AccessKey", "Value": "***"}, // ClientId와 동일
-        {"Key": "S3SecretKey", "Value": "***"}, // ClientSecret과 동일
-        {"Key": "S3UseSSL", "Value": "true"},
-        {"Key": "S3RegionRequired", "Value": "false"}
+    [NCP] 전과 동일
 
-     [NHN]
-        {"Key": "S3Endpoint", "Value": "{region}-api-object-storage.nhncloudservice.com"},
+    [NHN]
         {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급
-        {"Key": "S3SecretKey", "Value": "***"},  // 별도 발급
-        {"Key": "S3UseSSL", "Value": "true"},
-        {"Key": "S3RegionRequired", "Value": "true"}
+        {"Key": "S3SecretKey", "Value": "***"}  // 별도 발급
 
     [KT]
-        {"Key": "S3Endpoint", "Value": "obj-e-1.ktcloud.com"},
         {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급
-        {"Key": "S3SecretKey", "Value": "***"},  // 별도 발급
-        {"Key": "S3UseSSL", "Value": "true"},
-        {"Key": "S3RegionRequired", "Value": "false"}
+        {"Key": "S3SecretKey", "Value": "***"}  // 별도 발급
     ```
 
 ## 5. CB-Spider AdminWeb을 이용한 S3 Storage 활용 예시
