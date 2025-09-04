@@ -1,4 +1,4 @@
-# CB-Spider Object Storage API Guide (JSON Format)
+# CB-Spider Object Storage API Guide (json format)
 
 CB-Spider provides AWS S3-compatible Object Storage API that enables unified management of Object Storage across various Cloud Service Providers (CSPs). This guide demonstrates JSON format input/output examples.
 
