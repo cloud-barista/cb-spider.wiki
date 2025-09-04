@@ -10,123 +10,43 @@
   <img width="350" alt="image" src="https://github.com/user-attachments/assets/7c64d864-f75e-4fab-80eb-a2bae962db4c" />
 </div>
 
-## 2. S3 Storage 제공 기능 및 지원 CSP 현황 ([v0.11.0](https://github.com/cloud-barista/cb-spider/tree/v0.11.0) 기준)
-- 배포 기능: Bucket 생성/삭제, 멀티 파일 업로드/다운로드/삭제, Object Version 관리
-- 배포 CSP: AWS, IBM, KT
-- CSP별 시험 현황
-
-|        | **Bucket 생성** | **멀티 파일 업로드**<br>(5MB, 1GB) | **파일 다운로드**<br>(1GB) | **멀티 파일 삭제** | **Versioning** | **Bucket 삭제** | **v0.11.0<br>배포 CSP** |
-|:------:|:---------------:|:----------------------------------:|:--------------------------:|:------------------:|:--------------:|:----------------:|:-------------------------:|
-| **AWS**      |      O       |                O                 |            O             |         O         |       O        |        O         |            O            |
-| **IBM**  |      O       |                O                 |            O             |         O         |       O        |        O         |            O            |
-| **KT**   |      O       |                O                 |            O             |         O         |       O        |        O         |            O            |
-| **GCP**      |      O       |                O                 |            O             | X (한개씩만 삭제가능) | X (version 목록 안보임) |        O         |                         |
-| **Alibaba**  |      O       |                O                 |            O             |         O         | X (empty 완료 후, bucket 삭제가 안됨) |        O         |                         |
-| **NCP**  |      O       |                O                 |            O             |         O         | X (enable 설정 안됨)     |        O         |                         |
-| **NHN**      |      O       |                O                 |            O             |         O         | X (enable 설정 안됨)     |        O         |                         |
-
 <br>
 
-- **지원 대기 중인 CSP**
-  - Azure: S3 비호환 => Driver 구현 예정
-  - Tencent: S3 일부 호환 => ListObjects, Delete Bucket 등 일부 API 오류 분석중
-  - OpenStack: 환경 부재로 테스트 불가 => 환경 준비 중
-
-<br>
-
-## 3. S3 Storage API ([v0.11.0](https://github.com/cloud-barista/cb-spider/tree/v0.11.0) 기준)
-- CB-Spider S3 Storage API는 AWS S3 표준 API를 준수한다. 
-- CB-Spider S3 Storage API는 Spider Connection 설정을 이용한 인증을 제공한다.
-  - 사전 설정으로 Connection 설정이 사용하는 Credential에 S3 인증 정보를 추가해야 한다.
-- CB-Spider S3 Storage는 Connection 설정을 이용하여 다음과 같이 2가지 형태의 표준 API를 제공한다. 
-  - AWS S3 표준 API: 
-  ```  
-  curl -X PUT "http://localhost:1024/spider-bucket-111" \
-    -H "Authorization: AWS4-HMAC-SHA256 Credential=aws-config01"
-  ```
-  - CB-Spider S3 표준 API:
-  ```
-  curl -X PUT "http://localhost:1024/spider-bucket-112?ConnectionName=aws-config01"
-  ```
-- API 반환 포맷
-  - 현재 XML 형식 제공 
-  - 추후 JSON 옵션 제공 예정
-
-
-- #### [AWS S3 표준 API와 CB-Spider S3 표준 API 비교
-  - ##### [AWS S3 API List](AWS-S3-API-List)
-  - ##### [CB-Spider S3 API List](CB%E2%80%90Spider-S3-API-List)
-  - ##### [AWS S3 API vs. CB-Spider S3 API](AWS-S3-Standard-API-vs.-CB%E2%80%90Spider-S3-API)
-
-
-<br>
-
-## 4. S3 Storage 설정 가이드 ([v0.11.0](https://github.com/cloud-barista/cb-spider/tree/v0.11.0) 기준)
+## 2. S3 Storage 설정 가이드 (since [v0.11.6](https://github.com/cloud-barista/cb-spider/tree/v0.11.6))
 - 연동 대상 CSP Console에서 Object Storage 사용 enable 및 권한 설정
-- 기존 CB-Spider Connection의 Credential 정보에 다음 S3 관련 정보 추가 필요
-  - 기존과 동일한 CSP: AWS, Alibaba, NCP
-  - Storage Credential 추가 필요 CSP: GCP, IBM, NHN
-    ``` 
-    S3AccessKey
-    S3SecretKey
-    ```
-  - **기존 Compute Credential 설정 방법 예시**
-    ```
-    curl -X POST http://localhost:1024/spider/credential -H 'Content-Type: application/json' -d '{
-        "CredentialName":"nhn-credential01",
-        "ProviderName":"NHN",
-        "KeyValueInfoList": [
-            {"Key":"IdentityEndpoint", "Value":"https://api-identity-infrastructure.nhncloudservice.com"},
-            {"Key":"Username", "Value":"****"},
-            {"Key":"Password", "Value":"****"},
-            {"Key":"DomainName", "Value":"default"},
-            {"Key":"TenantId", "Value":"****"}
-    ]}'
-    ```
-
-  - **신규 S3 Credential 포함한 설정 방법 예시**
-    ```
-    curl -X POST http://localhost:1024/spider/credential -H 'Content-Type: application/json' -d '{
-        "CredentialName":"nhn-credential01",
-        "ProviderName":"NHN",
-        "KeyValueInfoList": [
-            {"Key":"IdentityEndpoint", "Value":"https://api-identity-infrastructure.nhncloudservice.com"},
-            {"Key":"Username", "Value":"****"},
-            {"Key":"Password", "Value":"****"},
-            {"Key":"DomainName", "Value":"default"},
-            {"Key":"TenantId", "Value":"****"},
-
-            {"Key": "S3AccessKey", "Value": "****"},  // 신규 발급 추가
-            {"Key": "S3SecretKey", "Value": "****"}   // 신규 발급 추가
-    ]}'
-    ```
-
-- 참고: CSP별 S3 인증 설정시 활용 포맷
+- 일부 CSP 기존 Connection의 Credential 정보에 S3 이증 정보 추가 필요
     ```
     [AWS] 전과 동일
 
     [GCP]
-        {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급
-        {"Key": "S3SecretKey", "Value": "***"}  // 별도 발급
+        {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급 추가
+        {"Key": "S3SecretKey", "Value": "***"}   // 별도 발급 추가
 
     [Alibaba] 전과 동일
 
     [IBM]
-        {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급
-        {"Key": "S3SecretKey", "Value": "***"}  // 별도 발급
+        {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급 추가
+        {"Key": "S3SecretKey", "Value": "***"}   // 별도 발급 추가
 
     [NCP] 전과 동일
 
     [NHN]
-        {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급
-        {"Key": "S3SecretKey", "Value": "***"}  // 별도 발급
+        {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급 추가
+        {"Key": "S3SecretKey", "Value": "***"}   // 별도 발급 추가
 
     [KT]
-        {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급
-        {"Key": "S3SecretKey", "Value": "***"}  // 별도 발급
+        {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급 추가
+        {"Key": "S3SecretKey", "Value": "***"}   // 별도 발급 추가
     ```
 
-## 5. CB-Spider AdminWeb을 이용한 S3 Storage 활용 예시
+<br>
+
+## 3. S3 Storage API (since [v0.11.6](https://github.com/cloud-barista/cb-spider/tree/v0.11.6))
+- [CB-Spider Object Storage API Guide](CB‐Spider-Object-Storage-API-Guide)
+
+<br>
+
+## 4. CB-Spider AdminWeb을 이용한 S3 Storage 활용 예시
 - Connection 선택
 - S3 관리 페이지로 이동
 - S3 관리 주요 기능은 다음과 같다
@@ -146,68 +66,8 @@
 
 <br>
 
-## 6. CB-Spider S3 Storage API 활용 예시
-- **Bucket 생성**
-  - S3 표준 방법
-  ``` 
-  curl -X PUT "http://localhost:1024/spider-bucket-111" \
-    -H "Authorization: AWS4-HMAC-SHA256 Credential=aws-config01"
-  ```
-  - Spider 표준 방법
-  ```
-  curl -X PUT "http://localhost:1024/spider-bucket-112?ConnectionName=aws-config01"
-  ```
 
-- **Bucket 목록**
-  - S3 표준 방법
-  ```
-  curl -X GET "http://localhost:1024/" \
-    -H "Authorization: AWS4-HMAC-SHA256 Credential=aws-config01"
-
-  <?xml version="1.0" encoding="UTF-8"?>
-  <ListAllMyBucketsResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-    <Owner>
-      <ID>aws-config01</ID>
-      <DisplayName>aws-config01</DisplayName>
-    </Owner>
-    <Buckets>
-      <Bucket>
-        <Name>spider-bucket-111</Name>
-        <CreationDate>2025-07-18T14:11:05Z</CreationDate>
-      </Bucket>
-      <Bucket>
-        <Name>spider-bucket-112</Name>
-        <CreationDate>2025-07-18T14:11:26Z</CreationDate>
-      </Bucket>
-    </Buckets>
-  </ListAllMyBucketsResult>
-  ```
-  - Spider 표준 방법
-  ```
-  curl -X GET "http://localhost:1024?ConnectionName=aws-config01"
-
-  <?xml version="1.0" encoding="UTF-8"?>
-  <ListAllMyBucketsResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-    <Owner>
-      <ID>aws-config01</ID>
-      <DisplayName>aws-config01</DisplayName>
-    </Owner>
-    <Buckets>
-      <Bucket>
-        <Name>spider-bucket-111</Name>
-        <CreationDate>2025-07-18T14:11:05Z</CreationDate>
-      </Bucket>
-      <Bucket>
-        <Name>spider-bucket-112</Name>
-        <CreationDate>2025-07-18T14:11:26Z</CreationDate>
-      </Bucket>
-    </Buckets>
-  </ListAllMyBucketsResult>
-  ```
-
-<br>
-
-## 7. `S3 Browser` S3 탐색 도구를 이용한 CB-Spider S3 Storage 활용 예시
+## 5. `S3 Browser` S3 탐색 도구를 이용한 CB-Spider S3 Storage 활용 예시
 - 설치 및 사용 방법 등은 [S3 Browser](https://s3browser.com) 참고
 - CB-Spider Account 설정 방법은 다음과 같다.
   - `Account`: `S3 Compatible Storage` 선택
@@ -224,4 +84,3 @@
 
 ### ※ 참고: AWS S3 Reference
 - #### [AWS S3 User Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/)
-- #### [AWS S3 REST API Reference](https://docs.aws.amazon.com/AmazonS3/latest/API/Welcome.html)
