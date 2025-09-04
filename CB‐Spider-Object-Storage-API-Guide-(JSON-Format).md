@@ -419,12 +419,12 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket/multipart-test-f
   "MaxParts": 1000,
   "IsTruncated": false,
   "Initiator": {
-    "ID": "arn:aws:iam::635484366616:user/powerkim",
-    "DisplayName": "powerkim"
+    "ID": "arn:aws:iam::123456789012:user/example-user",
+    "DisplayName": "example-user"
   },
   "Owner": {
     "ID": "7d9f77b078e963b2aca023ffa7dc39a3cac3b138397f2214d2d66e33bee3384d",
-    "DisplayName": "innodreamer"
+    "DisplayName": "example-owner"
   },
   "StorageClass": "STANDARD",
   "Parts": null
@@ -459,12 +459,12 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?uploads&Connecti
       "Initiated": "2025-09-04T16:16:13Z",
       "StorageClass": "STANDARD",
       "Initiator": {
-        "ID": "arn:aws:iam::635484366616:user/powerkim",
-        "DisplayName": "powerkim"
+        "ID": "arn:aws:iam::123456789012:user/example-user",
+        "DisplayName": "example-user"
       },
       "Owner": {
         "ID": "7d9f77b078e963b2aca023ffa7dc39a3cac3b138397f2214d2d66e33bee3384d",
-        "DisplayName": "innodreamer"
+        "DisplayName": "example-owner"
       }
     }
   ],
@@ -800,7 +800,7 @@ curl -X GET "http://localhost:1024/spider/s3/presigned/download/spider-test-buck
 **JSON Response Example:**
 ```json
 {
-  "PresignedURL": "https://spider-test-bucket.s3.dualstack.ap-southeast-2.amazonaws.com/test-file.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAIOSFODNN7EXAMPLE%2F20250904%2Fap-southeast-2%2Fs3%2Faws4_request&X-Amz-Date=20250904T061448Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=example-signature",
+  "PresignedURL": "https://spider-test-bucket.s3.dualstack.ap-southeast-2.amazonaws.com/test-file.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA***EXAMPLE%2F20250904%2Fap-southeast-2%2Fs3%2Faws4_request&X-Amz-Date=20250904T061448Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=***-signature",
   "Expires": 3600,
   "Method": "GET"
 }
@@ -829,7 +829,7 @@ curl -X GET "http://localhost:1024/spider/s3/presigned/upload/spider-test-bucket
 **JSON Response Example:**
 ```json
 {
-  "PresignedURL": "https://spider-test-bucket.s3.dualstack.ap-southeast-2.amazonaws.com/test-file.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAIOSFODNN7EXAMPLE%2F20250904%2Fap-southeast-2%2Fs3%2Faws4_request&X-Amz-Date=20250904T061457Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=example-signature",
+  "PresignedURL": "https://spider-test-bucket.s3.dualstack.ap-southeast-2.amazonaws.com/test-file.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA***EXAMPLE%2F20250904%2Fap-southeast-2%2Fs3%2Faws4_request&X-Amz-Date=20250904T061457Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=***-signature",
   "Expires": 3600,
   "Method": "PUT"
 }
