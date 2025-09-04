@@ -419,12 +419,12 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket/multipart-test-f
   <MaxParts>1000</MaxParts>
   <IsTruncated>false</IsTruncated>
   <Initiator>
-    <ID>arn:aws:iam::635484366616:user/powerkim</ID>
-    <DisplayName>powerkim</DisplayName>
+    <ID>arn:aws:iam::123456789012:user/example-user</ID>
+    <DisplayName>example-user</DisplayName>
   </Initiator>
   <Owner>
     <ID>7d9f77b078e963b2aca023ffa7dc39a3cac3b138397f2214d2d66e33bee3384d</ID>
-    <DisplayName>innodreamer</DisplayName>
+    <DisplayName>example-owner</DisplayName>
   </Owner>
   <StorageClass>STANDARD</StorageClass>
 </ListPartsResult>
@@ -457,12 +457,12 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?uploads&Connecti
     <Initiated>2025-09-04T04:55:04Z</Initiated>
     <StorageClass>STANDARD</StorageClass>
     <Initiator>
-      <ID>arn:aws:iam::635484366616:user/powerkim</ID>
-      <DisplayName>powerkim</DisplayName>
+      <ID>arn:aws:iam::123456789012:user/example-user</ID>
+      <DisplayName>example-user</DisplayName>
     </Initiator>
     <Owner>
       <ID>7d9f77b078e963b2aca023ffa7dc39a3cac3b138397f2214d2d66e33bee3384d</ID>
-      <DisplayName>innodreamer</DisplayName>
+      <DisplayName>example-owner</DisplayName>
     </Owner>
   </Upload>
   <Upload>
@@ -471,8 +471,8 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?uploads&Connecti
     <Initiated>2025-09-04T04:30:32Z</Initiated>
     <StorageClass>STANDARD</StorageClass>
     <Initiator>
-      <ID>arn:aws:iam::635484366616:user/powerkim</ID>
-      <DisplayName>powerkim</DisplayName>
+      <ID>arn:aws:iam::123456789012:user/example-user</ID>
+      <DisplayName>example-user</DisplayName>
     </Initiator>
     <Owner>
       <ID>7d9f77b078e963b2aca023ffa7dc39a3cac3b138397f2214d2d66e33bee3384d</ID>
@@ -817,7 +817,7 @@ curl -X GET "http://localhost:1024/spider/s3/presigned/download/spider-test-buck
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PresignedURLResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-  <PresignedURL>https://spider-test-bucket.s3.dualstack.ap-southeast-2.amazonaws.com/test-file.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAIOSFODNN7EXAMPLE%2F20250904%2Fap-southeast-2%2Fs3%2Faws4_request&X-Amz-Date=20250904T061448Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=example-signature</PresignedURL>
+  <PresignedURL>https://spider-test-bucket.s3.dualstack.ap-southeast-2.amazonaws.com/test-file.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA***EXAMPLE%2F20250904%2Fap-southeast-2%2Fs3%2Faws4_request&X-Amz-Date=20250904T061448Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=***-signature</PresignedURL>
   <Expires>3600</Expires>
   <Method>GET</Method>
 </PresignedURLResult>
@@ -846,7 +846,7 @@ curl -X GET "http://localhost:1024/spider/s3/presigned/upload/spider-test-bucket
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PresignedURLResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-  <PresignedURL>https://spider-test-bucket.s3.dualstack.ap-southeast-2.amazonaws.com/test-file.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAIOSFODNN7EXAMPLE%2F20250904%2Fap-southeast-2%2Fs3%2Faws4_request&X-Amz-Date=20250904T061457Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=example-signature</PresignedURL>
+  <PresignedURL>https://spider-test-bucket.s3.dualstack.ap-southeast-2.amazonaws.com/test-file.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA***EXAMPLE%2F20250904%2Fap-southeast-2%2Fs3%2Faws4_request&X-Amz-Date=20250904T061457Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=***-signature</PresignedURL>
   <Expires>3600</Expires>
   <Method>PUT</Method>
 </PresignedURLResult>
