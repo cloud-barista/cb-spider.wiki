@@ -12,36 +12,37 @@
 
 <br>
 
-## 2. S3 Storage 설정 가이드 (since [v0.11.6](https://github.com/cloud-barista/cb-spider/tree/v0.11.6))
-- 연동 대상 CSP Console에서 Object Storage 사용 enable 및 권한 설정
-- 일부 CSP 기존 Connection의 Credential 정보에 S3 이증 정보 추가 필요
+## 2. CB-Spider S3 Storage 설정 (since [v0.11.6](https://github.com/cloud-barista/cb-spider/tree/v0.11.6))
+- CSP Console에서 Object Storage 사용 enable 및 권한 설정 확인
+- CSP별 Connection의 Credential 정보에 S3 인증 정보 추가 필요
     ```
     [AWS] 전과 동일
 
-    [GCP]
-        {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급 추가
-        {"Key": "S3SecretKey", "Value": "***"}   // 별도 발급 추가
+    [GCP] Object Storage Credential 별도 발급 추가
+        ... 기존 Credential 정보
+        {"Key": "S3AccessKey", "Value": "***"},
+        {"Key": "S3SecretKey", "Value": "***"}
 
     [Alibaba] 전과 동일
 
-    [IBM]
-        {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급 추가
-        {"Key": "S3SecretKey", "Value": "***"}   // 별도 발급 추가
+    [IBM] Object Storage Credential 별도 발급 추가
+        {"Key": "S3AccessKey", "Value": "***"},
+        {"Key": "S3SecretKey", "Value": "***"}
 
     [NCP] 전과 동일
 
-    [NHN]
-        {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급 추가
-        {"Key": "S3SecretKey", "Value": "***"}   // 별도 발급 추가
+    [NHN] Object Storage Credential 별도 발급 추가
+        {"Key": "S3AccessKey", "Value": "***"},
+        {"Key": "S3SecretKey", "Value": "***"}
 
-    [KT]
-        {"Key": "S3AccessKey", "Value": "***"},  // 별도 발급 추가
-        {"Key": "S3SecretKey", "Value": "***"}   // 별도 발급 추가
+    [KT] Object Storage Credential 별도 발급 추가
+        {"Key": "S3AccessKey", "Value": "***"},
+        {"Key": "S3SecretKey", "Value": "***"}
     ```
 
 <br>
 
-## 3. S3 Storage API (since [v0.11.6](https://github.com/cloud-barista/cb-spider/tree/v0.11.6))
+## 3. S3 Storage API 활용 (since [v0.11.6](https://github.com/cloud-barista/cb-spider/tree/v0.11.6))
 - [CB-Spider Object Storage API Guide](CB‐Spider-Object-Storage-API-Guide)
   - Spider S3 Full Test 통과: AWS, Alibaba, KT
 - [CB-Spider Object Storage API Guide (JSON Format)](CB‐Spider-Object-Storage-API-Guide-(JSON-Format))
@@ -49,7 +50,7 @@
 
 <br>
 
-## 4. CB-Spider AdminWeb을 이용한 S3 Storage 활용 예시
+## 4. CB-Spider AdminWeb 활용
 - Connection 선택
 - S3 관리 페이지로 이동
 - S3 관리 주요 기능은 다음과 같다
@@ -70,7 +71,7 @@
 <br>
 
 
-## 5. `S3 Browser` S3 탐색 도구를 이용한 CB-Spider S3 Storage 활용 예시
+## 5. `S3 Browser` S3 탐색 도구 활용
 - 설치 및 사용 방법 등은 [S3 Browser](https://s3browser.com) 참고
 - CB-Spider Account 설정 방법은 다음과 같다.
   - `Account`: `S3 Compatible Storage` 선택
