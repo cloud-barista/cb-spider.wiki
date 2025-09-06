@@ -58,22 +58,24 @@ services:
       - "1024:1024"
     volumes:
       - ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db
-    # Optionally also mount setup.env if you use one:
-    # - ${HOME}/cloud-barista/cb-spider/setup.env:/root/go/src/github.com/cloud-barista/cb-spider/setup.env:ro
+    restart: unless-stopped
 
   cb-spider-proxy:
     image: alpine:3.20
     container_name: cb-spider-proxy
-    # Share the exact same network namespace as cb-spider
-    network_mode: "service:cb-spider"
+    network_mode: "container:cb-spider"
     depends_on:
       - cb-spider
+    restart: unless-stopped
+    # 셸 스크립트 내부에서 hostname -i가 실행되도록 작은따옴표 사용
     command: >
-      sh -lc "
+      sh -c '
         apk add --no-cache socat >/dev/null &&
-        IP=$(hostname -i) &&
-        exec socat -dd TCP-LISTEN:1024,bind=${IP},fork TCP:127.0.0.1:1024
-      "
+        sleep 5 &&
+        IP=$$(hostname -i) &&
+        echo "Container IP: $$IP" &&
+        exec socat -dd TCP-LISTEN:1024,bind=$$IP,fork TCP:127.0.0.1:1024
+      '
 ```
 
 2) **Up & verify**
