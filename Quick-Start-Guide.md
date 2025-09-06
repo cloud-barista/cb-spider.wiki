@@ -12,7 +12,7 @@
   ```
 
   ```
-  git clone https://github.com/cloud-barista/cb-spider.git $HOME/cb-spider --branch v0.9.1;
+  git clone https://github.com/cloud-barista/cb-spider.git $HOME/cb-spider --branch v0.11.7;
   ```
 
 - **build CB-Spider Source**
@@ -41,7 +41,7 @@
        - AdminWeb: http://{server}:1024/spider/adminweb
        - REST API: http://{server}:1024/spider
     ```
-  ※ 참고: [Failed to Connect to Database 오류 발생시](How-to-Resolve-the-'Failed-to-Connect-to-Database'-Error)
+  ※ Note: [How to Resolve the 'Failed to Connect to Database' Error](How-to-Resolve-the-'Failed-to-Connect-to-Database'-Error)
 
 <br>
 
@@ -57,16 +57,14 @@
   ```
 
   [Browser]
+  * Access AdminWeb
+  ```
+  http://{server}:1024/spider/adminweb
+  ```
   * REST API Endpoint
   ```
   http://{server}:1024/spider
   ```
-  * AdminWeb 접속
-  ```
-  http://{server}:1024/spider/adminweb
-  ```
-
-  ※ 참고: [공유기/사설망 환경에서 AdminWeb 설정 방법](How-to-install-CB-Spider-on-WSL2's-Ubuntu-under-공유기(in-the-private-Network)#-아직은-adminweb으로는-접속이-안됨)
 
 - **stop CB-Spider Server**
   ```
