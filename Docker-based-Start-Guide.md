@@ -1,3 +1,11 @@
+# CB-Spider Docker Guide
+
+> Using Docker Desktop on macOS?  
+> 👉 Follow the platform-specific quickstart: 
+> [CB-Spider Quickstart on Docker Desktop (macOS)](CB‐Spider-Quickstart-on-Docker-Desktop-(macOS))
+
+---
+
 - **Docker Image Registry**
   - https://hub.docker.com/r/cloudbaristaorg/cb-spider/tags
 
