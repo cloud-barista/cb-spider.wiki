@@ -1,4 +1,4 @@
-# CB-Spider on Docker Desktop (macOS) – Quick Guide 🐳
+# CB-Spider Start Guide on Docker Desktop (macOS)
 
 **Table of Contents**  
 - [Method 1 — Use Docker CLI (`docker run`)](#method-1--use-docker-cli-docker-run)  
