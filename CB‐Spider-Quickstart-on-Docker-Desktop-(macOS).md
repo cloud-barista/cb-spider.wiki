@@ -1,19 +1,18 @@
-# Start Guide on Docker Desktop (macOS)
+# CB-Spider Quickstart on Docker Desktop (macOS)
+- CB-Spider may bind to `127.0.0.1:1024` inside the container, so it cannot be reachable from the host. 
+- Docker Desktop (macOS) **does not support** `--network host`.
+- This Guide makes CB-Spider accessible from your **host Mac** at http://localhost:1024
 
-**Table of Contents**  
-- [Method 1 — Use Docker CLI (`docker run`)](#method-1--use-docker-cli-docker-run)  
-- [[Method 2 — Use Docker Compose](#method-2--use-docker-compose)]  
-- [[Cleanup](#cleanup) ] 
-- [[Notes](#notes)]
-
-> CB-Spider may bind to `127.0.0.1:1024` inside the container, so plain `-p 1024:1024` might not be reachable from the host.  
-> This guide pairs CB-Spider with a tiny **socat** sidecar to expose `eth0:1024 → 127.0.0.1:1024` **without changing CB-Spider settings**.
+## [Contents]
+- [Use Docker CLI](#use-docker-cli)  
+- [Use Docker Compose](#use-docker-compose)  
 
 ---
 
-## Method 1 — Use Docker CLI (`docker run`)
+## Use Docker CLI
 
-1) **Run CB-Spider**
+1) **Start CB-Spider**
+
 ```bash
 docker run -d --name cb-spider \
   -p 1024:1024 \
@@ -22,6 +21,7 @@ docker run -d --name cb-spider \
 ```
 
 2) **Add a socat sidecar** (shares the same network namespace)
+- Purpose: Make CB-Spider accessible from your host Mac without changing its configuration.
 
 ```bash
 docker run -d --name cb-spider-proxy \
@@ -33,17 +33,21 @@ docker run -d --name cb-spider-proxy \
   '
 ```
 
-3) **Open the UI / health-check**
+3) **Open AdminWeb**
 
 ```bash
 open http://localhost:1024/spider/adminweb          # macOS
-# or:
-curl http://localhost:1024/spider/readyz
+```
+
+4) **Clean up**
+
+```bash
+docker rm -f cb-spider-proxy cb-spider
 ```
 
 ---
 
-## Method 2 — Use Docker Compose
+## Use Docker Compose
 
 1) **Create `docker-compose.yaml`**
 
@@ -67,7 +71,6 @@ services:
     depends_on:
       - cb-spider
     restart: unless-stopped
-    # 셸 스크립트 내부에서 hostname -i가 실행되도록 작은따옴표 사용
     command: >
       sh -c '
         apk add --no-cache socat >/dev/null &&
@@ -78,39 +81,22 @@ services:
       '
 ```
 
-2) **Up & verify**
+2) **Start CB-Spider + proxy sidecar (socat)**
 
 ```bash
 docker compose up -d
-open http://localhost:1024/spider/adminweb
-# or:
-curl http://localhost:1024/spider/readyz
 ```
 
----
-
-## Cleanup
-
-* **Docker CLI method**
+3) **Open AdminWeb**
 
 ```bash
-docker rm -f cb-spider-proxy cb-spider
+open http://localhost:1024/spider/adminweb          # macOS
 ```
 
-* **Docker Compose method**
+4) **Clean up**
 
 ```bash
 docker compose down
 ```
 
 ---
-
-## Notes
-
-* This setup is **reachable from the host Mac only** via `http://localhost:1024/...`.
-* Docker Desktop (macOS) **does not support** `--network host`.
-* Troubleshooting proxy:
-
-```bash
-docker logs -f cb-spider-proxy
-```
