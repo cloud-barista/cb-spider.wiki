@@ -140,6 +140,30 @@
 
 <br>
 
+  - #### Comparison of Memory Usage: OFF vs. ON 
+    - #### Azure: OFF(before)
+      - <img width="1000" alt="image" src="https://github.com/user-attachments/assets/cc903c3c-ef87-400d-a32f-6591158eb058" />
+    - #### Azure: ON(after)
+      - <img width="1000" alt="image" src="https://github.com/user-attachments/assets/2eec3896-ece8-484d-8e1f-e033b7cb3042" />
+
+<br>
+
+  - #### Comparison of Elapsed Time: OFF vs. ON 
+    - #### Alibaba: OFF(before)
+      - <img width="1000" alt="image" src="https://github.com/user-attachments/assets/8fe7e42e-a2dd-41a9-b8f5-8b60ded9def6" />
+    - #### Alibaba: ON(after)
+      - <img width="1000" alt="image" src="https://github.com/user-attachments/assets/1e070177-f0a7-4a5c-8b15-8343638eed73" />
+
+<br>
+
+  - #### 고찰: 
+    - Azure의 경우 약 1000개 규모로 메모리 사용이 비교적 큰 경우이며, 
+      - Azure의 경우 **메모리 사용 감소 효과가 크고, 소요 시간도 대폭 감소됨**. 
+    - Alibaba의 경우 약 450개 규모로 소요 시간이 비교적 오래 걸리는 경우이며, 
+      - Alibaba의 VMSpecInfo 획득 처리나 VMSpecName 획득 처리 부하가 큰 차이가 없는 것으로 보임
+
+<br>
+
 ### 5. CB-Spider VM Price Info AdminWeb 제공 예시
 - 다음 순서로 대상 CSP를 선택하고 `Price` 페이지로 이동한다.
 
