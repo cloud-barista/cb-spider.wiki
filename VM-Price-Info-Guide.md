@@ -14,7 +14,7 @@
 	| **제공 방법** | 각 CSP API 기반의 최신 가격 정보 제공 <br> ※ 예외: GCP 경우 [Compute Pricing Page](https://cloud.google.com/compute/all-pricing?hl=en) 기반 최신 가격 정보 제공([사유](GCP-Price-Info-Driver-Development-Guide))  |
 	| **정확도** | 가격: 100% 정확 / 개수: 약간의 오차 허용 |
 	| **검증 기준** | 각 CSP 공식 웹사이트 가격 정보 기준 |
-	| **지원 CSP** | AWS, Azure, GCP, Alibaba, Tencent, IBM VPC, NCP VPC|
+	| **지원 CSP** | AWS, Azure, GCP, Alibaba, Tencent, IBM, NCP|
 
 <br>
 
@@ -28,8 +28,8 @@
 	| **GCP** | 정확 | Web과 일부 차이 | [GCP Compute Pricing](https://cloud.google.com/compute/all-pricing?hl=en) | API로 제공하는 VM Spec 기준으로 가격 제공 <br> ※ `API 제공 VM Spec 목록` != `Compute Pricing Page 제공 VM Spec 목록`  |
 	| **Alibaba** | 정확 | 변동 가능 | [Alibaba ECS Pricing](https://www.alibabacloud.com/en/product/ecs?_p_lc=1&spm=a3c0i.7938564.8215766810.1.27fe441e3kyo5w) | 가격 개수: Available Instance Type 기준 |
 	| **Tencent** | 정확 | Web 보다 10여개 많음 | [Tencent CVM Pricing](https://intl.cloud.tencent.com/pricing/cvm/overview) |  |
-	| **IBM VPC** | 정확 | Web 보다 10여개 적음 | [IBM VPC Pricing](https://cloud.ibm.com/infrastructure/provision/vs) | API 미제공 항목 존재 |
-	| **NCP VPC** | 정확 | 동일 | [NCP Server Pricing](https://www.ncloud.com/product/compute/server#pricing) | Web 대신 API 기준 검증 |
+	| **IBM** | 정확 | Web 보다 10여개 적음 | [IBM Pricing](https://cloud.ibm.com/infrastructure/provision/vs) | API 미제공 항목 존재 |
+	| **NCP** | 정확 | G3 가격 미제공 | [NCP Server Pricing](https://www.ncloud.com/product/compute/server#pricing) | 현재 API는 G3 가격 정보 미제공 |
 
 
 <br>
@@ -52,7 +52,7 @@
        -H 'Content-Type: application/json' \
        -d '{ "connectionName": "aws-config01"}' | json_pp
 	```
-
+        
 	#### [응답 예시]
 
 	```json
@@ -100,7 +100,47 @@
 	  }
 	```
 
-### 4. CB-Spider VM Price Info AdminWeb 제공 예시
+<br>
+
+### 4. VMSpec Info Simple Mode 활용 가이드
+  - Simple Mode: Price 정보의 대상 VMSpec 정보를 간단히 VMSpecName만 제공
+  - 설정 방법: `./bin/start.sh` 사용한 서버 가동시
+    - `./setup.env: export VMSPECINFO_SIMPLE_MODE_IN_PRICEINFO=ON` 설정 후 
+    - Spider 서버 가동: `./bin/start.sh`
+  - 설정 방법: docker 사용한 서버 가동시
+    ```
+    sudo docker run --rm -p 1024:1024 \
+    -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
+    -e VMSPECINFO_SIMPLE_MODE_IN_PRICEINFO="ON" \
+    --name cb-spider \
+    cloudbaristaorg/cb-spider
+    ```
+  - API 사용 방법 동일 
+    #### [응답 예시]
+
+    ```json
+      {
+        "Meta": {
+          "Version": "0.5",
+          "Description": "Multi-Cloud Price Info"
+        },
+        "CloudName": "NCP",
+        "RegionName": "KR",
+        "PriceList": [
+          {
+            "ZoneName": "NA",
+            "ProductInfo": {
+              "ProductId": "SPSVRGPU00000001",
+              "VMSpecName": "gp1t4-g1-h50",   <=================== Simple Mode: ON
+              "Description": "Tesla P40 GPU 1EA, GPUMemory 24GB, vCPU 4EA, Memory 30GB, Disk 50GB",
+              "CSPProductInfo": {
+                "baseBlockStorageSize": 53687091200,
+                ...
+    ```
+
+<br>
+
+### 5. CB-Spider VM Price Info AdminWeb 제공 예시
 - 다음 순서로 대상 CSP를 선택하고 `Price` 페이지로 이동한다.
 
 ![image](https://github.com/user-attachments/assets/8b14598a-06b1-415c-a332-32b37f8cb778)
