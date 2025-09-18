@@ -56,115 +56,94 @@
 	#### [응답 예시]
 
 	```json
-	  {
-	    "CloudName": "AWS",
-	    "Meta": {
-	      "Description": "Multi-Cloud Price Info",
-	      "Version": "0.5"
-	    },
-	    "PriceList": [
-	      {
-	        "ZoneName": "NA",
-	        "PriceInfo": {
-	          "OnDemand": {
-	            "Currency": "USD",
-	            "Price": "0.6839",
-	            "Unit": "Hour",
-	            "Description": "$0.6839 per On Demand Linux g5g.2xlarge Instance Hour",
-	            "PricingId": "VP2HH4R34U76YSDR.JRTCKXETXF.6YS6EN2CT7"
-	          },
-	          "CSPPriceInfo": { ... 생략 ... }
-	        },
-	        "ProductInfo": {
-	          "ProductId": "VP2HH4R34U76YSDR",
-	          "Description": "productFamily= Compute Instance, version= 20250508221907",
-	          "VMSpecInfo": {
-	            "Name": "g5g.2xlarge",
-	            "MemSizeMiB": "16384",
-	            "DiskSizeGB": "-1",
-	            "VCpu": { "Count": "8", "ClockGHz": "-1" },
-	            "Gpu": [
-	              {
-	                "Count": "1",
-	                "MemSizeGB": "16",
-	                "Mfr": "NA",
-	                "Model": "NA"
-	              }
-	            ],
-	            "Region": "ap-northeast-2",
-	            "CSPProductInfo": { ... 생략 ... }
-	          }
-	        }
-	      }
-	    ]
-	  }
+      {
+         "CloudName" : "AWS",
+         "Meta" : {
+            "Description" : "Multi-Cloud Price Info",
+            "Version" : "0.5"
+         },
+         "PriceList" : [
+            {
+               "PriceInfo" : {            
+                  "OnDemand" : {
+                     "Currency" : "USD",
+                     "Description" : "$2.1018 per On Demand Linux m7gd.8xlarge Instance Hour",
+                     "Price" : "2.1018",
+                     "PricingId" : "SJ7S6NGHJ8HZZW7K.JRTCKXETXF.6YS6EN2CT7",
+                     "Unit" : "Hour"
+                  },
+                  "CSPPriceInfo" : {... 생략 ...}
+               },
+               "ProductInfo" : {
+                  "Description" : "productFamily= Compute Instance, version= 20250918064406",
+                  "ProductId" : "SJ7S6NGHJ8HZZW7K",
+                  "VMSpecInfo" : {
+                     "DiskSizeGB" : "-1",
+                     "MemSizeMiB" : "131072",
+                     "Name" : "m7gd.8xlarge",
+                     "Region" : "ap-northeast-2",
+                     "VCpu" : {
+                        "ClockGHz" : "-1",
+                        "Count" : "32"
+                     }
+                  },
+                  "CSPProductInfo" : {... 생략 ...}
+               },
+               "ZoneName" : "NA"
+            },
+            ...
 	```
 
 <br>
 
-### 4. VMSpec Info Simple Mode 활용 가이드
-  - Simple Mode: Price 정보의 대상 VMSpec 정보를 간단히 VMSpecName만 제공
-  - 설정 방법: `./bin/start.sh` 사용한 서버 가동시
-    - `./setup.env: export VMSPECINFO_SIMPLE_MODE_IN_PRICEINFO=ON` 설정 후 
-    - Spider 서버 가동: `./bin/start.sh`
-  - 설정 방법: docker 사용한 서버 가동시
-    ```
-    sudo docker run --rm -p 1024:1024 \
-    -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
-    -e VMSPECINFO_SIMPLE_MODE_IN_PRICEINFO="ON" \
-    --name cb-spider \
-    cloudbaristaorg/cb-spider
-    ```
-  - API 사용 방법 동일 
-    #### [응답 예시]
+- `simple` 옵션을 사용한 가격 정보 조회 API 및 제공 정보 예시가 다음과 같다. 
+  - `simple` 옵션: VMSpec 구조 정보 대신 간단히 VMSpecName만 제공
 
-    ```json
+	#### [요청 예시]
+
+	```bash
+       curl -sX 'POST' 'http://localhost:1024/spider/priceinfo/vm/ap-northeast-2?simple' \
+       -H 'accept: application/json' \
+       -H 'Content-Type: application/json' \
+       -d '{ "connectionName": "aws-config01"}' | json_pp
+	```
+        
+	#### [응답 예시]
+
+	```json
       {
-        "Meta": {
-          "Version": "0.5",
-          "Description": "Multi-Cloud Price Info"
-        },
-        "CloudName": "NCP",
-        "RegionName": "KR",
-        "PriceList": [
-          {
-            "ZoneName": "NA",
-            "ProductInfo": {
-              "ProductId": "SPSVRGPU00000001",
-              "VMSpecName": "gp1t4-g1-h50",   <=================== Simple Mode: ON
-              "Description": "Tesla P40 GPU 1EA, GPUMemory 24GB, vCPU 4EA, Memory 30GB, Disk 50GB",
-              "CSPProductInfo": {
-                "baseBlockStorageSize": 53687091200,
-                ...
-    ```
+         "CloudName" : "AWS",
+         "Meta" : {
+            "Description" : "Multi-Cloud Price Info",
+            "Version" : "0.5"
+         },
+         "PriceList" : [
+            {
+               "PriceInfo" : {            
+                  "OnDemand" : {
+                     "Currency" : "USD",
+                     "Description" : "$2.1018 per On Demand Linux m7gd.8xlarge Instance Hour",
+                     "Price" : "2.1018",
+                     "PricingId" : "SJ7S6NGHJ8HZZW7K.JRTCKXETXF.6YS6EN2CT7",
+                     "Unit" : "Hour"
+                  },
+                  "CSPPriceInfo" : {... 생략 ...}
+               },
+               "ProductInfo" : {
+                  "Description" : "productFamily= Compute Instance, version= 20250918064406",
+                  "ProductId" : "SJ7S6NGHJ8HZZW7K",
+                  "VMSpecName" : "m7gd.8xlarge"
+                  },
+                  "CSPProductInfo" : {... 생략 ...}
+               },
+               "ZoneName" : "NA"
+            },
+            ...
+	```
 
 <br>
 
-  - #### Comparison of Memory Usage: OFF vs. ON 
-    - #### Azure: OFF(before)
-      - <img width="1000" alt="image" src="https://github.com/user-attachments/assets/cc903c3c-ef87-400d-a32f-6591158eb058" />
-    - #### Azure: ON(after)
-      - <img width="1000" alt="image" src="https://github.com/user-attachments/assets/2eec3896-ece8-484d-8e1f-e033b7cb3042" />
-
-<br>
-
-  - #### Comparison of Elapsed Time: OFF vs. ON 
-    - #### Alibaba: OFF(before)
-      - <img width="1000" alt="image" src="https://github.com/user-attachments/assets/8fe7e42e-a2dd-41a9-b8f5-8b60ded9def6" />
-    - #### Alibaba: ON(after)
-      - <img width="1000" alt="image" src="https://github.com/user-attachments/assets/1e070177-f0a7-4a5c-8b15-8343638eed73" />
-
-<br>
-
-  - #### 고찰: 
-    - Azure의 경우 약 1000개 규모로 메모리 사용이 비교적 큰 경우이며, 
-      - Azure의 경우 **메모리 사용 감소 효과가 크고, 소요 시간도 대폭 감소됨**. 
-    - Alibaba의 경우 약 450개 규모로 소요 시간이 비교적 오래 걸리는 경우이며, 
-      - Alibaba의 VMSpecInfo 획득 처리나 VMSpecName 획득 처리 부하가 큰 차이가 없는 것으로 보임
-
-<br>
-
-### 5. CB-Spider VM Price Info AdminWeb 제공 예시
+### 4. CB-Spider VM Price Info AdminWeb 제공 예시
 - 다음 순서로 대상 CSP를 선택하고 `Price` 페이지로 이동한다.
 
 ![image](https://github.com/user-attachments/assets/8b14598a-06b1-415c-a332-32b37f8cb778)
