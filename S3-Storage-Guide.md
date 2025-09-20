@@ -12,32 +12,38 @@
 
 <br>
 
-## 2. CB-Spider S3 Storage 설정 (since [v0.11.6](https://github.com/cloud-barista/cb-spider/tree/v0.11.6))
+## 2. CB-Spider S3 Storage 설정 (since [v0.11.11](https://github.com/cloud-barista/cb-spider/tree/v0.11.11))
 - CSP Console에서 Object Storage 사용 enable 및 권한 설정 확인
-- CSP별 Connection의 Credential 정보에 S3 인증 정보 추가 필요
+- CSP별 Connection의 Credential 정보에 S3 인증 정보(HMAC key) 발급 및 추가 설정 필요
+  - 기존 Credential과 동일하여 S3 인증 추가 불필요한 CSP
     ```
-    [AWS] 전과 동일
+    [AWS/Alibaba/NCP]
+    ```
 
-    [GCP] Object Storage Credential 별도 발급 추가
+  - 추상화된 동일한 Key Name을 활용한 방법
+    ```
+    [GCP/IBM/NHN/KT]
         ... 기존 Credential 정보
         {"Key": "S3AccessKey", "Value": "***"},
         {"Key": "S3SecretKey", "Value": "***"}
+    ```
 
-    [Alibaba] 전과 동일
+  - CSP Web Console이 제공하는 Key Name을 직접 활용한 방법
+    ```
+    [GCP]
+        ... 기존 Credential 정보
+        {"Key": "Access Key", "Value": "***"},
+        {"Key": "Secret", "Value": "***"}
 
-    [IBM] Object Storage Credential 별도 발급 추가
-        {"Key": "S3AccessKey", "Value": "***"},
-        {"Key": "S3SecretKey", "Value": "***"}
+    [IBM]
+        ... 기존 Credential 정보
+        {"Key": "access_key_id", "Value": "***"},
+        {"Key": "secret_access_key", "Value": "***"}
 
-    [NCP] 전과 동일
-
-    [NHN] Object Storage Credential 별도 발급 추가
-        {"Key": "S3AccessKey", "Value": "***"},
-        {"Key": "S3SecretKey", "Value": "***"}
-
-    [KT] Object Storage Credential 별도 발급 추가
-        {"Key": "S3AccessKey", "Value": "***"},
-        {"Key": "S3SecretKey", "Value": "***"}
+    [NHN/KT]
+        ... 기존 Credential 정보
+        {"Key": "Access Key", "Value": "***"},
+        {"Key": "Secret Key", "Value": "***"}
     ```
 
 <br>
