@@ -796,14 +796,6 @@ HTTP/1.1 200 OK
 3. **Headers**: Only allow necessary headers to minimize security risks
 4. **Methods**: Only specify required HTTP methods
 5. **Testing**: Use browser developer tools to verify CORS behavior
-  <AllowedOrigin>https://www.example.com</AllowedOrigin>
-  <AllowedMethod>GET</AllowedMethod>
-  <AllowedMethod>PUT</AllowedMethod>
-  <AllowedHeader>Content-Type</AllowedHeader>
-  <AllowedHeader>Authorization</AllowedHeader>
-  <MaxAgeSeconds>3000</MaxAgeSeconds>
-</CORSRule>
-```
 
 ## 6. CB-Spider Special Features
 
