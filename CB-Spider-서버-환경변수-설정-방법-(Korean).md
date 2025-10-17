@@ -12,9 +12,9 @@ CB-Spider는 서버의 운영 루트 경로 및 운영 방법 등의 설정을 �
   | SERVER_ADDRESS | since v0.4.4 <br> cf) [CB-Spider Service Address Configuration](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-Service-Address-Configuration) | 설정하지 않음 |
   | SERVICE_ADDRESS | since v0.4.4 <br> cf) [CB-Spider Service Address Configuration](https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-Service-Address-Configuration) | 설정하지 않음 |
   | PLUGIN_SW | 클라우드 인프라 드라이버의 동적 추가 및 연동이 가능한 옵션. ON 설정시 공유 라이브러리 형식으로 빌드된 드라이버를 동적으로 등록 및 관리 가능  | PLUGIN_SW=OFF |
-  | ID_TRANSFORM_MODE | 자원 생성시 ID 변환 여부 설정 옵션. OFF 설정시 UUID 형태의 ID 변환 없이 사용자가 입력한 ID를 그대로 CSP에 요청 (OFF 설정시 사용자는 CSP별 자원 Naming 제약 고려 필요)  | ID_TRANSFORM_MODE=ON |
+  | ID_TRANSFORM_MODE | 자원 생성시 ID 변환 여부 설정 옵션. OFF 설정시 UUID 형태의 ID 변환 없이 사용자가 입력한 ID를 그대로 CSP에 요청 (OFF 설정시 사용자는 CSP별 자원 Naming 제약 고려 필요) <br> cf) [ID Transform ON/OFF Guide](ID-Transformation-ON-OFF-Guide)  | ID_TRANSFORM_MODE=ON |
   | CBLOG_ROOT | 로그 출력을 위한 [cb-log](https://github.com/cloud-barista/cb-log) 의 Root 경로 설정, cb-log가 설정 파일 위치 검색 등에 활용 | CBSTORE_ROOT=$CBSPIDER_ROOT |
-  | ADMINWEB | AdminWeb UI 및 Swagger UI 활성화 여부 설정 옵션. OFF 설정시 AdminWeb과 Swagger UI를 비활성화함 | ADMINWEB=ON |
+  | ADMINWEB | AdminWeb UI 및 Swagger UI 활성화 여부 설정 옵션. OFF 설정시 AdminWeb과 Swagger UI를 비활성화함 <br> cf) [AdminWeb ON/OFF Guide](AdminWeb-ON-OFF-Guide) | ADMINWEB=ON |
   | API_USERNAME &nbsp; API_PASSWORD | REST API 인증 설정을 위한 ID/PW 설정 | 설정하지 않음 |
 
 ### 4. 설정 예시 (default)
