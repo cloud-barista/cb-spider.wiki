@@ -37,9 +37,10 @@
   ```
     output:
     ```
-    <CB-Spider> Multi-Cloud Infrastructure Federation Framework
-       - AdminWeb: http://{server}:1024/spider/adminweb
-       - REST API: http://{server}:1024/spider
+    <CB-Spider> Multi-Cloud Unified Interface Framework >> One-Code, Multi-Cloud
+       - AdminWeb: http://localhost:1024/spider/adminweb
+       - Swagger UI: http://localhost:1024/spider/api
+       - Version: http://localhost:1024/spider/ver
     ```
   ※ Note: [How to Resolve the 'Failed to Connect to Database' Error](How-to-Resolve-the-'Failed-to-Connect-to-Database'-Error)
 
