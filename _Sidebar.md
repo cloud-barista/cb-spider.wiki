@@ -3,14 +3,14 @@
 * [Supported CloudOS](Supported-CloudOS)
 * [Supported Resources](Supported-Compute-Infrastructure-Resources)
 * [CB-Spider VM User](CB-Spider-VM-User)
-* [Tutorials](https://github.com/cloud-barista/cb-spider/wiki/Tutorials)
+* [Tutorials](Tutorials)
 * Install & Start Guide
   * [Quick Start Guide](Quick-Start-Guide)
   * [Docker-based Start Guide](Docker-based-Start-Guide)
   * [Version Check Guide](Version-Check-Guide)
   * [CB-Spider Server Configurations](CB-Spider-%EC%84%9C%EB%B2%84-%EC%9A%B4%EC%98%81-%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95-%EB%B0%A9%EB%B2%95-(Korean))
   * [Service Address Configuration](CB-Spider-Service-Address-Configuration)
-  * [ID Transformation ON/OFF Guide](https://github.com/cloud-barista/cb-spider/wiki/ID-Transformation-ON-OFF-Guide)
+  * [ID Transformation ON/OFF Guide](ID-Transformation-ON-OFF-Guide)
   * [AdminWeb ON/OFF Guide](AdminWeb-ON-OFF-Guide)
 * Features & Usage
   * [User Guide](features-and-usages)
