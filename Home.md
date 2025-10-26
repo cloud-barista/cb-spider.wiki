@@ -26,5 +26,4 @@ Once you register cloud information, You can easily control Multi-Cloud with Uni
 ## Getting Started
  1. Source-based: https://github.com/cloud-barista/cb-spider/wiki/Quick-Start-Guide
  2. Container-based: https://github.com/cloud-barista/cb-spider/wiki/Docker-based-Start-Guide
- 3. As Cloud-Barista Bundle: https://github.com/cloud-barista/cb-operator
 
