@@ -101,17 +101,16 @@
     | CSP
   -- | --
   1 | AWS
-  2 | GCP
-  3 | Alibaba
-  4 | Tencent
-  5 | Azure
-  6 | IBM VPC
+  2 | Azure
+  3 | GCP
+  4 | Alibaba
+  5 | Tencent
+  6 | IBM
   7 | OpenStack
-  8 | NCP Classic
-  9 | NCP VPC
-  10 | NHN
+  8 | NCP
+  9 | NHN
+  10 | KT
   11 | KT Classic
-  12 | KT VPC
 
 <br>
 
@@ -124,10 +123,10 @@
   카달로그 정보 | CB-Spider Service Catalog
   메타 정보 | Public Image, VM Spec, Price 등
   운영지원정보 | Monitoring, Evnet/Alarm 등
-  네트워크 | VPC/Subnet, Security Group, Public IP, Gateway, VPN, NLB, ALB 등
-  VM 인프라 | VM, Keypair, Disk, Snapshot 등
+  네트워크 | VPC/Subnet, Security Group, NLB, Public IP 등
+  VM 인프라 | VM, Keypair, Snapshot 등
   Container 인프라 | Kubernetes
-  관리형 미들웨어 | FS, DBMS, MQ 등
+  관리형 미들웨어 | Disk Storage, Object Storage, FS Storage, DBMS 등
   
   &nbsp;&nbsp;※ Notice: 자원 및 서비스의 분류는 재정의 될 수 있음
 
