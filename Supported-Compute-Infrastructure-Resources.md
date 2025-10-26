@@ -1,14 +1,14 @@
 - ### Supported Computing Infrastructure Resources
   - **Basic Resources**: Public Image, VM Spec, VPC/Subnet, Security Group, VM KeyPair 
-  - **VM Infrastructures**: VM, NLB(Network Load Balancer), Disk, MyImage
-  - **Container Infrastructures**: PMKS(Provider-Managed K8S)
+  - **VM Infrastructures**: VM, Disk, MyImage(Snapshot), NLB(Network Load Balancer)
+  - **Container Infrastructures**: Cluster(Kubernetes, K8S)
  
 - ### Supported Resource Features
   - **Basic Resources**
 
     | Resources \ Features| Create | List | Get | Delete |
     |:---------:|:---------:|:---------:|:---------:|:---------:|
-    | Price Info | - | O | O | - |
+    | VM Price Info | - | O | O | - |
     | Region/Zone | - | O | O | - |
     | Public Image | - | O | O | - |
     | VM Spec | - | O | O | - |
@@ -23,7 +23,7 @@
     | VM | O | O | O | O | Suspend -> Resume / Reboot |
     | Disk | O | O | O | O | Attach / Detach |
     | MyImage | O | O | O | O | Snapshot |
-    | Network LB | O | O | O | O | AddVMs / RemoveVMs |
+    | NLB | O | O | O | O | AddVMs / RemoveVMs |
 
     ```
     ※ VM Lifecycle and State Transitions:
@@ -38,10 +38,10 @@
 
     | Resources \ Features| Create | List | Get | Delete | Control |
     |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
-    | PMKS | O | O | O | O | AddNodeGroup / RemoveNodeGroup <br> SetNodeGroupAutoScaling / ChangeNodeGroupScaling <br> UpgradeCluster |
+    | Cluster | O | O | O | O | AddNodeGroup / RemoveNodeGroup <br> SetNodeGroupAutoScaling / ChangeNodeGroupScaling <br> UpgradeCluster |
 
     ```
-    ※ PMKS Lifecycle and State Transitions:
+    ※ Kubernetes Cluster Lifecycle and State Transitions:
      [Cluster]
       - CreateCluster: Creating -> Active
       - DeleteCluster: Inactive -> Deleting
@@ -66,7 +66,7 @@
 
 <br>
 
-- ### PMKS Overview
+- ### Kubernetes Cluster Overview
   - (1) Request a new Kubernetes-Cluster of any Cloud via CB-Spider API
   - (2) CB-Spider creates a Kubernetes-Cluster on the target Cloud
   - (3) Deploy and manage workloads through your Kubernetes Tools after registering `Kubeconfig`
