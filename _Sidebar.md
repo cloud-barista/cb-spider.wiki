@@ -93,6 +93,7 @@
 * [History](CB-Spider-History)
 ***
 * How to ...
+  * [How to Use AWS S3 with Credentials](How-to-Use-AWS-S3-with-Credentials-(curl,-Go))
   * [How to Use Alibaba ECS i1.* Instance Types](How-to-Use-Alibaba-ECS-i1.*-Instance-Types)
   * [How to provision GPU VMs](How-to-provision-VMs-with-GPU-Accelerators)
   * [How to Resolve the 'Failed to Connect to Database' Error](How-to-Resolve-the-'Failed-to-Connect-to-Database'-Error)
