@@ -1,6 +1,6 @@
 ### [CB-Spider Tutorials]
 - Nov. 2024: **[PPT](https://github.com/cloud-barista/docs/blob/master/openseminar/v0.10.0-darjeeling/ppt_files/06_(Session4)_One_Code_Multi_Cloud-Multi_cloud_infrastructure_interworking.pdf) / [Video](https://youtu.be/XPIzffrImeM)** in Cloud-Barista 10th Open Conference
-  - What is multi-cloud infrastructure interworking technology?
+  - What is multi-cloud infrastructure abstraction and integration technology?
   - Introduction to One Code, Multi-Cloud CB-Spider Framework
   - CB-Spider Framework resource extension roadmap
   - CB-Spider Framework demonstration
