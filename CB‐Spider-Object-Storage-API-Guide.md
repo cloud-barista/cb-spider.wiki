@@ -79,7 +79,7 @@ CB-Spider provides AWS S3-compatible Object Storage API that enables unified man
 curl -X GET "http://localhost:1024/spider/s3?ConnectionName=aws-config01"
 ```
 
-#### AWS S3 Standard Method
+#### AWS S3-Compatible Method
 ```bash
 curl -X GET "http://localhost:1024/spider/s3" \
   -H "Authorization: AWS4-HMAC-SHA256 Credential=aws-config01"
