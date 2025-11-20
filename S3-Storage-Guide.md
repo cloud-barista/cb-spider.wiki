@@ -85,10 +85,8 @@
   - `Use secure transfer (SSL/TLS)`: unCheck
 
 <div align="center">
-  <img width="612" alt="image" src="https://github.com/user-attachments/assets/4eea1864-d632-40d1-baf6-831727b9d84b" />
+  <img width="612" alt="image" src="https://github.com/user-attachments/assets/6c8f47f7-31ff-43e8-b4c3-18739eacd225" />
 </div>
 
------------
 
-### ※ 참고: AWS S3 Reference
-- #### [AWS S3 User Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/)
+-----------
