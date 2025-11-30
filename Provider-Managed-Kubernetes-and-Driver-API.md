@@ -117,8 +117,8 @@
 | **GCP**<br>(us-central1)    | O                 | O                            | * Type-II Cluster <br> * GCP Note 참고 |
 | **Alibaba**<br>(cn-beijing) | O                 | O                            | * Type-I Cluster            |
 | **Tencent**<br>(ap-seoul)   | O                 | O                            | * Type-I Cluster <br> * 관련 Role 설정 필요 |
-| **NHN**<br>(KR1)       | O                 | O                            | * Type-II Cluster           |
-| **IBM**                     | -                 | -                            | * Type-II Cluster <br> * 추후 통합 예정(Driver 1차 개발 완료) |
+| **NHN**<br>(KR1)            | O                 | O                            | * Type-II Cluster           |
+| **IBM**<br>(us-east-1)      | O                 | O                            | * Type-II Cluster           |
 
 
 <br>
