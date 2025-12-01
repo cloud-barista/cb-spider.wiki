@@ -1,3 +1,12 @@
+<br>
+
+### [Updated]
+
+- AWS, GCP Dynamic Token 방식으로 제공(Since 2025.09.24)
+  - cf: https://github.com/cloud-barista/cb-spider/pull/1583
+
+=========================
+
 ### [GKE Cluster Kubeconfig 생성 가이드 개요]
   - kubectl 및 Lens 등의 도구에서 Kubernetes Cluster 접속/활용을 위해서 Kubeconfig(./kube/config)가 필요함
   - CB-Spider/PMKS API는 Kubeconfig를 제공함
