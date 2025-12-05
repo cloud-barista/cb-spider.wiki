@@ -22,7 +22,7 @@
 
   - 추상화된 동일한 Key Name을 활용한 방법
     ```
-    [GCP/IBM/NHN]
+    [GCP/IBM/NHN/KT]
         ... 기존 Credential 정보
         {"Key": "S3AccessKey", "Value": "***"},
         {"Key": "S3SecretKey", "Value": "***"}
