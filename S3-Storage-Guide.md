@@ -40,6 +40,11 @@
         {"Key": "access_key_id", "Value": "***"},
         {"Key": "secret_access_key", "Value": "***"}
 
+    [OpenStack]
+        ... 기존 Credential 정보
+        {"Key": "access", "Value": "***"},
+        {"Key": "secret", "Value": "***"}
+
     [NHN/KT]
         ... 기존 Credential 정보
         {"Key": "Access Key", "Value": "***"},
