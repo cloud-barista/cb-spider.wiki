@@ -96,7 +96,6 @@
   * [How to install OpenStack on a VM for CB Spider Testing](How-to-install-OpenStack-on-a-VM-for-CB-Spider-Testing)
   * [How to get Azure available Regions](How-to-get-Azure-available-Regions)
   * [How to profile memory usage in Golang](How-to-profile-memory-usage-in-Golang)
-  * [Deprecated:How to install protoc and plugins](How-to-install-protoc-and-plugins)
 ***
 * **[For Cloud-Migrator]**
   * [Cloud‐Migrator and CB‐Spider Relationship](Cloud‐Migrator-and-CB‐Spider-Relationship)
