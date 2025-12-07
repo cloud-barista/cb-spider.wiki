@@ -36,8 +36,6 @@
     * [Region/Zone Info Guide](REST-API-Region-Zone-Information-Guide)
     * [How to get Image List](How-to-get-Image-List-with-REST-API)
     * [GET-BODY and GET-PARAM History](GET‐BODY-Method-History)
-  * NLI Guide
-    * [AI Agent Beta Guide](AI-Agent-Guide)
 * Design
   * [CB-Spider Overview](CB-Spider-Overview)
   * [CB-Spider Architecture](CB-Spider-Architecture)
