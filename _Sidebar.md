@@ -27,7 +27,6 @@
       * [Region/Zone Info Guide](AdminWeb-Region-Zone-Information-Guide)
       * [Disk Management Guide](AdminWeb-Disk-Management-Guide)
       * [MyImage Management Guide](AdminWeb-MyImage-Management-Guide)
-      * [API Call Log Page guide](%5BAdminWeb%5D-API-Call-Log-Page-Guide)
     * [How to get Image List](How-to-get-Image-List-with-AdminWeb)
     * [Dangling Resource Management Guide](Dangling-Resource-Management-Guide)
   * CLI Tool Guide
