@@ -1,7 +1,8 @@
 - ### Supported Computing Infrastructure Resources
   - **Basic Resources**: Public Image, VM Spec, VPC/Subnet, Security Group, VM KeyPair 
-  - **VM Infrastructures**: VM, Disk, MyImage(Snapshot), NLB(Network Load Balancer)
-  - **Container Infrastructures**: Cluster(Kubernetes, K8S)
+  - **VM Infrastructures**: VM, Disk(Block Storage), MyImage(Snapshot), NLB(Network Load Balancer)
+  - **Container Infrastructures**: Cluster(Kubernetes Cluster)
+  - **Storage Infrastructures**: Object Storage(S3 API Compatible)
  
 - ### Supported Resource Features
   - **Basic Resources**
@@ -21,7 +22,7 @@
     | Resources \ Features| Create | List | Get | Delete | Control |
     |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
     | VM | O | O | O | O | Suspend -> Resume / Reboot |
-    | Disk | O | O | O | O | Attach / Detach |
+    | Disk(Block Storage) | O | O | O | O | Attach / Detach |
     | MyImage | O | O | O | O | Snapshot |
     | NLB | O | O | O | O | AddVMs / RemoveVMs |
 
@@ -38,7 +39,7 @@
 
     | Resources \ Features| Create | List | Get | Delete | Control |
     |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
-    | Cluster | O | O | O | O | AddNodeGroup / RemoveNodeGroup <br> SetNodeGroupAutoScaling / ChangeNodeGroupScaling <br> UpgradeCluster |
+    | Kubernetes Cluster | O | O | O | O | AddNodeGroup / RemoveNodeGroup <br> SetNodeGroupAutoScaling / ChangeNodeGroupScaling <br> UpgradeCluster |
 
     ```
     ※ Kubernetes Cluster Lifecycle and State Transitions:
@@ -52,6 +53,14 @@
       - RemoveNodeGroup: Inactive -> Deleting
       - UpdateCluster:   Updating
     ```
+
+  - **Storage Infrastructure**
+    - Object Storage(S3 API Compatible)
+
+      | Resources \ Features| Create | List | Get | Delete | Control |
+      |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
+      | Bucket | O | O | O | O |  |
+      | Object | O(Upload) | O | O | O | Download, Multipart Upload, <br> Versioning, CORS, PreSigned URL(Download/Upload) |
 
 <br> 
 
