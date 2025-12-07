@@ -41,13 +41,3 @@
 - Markdown: readme, install guide, design, ...
 - Swagger: API Docs
 
-## [TO-BE]
-### Improve the current version
-
-### Edge/Distributed Spider
-- server election
-- heartbeat
-- distributed command control
-- ...
-
-### more Drivers
