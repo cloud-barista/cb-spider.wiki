@@ -28,10 +28,7 @@
       * [Disk Management Guide](AdminWeb-Disk-Management-Guide)
       * [MyImage Management Guide](AdminWeb-MyImage-Management-Guide)
       * [How to get Image List](How-to-get-Image-List-with-AdminWeb)
-  * CLI Tool Guide
-    * [`spctl` Install Guide](CLI-Tool-Install-Guide)
-    * [`spctl` Specs](spctl-specs)
-    * [`spctl` User Guide](spctl-user-guide)
+  * [CLI Tool `spctl` Guide](CLI-Tool-Install-Guide)
   * REST API Guide
     * [Swagger Guide](Swagger-Guide)
     * [REST API Examples](REST-API-Examples)
