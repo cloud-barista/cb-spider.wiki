@@ -27,8 +27,7 @@
       * [Region/Zone Info Guide](AdminWeb-Region-Zone-Information-Guide)
       * [Disk Management Guide](AdminWeb-Disk-Management-Guide)
       * [MyImage Management Guide](AdminWeb-MyImage-Management-Guide)
-    * [How to get Image List](How-to-get-Image-List-with-AdminWeb)
-    * [Dangling Resource Management Guide](Dangling-Resource-Management-Guide)
+      * [How to get Image List](How-to-get-Image-List-with-AdminWeb)
   * CLI Tool Guide
     * [`spctl` Install Guide](CLI-Tool-Install-Guide)
     * [`spctl` Specs](spctl-specs)
