@@ -126,7 +126,7 @@
   네트워크 | VPC/Subnet, Security Group, NLB, Public IP 등
   VM 인프라 | VM, Keypair, Snapshot 등
   Container 인프라 | Kubernetes
-  관리형 미들웨어 | Disk Storage, Object Storage, FS Storage, DBMS 등
+  관리형 미들웨어 | Block Storage, Object Storage, File Storage, DBMS 등
   
   &nbsp;&nbsp;※ Notice: 자원 및 서비스의 분류는 재정의 될 수 있음
 
