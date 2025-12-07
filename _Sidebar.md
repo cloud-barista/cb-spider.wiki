@@ -71,18 +71,6 @@
     * [AWS CPU Monitoring](AnyCall-Usecase-‐-AWS-CPU-Monitoring)
     * [GCP TPU Infra](AnyCall-API-Extension-Guide#anycall-api-extension-gcp-driver-적용-사례)
 
-* Test Reports
-  * [v0.2.8-for-espresso-release](Test-Reports-of-v0.2.8-for-espresso-release)
-  * [v0.3.0-espresso-release](Test-Reports-of-v0.3.0-espresso)
-  * [Azure:Terminating VM](Azure-Driver-Testing-to-reduce-the-elapsed-time-of-terminating-VM)
-  * [cb-user@VM: ssh login, sudo run](login-to-VM-and-remote-sudo-command-test-with-cb-user)
-  * [v0.3.14 test for SG Source](CB-Spider-v0.3.14-test-for-WIP-Integration)
-  * [v0.4.0-cafemocha-release](Test-Reports-of-v0.4.0-cafemocha)
-  * [Test via REST API Gateway](Test-Reports-of-v0.3.19-expresso-via-REST-API-Gateway)
-  * [Test Reports of v0.4.11 (IID2 initial Version)](Test-Reports-of-v0.4.11-(IID2-initial-Version))
-  * [Test Reports of v0.4.12 (Register & Unregister existing Resources)](Test-Reports-of-v0.4.12-(Register-&-Unregister-existing-Resources))
-  * [Test Reports for v0.6.0 Release](Test-Reports-for-v0.6.0-Release)
-* [History](CB-Spider-History)
 ***
 * How to ...
   * [How to Use AWS S3 with Credentials](How-to-Use-AWS-S3-with-Credentials-(curl,-Go))
