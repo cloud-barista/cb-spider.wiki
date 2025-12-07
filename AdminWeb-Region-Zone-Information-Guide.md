@@ -3,14 +3,12 @@
   * This guide describes how to use the feature that provides Region/Zone information using AdminWeb.
 ```
 
-## [Preparation Steps]
+### [Preparation Steps]
 
 1. Install/run the CB-Spider server (latest source): [Guide](Quick-Start-Guide)
 2. AdminWeb access and usage guide (W/ Browser): [Guide](CB-Spider-AdminWeb-Guide)
 
-<br>
-
-## [Feature Usage]
+### [Feature Usage]
 
 
 **1. Select Connection**
