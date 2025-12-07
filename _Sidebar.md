@@ -36,12 +36,12 @@
     * [Region/Zone Info Guide](REST-API-Region-Zone-Information-Guide)
     * [How to get Image List](How-to-get-Image-List-with-REST-API)
     * [GET-BODY and GET-PARAM History](GET‐BODY-Method-History)
-* Design
+
+* Developer Guide
   * [CB-Spider Overview](CB-Spider-Overview)
   * [CB-Spider Architecture](CB-Spider-Architecture)
   * [CB-Spider Features](CB-Spider-Features)
-* [Roadmap](CB-Spider-Roadmap)
-* Developer Guide
+
   * [(IID2-Design) Why and how to upgrade Spider Integrated ID Manager](Why-and-how-to-upgrade-Spider-Integrated-ID-Manager(IID2-Design))
   * [Find Relative Resources](GetSGOwnerVPC()-and-GetVMUsingRS())
   * [Major Bulk Issue List](Major-Bulk-Issue-List)
