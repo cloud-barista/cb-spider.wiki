@@ -12,7 +12,6 @@
 
 ## [Feature Usage]
 
-### ------------------ Procedure for Using Region/Zone Information Based on AdminWeb
 
 **1. Select Connection**
 
