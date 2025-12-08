@@ -1,8 +1,8 @@
 
 ## 1. CB-Spider S3 Storage 개요
-- CB-Spider는 멀티 클라우드 Object Storage를 AWS S3 표준 방법 및 API를 이용하여 동일한 형상으로 관리할 수 있다.
+- CB-Spider는 멀티 클라우드 Object Storage를 AWS S3 표준 방법 및 호환 API를 이용하여 동일한 형상으로 관리할 수 있다.
 - 사용자는 Bucket을 생성하고, 생성한 Bucket에 Object(파일)을 유일한 Key를 부여하여 저장 및 관리할 수 있다.
-- 사용자는 여러 개의 Bucket을 생성 관리할 수 있으며, 하나의 Bucket에는 여러 개의 Key:Object를 저장 관리할 수 있다.  
+- 사용자는 여러 개의 Bucket을 생성 관리할 수 있으며, 하나의 Bucket에는 여러 개의 Key:Object를 저장 관리할 수 있다. 
 
 <br>
 
@@ -13,22 +13,14 @@
 <br>
 
 ## 2. CB-Spider S3 Storage 설정 (since [v0.11.11](https://github.com/cloud-barista/cb-spider/tree/v0.11.11))
-- CSP Console에서 Object Storage 사용 enable 및 권한 설정 확인
-- CSP별 Connection의 Credential 정보에 S3 인증 정보(HMAC key) 발급 및 추가 설정 필요
-  - 기존 Credential과 동일하여 S3 인증 추가 불필요한 CSP
+- CSP Console에서 Object Storage 사용 enable 및 권한 설정 사전 확인 필요
+- CSP별 S3 인증 정보(HMAC key) 발급 및 Connection의 Credential 정보에 추가 설정 필요
+  - 기존 Credential과 동일하여 S3 인증 정보 추가가 불필요한 CSP
     ```
     [AWS/Alibaba/NCP]
     ```
 
-  - 추상화된 동일한 Key Name을 활용한 방법
-    ```
-    [GCP/IBM/NHN/KT]
-        ... 기존 Credential 정보
-        {"Key": "S3AccessKey", "Value": "***"},
-        {"Key": "S3SecretKey", "Value": "***"}
-    ```
-
-  - CSP Web Console이 제공하는 Key Name을 직접 활용한 방법
+  - CSP Web Console이 제공하는 Key Name을 직접 활용한 추가 방법
     ```
     [GCP]
         ... 기존 Credential 정보
@@ -46,9 +38,19 @@
         {"Key": "secret", "Value": "***"}
 
     [NHN/KT]
-        ... 기존 Credential 정보
+        ... 기존 Credential 정보 ...
+
         {"Key": "Access Key", "Value": "***"},
         {"Key": "Secret Key", "Value": "***"}
+    ```
+
+  - 추상화된 동일한 Key Name을 활용한 추가 방법
+    ```
+    [GCP/IBM/OpenStack/NHN/KT]
+        ... 기존 Credential 정보 ...
+
+        {"Key": "S3AccessKey", "Value": "***"},
+        {"Key": "S3SecretKey", "Value": "***"}
     ```
 
 <br>
