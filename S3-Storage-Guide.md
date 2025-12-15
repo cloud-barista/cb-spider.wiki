@@ -1,5 +1,5 @@
 
-## 1. CB-Spider S3 Storage 개요
+## 1. CB-Spider Object Storage 개요
 - CB-Spider는 멀티 클라우드 Object Storage를 AWS S3 표준 방법 및 호환 API를 이용하여 동일한 형상으로 관리할 수 있다.
 - 사용자는 Bucket을 생성하고, 생성한 Bucket에 Object(파일)을 유일한 Key를 부여하여 저장 및 관리할 수 있다.
 - 사용자는 여러 개의 Bucket을 생성 관리할 수 있으며, 하나의 Bucket에는 여러 개의 Key:Object를 저장 관리할 수 있다. 
@@ -12,56 +12,120 @@
 
 <br>
 
-## 2. CB-Spider S3 Storage 설정 (since [v0.11.11](https://github.com/cloud-barista/cb-spider/tree/v0.11.11))
-- CSP Console에서 Object Storage 사용 enable 및 권한 설정 사전 확인 필요
-- CSP별 S3 인증 정보(HMAC key) 발급 및 Connection의 Credential 정보에 추가 설정 필요
+## 2. CB-Spider Object Storage 제공 기능
+* ### 제공 기능 분류
+  * #### Bucket 관리 기능
+    * 오브젝트 스토리지의 기본 단위인 버킷을 생성, 조회, 삭제하고 상태를 관리하는 기능
+    * 버킷 존재 여부 확인 및 버킷 위치(Location) 정보 조회 기능 제공
+    * 버킷 단위 정책 및 설정 관리를 통해 스토리지 구조 구성 가능
+
+  * #### Object 관리 기능
+    * 버킷 내 객체를 업로드, 다운로드, 조회, 삭제하는 기본 데이터 관리 기능
+    * 파일 방식 및 폼(Form) 방식 객체 업로드 지원
+    * 객체 메타데이터 조회 및 다중 객체 일괄 삭제 기능 제공
+
+  * #### Multipart Upload 관리 기능
+    * 대용량 객체를 여러 파트로 분할하여 업로드하는 Multipart Upload 관리 기능
+    * Multipart 업로드 초기화, 파트 업로드, 업로드 완료 및 중단 기능 지원
+    * 업로드 중인 Multipart 작업 및 개별 파트 목록 조회 가능
+    * 대규모 데이터 전송 시 안정성과 전송 효율성 확보
+
+  * #### Versioning 관리 기능
+    * 버킷 단위 객체 버전 관리 기능 제공
+    * 버전 관리 설정 조회 및 활성화/비활성화 지원
+    * 객체의 모든 버전 목록 조회 및 특정 버전 객체 삭제 가능
+    * 데이터 변경 이력 관리 및 실수로 인한 데이터 손실 방지 지원
+
+  * #### CORS 관리 기능
+    * 버킷에 대한 Cross-Origin Resource Sharing(CORS) 정책 관리 기능
+    * CORS 설정 조회, 등록, 삭제 기능 제공
+    * 웹 기반 애플리케이션에서 오브젝트 스토리지 자원 접근 제어 지원
+
+  * #### PreSigned URL 및 강제 삭제 기능
+    * 인증 없이 제한된 시간 동안 객체 접근을 허용하는 PreSigned URL 생성 기능 제공
+      * 객체 다운로드용 PreSigned URL
+      * 객체 업로드용 PreSigned URL
+    * 버킷 내 모든 객체를 강제로 삭제하는 Empty Bucket 기능 지원
+    * 버킷 및 포함 객체를 강제로 삭제하는 Force Delete 기능 제공
+
+- ### CSP별 지원 현황
+    |   CSP     | Bucket | Object | Multipart | Versioning | CORS | Special |
+    |:---------:|:------:|:------:|:---------:|:----------:|:----:|:-------:|
+    |   AWS     |   O    |   O    |     O     |     O      |  O   |    O    |
+    |   GCP     |   O    |   O    |     O     |     O      |  O   |    O    |
+    | ALIBABA   |   O    |   O    |     O     |     O      |  O   |    O    |
+    | TENCENT   |   O    |   O    |     O     |     O      |  O   |    O    |
+    |   IBM     |   O    |   O    |     O     |     O      |  O   |    O    |
+    | OPENSTACK |   O    |   O    |    NA     |     NA     |  O   |    O    |
+    |   NCP     |   O    |   O    |     O     |     NA     |  NA  |    O    |
+    |   NHN     |   O    |   O    |     O     |     NA     |  NA  |    O    |
+    |    KT     |   O    |   O    |     O     |     O      |  O   |    O    |
+
+    ※ Legend: O = Provided (Supported), NA = Not Applicable (CSP does not support)
+
+<br>
+
+## 3. CB-Spider S3 설정
+- S3 사전 확인: CSP Console에서 Object Storage 사용 enable 및 권한 설정 확인 필요
+- S3 인증 발급: CSP별 S3 인증 정보(HMAC key) 발급
+- S3 인증 등록: CB-Spider Connection의 Credential 정보에 S3 인증 추가 설정 필요
   - 기존 Credential과 동일하여 S3 인증 정보 추가가 불필요한 CSP
     ```
     [AWS/Alibaba/NCP]
     ```
 
-  - CSP Web Console이 제공하는 Key Name을 직접 활용한 추가 방법
-    ```
-    [GCP]
-        ... 기존 Credential 정보
-        {"Key": "Access Key", "Value": "***"},
-        {"Key": "Secret", "Value": "***"}
+  - 기존 Credential에 S3 인증 정보 추가가 필요한 CSP
 
-    [IBM]
-        ... 기존 Credential 정보
-        {"Key": "access_key_id", "Value": "***"},
-        {"Key": "secret_access_key", "Value": "***"}
 
-    [OpenStack]
-        ... 기존 Credential 정보
-        {"Key": "access", "Value": "***"},
-        {"Key": "secret", "Value": "***"}
+        [GCP/IBM/OpenStack/NHN/KT]
 
-    [NHN/KT]
-        ... 기존 Credential 정보 ...
 
-        {"Key": "Access Key", "Value": "***"},
-        {"Key": "Secret Key", "Value": "***"}
-    ```
+    - (1) 각 CSP Web Console이 제공하는 Key Name을 직접 활용한 추가 방법
+        ```
+        [GCP]
+            ... 기존 Credential 정보
 
-  - 추상화된 동일한 Key Name을 활용한 추가 방법
-    ```
-    [GCP/IBM/OpenStack/NHN/KT]
-        ... 기존 Credential 정보 ...
+            {"Key": "Access Key", "Value": "***"},
+            {"Key": "Secret", "Value": "***"}
 
-        {"Key": "S3AccessKey", "Value": "***"},
-        {"Key": "S3SecretKey", "Value": "***"}
-    ```
+        [IBM]
+            ... 기존 Credential 정보
+
+            {"Key": "access_key_id", "Value": "***"},
+            {"Key": "secret_access_key", "Value": "***"}
+
+        [OpenStack]
+            ... 기존 Credential 정보
+
+            {"Key": "access", "Value": "***"},
+            {"Key": "secret", "Value": "***"}
+
+        [NHN/KT]
+            ... 기존 Credential 정보 ...
+
+            {"Key": "Access Key", "Value": "***"},
+            {"Key": "Secret Key", "Value": "***"}
+        ```
+
+    - (2) 추상화된 동일한 Key Name을 활용한 추가 방법
+        ```
+        [GCP/IBM/OpenStack/NHN/KT]
+            ... 기존 Credential 정보 ...
+
+            {"Key": "S3AccessKey", "Value": "***"},
+            {"Key": "S3SecretKey", "Value": "***"}
+        ```
 
 <br>
 
-## 3. S3 Storage API 활용 (since [v0.11.6](https://github.com/cloud-barista/cb-spider/tree/v0.11.6))
-- [CB-Spider Object Storage API Guide (XML Format, S3 호환)](https://github.com/cloud-barista/cb-spider/wiki/CB%E2%80%90Spider-Object-Storage-API-Guide) ------------------ **지원 CSP: AWS, KT, Alibaba**
-- [CB-Spider Object Storage API Guide (JSON Format, CB 표준)](https://github.com/cloud-barista/cb-spider/wiki/CB%E2%80%90Spider-Object-Storage-API-Guide-(JSON-Format)) ----------------- **지원 CSP: AWS, KT**
+
+## 4. CB-Spider S3 API 활용
+- [CB-Spider Object Storage API Guide (XML Format, S3 호환)](https://github.com/cloud-barista/cb-spider/wiki/CB%E2%80%90Spider-Object-Storage-API-Guide)
+- [CB-Spider Object Storage API Guide (JSON Format, CB 표준)](https://github.com/cloud-barista/cb-spider/wiki/CB%E2%80%90Spider-Object-Storage-API-Guide-(JSON-Format))
 
 <br>
 
-## 4. CB-Spider AdminWeb 활용
+## 5. CB-Spider AdminWeb S3 활용
 - Connection 선택
 - S3 관리 페이지로 이동
 - S3 관리 주요 기능은 다음과 같다
