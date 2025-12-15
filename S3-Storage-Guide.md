@@ -13,11 +13,10 @@
 <br>
 
 ## 2. CB-Spider Object Storage 제공 기능
-* ### 제공 기능 분류
+* ### Object Storage 제공 기능
   * #### Bucket 관리 기능
     * 오브젝트 스토리지의 기본 단위인 버킷을 생성, 조회, 삭제하고 상태를 관리하는 기능
     * 버킷 존재 여부 확인 및 버킷 위치(Location) 정보 조회 기능 제공
-    * 버킷 단위 정책 및 설정 관리를 통해 스토리지 구조 구성 가능
 
   * #### Object 관리 기능
     * 버킷 내 객체를 업로드, 다운로드, 조회, 삭제하는 기본 데이터 관리 기능
@@ -28,28 +27,25 @@
     * 대용량 객체를 여러 파트로 분할하여 업로드하는 Multipart Upload 관리 기능
     * Multipart 업로드 초기화, 파트 업로드, 업로드 완료 및 중단 기능 지원
     * 업로드 중인 Multipart 작업 및 개별 파트 목록 조회 가능
-    * 대규모 데이터 전송 시 안정성과 전송 효율성 확보
 
   * #### Versioning 관리 기능
     * 버킷 단위 객체 버전 관리 기능 제공
     * 버전 관리 설정 조회 및 활성화/비활성화 지원
     * 객체의 모든 버전 목록 조회 및 특정 버전 객체 삭제 가능
-    * 데이터 변경 이력 관리 및 실수로 인한 데이터 손실 방지 지원
 
   * #### CORS 관리 기능
     * 버킷에 대한 Cross-Origin Resource Sharing(CORS) 정책 관리 기능
     * CORS 설정 조회, 등록, 삭제 기능 제공
-    * 웹 기반 애플리케이션에서 오브젝트 스토리지 자원 접근 제어 지원
 
-  * #### PreSigned URL 및 강제 삭제 기능
+  * #### Special(PreSigned URL 및 강제 삭제 기능)
     * 인증 없이 제한된 시간 동안 객체 접근을 허용하는 PreSigned URL 생성 기능 제공
       * 객체 다운로드용 PreSigned URL
       * 객체 업로드용 PreSigned URL
     * 버킷 내 모든 객체를 강제로 삭제하는 Empty Bucket 기능 지원
     * 버킷 및 포함 객체를 강제로 삭제하는 Force Delete 기능 제공
 
-- ### CSP별 지원 현황
-    |   CSP     | Bucket | Object | Multipart | Versioning | CORS | Special |
+* ### CSP별 제공 현황
+    |   CSP     | Bucket | Object | Multipart Upload | Versioning | CORS | Special |
     |:---------:|:------:|:------:|:---------:|:----------:|:----:|:-------:|
     |   AWS     |   O    |   O    |     O     |     O      |  O   |    O    |
     |   GCP     |   O    |   O    |     O     |     O      |  O   |    O    |
@@ -61,11 +57,11 @@
     |   NHN     |   O    |   O    |     O     |     NA     |  NA  |    O    |
     |    KT     |   O    |   O    |     O     |     O      |  O   |    O    |
 
-    ※ Legend: O = Provided (Supported), NA = Not Applicable (CSP does not support)
+    ※ Legend: O = Provided (Supported), NA = Not Applicable (CSP does not support or unstable)
 
 <br>
 
-## 3. CB-Spider S3 설정
+## 3. CB-Spider S3 설정 가이드
 - S3 사전 확인: CSP Console에서 Object Storage 사용 enable 및 권한 설정 확인 필요
 - S3 인증 발급: CSP별 S3 인증 정보(HMAC key) 발급
 - S3 인증 등록: CB-Spider Connection의 Credential 정보에 S3 인증 추가 설정 필요
