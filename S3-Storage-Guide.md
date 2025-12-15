@@ -61,7 +61,7 @@
 
 <br>
 
-## 3. CB-Spider S3 설정 가이드
+## 3. CB-Spider S3 설정 방법
 - S3 사전 확인: CSP Console에서 Object Storage 사용 enable 및 권한 설정 확인 필요
 - S3 인증 발급: CSP별 S3 인증 정보(HMAC key) 발급
 - S3 인증 등록: CB-Spider Connection의 Credential 정보에 S3 인증 추가 설정 필요
