@@ -57,9 +57,10 @@
     |   NHN     |   O    |   O    |     O     |     NA     |  NA  |    O    |
     |    KT     |   O    |   O    |     O     |     O      |  O   |    O    |
 
-    ※ Legend: O = Provided (Supported), NA = Not Applicable (CSP does not support or unstable)
+    ● Legend: O = Provided (Supported), NA = Not Applicable (CSP does not support or unstable)
 
-  - ※ CSP별 S3 제공 특이 사항: [PR #1618](https://github.com/cloud-barista/cb-spider/pull/1618) 참고
+  - #### ※ CSP별 S3 제공 특이 사항: [PR #1618 참고](https://github.com/cloud-barista/cb-spider/pull/1618)
+  - #### ※ [Error Message Examples for Unsupported Features](S3-API-‐-Unsupported-Features-Error-Reference)
 
 <br>
 
