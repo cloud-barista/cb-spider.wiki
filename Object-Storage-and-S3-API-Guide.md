@@ -59,6 +59,8 @@
 
     ※ Legend: O = Provided (Supported), NA = Not Applicable (CSP does not support or unstable)
 
+  - ※ CSP별 S3 제공 특이 사항: [PR #1618](https://github.com/cloud-barista/cb-spider/pull/1618) 참고
+
 <br>
 
 ## 3. CB-Spider S3 설정 방법
