@@ -49,7 +49,7 @@
     |:---------:|:------:|:------:|:---------:|:----------:|:----:|:-------:|
     |   AWS     |   O    |   O    |     O     |     O      |  O   |    O    |
     |   GCP     |   O    |   O    |     O     |     O      |  O   |    O    |
-    | ALIBABA   |   O    |   O    |     O     |     O      |  O   |    O    |
+    | ALIBABA<br>(중국본토제외)   |   O    |   O    |     O     |     O      |  O   |    O    |
     | TENCENT   |   O    |   O    |     O     |     O      |  O   |    O    |
     |   IBM     |   O    |   O    |     O     |     O      |  O   |    O    |
     | OPENSTACK |   O    |   O    |    NA     |     NA     |  O   |    O    |
@@ -60,6 +60,7 @@
     ● Legend: O = Provided (Supported), NA = Not Applicable (CSP does not support or unstable)
 
   - #### ※ CSP별 S3 제공 특이 사항: [PR #1618 참고](https://github.com/cloud-barista/cb-spider/pull/1618)
+    - Alibaba: 중국 본토 Region 제외(Domain 설정 등 추가 설정 필요)
   - #### ※ [Error Message Examples for Unsupported Features](S3-API-‐-Unsupported-Features-Error-Reference)
 
 <br>
