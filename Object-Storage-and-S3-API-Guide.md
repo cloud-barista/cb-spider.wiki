@@ -63,7 +63,7 @@
 
 ## 3. CB-Spider S3 설정 방법
 - S3 사전 확인: CSP Console에서 Object Storage 사용 enable 및 권한 설정 확인 필요
-- S3 인증 발급: CSP별 S3 인증 정보(HMAC key) 발급
+- S3 인증 발급: CSP별 S3 인증 정보(HMAC key) 발급 ([CSP별 발급 Guide](How-to-Obtain-CSP-S3‐Compatible-Access-Keys))
 - S3 인증 등록: CB-Spider Connection의 Credential 정보에 S3 인증 추가 설정 필요
   - 기존 Credential과 동일하여 S3 인증 정보 추가가 불필요한 CSP
     ```
@@ -76,13 +76,26 @@
         [GCP/IBM/OpenStack/NHN/KT]
 
 
-    - (1) 각 CSP Web Console이 제공하는 Key Name을 직접 활용한 추가 방법
+    - (1) 각 CSP Web Console이 제공하는 Key Name을 그대로 활용한 추가 방법
         ```
         [GCP]
-            ... 기존 Credential 정보
+          curl -X POST "http://localhost:1024/spider/credential" \
+            -H 'Content-Type: application/json' \
+            -d '{
+              "CredentialName": "gcp-credential01",
+              "ProviderName": "GCP",
+              "KeyValueInfoList": [
+                {
+                  "Key": "PrivateKey",
+                  "Value": "-----BEGIN PRIVATE KEY-----\nxxx\n-----END PRIVATE KEY-----\n"
+                },
+                { "Key": "ProjectID",         "Value": "project" },
+                { "Key": "ClientEmail",       "Value": "user@user.iam.gserviceaccount.com" },
 
-            {"Key": "Access Key", "Value": "***"},
-            {"Key": "Secret", "Value": "***"}
+                { "Key": "Access Key",       "Value": "XXXX" },   <======= for S3
+                { "Key": "Secret",       "Value": "YYYY" }        <======= for S3
+              ]
+            }'
 
         [IBM]
             ... 기존 Credential 정보
@@ -116,9 +129,9 @@
 
 
 ## 4. CB-Spider S3 API 활용
-- [CB-Spider Object Storage API Guide (XML Format, S3 호환)](https://github.com/cloud-barista/cb-spider/wiki/CB%E2%80%90Spider-Object-Storage-API-Guide)
-- [CB-Spider Object Storage API Guide (JSON Format, CB 표준)](https://github.com/cloud-barista/cb-spider/wiki/CB%E2%80%90Spider-Object-Storage-API-Guide-(JSON-Format))
-- [CB-Spider S3 API Swagger UI](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BS3%20Object%20Storage%20Management%5D)
+- [CB-Spider Object Storage S3 API Guide (XML Format, S3 호환)](https://github.com/cloud-barista/cb-spider/wiki/CB%E2%80%90Spider-Object-Storage-API-Guide)
+- [CB-Spider Object Storage S3 API Guide (JSON Format, CB 표준)](https://github.com/cloud-barista/cb-spider/wiki/CB%E2%80%90Spider-Object-Storage-API-Guide-(JSON-Format))
+- [CB-Spider Object Storage S3 API Swagger UI](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BS3%20Object%20Storage%20Management%5D)
 
 <br>
 
