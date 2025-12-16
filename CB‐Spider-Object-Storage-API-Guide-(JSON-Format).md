@@ -951,5 +951,5 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=a
 
 ## Related Links
 
-- [CB-Spider S3 API Reference](http://localhost:1024/spider/api)
+- [CB-Spider S3 API Reference](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BS3%20Object%20Storage%20Management%5D)
 - [AWS S3 API Reference](https://docs.aws.amazon.com/AmazonS3/latest/API/)
