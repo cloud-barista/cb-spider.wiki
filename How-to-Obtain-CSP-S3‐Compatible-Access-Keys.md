@@ -9,7 +9,7 @@
 * HMAC Key 발급 (Interoperability Key)
   - GCP Console → `Cloud Storage` → `Settings` → `Interoperability`
   - `Access keys for service accounts`에서 Service Account 선택 → `Create a key` 선택
-  - 발급된 다음 Key 복사 후 활용
+  - 발급 받은 다음 Key 값을 활용
     ```
     Access Key: XXXX
     Secret: YYYY
@@ -31,10 +31,34 @@
     - `Role:`: `Manager` 선택
     - `Include HMAC Credential`: `On` 설정
     - `Add` 클릭
-  - 발급된 Key 펼친 후 다음 Key 복사 활용
+  - 발급 받은 Key 펼친 후 다음 Key 값을 활용
     ```
     ...
         "access_key_id": "XXXX",
         "secret_access_key": "YYYY"
     ...
+    ```
+
+---
+
+## OpenStack
+* #### User Credentials 생성
+  - OpenStack Console → `Identity` → `User Credentials` → `+ Create User Credential` 클릭
+    - `Type`: `EC2` 선택
+    - `Data`: Access / Secret Key를 사용자 정의 값으로 설정하여 생성
+      ```
+        {"access": "XXXX", "secret": "YYYY"}
+      ```
+  - 생성한 Key 값을 활용
+  
+---
+
+## NHN
+* #### S3 API Credential 발급
+  - NHN Cloud Console → `Object Storage` → `S3 API 자격 증명` → `S3 API 자격 증명 등록` 클릭
+  - 생성된  `Access Key 보기` 클릭
+  - 발급 받은 다음 Key 값을 활용
+    ```
+    Access Key: XXXX
+    Secret Key: YYYY
     ```
