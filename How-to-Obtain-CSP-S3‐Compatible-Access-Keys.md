@@ -62,3 +62,16 @@
     Access Key: XXXX
     Secret Key: YYYY
     ```
+
+---
+
+## KT
+* #### Storage API Key 발급
+  - KT Cloud Console → `Object Storage` → `Storage API Key` → `API Key 추가` 클릭
+  - `마스킹 해제` 클릭
+  - 발급 받은 다음 Key 값을 활용
+    ```
+    Access Key: XXXX
+    Secret Key: YYYY
+    ```
+
