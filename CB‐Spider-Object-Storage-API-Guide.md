@@ -1,3 +1,10 @@
+## Related Links
+
+- [CB-Spider Object Storage and S3 API Guide](Object-Storage-and-S3-API-Guide)
+- [CB-Spider Object Storage S3 API Swagger UI](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BS3%20Object%20Storage%20Management%5D)
+
+---
+
 # CB-Spider Object Storage API Guide
 
 CB-Spider provides AWS S3-compatible Object Storage API that enables unified management of Object Storage across various Cloud Service Providers (CSPs).
@@ -950,8 +957,3 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=a
 ```
 
 > Note: This feature forcefully deletes the bucket and all its contents. This feature is unique to CB-Spider and not part of AWS S3 standard. The `X-Force-Delete` header is required as a safety mechanism.
-
-## Related Links
-
-- [CB-Spider S3 API Reference](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BS3%20Object%20Storage%20Management%5D)
-- [AWS S3 API Reference](https://docs.aws.amazon.com/AmazonS3/latest/API/)
