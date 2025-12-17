@@ -36,10 +36,9 @@
 
 ### 3. CB-Spider VM Price Info API 및 제공 정보 예시
 - 사용자는 다음과 같은 [CB-Spider REST API](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BCloud%20Metadata%5D%20Price%20Info)를 이용하여 VM Price 정보를 JSON 규격으로 제공 받는다.
-  - **※ 현재 Filter 기능은 정상 동작하지 않음**
 
   ```http
-  POST /priceinfo/vm/{RegionName}
+  GET /priceinfo/vm/{RegionName}
   ```
 
 - AWS `ap-northeast-2`(seoul) 리전 VM 가격 정보 조회 API 및 제공 정보 예시가 다음과 같다. 
@@ -47,10 +46,7 @@
 	#### [요청 예시]
 
 	```bash
-       curl -sX 'POST' 'http://localhost:1024/spider/priceinfo/vm/ap-northeast-2' \
-       -H 'accept: application/json' \
-       -H 'Content-Type: application/json' \
-       -d '{ "connectionName": "aws-config01"}' | json_pp
+	curl -s 'http://localhost:1024/spider/priceinfo/vm/ap-northeast-2?ConnectionName=aws-config01' | json_pp
 	```
         
 	#### [응답 예시]
@@ -102,10 +98,7 @@
 	#### [요청 예시]
 
 	```bash
-       curl -sX 'POST' 'http://localhost:1024/spider/priceinfo/vm/ap-northeast-2?simple' \
-       -H 'accept: application/json' \
-       -H 'Content-Type: application/json' \
-       -d '{ "connectionName": "aws-config01"}' | json_pp
+	curl -s 'http://localhost:1024/spider/priceinfo/vm/ap-northeast-2?ConnectionName=aws-config01&simple' | json_pp
 	```
         
 	#### [응답 예시]
@@ -150,7 +143,7 @@
 
 <br>
 
-- 대상 Region 선택 및 VM Price 정보를 요청한다. ( **※ 현재 Filter 기능은 정상 동작하지 않음** )
+- 대상 Region 선택 및 VM Price 정보를 요청한다.
 
 ![image](https://github.com/user-attachments/assets/8bf58348-3b35-4fc1-bd5b-17b4d7cf0f77)
 
