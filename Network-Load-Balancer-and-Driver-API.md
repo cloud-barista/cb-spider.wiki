@@ -254,7 +254,7 @@
   IBM | O | 5 | *   범위: 2~60 <br> * 조건: Timeout < Interval
   OpenStack | O | 5 | *범위:   2147483647(int 최대값)  <br>   * 조건: Timeout <= Interval
   NCP | O | 30 | * 범위: 5~300
-  NHN | O | - | * 범위: 1~5000 <br> * 조건: Timeout < Interval
+  NHN | O | 30 | * 범위: 1~5000 <br> * 조건: Timeout < Interval
 
 
 - **[Timeout]**
@@ -269,7 +269,7 @@
   IBM | O | 2 | *   범위: 1~59  <br> * 조건: Timeout < Interval
   OpenStack | O | 5 | *범위:   2147483647(int 최대값)  <br>   * 조건: Timeout <= Interval
   NCP | O | 60 | * 범위 : 1~3600
-  NHN | O | - | * 범위 : 1~5000 <br> * 조건: Timeout < Interval
+  NHN | O | 5 | * 범위 : 1~5000 <br> * 조건: Timeout < Interval
 
 
 
@@ -285,7 +285,7 @@
   IBM | O | 2 | *   범위: 1~10
   OpenStack | O | 3 | *   범위: 1~10
   NCP | O | 2 | *   범위: 2~10
-  NHN | O | - | *   범위: 1~10
+  NHN | O | 2 | *   범위: 1~10
 
 
 ---
