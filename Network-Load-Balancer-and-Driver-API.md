@@ -229,7 +229,7 @@
 ### 7. NLB Health Checking Interval/Timeout/Threshold Default 설정
 - **[TCP]**
   - Interval: 10
-  - Timeout: 10 (예외: IBM은 `Interval > Timeout` 설정 필요)
+  - Timeout: 10 (예외: IBM은 9, `Interval > Timeout` 조건 필요)
   - Threshold: 3
 - **[HTTP]**
   - Interval: 10
@@ -251,8 +251,9 @@
   GCP | O | 5 | *   범위: 1~300   <br>  * 조건: Timeout <= Interval
   Alibaba | O | 2 | *   범위: 1~50
   Tencent | O | 5 | *   범위: 2~300  <br>   * 조건: Timeout <= Interval
-  IBM | O | 5 | *   범위: 2~60
+  IBM | O | 5 | *   범위: 2~60 <br> * 조건: Timeout < Interval
   OpenStack | O | 5 | *범위:   2147483647(int 최대값)  <br>   * 조건: Timeout <= Interval
+  NCP | O | 30 | * 범위: 5~300
   NHN | O | - | * 범위: 1~5000 <br> * 조건: Timeout < Interval
 
 
@@ -265,8 +266,9 @@
   GCP | O | 5 | *   범위: 1 이상  <br>   * 조건: Timeout <= Interval
   Alibaba | O | 5 | *   범위: 1~300
   Tencent | O | 2 | *   범위: 2~60  <br>   * 조건: Timeout <= Interval
-  IBM | O | 2 | *   범위: 1~59
+  IBM | O | 2 | *   범위: 1~59  <br> * 조건: Timeout < Interval
   OpenStack | O | 5 | *범위:   2147483647(int 최대값)  <br>   * 조건: Timeout <= Interval
+  NCP | O | 60 | * 범위 : 1~3600
   NHN | O | - | * 범위 : 1~5000 <br> * 조건: Timeout < Interval
 
 
@@ -282,6 +284,7 @@
   Tencent | O | 3 | *   범위: 2~10
   IBM | O | 2 | *   범위: 1~10
   OpenStack | O | 3 | *   범위: 1~10
+  NCP | O | 2 | *   범위: 2~10
   NHN | O | - | *   범위: 1~10
 
 
