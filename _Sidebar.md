@@ -14,10 +14,11 @@
 * Features & Usage
   * [User Guide](features-and-usages)
   * [Cloud Driver Capability Info Guide](Cloud-Driver-Capability-Info-Guide)
+  * [Zone-based Control Guide](Zone‐based-Control-Guide)
   * [Public Image Info Guide](Public-Image-Info-Guide)
   * [VM Spec Info Guide](VM-Spec-Info-Guide)
   * [VM Price Info Guide](VM-Price-Info-Guide)
-  * [Zone-based Control Guide](Zone‐based-Control-Guide)
+  * [Network Load Balancer(NLB) Guide](Network-Load-Balancer(NLB)-Guide)
   * [Object Storage & S3 Guide](Object-Storage-and-S3-API-Guide)
   * [Function Menu](CB-Spider-Menu)
   * [How to get CSP Credentials](How-to-get-CSP-Credentials)
