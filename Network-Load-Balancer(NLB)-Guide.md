@@ -64,13 +64,9 @@
       - 별도의 헬스 체크 전용 포트(그림에서 Port 81)를 별도로 설정할 수 있다.
       - 각 VM의 서비스 포트 및 헬스 체크용 포트 용도의 서비스 데몬은 사용자에 의해 준비되어야 한다.
       - 헬스 체크기는 상태 체크 주기(Interval), Timeout 및 Threadhold 값을 설정할 수 있으며, 
-      - 사용자가 값을 설정하지 않거나, `default` 값을 명시할 경우, 다음처럼 default 값이 설정된다. 
-      * ※ Health Check Interval, Timeout, Threshold default 값 및 설정 조건 등
-
+      - 사용자가 값을 설정하지 않거나, `default` 값을 명시할 경우, default 값이 설정된다. 
           <details>
-          <summary><b>View</b></summary>
-
-          <br>
+          <summary><b>cf) Health Check Interval, Timeout, Threshold default 값 및 설정 조건 등</b></summary>
 
           - **[Interval]**
 
@@ -86,7 +82,6 @@
             NCP | 10 | 10 | * 범위: 5~300
             NHN | 10 | 10 | * 범위: 1~5000 <br> * 조건: Timeout < Interval
 
-          <br>
 
           - **[Timeout]**
 
@@ -102,7 +97,6 @@
             NCP | 10 | 6 | * 범위: 1~3600
             NHN | 10 | 6 | * 범위: 1~5000 <br> * 조건: Timeout < Interval
 
-          <br>
 
           - **[Threshold]**
 
@@ -118,8 +112,9 @@
             NCP | 3 | 3 | * 범위: 2~10
             NHN | 3 | 3 | * 범위: 1~10
 
-          </details>
+           <br>
 
+          </details>
 
     #### ※ 서비스 그룹 오토 스케일링(Service Group Auto-Scaling)
       - 오토 스케일링 정의 및 지원 여부 등 추후 고려
@@ -158,7 +153,7 @@
 
     <br>
 
-    - VMGroup 설정 없는 NLB 생성
+    - NLB 생성: VMGroup 설정 제외, HealthCheck 주기 등 생략(`default` 설정)
     ```
     curl -sX POST http://localhost:1024/spider/nlb \
       -H 'Content-Type: application/json' \
@@ -183,7 +178,7 @@
 
     <br>
 
-    - VMGroup(vm-01, vm-02) 설정을 포함한 NLB 생성
+    - NLB 생성: VMGroup(vm-01, vm-02) 설정, HealthCheck 주기 등 `default` 설정
 
     ```
     curl -sX POST http://localhost:1024/spider/nlb \
