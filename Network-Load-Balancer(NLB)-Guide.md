@@ -5,7 +5,7 @@
   - 그림과 같이 특정 VPC에 소속되는 Network Load Balancer(이하 NLB)를 생성 및 구성할 수 있다.
   - NLB 생성시에 대상 VM(VM Group)을 함께 설정할 수도 있고, NLB 생성 후에 VM을 추가할 수도 있다. 
   - 예외: KT NLB는 VPC가 아닌 Subnet 대상으로 생성이 가능하다.
-    - KT NLB 경우 대상 VM(VM Group) 설정과 함께 생성하는 방법만 가능하며, 설정한 VM의 Subnet에 NLB가 생성된다.
+    - KT NLB는 대상 VM(VM Group)과 함께 생성하는 방식만 지원하며, 설정한 VM이 속한 Subnet에 NLB가 생성된다.
     - 또한, NLB와 동일한 Subnet의 VM들만 VM Group에 추가 및 운영이 가능하다.
 - NLB는 Public 타입과 Internal 타입을 선택하여 생성할 수 있다. 
   - Public 타입(default): 외부 인터넷을 통한 사용자의 클라이언트 스트림에 대한 부하 분산
