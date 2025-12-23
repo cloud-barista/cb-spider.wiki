@@ -36,7 +36,6 @@
     * [Readiness Check Guide](Readiness-Check-Guide)
     * [Region/Zone Info Guide](REST-API-Region-Zone-Information-Guide)
     * [How to get Image List](How-to-get-Image-List-with-REST-API)
-    * [GET-BODY and GET-PARAM History](GET‐BODY-Method-History)
 
 * Developer Guide
   * [CB-Spider Overview](CB-Spider-Overview)
@@ -46,6 +45,7 @@
   * [(IID2-Design) Why and how to upgrade Spider Integrated ID Manager](Why-and-how-to-upgrade-Spider-Integrated-ID-Manager(IID2-Design))
   * [Find Relative Resources](GetSGOwnerVPC()-and-GetVMUsingRS())
   * [How to Get CSP Resource Info with CSP ID](How-to-get-CSP-resources-Info-with-CSP-ID)
+  * [GET-BODY and GET-PARAM History](GET‐BODY-Method-History)
   * [Development reference and Contributor WANTED!!](Development-reference-and-Contributor-WANTED!!)
 * Cloud Driver Developer Guide
   * [Cloud Driver Developer Guide-WIP](Cloud-Driver-Developer-Guide)
