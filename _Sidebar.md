@@ -9,8 +9,8 @@
   * [Docker-based Start Guide](Docker-based-Start-Guide)
   * [Version Check Guide](Version-Check-Guide)
   * [Server Configurations](CB‐Spider-Server-Configuration)
-  * [ID Transformation ON/OFF Guide](ID-Transformation-ON-OFF-Guide)
-  * [AdminWeb ON/OFF Guide](AdminWeb-ON-OFF-Guide)
+    * [ID Transformation ON/OFF Guide](ID-Transformation-ON-OFF-Guide)
+    * [AdminWeb ON/OFF Guide](AdminWeb-ON-OFF-Guide)
 * Features & Usage
   * [User Guide](features-and-usages)
   * [Public Image Info Guide](Public-Image-Info-Guide)
