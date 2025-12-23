@@ -3,6 +3,10 @@
 ### 1. CB-Spider NLB Overview
 - 사용자는 VPC 내의 VM을 향한 외부의 Client 요청 및 입력 스트림에 대한 부하 분산(Load Balancing)을 관리하기 위해서 
   - 그림과 같이 특정 VPC에 소속되는 Network Load Balancer(이하 NLB)를 생성 및 구성할 수 있다.
+  - NLB 생성시에 대상 VM(VM Group)을 설정할 수도 있고, NLB 생성 후에 VM을 추가할 수도 있다. 
+  - 예외: KT NLB는 Subnet 범위로만 생성 가능
+    - KT 경우 VM 설정과 함께 NLB 생성만 가능하며, VM의 Subnet에 NLB가 생성된다.
+    - KT NLB: NLB와 동일한 Subnet에 존재하는 VM만 추가 가능 운영 가능
 - NLB는 Public 타입과 Internal 타입을 선택하여 생성할 수 있다. 
   - Public 타입(default): 외부 인터넷을 통한 사용자의 클라이언트 스트림에 대한 부하 분산
   - Internal 타입: 내부 VM 간의 스트림에 대한 부하 분산
@@ -51,13 +55,69 @@
       - VM 그룹 내의 VM들은 VM 그룹 설정과 동일한 프로토콜 및 포트 번호를 통해서 서비스 제공이 가능하다.
 
     #### (3) 헬스 체크기(Health Checker)
-      - 하나의 NLB는 하나의 헬스 체크기를 포함한다.
-      - 선택 가능한 체크 프로토콜은 TCP 및 HTTP이며,
+      - 하나의 NLB는 하나의 헬스 체크기를 포함하며,
+      - 헬스 체크기는 VM 그룹에 포함된 VM들의 헬스 상태 정보를 제공한다. (Healthy VM 목록, Unhealthy VM 목록 등)
+      - 헬스 체크기의 선택 가능한 프로토콜은 TCP 및 HTTP이며,
       - VM 그룹에 소속된 VM들의 헬스 상태를 체크하기 위해서 VM 그룹과 동일한 포트를 활용하거나
       - 별도의 헬스 체크 전용 포트(그림에서 Port 81)를 별도로 설정할 수 있다.
       - 각 VM의 서비스 포트 및 헬스 체크용 포트 용도의 서비스 데몬은 사용자에 의해 준비되어야 한다.
-      - 헬스 체크기는 상태 체크 주기 및 타임 아웃 등을 설정할 수 있으며,
-      - VM 그룹에 소속된 VM들의 헬스 상태 정보를 제공한다. (Healthy VM 목록, Unhealthy VM 목록)
+      - 헬스 체크기는 상태 체크 주기(Interval), Timeout 및 Threadhold 값을 설정할 수 있으며, 
+      - 사용자가 값을 설정하지 않거나, `default` 값을 명시할 경우, 다음처럼 default 값이 설정된다. 
+      * ※ Health Check Interval, Timeout, Threshold default 값 및 설정 조건 등
+
+          <details>
+          <summary>view</b></summary>
+
+          <br>
+
+          - **[Interval]**
+
+            CSP | TCP `default` | HTTP `default` | 설정 조건, 범위 및 특이사항
+            :--: | :--: | :--: | --
+            AWS | 10 | 10 | * 범위: 10, 30만 가능
+            Azure | 10 | 10 | * 범위: 5 이상 <br> * 조건: Interval * Threshold < 2147483647
+            GCP | 10 | 10 | * 범위: 1~300 <br> * 조건: Timeout <= Interval
+            Alibaba | 10 | 10 | * 범위: 1~50
+            Tencent | 10 | 10 | * 범위: 2~300 <br> * 조건: Timeout <= Interval
+            IBM | 10 | 10 | * 범위: 2~60 <br> * 조건: Timeout < Interval
+            OpenStack | 10 | 10 | * 범위: 2147483647(int 최대값) <br> * 조건: Timeout <= Interval
+            NCP | 10 | 10 | * 범위: 5~300
+            NHN | 10 | 10 | * 범위: 1~5000 <br> * 조건: Timeout < Interval
+
+          <br>
+
+          - **[Timeout]**
+
+            CSP | TCP `default` | HTTP `default` | 설정 조건, 범위 및 특이사항
+            :--: | :--: | :--: | --
+            AWS | 10 | 6 | * 설정 불가 <br> * TCP: 10s, HTTP: 6s 고정
+            Azure | 10 | **10** | * 설정 불가 <br> * Interval과 `default` Timeout 중 작은 값
+            GCP | 10 | 6 | * 범위: 1 이상 <br> * 조건: Timeout <= Interval
+            Alibaba | 10 | 6 | * 범위: 1~300
+            Tencent | 10 | 6 | * 범위: 2~60 <br> * 조건: Timeout <= Interval
+            IBM | **9** | 6 | * 예외 <br> * 조건: Timeout < Interval
+            OpenStack | 10 | 6 | * 범위: 2147483647(int 최대값) <br> * 조건: Timeout <= Interval
+            NCP | 10 | 6 | * 범위: 1~3600
+            NHN | 10 | 6 | * 범위: 1~5000 <br> * 조건: Timeout < Interval
+
+          <br>
+
+          - **[Threshold]**
+
+            CSP | TCP `default` | HTTP `default` | 설정 조건, 범위 및 특이사항
+            :--: | :--: | :--: | --
+            AWS | 3 | 3 | * 범위: 2~10
+            Azure | 3 | 3 | * 범위: 1 이상 <br> * 조건: Interval * Threshold < 2147483647
+            GCP | 3 | 3 | * 범위: 1~10
+            Alibaba | 3 | 3 | * 범위: 2~10
+            Tencent | 3 | 3 | * 범위: 2~10
+            IBM | 3 | 3 | * 범위: 1~10
+            OpenStack | 3 | 3 | * 범위: 1~10
+            NCP | 3 | 3 | * 범위: 2~10
+            NHN | 3 | 3 | * 범위: 1~10
+
+          </details>
+
 
     #### ※ 서비스 그룹 오토 스케일링(Service Group Auto-Scaling)
       - 오토 스케일링 정의 및 지원 여부 등 추후 고려
@@ -86,100 +146,6 @@
   - ※ Health Checking
     - 헬스 체크기는 주기적으로 VM 그룹에 포함된 VM의 Health 상태를 파악하고 제공한다.
 
-<br>
-
-
-### 4. CB-Spider NLB 제공 기능
-  * #### NLB 생성
-    * NLB 유형(PUBLIC/INTERNAL) 및 범위(REGION/GLOBAL) 설정
-    * Frontend Listener 설정
-      * Listener 프로토콜(TCP/HTTP) 및 포트 설정
-    * Backend VM Group 설정
-      * VM Group 수신 프로토콜(TCP/UDP) 및 포트 설정
-    * Health Checker 설정
-      * Health Check 프로토콜(TCP/HTTP) 및 포트 설정
-      * Health Check Interval, Timeout, Threshold 설정
-        - `default` 설정 제공: 사용자가 설정하지 않거나, `default`를 명시할 경우, 다음처럼 설정
-          - **[TCP]**
-            - Interval: 10
-            - Timeout: 10 (예외: IBM은 9, `Interval > Timeout` 조건 필요)
-            - Threshold: 3
-          - **[HTTP]**
-            - Interval: 10
-            - Timeout: 6 (예외: Azure는 `설정불가`, 동작은 10)
-            - Threshold: 3
-
-        **※ 참고: CSP별 Interval, Timeout, Threshold 설정 조건 및 범위** ([Ref](https://docs.google.com/spreadsheets/d/1z4-H-rmbuPLS93JxQwY4prmT9CFLr2TT/edit#gid=1754708736))
-
-          <details>
-          <summary>view</b></summary>
-
-          <br>
-
-          - **[Interval]**
-
-            CSP | 지원여부 | CSP default 값 | 조건, 범위 및 특이사항
-            -- | -- | -- | --
-            AWS | O (조건부) | 30 | * 범위: 10 \| 30만 가능
-            Azure | O | 5 | * 범위: 5 이상 <br> * 조건: Interval * Threshold < 2147483647
-            GCP | O | 5 | * 범위: 1~300 <br> * 조건: Timeout <= Interval
-            Alibaba | O | 2 | * 범위: 1~50
-            Tencent | O | 5 | * 범위: 2~300 <br> * 조건: Timeout <= Interval
-            IBM | O | 5 | * 범위: 2~60 <br> * 조건: Timeout < Interval
-            OpenStack | O | 5 | * 범위: 2147483647(int 최대값) <br> * 조건: Timeout <= Interval
-            NCP | O | 30 | * 범위: 5~300
-            NHN | O | 30 | * 범위: 1~5000 <br> * 조건: Timeout < Interval
-
-          <br>
-
-          - **[Timeout]**
-
-            CSP | 지원여부 | CSP default 값 | 조건, 범위 및 특이사항
-            -- | -- | -- | --
-            AWS | X | 10 \| 6 | * 설정 불가 <br> * TCP: 10s, HTTP: 6s 고정
-            Azure | X | 30 | * 설정 불가 <br> * Interval과 default Timeout 중 minimum (#791)
-            GCP | O | 5 | * 범위: 1 이상 <br> * 조건: Timeout <= Interval
-            Alibaba | O | 5 | * 범위: 1~300
-            Tencent | O | 2 | * 범위: 2~60 <br> * 조건: Timeout <= Interval
-            IBM | O | 2 | * 범위: 1~59 <br> * 조건: Timeout < Interval
-            OpenStack | O | 5 | * 범위: 2147483647(int 최대값) <br> * 조건: Timeout <= Interval
-            NCP | O | 60 | * 범위: 1~3600
-            NHN | O | 5 | * 범위: 1~5000 <br> * 조건: Timeout < Interval
-
-          <br>
-
-          - **[Threshold]**
-
-            CSP | 지원여부 | CSP default 값 | 조건, 범위 및 특이사항
-            -- | -- | -- | --
-            AWS | O | 3 | * 범위: 2~10
-            Azure | O | 1 | * 범위: 1 이상 <br> * 조건: Interval * Threshold < 2147483647
-            GCP | O | 2 | * 범위: 1~10
-            Alibaba | O | 3 | * 범위: 2~10
-            Tencent | O | 3 | * 범위: 2~10
-            IBM | O | 2 | * 범위: 1~10
-            OpenStack | O | 3 | * 범위: 1~10
-            NCP | O | 2 | * 범위: 2~10
-            NHN | O | 2 | * 범위: 1~10
-
-          </details>
-
-
-  
-  * #### NLB 목록 및 NLB 정보 제공
-  * #### NLB 삭제
-    - force 옵션 제공: CSP NLB 삭제 여부와 무관하게 Spider 메타 정보 삭제
-
-  * #### VM 그룹 관리
-    * NLB VM 그룹에 VM 추가
-    * NLB VM 그룹에 VM 제거
-    * NLB VM 그룹의 헬스 상태 조회
-      - Healthy VM 목록, Unhealthy VM 목록 제공    
-
-  * #### NLB 등록/해제
-    * 기존 CSP의 NLB를 CB-Spider에 등록
-    * 등록된 NLB를 CB-Spider에서 해제(실제 NLB 삭제 없음)
-    * NLB의 소유 VPC 정보 조회
 
 <br>
 
