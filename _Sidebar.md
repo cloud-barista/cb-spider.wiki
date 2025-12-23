@@ -45,8 +45,6 @@
 
   * [(IID2-Design) Why and how to upgrade Spider Integrated ID Manager](Why-and-how-to-upgrade-Spider-Integrated-ID-Manager(IID2-Design))
   * [Find Relative Resources](GetSGOwnerVPC()-and-GetVMUsingRS())
-  * [Major Bulk Issue List](Major-Bulk-Issue-List)
-    * [Plan for Bulk Issues](Plan-for-Bulk-Issues)
   * [How to Get CSP Resource Info with CSP ID](How-to-get-CSP-resources-Info-with-CSP-ID)
   * [Development reference and Contributor WANTED!!](Development-reference-and-Contributor-WANTED!!)
 * Cloud Driver Developer Guide
