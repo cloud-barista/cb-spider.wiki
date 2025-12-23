@@ -88,7 +88,7 @@
             CSP | TCP `default` | HTTP `default` | 설정 조건, 범위 및 특이사항
             :--: | :--: | :--: | --
             AWS | 10 | 6 | * 설정 불가 <br> * TCP: 10s, HTTP: 6s 고정
-            Azure | 10 | **10** | * 설정 불가 <br> * Interval(`10`)과 `default` Timeout(`30`) 중 작은 값
+            Azure | 10 | **10** | * 설정 불가 <br> * Interval과 Azure default Timeout(`30`) 중 작은 값
             GCP | 10 | 6 | * 범위: 1 이상 <br> * 조건: Timeout <= Interval
             Alibaba | 10 | 6 | * 범위: 1~300
             Tencent | 10 | 6 | * 범위: 2~60 <br> * 조건: Timeout <= Interval
