@@ -56,7 +56,9 @@
 
     #### (3) 헬스 체크기(Health Checker)
       - 하나의 NLB는 하나의 헬스 체크기를 포함하며,
-      - 헬스 체크기는 VM 그룹에 포함된 VM들의 헬스 상태 정보를 제공한다. (Healthy VM 목록, Unhealthy VM 목록 등)
+      - 헬스 체크기는 VM 그룹에 포함된 VM들의 헬스 상태 정보를 제공한다. 
+        - Healthy VM 목록, Unhealthy VM 목록 등 제공
+        - 추가된 VM의 최초 헬스 상태 체크는 수초~수분 정도 소요
       - 헬스 체크기의 선택 가능한 프로토콜은 TCP 및 HTTP이며,
       - VM 그룹에 소속된 VM들의 헬스 상태를 체크하기 위해서 VM 그룹과 동일한 포트를 활용하거나
       - 별도의 헬스 체크 전용 포트(그림에서 Port 81)를 별도로 설정할 수 있다.
@@ -66,7 +68,7 @@
       * ※ Health Check Interval, Timeout, Threshold default 값 및 설정 조건 등
 
           <details>
-          <summary>view</b></summary>
+          <summary><b>View</b></summary>
 
           <br>
 
@@ -149,5 +151,114 @@
 
 <br>
 
-### 5. CB-Spider NLB REST API 규격
-  - [API Documentation](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BNLB%20Management%5D)
+### 5. CB-Spider NLB API 활용
+  - [CB-Spider NLB API Swagger UI](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BNLB%20Management%5D)
+    <details>
+    <summary>API Usage Examples</summary>
+
+    <br>
+
+    - VMGroup 설정 없는 NLB 생성
+    ```
+    curl -sX POST http://localhost:1024/spider/nlb \
+      -H 'Content-Type: application/json' \
+      -d '{
+           "ConnectionName": "aws-config01",
+           "ReqInfo": {
+             "Name": "nlb-01",
+             "VPCName": "vpc-01",
+             "Type": "PUBLIC",
+             "Scope": "REGION",
+             "Listener": {
+               "Protocol": "TCP",
+               "Port": "22"
+             },
+             "HealthChecker": {
+               "Protocol": "TCP",
+               "Port": "22"
+             }
+           }
+         }'
+    ```
+
+    <br>
+
+    - VMGroup(vm-01, vm-02) 설정을 포함한 NLB 생성
+
+    ```
+    curl -sX POST http://localhost:1024/spider/nlb \
+      -H 'Content-Type: application/json' \
+      -d '{
+           "ConnectionName": "aws-config01",
+           "ReqInfo": {
+             "Name": "nlb-01",
+             "VPCName": "vpc-01",
+             "Type": "PUBLIC",
+             "Scope": "REGION",
+             "Listener": {
+               "Protocol": "TCP",
+               "Port": "22"
+             },
+              "VMGroup": {
+               "Protocol": "TCP",
+               "Port": "22",
+               "VMs": ["vm-01", "vm-02"]
+             },
+             "HealthChecker": {
+               "Protocol": "TCP",
+               "Port": "22",
+               "Interval": "default",
+               "Timeout": "default",
+               "Threshold": "5"
+             }
+           }
+         }'
+    ```
+
+    <br>
+
+    - VM Group 상태 정보 확인
+    ```
+    curl -X 'GET' 'http://localhost:1024/spider/nlb/nlb-01/health?ConnectionName=aws-config01' \
+      -H 'accept: application/json'
+    ``` 
+    ```
+    {
+       "healthinfo" : {
+          "AllVMs" : [
+             {
+                "NameId" : "vm-02",
+                "SystemId" : "i-0747a8efd719fa1a7"
+             },
+             {
+                "NameId" : "vm-01",
+                "SystemId" : "i-06a0dc51237bc777d"
+             }
+          ],
+          "HealthyVMs" : [
+             {
+                "NameId" : "vm-02",
+                "SystemId" : "i-0747a8efd719fa1a7"
+             },
+             {
+                "NameId" : "vm-01",
+                "SystemId" : "i-06a0dc51237bc777d"
+             }
+          ],
+          "UnHealthyVMs" : []
+       }
+    }
+    ```
+
+    <br>
+
+    - NLB 삭제
+    ```
+    curl -X 'DELETE' 'http://localhost:1024/spider/nlb/nlb-01' \
+      -H 'Content-Type: application/json' \
+      -d '{
+      "ConnectionName": "aws-config01"
+    }'
+    ```
+
+    </details>
