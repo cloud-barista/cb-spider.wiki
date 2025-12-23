@@ -148,11 +148,7 @@
 
 ### 5. CB-Spider NLB API 활용
   - [CB-Spider NLB API Swagger UI](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BNLB%20Management%5D)
-    <details>
-    <summary>API Usage Examples</summary>
-
-    <br>
-
+  - API Usage Examples
     - NLB 생성: VMGroup 설정 제외, HealthCheck 주기 등 생략(`default` 설정)
     ```
     curl -sX POST http://localhost:1024/spider/nlb \
@@ -255,5 +251,3 @@
       "ConnectionName": "aws-config01"
     }'
     ```
-
-    </details>
