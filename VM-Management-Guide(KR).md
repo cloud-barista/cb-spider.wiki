@@ -1,6 +1,6 @@
 # VM Management Guide
 
-> **Language**: [English](VM-Guide.md) | [한국어](#)
+> **Language**: [English](VM-Management-Guide) | [한국어](#)
 
 ### 1. CB-Spider VM 개요
 
