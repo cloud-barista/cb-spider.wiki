@@ -72,45 +72,45 @@
 
           - **[Interval]**
 
-| CSP | TCP `default` | HTTP `default` | Configuration Conditions, Range, and Notes |
-|:--:|:--:|:--:|--|
-| AWS | 10 | 10 | * Range: Only 10, 30 possible |
-| Azure | 10 | 10 | * Range: 5 or more <br> * Condition: Interval * Threshold < 2147483647 |
-| GCP | 10 | 10 | * Range: 1~300 <br> * Condition: Timeout <= Interval |
-| Alibaba | 10 | 10 | * Range: 1~50 |
-| Tencent | 10 | 10 | * Range: 2~300 <br> * Condition: Timeout <= Interval |
-| IBM | 10 | 10 | * Range: 2~60 <br> * Condition: Timeout < Interval |
-| OpenStack | 10 | 10 | * Range: 2147483647(int max) <br> * Condition: Timeout <= Interval |
-| NCP | 10 | 10 | * Range: 5~300 |
-| NHN | 10 | 10 | * Range: 1~5000 <br> * Condition: Timeout < Interval |
+          | CSP | TCP `default` | HTTP `default` | Configuration Conditions, Range, and Notes |
+          |:--:|:--:|:--:|--|
+          | AWS | 10 | 10 | * Range: Only 10, 30 possible |
+          | Azure | 10 | 10 | * Range: 5 or more <br> * Condition: Interval * Threshold < 2147483647 |
+          | GCP | 10 | 10 | * Range: 1~300 <br> * Condition: Timeout <= Interval |
+          | Alibaba | 10 | 10 | * Range: 1~50 |
+          | Tencent | 10 | 10 | * Range: 2~300 <br> * Condition: Timeout <= Interval |
+          | IBM | 10 | 10 | * Range: 2~60 <br> * Condition: Timeout < Interval |
+          | OpenStack | 10 | 10 | * Range: 2147483647(int max) <br> * Condition: Timeout <= Interval |
+          | NCP | 10 | 10 | * Range: 5~300 |
+          | NHN | 10 | 10 | * Range: 1~5000 <br> * Condition: Timeout < Interval |
 
-**[Timeout]**
+          **[Timeout]**
 
-| CSP | TCP `default` | HTTP `default` | Configuration Conditions, Range, and Notes |
-|:--:|:--:|:--:|--|
-| AWS | 10 | 6 | * Cannot be set <br> * TCP: 10s, HTTP: 6s fixed |
-| Azure | 10 | **10** | * Cannot be set <br> * Smaller of Interval and Azure default Timeout(`30`) |
-| GCP | 10 | 6 | * Range: 1 or more <br> * Condition: Timeout <= Interval |
-| Alibaba | 10 | 6 | * Range: 1~300 |
-| Tencent | 10 | 6 | * Range: 2~60 <br> * Condition: Timeout <= Interval |
-| IBM | **9** | 6 | * Exception <br> * Condition: Timeout < Interval |
-| OpenStack | 10 | 6 | * Range: 2147483647(int max) <br> * Condition: Timeout <= Interval |
-| NCP | 10 | 6 | * Range: 1~3600 |
-| NHN | 10 | 6 | * Range: 1~5000 <br> * Condition: Timeout < Interval |
+          | CSP | TCP `default` | HTTP `default` | Configuration Conditions, Range, and Notes |
+          |:--:|:--:|:--:|--|
+          | AWS | 10 | 6 | * Cannot be set <br> * TCP: 10s, HTTP: 6s fixed |
+          | Azure | 10 | **10** | * Cannot be set <br> * Smaller of Interval and Azure default Timeout(`30`) |
+          | GCP | 10 | 6 | * Range: 1 or more <br> * Condition: Timeout <= Interval |
+          | Alibaba | 10 | 6 | * Range: 1~300 |
+          | Tencent | 10 | 6 | * Range: 2~60 <br> * Condition: Timeout <= Interval |
+          | IBM | **9** | 6 | * Exception <br> * Condition: Timeout < Interval |
+          | OpenStack | 10 | 6 | * Range: 2147483647(int max) <br> * Condition: Timeout <= Interval |
+          | NCP | 10 | 6 | * Range: 1~3600 |
+          | NHN | 10 | 6 | * Range: 1~5000 <br> * Condition: Timeout < Interval |
 
-**[Threshold]**
+          **[Threshold]**
 
-| CSP | TCP `default` | HTTP `default` | Configuration Conditions, Range, and Notes |
-|:--:|:--:|:--:|--|
-| AWS | 3 | 3 | * Range: 2~10 |
-| Azure | 3 | 3 | * Range: 1 or more <br> * Condition: Interval * Threshold < 2147483647 |
-| GCP | 3 | 3 | * Range: 1~10 |
-| Alibaba | 3 | 3 | * Range: 2~10 |
-| Tencent | 3 | 3 | * Range: 2~10 |
-| IBM | 3 | 3 | * Range: 1~10 |
-| OpenStack | 3 | 3 | * Range: 1~10 |
-| NCP | 3 | 3 | * Range: 2~10 |
-| NHN | 3 | 3 | * Range: 1~10 |
+          | CSP | TCP `default` | HTTP `default` | Configuration Conditions, Range, and Notes |
+          |:--:|:--:|:--:|--|
+          | AWS | 3 | 3 | * Range: 2~10 |
+          | Azure | 3 | 3 | * Range: 1 or more <br> * Condition: Interval * Threshold < 2147483647 |
+          | GCP | 3 | 3 | * Range: 1~10 |
+          | Alibaba | 3 | 3 | * Range: 2~10 |
+          | Tencent | 3 | 3 | * Range: 2~10 |
+          | IBM | 3 | 3 | * Range: 1~10 |
+          | OpenStack | 3 | 3 | * Range: 1~10 |
+          | NCP | 3 | 3 | * Range: 2~10 |
+          | NHN | 3 | 3 | * Range: 1~10 |
 
            <br>
 
@@ -183,7 +183,7 @@ DELETE /spider/cspnlb/{Id}              - Delete CSP NLB
 
 #### 4.2 Information Specification
 
-**NLB Information (NLBInfo)**
+- **NLB Information (NLBInfo)**
 
 | Field | Description | Examples |
 |-------|-------------|----------|
@@ -197,7 +197,7 @@ DELETE /spider/cspnlb/{Id}              - Delete CSP NLB
 | TagList | List of tags assigned to NLB | ● [{Key: "Environment", Value: "Production"}] |
 | KeyValueList | Additional NLB information provided by CSP | ● [{Key: "State", Value: "active"}] |
 
-**Listener Information (ListenerInfo)**
+- **Listener Information (ListenerInfo)**
 
 | Field | Description | Examples |
 |-------|-------------|----------|
@@ -207,7 +207,7 @@ DELETE /spider/cspnlb/{Id}              - Delete CSP NLB
 | DNSName | Listener DNS name (optional) | ● "nlb-12345.elb.amazonaws.com" |
 | KeyValueList | Additional listener information provided by CSP | ● [{Key: "Scheme", Value: "internet-facing"}] |
 
-**VMGroup Information (VMGroupInfo)**
+- **VMGroup Information (VMGroupInfo)**
 
 | Field | Description | Examples |
 |-------|-------------|----------|
@@ -217,7 +217,7 @@ DELETE /spider/cspnlb/{Id}              - Delete CSP NLB
 | CspID | VM group ID assigned by CSP | ● "tg-1234567890abcdef0" |
 | KeyValueList | Additional VM group information provided by CSP | ● [{Key: "TargetType", Value: "instance"}] |
 
-**HealthChecker Information (HealthCheckerInfo)**
+- **HealthChecker Information (HealthCheckerInfo)**
 
 | Field | Description | Examples |
 |-------|-------------|----------|
@@ -229,7 +229,7 @@ DELETE /spider/cspnlb/{Id}              - Delete CSP NLB
 | CspID | Health checker ID assigned by CSP | ● "health-check-1234" |
 | KeyValueList | Additional health checker information provided by CSP | ● [{Key: "HealthCheckPath", Value: "/health"}] |
 
-**HealthInfo Information**
+- **HealthInfo Information**
 
 | Field | Description | Examples |
 |-------|-------------|----------|
