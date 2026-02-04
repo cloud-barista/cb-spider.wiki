@@ -185,7 +185,7 @@ DELETE /spider/cspnlb/{Id}              - Delete CSP NLB
 
 #### 4.2 제공 정보 규격
 
-**NLB 정보 (NLBInfo)**
+- **NLB 정보 (NLBInfo)**
 
 | 필드 | 설명 | 예시 |
 |------|------|------|
@@ -199,7 +199,7 @@ DELETE /spider/cspnlb/{Id}              - Delete CSP NLB
 | TagList | NLB에 할당된 태그 리스트 | ● [{Key: "Environment", Value: "Production"}] |
 | KeyValueList | CSP가 제공하는 추가 NLB 정보 | ● [{Key: "State", Value: "active"}] |
 
-**Listener 정보 (ListenerInfo)**
+- **Listener 정보 (ListenerInfo)**
 
 | 필드 | 설명 | 예시 |
 |------|------|------|
@@ -209,7 +209,7 @@ DELETE /spider/cspnlb/{Id}              - Delete CSP NLB
 | DNSName | 리스너 DNS 이름 (선택적) | ● "nlb-12345.elb.amazonaws.com" |
 | KeyValueList | CSP가 제공하는 추가 리스너 정보 | ● [{Key: "Scheme", Value: "internet-facing"}] |
 
-**VMGroup 정보 (VMGroupInfo)**
+- **VMGroup 정보 (VMGroupInfo)**
 
 | 필드 | 설명 | 예시 |
 |------|------|------|
@@ -219,7 +219,7 @@ DELETE /spider/cspnlb/{Id}              - Delete CSP NLB
 | CspID | CSP에서 할당한 VM 그룹 ID | ● "tg-1234567890abcdef0" |
 | KeyValueList | CSP가 제공하는 추가 VM 그룹 정보 | ● [{Key: "TargetType", Value: "instance"}] |
 
-**HealthChecker 정보 (HealthCheckerInfo)**
+- **HealthChecker 정보 (HealthCheckerInfo)**
 
 | 필드 | 설명 | 예시 |
 |------|------|------|
@@ -231,7 +231,7 @@ DELETE /spider/cspnlb/{Id}              - Delete CSP NLB
 | CspID | CSP에서 할당한 헬스 체크기 ID | ● "health-check-1234" |
 | KeyValueList | CSP가 제공하는 추가 헬스 체크기 정보 | ● [{Key: "HealthCheckPath", Value: "/health"}] |
 
-**HealthInfo 정보**
+- **HealthInfo 정보**
 
 | 필드 | 설명 | 예시 |
 |------|------|------|
