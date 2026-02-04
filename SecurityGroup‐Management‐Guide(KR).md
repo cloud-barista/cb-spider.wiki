@@ -56,6 +56,7 @@ Security Group 생성 시 default Rule은 다음과 같으며, CSP별로 관련 
 # Security Group 관리
 POST   /spider/securitygroup                - Create SecurityGroup
 GET    /spider/securitygroup                - List SecurityGroups
+GET    /spider/securitygroup/vpc/{VPCName}  - List SecurityGroups in VPC
 GET    /spider/securitygroup/{Name}         - Get SecurityGroup
 DELETE /spider/securitygroup/{Name}         - Delete SecurityGroup
 
@@ -66,7 +67,6 @@ DELETE /spider/regsecuritygroup/{Name}      - Unregister SecurityGroup
 # Security Group 목록 조회 (전체)
 GET    /spider/allsecuritygroup             - List All SecurityGroups (CB-Spider + CSP)
 GET    /spider/allsecuritygroupinfo         - List All SecurityGroups Info
-GET    /spider/securitygroup/vpc/{VPCName}  - List SecurityGroups in VPC
 
 # Security Group 통계
 GET    /spider/countsecuritygroup           - Count All SecurityGroups
