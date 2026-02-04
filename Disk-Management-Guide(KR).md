@@ -1,6 +1,6 @@
 # Disk Management Guide
 
-> **Language**: [English](Disk-Guide.md) | [한국어](#)
+> **Language**: [English](Disk-Management-Guide) | [한국어](#)
 
 ### 1. CB-Spider Disk 개요
 
