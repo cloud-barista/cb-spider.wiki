@@ -14,13 +14,13 @@
 │                   CB-Spider KeyPair                         │
 │                                                             │
 │  KeyPair-1                                                  │
-│  ├── Public Key: (CSP에 저장)                                │
-│  ├── Private Key: (사용자 보관)                              │
+│  ├── Public Key: (Stored in CSP)                            │
+│  ├── Private Key: (User keeps)                              │
 │  └── Used by: VM-1, VM-2, VM-3                              │
 │                                                             │
 │  KeyPair-2                                                  │
-│  ├── Public Key: (CSP에 저장)                                │
-│  ├── Private Key: (사용자 보관)                              │
+│  ├── Public Key: (Stored in CSP)                            │
+│  ├── Private Key: (User keeps)                              │
 │  └── Used by: VM-4, VM-5                                    │
 └─────────────────────────────────────────────────────────────┘
 ```
