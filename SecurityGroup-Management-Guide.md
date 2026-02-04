@@ -13,16 +13,16 @@
 ┌─────────────────────────────────────────────────────────────┐
 │                  CB-Spider Security Group                   │
 │                                                             │
-│  VPC (10.0.0.0/16)                                         │
+│  VPC (10.0.0.0/16)                                          │
 │  ├── SecurityGroup-1                                        │
-│  │   ├── Rule: Inbound TCP 22 from 0.0.0.0/0              │
-│  │   ├── Rule: Inbound TCP 80 from 0.0.0.0/0              │
-│  │   └── Rule: Outbound ALL -1 to 0.0.0.0/0               │
-│  │   └── Applied to: VM-1, VM-2                            │
+│  │   ├── Rule: Inbound TCP 22 from 0.0.0.0/0                │
+│  │   ├── Rule: Inbound TCP 80 from 0.0.0.0/0                │
+│  │   └── Rule: Outbound ALL -1 to 0.0.0.0/0                 │
+│  │   └── Applied to: VM-1, VM-2                             │
 │  │                                                          │
 │  └── SecurityGroup-2                                        │
-│      ├── Rule: Inbound TCP 3306 from 10.0.0.0/16          │
-│      ├── Rule: Outbound ALL -1 to 0.0.0.0/0               │
+│      ├── Rule: Inbound TCP 3306 from 10.0.0.0/16            │
+│      ├── Rule: Outbound ALL -1 to 0.0.0.0/0                 │
 │      └── Applied to: VM-3                                   │
 └─────────────────────────────────────────────────────────────┘
 ```
