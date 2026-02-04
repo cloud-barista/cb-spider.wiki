@@ -15,6 +15,7 @@
   * [Public Image Info](Public-Image-Info-Guide)
   * [VM Spec Info](VM-Spec-Info-Guide)
   * [VM Price Info](VM-Price-Info-Guide)
+  * [VPC/Subnet Management Guide](VPC‐Subnet‐Management‐Guide)
   * [Network Load Balancer(NLB)](Network-Load-Balancer(NLB)-Guide)
   * [Object Storage(S3)](Object-Storage-and-S3-API-Guide)
   * [Function Menu](CB-Spider-Menu)
