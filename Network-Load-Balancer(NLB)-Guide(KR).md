@@ -1,6 +1,6 @@
 # Network Load Balancer Management Guide
 
-> **Language**: [English](NLB-Guide.md) | [한국어](#)
+> **Language**: [English](Network-Load-Balancer(NLB)-Guide) | [한국어](#)
 
 ### 1. CB-Spider NLB 개요
 - 사용자는 VPC 내의 VM을 향한 외부의 Client 요청 및 입력 스트림에 대한 부하 분산(Load Balancing)을 관리하기 위해서 
