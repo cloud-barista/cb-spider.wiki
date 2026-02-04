@@ -56,6 +56,7 @@ Each Security Rule is defined by the following attributes:
 # Security Group Management
 POST   /spider/securitygroup                - Create SecurityGroup
 GET    /spider/securitygroup                - List SecurityGroups
+GET    /spider/securitygroup/vpc/{VPCName}  - List SecurityGroups in VPC
 GET    /spider/securitygroup/{Name}         - Get SecurityGroup
 DELETE /spider/securitygroup/{Name}         - Delete SecurityGroup
 
@@ -66,7 +67,6 @@ DELETE /spider/regsecuritygroup/{Name}      - Unregister SecurityGroup
 # Security Group List Query (All)
 GET    /spider/allsecuritygroup             - List All SecurityGroups (CB-Spider + CSP)
 GET    /spider/allsecuritygroupinfo         - List All SecurityGroups Info
-GET    /spider/securitygroup/vpc/{VPCName}  - List SecurityGroups in VPC
 
 # Security Group Statistics
 GET    /spider/countsecuritygroup           - Count All SecurityGroups
