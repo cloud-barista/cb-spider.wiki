@@ -1,6 +1,6 @@
 # KeyPair Management Guide
 
-> **Language**: [English](KeyPair-Guide.md) | [한국어](#)
+> **Language**: [English](KeyPair-Management-Guide) | [한국어](#)
 
 ### 1. CB-Spider KeyPair 개요
 
