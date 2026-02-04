@@ -18,6 +18,8 @@
   * [VPC/Subnet Management](VPC-Subnet-Management-Guide)
   * [Security Group Management](SecurityGroup-Management-Guide)
   * [KeyPair Management](KeyPair-Management-Guide)
+  * [VM Management](VM-Management-Guide)
+  * [Disk Management](Disk-Management-Guide)
   * [Network Load Balancer(NLB) Management](Network-Load-Balancer(NLB)-Guide)
   * [Object Storage(S3) Management](Object-Storage-and-S3-API-Guide)
   * [Function Menu](CB-Spider-Menu)
