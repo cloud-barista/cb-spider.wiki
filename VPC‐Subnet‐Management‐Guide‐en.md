@@ -1,6 +1,6 @@
 # VPC/Subnet Management Guide
 
-> **Language**: [English](#) | [한국어](VPC-Subnet‐Management‐Guide)
+> **Language**: [English](#) | [한국어](VPC-Subnet-Management-Guide)
 
 ### 1. CB-Spider VPC/Subnet Overview
 
