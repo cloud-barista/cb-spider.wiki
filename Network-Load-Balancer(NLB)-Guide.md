@@ -3,7 +3,7 @@
 > **Language**: [English](#) | [한국어](Network-Load-Balancer(NLB)-Guide(KR))
 
 ### 1. CB-Spider NLB Overview
-- Users can create and configure a Network Load Balancer (hereinafter referred to as NLB) belonging to a specific VPC to manage load balancing for external client requests and input streams directed to VMs within the VPC.
+- Users can create and configure a Network Load Balancer (NLB) belonging to a specific VPC to manage load balancing for external client requests and input streams directed to VMs within the VPC.
   - As shown in the diagram, you can create and configure an NLB belonging to a specific VPC.
   - When creating an NLB, you can configure target VMs (VM Group) together, or you can add VMs after NLB creation.
   - Exception: KT NLB can be created targeting Subnets rather than VPCs.
