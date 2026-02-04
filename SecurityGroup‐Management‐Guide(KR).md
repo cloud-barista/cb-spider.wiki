@@ -1,6 +1,6 @@
 # Security Group Management Guide
 
-> **Language**: [English](SecurityGroup‐Management‐Guide) | [한국어](#)
+> **Language**: [English](SecurityGroup-Management-Guide) | [한국어](#)
 
 ### 1. CB-Spider Security Group 개요
 
