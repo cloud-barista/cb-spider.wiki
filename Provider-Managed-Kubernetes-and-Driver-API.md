@@ -85,7 +85,7 @@
 - 참고: CSP별 특징 및 제약 사항은 다음 참고
   - https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit#gid=1299745060
   - 참고: 노드 그룹 OS로 선택 가능한 이미지 목록
-    - ###### AWS: NodeGroup 생성시 Image 설정 `임시` 가이드(Ref:[PR 1651](https://github.com/cloud-barista/cb-spider/pull/1651#issuecomment-3882778756))
+    - ###### AWS: NodeGroup 생성시 Image 설정 `임시` 가이드(Ref: [PR 1651](https://github.com/cloud-barista/cb-spider/pull/1651#issuecomment-3882778756))
       - (1) 설정하지 않음: Default AMI Type(`AL2023_x86_64_STANDARD`)으로 자동 설정 ------- non GPU시 추천
       - (2) Public AMI 중 AMI Type로 맵핑 가능한 Image 설정(임시) ------------------------- GPU 환경시 임시 추천
         - Warn log 출력 후 EKS-optimized AMI로 자동 변경/배포
