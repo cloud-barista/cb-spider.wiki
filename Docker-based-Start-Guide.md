@@ -34,8 +34,6 @@
   cloudbaristaorg/cb-spider
   ```
 
-  > ⚠️ Both `API_USERNAME` and `API_PASSWORD` are required. The server will not start if either is empty.
-
 - **Start CB-Spider Server with the specific Tag Version**
   ```
   sudo docker run --rm -p 1024:1024 \
