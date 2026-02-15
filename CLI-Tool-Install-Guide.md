@@ -2,8 +2,8 @@
 ---------
 
 ```
-* 본 가이드는 CB-Spider CLI 도구 spctl의 설치 방법을 제공한다.
-* 본 가이드는 Ubuntu 20.04.2 LTS 또는 Ubuntu 22.04.2 LTS 중심으로 시험 되었다.
+* 본 가이드는 CB-Spider CLI 도구 spctl의 설치 방법을 제공합니다.
+* 본 가이드는 Ubuntu 24.04 중심으로 시험 되었습니다.
 ```
 
 - ##### ※ CB-Spider CLI spctl Documentations
@@ -38,7 +38,6 @@ CLI에서 API를 호출하려면 인증 정보가 필요합니다. 두 가지 �
   export API_USERNAME=admin
   export API_PASSWORD=change-me-now!
   ```
-  > `setup.env`를 source하면 자동으로 설정됩니다: `source $CBSPIDER_ROOT/setup.env`
 
 - **방법 2: 명령어 플래그 사용**
   ```bash
