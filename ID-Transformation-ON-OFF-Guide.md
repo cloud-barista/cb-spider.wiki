@@ -36,6 +36,7 @@ CB-Spider는 CSP별 ID 관리 체계 및 naming 제약 등을 해결 하기 위�
   ```
   curl -sX POST http://localhost:1024/spider/disk \
    -H 'Content-Type: application/json' \
+   -u admin:change-me-now! \
    -d '{
          "ConnectionName": "aws-config01",
          "IDTransformMode" : "OFF",         # <==================
@@ -63,6 +64,7 @@ CB-Spider는 CSP별 ID 관리 체계 및 naming 제약 등을 해결 하기 위�
     ```
     curl -sX POST http://localhost:1024/spider/disk \
      -H 'Content-Type: application/json' \
+     -u admin:change-me-now! \
      -d '{
            "ConnectionName": "aws-config01",
            "ReqInfo": {
@@ -79,6 +81,7 @@ CB-Spider는 CSP별 ID 관리 체계 및 naming 제약 등을 해결 하기 위�
     ```
     curl -sX POST http://localhost:1024/spider/disk \
      -H 'Content-Type: application/json' \
+     -u admin:change-me-now! \
      -d '{
            "ConnectionName": "aws-config01",
            "ReqInfo": {
@@ -98,6 +101,7 @@ CB-Spider는 CSP별 ID 관리 체계 및 naming 제약 등을 해결 하기 위�
     ```
     curl -sX POST http://localhost:1024/spider/disk \
      -H 'Content-Type: application/json' \
+     -u admin:change-me-now! \
      -d '{
            "ConnectionName": "aws-config01",
            "IDTransformMode" : "ON",         # <==================
