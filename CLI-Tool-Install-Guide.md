@@ -17,6 +17,9 @@
 - CB-Spider Quick Guide 참고하여 서버 가동
   - 소스 기반 실행: https://github.com/cloud-barista/cb-spider/wiki/Quick-Start-Guide
 
+> **인증 설정:** 서버 가동 전 `setup.env`에서 `API_USERNAME`과 `API_PASSWORD`를 반드시 설정해야 합니다.  
+> 미설정 시 서버가 시작되지 않습니다. 운영 환경에서는 기본 비밀번호를 반드시 변경하세요.
+
 #### 2. CLI 빌드
   ```
   cd $CBSPIDER_ROOT/cli; make;
@@ -27,7 +30,23 @@
   cd $CBSPIDER_ROOT/cli; ./spctl;
   ```
 
-#### 4. CLI 활용
+#### 4. 인증 설정
+CLI에서 API를 호출하려면 인증 정보가 필요합니다. 두 가지 방법으로 제공할 수 있습니다.
+
+- **방법 1: 환경변수 설정 (권장)**
+  ```bash
+  export API_USERNAME=admin
+  export API_PASSWORD=change-me-now!
+  ```
+  > `setup.env`를 source하면 자동으로 설정됩니다: `source $CBSPIDER_ROOT/setup.env`
+
+- **방법 2: 명령어 플래그 사용**
+  ```bash
+  ./spctl -u admin -p change-me-now! connection list
+  ```
+  > 플래그(`-u`, `-p`)가 환경변수보다 우선합니다.
+
+#### 5. CLI 활용
 - spctl 설치 위치로 이동
   ```
   cd $CBSPIDER_ROOT/cli;
@@ -37,9 +56,9 @@
   ./spctl -v
   ``` 
   ``` 
-  Version:    v0.9.4-70
-  Commit SHA: 1740b5e3
-  Build Time: Fri Sep 20 16:43:02 KST 2024
+  Version:    v0.12.5-29
+  Commit SHA: cc8e6709
+  Build Time: Sun Feb 15 22:25:02 KST 2026
   ``` 
 - help 출력(-h, --help 또는 무옵션 가능)
   ```
@@ -60,7 +79,7 @@
   ```
 - 연동 가능한 CSP 목록 출력
   ```
-  ./spctl cloudos list
+  ./spctl -u admin -p change-me-now! cloudos list
   ```
   ```
   {
@@ -82,7 +101,7 @@
   ```
 - 등록한 클라우드 연결 설정 목록 출력
   ```
-  ./spctl connection list
+  ./spctl -u admin -p change-me-now! connection list
   ```
   ```
   {
@@ -118,7 +137,9 @@ Flags:
   -h, --help          help for create
 
 Global Flags:
-  -s, --server string   Spider server URL (default "localhost:1024")
+  -p, --password string   API password (default: $API_PASSWORD)
+  -s, --server string     Spider server URL (default "localhost:1024")
+  -u, --username string   API username (default: $API_USERNAME)
 
 Examples:
     Example JSON for VPCCreateRequest with all fields:
@@ -169,7 +190,7 @@ Examples:
 - ##### VPC 생성 명령에 활용
 
 ```bash
-$ spctl vpc create -d '{
+$ spctl -u admin -p change-me-now! vpc create -d '{
         "ConnectionName": "aws-connection",
         "ReqInfo": {
           "IPv4_CIDR": "10.0.0.0/16",
