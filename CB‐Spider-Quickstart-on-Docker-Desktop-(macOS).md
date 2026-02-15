@@ -3,6 +3,9 @@
 - Docker Desktop (macOS) **does not support** `--network host`.
 - This Guide makes CB-Spider accessible from your **host Mac** at http://localhost:1024
 
+> ⚠️ You **must** pass `-e API_USERNAME` and `-e API_PASSWORD` for the server to start.  
+> **Change the default password before deploying to production!**
+
 ## [Contents]
 - [Use Docker CLI](#use-docker-cli)  
 - [Use Docker Compose](#use-docker-compose)  
@@ -17,6 +20,7 @@
 docker run -d --name cb-spider \
   -p 1024:1024 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
+  -e API_USERNAME="admin" -e API_PASSWORD="change-me-now!" \
   cloudbaristaorg/cb-spider:latest
 ```
 
@@ -33,7 +37,7 @@ docker run -d --name cb-spider-proxy \
   '
 ```
 
-3) **Open AdminWeb**
+3) **Open AdminWeb** (login required)
 
 ```bash
 open http://localhost:1024/spider/adminweb          # macOS
@@ -62,6 +66,9 @@ services:
       - "1024:1024"
     volumes:
       - ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db
+    environment:
+      - API_USERNAME=admin
+      - API_PASSWORD=change-me-now!
     restart: unless-stopped
 
   cb-spider-proxy:
@@ -81,13 +88,17 @@ services:
       '
 ```
 
+> Change `API_USERNAME` and `API_PASSWORD` values above before deploying to production.
+
+<br>
+
 2) **Start CB-Spider + proxy sidecar (socat)**
 
 ```bash
 docker compose up -d
 ```
 
-3) **Open AdminWeb**
+3) **Open AdminWeb** (login required)
 
 ```bash
 open http://localhost:1024/spider/adminweb          # macOS
