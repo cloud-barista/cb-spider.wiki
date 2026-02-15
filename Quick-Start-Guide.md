@@ -30,7 +30,8 @@
 
   > ⚠️ **Authentication:** `API_USERNAME` and `API_PASSWORD` must be set in `setup.env`.  
   > The server will not start if either is empty.  
-  > Default values are `admin` / `change-me-now!`. **Change the default password before deploying to production!**
+  > Default values are `admin` / `change-me-now!`. 
+  > **Change the default password before deploying to production!**
 
 - **setup CB-Spider Run environment**
   ```
