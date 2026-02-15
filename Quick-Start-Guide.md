@@ -1,4 +1,6 @@
-=========== Tested on: Ubuntu 22.04 LTS, Ubuntu 20.04.2 LTS, Ubuntu 18.04.5 LTS
+## CB-Spider Quick Start Guide
+
+=========== Tested on: Ubuntu 24.04 LTS, Ubuntu 22.04 LTS
 
 - **install Go dev-env.**
 
@@ -20,11 +22,15 @@
   cd $HOME/cb-spider; make; 
   ```
 
-- check configurations in setup.env (Optional)
+- **check configurations in setup.env (Optional)**
 
   ```
   vi $HOME/cb-spider/setup.env
   ```
+
+  > ⚠️ **Authentication:** `API_USERNAME` and `API_PASSWORD` must be set in `setup.env`.  
+  > The server will not start if either is empty.  
+  > Default values are `admin` / `change-me-now!`. **Change the default password before deploying to production!**
 
 - **setup CB-Spider Run environment**
   ```
@@ -58,11 +64,11 @@
   ```
 
   [Browser]
-  * Access AdminWeb
+  * Access AdminWeb (login required)
   ```
   http://{server}:1024/spider/adminweb
   ```
-  * REST API Endpoint
+  * REST API Endpoint (Basic Auth required)
   ```
   http://{server}:1024/spider
   ```
