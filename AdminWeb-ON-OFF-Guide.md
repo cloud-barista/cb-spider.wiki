@@ -16,6 +16,7 @@ export ADMINWEB=ON  # or OFF
 # ADMINWEB=ON (default)
 sudo docker run --rm -p 1024:1024 \
 -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
+-e API_USERNAME="admin" -e API_PASSWORD="change-me-now!" \
 --name cb-spider \
 cloudbaristaorg/cb-spider
 
@@ -23,6 +24,7 @@ cloudbaristaorg/cb-spider
 sudo docker run --rm -p 1024:1024 \
 -e ADMINWEB=OFF \
 -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
+-e API_USERNAME="admin" -e API_PASSWORD="change-me-now!" \
 --name cb-spider \
 cloudbaristaorg/cb-spider
 ```
