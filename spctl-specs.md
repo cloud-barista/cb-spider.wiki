@@ -21,7 +21,13 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 |----------------------|-----------------------------------------------|
 | `-v, --version`      | Print the version information                 |
 | `-s, --server string` | Spider server URL (default `"localhost:1024"`)|
+| `-u, --username string` | API username (default: `$API_USERNAME`)     |
+| `-p, --password string` | API password (default: `$API_PASSWORD`)     |
 | `-h, --help`          | Help for `spctl`                              |
+
+> **Authentication:** Both username and password are required for API access.  
+> Credentials can be provided via flags (`-u`, `-p`) or environment variables (`API_USERNAME`, `API_PASSWORD`).  
+> Flags take precedence over environment variables.
 
 ---
 
@@ -258,7 +264,9 @@ Flags:
   -h, --help   help for vpc
 
 Global Flags:
-  -s, --server string   Spider server URL (default "localhost:1024")
+  -p, --password string   API password (default: $API_PASSWORD)
+  -s, --server string     Spider server URL (default "localhost:1024")
+  -u, --username string   API username (default: $API_USERNAME)
 
 Use "spctl vpc [command] --help" for more information about a command.
 ```
@@ -278,7 +286,9 @@ Flags:
   -h, --help          help for create
 
 Global Flags:
-  -s, --server string   Spider server URL (default "localhost:1024")
+  -p, --password string   API password (default: $API_PASSWORD)
+  -s, --server string     Spider server URL (default "localhost:1024")
+  -u, --username string   API username (default: $API_USERNAME)
 
 Examples:
     Example JSON for VPCCreateRequest with all fields:
@@ -329,7 +339,8 @@ Examples:
 #### Create VPC Example
 
 ```bash
-$ spctl vpc create -d     '{
+$ spctl -u admin -p change-me-now! vpc create -d \
+    '{
         "ConnectionName": "aws-connection",
         "ReqInfo": {
           "IPv4_CIDR": "10.0.0.0/16",
