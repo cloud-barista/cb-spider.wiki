@@ -40,10 +40,26 @@
   - CLI 설치 가이드 참고하여 CLI 설치 및 확인 시험
     - 가이드: https://github.com/cloud-barista/cb-spider/wiki/CLI-Tool-Install-Guide
 
+- ##### API 인증 설정
+  - CLI에서 API를 호출하려면 인증 정보가 필요합니다.
+  - **환경변수 설정 (권장)
+    ```bash
+    export API_USERNAME=admin
+    export API_PASSWORD=change-me-now!
+    ```
+  - **명령어 플래그 사용:** 각 명령에 `-u`, `-p` 플래그로 직접 지정 가능
+    ```bash
+    ./spctl -u admin -p change-me-now! connection list
+    ```
+  > 플래그(`-u`, `-p`)가 환경변수보다 우선합니다.  
+  > 운영 환경에서는 기본 비밀번호를 반드시 변경하세요.
+
 ***
 
 ```
 이하 Terminal-2에서 실행
+※ 이하 예시는 환경변수(API_USERNAME, API_PASSWORD)로 인증 정보가 설정된 상태를 가정합니다.
+  플래그 방식을 사용하려면 각 명령에 -u <username> -p <password>를 추가하세요.
 ```
 
 ### 1. 멀티클라우드 연결 설정 관리
