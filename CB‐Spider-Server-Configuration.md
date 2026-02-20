@@ -16,7 +16,7 @@ CB-Spider uses environment variables to configure the server's operation root pa
    |      ID_TRANSFORM_MODE      | Option to set whether to perform ID transformation when creating resources. When set to OFF, requests the ID entered by the user to the CSP without converting it to UUID format (When set to OFF, the user must consider CSP-specific naming restrictions). <br> cf) [ID Transform ON/OFF Guide](ID-Transformation-ON-OFF-Guide) | ID_TRANSFORM_MODE=ON                                    |
    |          CBLOG_ROOT         | Set the root path of [cb-log](https://github.com/cloud-barista/cb-log) for log output; used by cb-log to locate configuration files, etc.  | CBSTORE_ROOT=$CBSPIDER_ROOT  |
    |           ADMINWEB          | Option to enable or disable the AdminWeb UI and Swagger UI. When set to OFF, both AdminWeb and Swagger UI are disabled. <br> cf) [[AdminWeb ON/OFF Guide](AdminWeb-ON-OFF-Guide)] | ADMINWEB=ON |
-   | API_USERNAME / API_PASSWORD | Set ID/PW for REST API authentication (Basic Auth). **Both must be set. The server will not start if either is empty.** <br> ⚠️ IMPORTANT: Change the default password before deploying to production! | API_USERNAME=admin <br> API_PASSWORD=your-password  |
+   | API_USERNAME / API_PASSWORD | Set ID/PW for REST API authentication (Basic Auth). <br> **⚠️ IMPORTANT: Both must be set. The server will not start if either is empty.** | API_USERNAME=admin <br> API_PASSWORD=  |
 
 <br>
 
@@ -66,9 +66,8 @@ CB-Spider uses environment variables to configure the server's operation root pa
 
   # REST API Authentication (Basic Auth) - REQUIRED
   # - Both API_USERNAME and API_PASSWORD must be set. Server will not start without them.
-  # - IMPORTANT: Change the default password before deploying to production!
   export API_USERNAME=admin
-  export API_PASSWORD=your-password
+  export API_PASSWORD=
    ```
 
 > **⚠️ Authentication Required:** Both `API_USERNAME` and `API_PASSWORD` must be set for the server to start.  
