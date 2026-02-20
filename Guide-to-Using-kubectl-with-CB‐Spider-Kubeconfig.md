@@ -78,7 +78,7 @@ CSP에 따라 두 가지 방식의 kubeconfig를 제공합니다:
 ```bash
 # Spider 인증 정보
 export API_USERNAME=${API_USERNAME:-admin}
-export API_PASSWORD=${API_PASSWORD:-change-me-now!}
+export API_PASSWORD=${API_PASSWORD:-your-password}
 export SPIDER_URL="http://localhost:1024/spider"
 
 # Cluster 생성 (AWS EKS 예시)
@@ -114,7 +114,7 @@ curl -s -X POST "$SPIDER_URL/cluster" \
 
 ```bash
 export API_USERNAME=${API_USERNAME:-admin}
-export API_PASSWORD=${API_PASSWORD:-change-me-now!}
+export API_PASSWORD=${API_PASSWORD:-your-password}
 
 spctl -u "$API_USERNAME" -p "$API_PASSWORD" cluster create -i json -d '{
   "ConnectionName": "aws-connection",
@@ -183,7 +183,7 @@ users:
       args:
       - -s
       - -u
-      - "admin:change-me-now!"                    # Spider Basic Auth 인증
+      - "admin:your-password"                    # Spider Basic Auth 인증
       - "http://localhost:1024/spider/cluster/my-cluster/token?ConnectionName=aws-connection"
 ```
 
@@ -315,7 +315,7 @@ Static Embedded 방식의 CSP에는 해당하지 않습니다.
 |----------|------|--------|
 | `SERVER_ADDRESS` | Spider 서버 주소 (kubeconfig의 Token API URL에 반영) | `localhost:1024` |
 | `API_USERNAME` | Spider REST API 인증 사용자명 (kubeconfig의 curl `-u`에 반영) | `admin` |
-| `API_PASSWORD` | Spider REST API 인증 비밀번호 (kubeconfig의 curl `-u`에 반영) | `change-me-now!` |
+| `API_PASSWORD` | Spider REST API 인증 비밀번호 (kubeconfig의 curl `-u`에 반영) | `your-password` |
 
 ### SERVER_ADDRESS 설정 예시
 
@@ -352,7 +352,7 @@ export SERVER_ADDRESS="1.2.3.4:31024"
 #### 2. `error: You must be logged in to the server (Unauthorized)`
 - Token API 호출이 정상인지 수동 확인:
   ```bash
-  curl -s -u admin:change-me-now! \
+  curl -s -u admin:your-password \
     "http://localhost:1024/spider/cluster/my-cluster/token?ConnectionName=aws-connection"
   ```
 - 응답에 `token` 필드가 포함되어야 합니다:
@@ -415,5 +415,4 @@ export SERVER_ADDRESS="1.2.3.4:31024"
   ```bash
   chmod 600 ~/.kube/spider-my-cluster.yaml
   ```
-- 운영 환경에서는 반드시 기본 비밀번호(`change-me-now!`)를 변경하세요.
 - kubeconfig 파일을 Git 등 버전 관리 시스템에 커밋하지 마세요.
