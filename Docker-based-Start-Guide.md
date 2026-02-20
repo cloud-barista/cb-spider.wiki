@@ -19,7 +19,7 @@
   ```
   sudo docker run --rm -p 1024:1024 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
-  -e API_USERNAME="admin" -e API_PASSWORD="change-me-now!" \
+  -e API_USERNAME="admin" -e API_PASSWORD="your-password" \
   --name cb-spider \
   cloudbaristaorg/cb-spider
   ```
@@ -38,7 +38,7 @@
   ```
   sudo docker run --rm -p 1024:1024 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
-  -e API_USERNAME="admin" -e API_PASSWORD="change-me-now!" \
+  -e API_USERNAME="admin" -e API_PASSWORD="your-password" \
   --name cb-spider \
   cloudbaristaorg/cb-spider:0.12.6
   ```
@@ -47,7 +47,7 @@
   ```
   sudo docker run --rm -p 1024:1024 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
-  -e API_USERNAME="admin" -e API_PASSWORD="change-me-now!" \
+  -e API_USERNAME="admin" -e API_PASSWORD="your-password" \
   -e SPIDER_LOG_LEVEL="info" -e SPIDER_HISCALL_LOG_LEVEL="info" \
   --name cb-spider \
   cloudbaristaorg/cb-spider
@@ -64,7 +64,7 @@
   ```
   sudo docker run --rm -p 1024:1024 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
-  -e API_USERNAME="admin" -e API_PASSWORD="change-me-now!" \
+  -e API_USERNAME="admin" -e API_PASSWORD="your-password" \
   -e SERVICE_ADDRESS="1.2.3.4:1024" \
   --name cb-spider \
   cloudbaristaorg/cb-spider
@@ -74,13 +74,13 @@
   ```
   $ curl -sX GET http://{server}:1024/spider/readyz
       or
-  $ curl -sX GET -u admin:change-me-now! http://{server}:1024/spider/cloudos |json_pp
+  $ curl -sX GET -u admin:your-password http://{server}:1024/spider/cloudos |json_pp
       or
   <Browser> http://{server}:1024/spider/adminweb  (login required)
 
   ```
 
-  > REST API calls require Basic Auth (e.g. `-u admin:change-me-now!`).  
+  > REST API calls require Basic Auth (e.g. `-u admin:your-password`).  
   > Health check endpoints (`/readyz`, `/healthcheck`, `/health`, `/ping`) do not require authentication.
 
 - **stop CB-Spider Server**
