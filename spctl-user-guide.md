@@ -45,14 +45,13 @@
   - **환경변수 설정 (권장)
     ```bash
     export API_USERNAME=admin
-    export API_PASSWORD=change-me-now!
+    export API_PASSWORD=your-password
     ```
   - **명령어 플래그 사용:** 각 명령에 `-u`, `-p` 플래그로 직접 지정 가능
     ```bash
-    ./spctl -u admin -p change-me-now! connection list
+    ./spctl -u admin -p your-password connection list
     ```
   > 플래그(`-u`, `-p`)가 환경변수보다 우선합니다.  
-  > 운영 환경에서는 기본 비밀번호를 반드시 변경하세요.
 
 ***
 
