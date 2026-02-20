@@ -1,4 +1,4 @@
-# kubectl with CB-Spider Kubeconfig Guide
+# Guide to Using kubectl with CB-Spider Kubeconfig
 
 ## Overview
 CB-Spider는 멀티 클라우드 Kubernetes 클러스터를 생성하고,
