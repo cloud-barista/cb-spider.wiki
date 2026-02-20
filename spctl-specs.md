@@ -339,7 +339,7 @@ Examples:
 #### Create VPC Example
 
 ```bash
-$ spctl -u admin -p change-me-now! vpc create -d \
+$ spctl -u admin -p your-password vpc create -d \
     '{
         "ConnectionName": "aws-connection",
         "ReqInfo": {
