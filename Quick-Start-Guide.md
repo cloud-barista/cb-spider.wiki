@@ -22,16 +22,14 @@
   cd $HOME/cb-spider; make; 
   ```
 
-- **check configurations in setup.env (Optional)**
+- **Configure required authentication settings in setup.env**
 
   ```
   vi $HOME/cb-spider/setup.env
   ```
 
   > ⚠️ **Authentication:** `API_USERNAME` and `API_PASSWORD` must be set in `setup.env`.  
-  > The server will not start if either is empty.  
-  > Default values are `admin` / `change-me-now!`. 
-  > **Change the default password before deploying to production!**
+  > **The server will not start if either is empty.**  
 
 - **setup CB-Spider Run environment**
   ```
