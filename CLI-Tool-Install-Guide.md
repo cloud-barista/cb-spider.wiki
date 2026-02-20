@@ -36,12 +36,12 @@ CLI에서 API를 호출하려면 인증 정보가 필요합니다. 두 가지 �
 - **방법 1: 환경변수 설정 (권장)**
   ```bash
   export API_USERNAME=admin
-  export API_PASSWORD=change-me-now!
+  export API_PASSWORD=your-password
   ```
 
 - **방법 2: 명령어 플래그 사용**
   ```bash
-  ./spctl -u admin -p change-me-now! connection list
+  ./spctl -u admin -p your-password connection list
   ```
   > 플래그(`-u`, `-p`)가 환경변수보다 우선합니다.
 
@@ -78,7 +78,7 @@ CLI에서 API를 호출하려면 인증 정보가 필요합니다. 두 가지 �
   ```
 - 연동 가능한 CSP 목록 출력
   ```
-  ./spctl -u admin -p change-me-now! cloudos list
+  ./spctl -u admin -p your-password cloudos list
   ```
   ```
   {
@@ -100,7 +100,7 @@ CLI에서 API를 호출하려면 인증 정보가 필요합니다. 두 가지 �
   ```
 - 등록한 클라우드 연결 설정 목록 출력
   ```
-  ./spctl -u admin -p change-me-now! connection list
+  ./spctl -u admin -p your-password connection list
   ```
   ```
   {
@@ -189,7 +189,7 @@ Examples:
 - ##### VPC 생성 명령에 활용
 
 ```bash
-$ spctl -u admin -p change-me-now! vpc create -d '{
+$ spctl -u admin -p your-password vpc create -d '{
         "ConnectionName": "aws-connection",
         "ReqInfo": {
           "IPv4_CIDR": "10.0.0.0/16",
