@@ -20,7 +20,7 @@
 docker run -d --name cb-spider \
   -p 1024:1024 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
-  -e API_USERNAME="admin" -e API_PASSWORD="change-me-now!" \
+  -e API_USERNAME="admin" -e API_PASSWORD="your-password" \
   cloudbaristaorg/cb-spider:latest
 ```
 
@@ -68,7 +68,7 @@ services:
       - ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db
     environment:
       - API_USERNAME=admin
-      - API_PASSWORD=change-me-now!
+      - API_PASSWORD=your-password
     restart: unless-stopped
 
   cb-spider-proxy:
