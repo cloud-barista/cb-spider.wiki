@@ -4,7 +4,6 @@
 CB-Spider uses environment variables to configure the server's operation root path and operation method. 
 ```
 
-- #### Configuration File: ./setup.env
 - #### Configuration Information
 
    |    Environment Variables    | Descriptions  | Default  |
@@ -20,54 +19,51 @@ CB-Spider uses environment variables to configure the server's operation root pa
 
 <br>
 
-- #### Configuration Example (default)
+- #### Configuration File: ./setup.env
 
    ```
-   $ vi ./setup.env
-   ```
-   ```
-  #!/bin/bash
+	#!/bin/bash
 
-  # root path of cb-spider
-  SCRIPT_DIR=`dirname ${BASH_SOURCE[0]-$0}`
-  export CBSPIDER_ROOT=`cd $SCRIPT_DIR && pwd`
+	# root path of cb-spider
+	SCRIPT_DIR=`dirname ${BASH_SOURCE[0]-$0}`
+	export CBSPIDER_ROOT=`cd $SCRIPT_DIR && pwd`
 
-  ### Set Spider server Address of Service Address
-  # cf) https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-Service-Address-Configuration
-  # default: unset SERVER_ADDRESS and unset SERVICE_ADDRESS
-  # examples for other service port
-  #export SERVER_ADDRESS=":3000"
+	### Set Spider server Address of Service Address
+	# cf) https://github.com/cloud-barista/cb-spider/wiki/CB-Spider-Service-Address-Configuration
+	# default: unset SERVER_ADDRESS and unset SERVICE_ADDRESS
+	# examples for other service port
+	#export SERVER_ADDRESS=":3000"
 
-  # examples for K8S env
-  #export SERVER_ADDRESS=":1024"
-  #export SERVICE_ADDRESS="1.2.3.4:31024"
+	# examples for K8S env
+	#export SERVER_ADDRESS=":1024"
+	#export SERVICE_ADDRESS="1.2.3.4:31024"
 
-  ### Set the library type of Cloud Driver pkg.
-  # ON is a shared library type.
-  # default: OFF (will be deprecated)
-  export PLUGIN_SW=OFF
+	### Set the library type of Cloud Driver pkg.
+	# ON is a shared library type.
+	# default: OFF (will be deprecated)
+	export PLUGIN_SW=OFF
 
-  ## If the value is OFF, Spider does not perform ID transformation.
-  # default: ON
-  export ID_TRANSFORM_MODE=ON
+	## If the value is OFF, Spider does not perform ID transformation.
+	# default: ON
+	export ID_TRANSFORM_MODE=ON
 
-  # root path of cb-log
-  export CBLOG_ROOT=$CBSPIDER_ROOT
+	# root path of cb-log
+	export CBLOG_ROOT=$CBSPIDER_ROOT
 
-  # AdminWeb ON/OFF setting
-  # ON: Enable AdminWeb, OFF: Disable AdminWeb
-  # default: ON
-  export ADMINWEB=ON
+	# AdminWeb ON/OFF setting
+	# ON: Enable AdminWeb, OFF: Disable AdminWeb
+	# default: ON
+	export ADMINWEB=ON
 
-  # MC-Insight API Token for multi-cloud metadata search
-  # Get token from MC-Insight service administrator
-  # If empty, MC-Insight features will be disabled
-  export MC_INSIGHT_API_TOKEN=c72df1af9b1f0c29
+	# MC-Insight API Token for multi-cloud metadata search
+	# Get token from MC-Insight service administrator
+	# If empty, MC-Insight features will be disabled
+	export MC_INSIGHT_API_TOKEN=c72df1af9b1f0c29
 
-  # REST API Authentication (Basic Auth) - REQUIRED
-  # - Both SPIDER_USERNAME and SPIDER_PASSWORD must be set. Server will not start without them.
-  export SPIDER_USERNAME=admin
-  export SPIDER_PASSWORD=
+	# REST API Authentication (Basic Auth) - REQUIRED
+	# - Both SPIDER_USERNAME and SPIDER_PASSWORD must be set. Server will not start without them.
+	export SPIDER_USERNAME=admin
+	export SPIDER_PASSWORD=
    ```
 
 > **⚠️ Authentication Required:** Both `SPIDER_USERNAME` and `SPIDER_PASSWORD` must be set for the server to start.  
