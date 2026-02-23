@@ -17,7 +17,7 @@
 - CB-Spider Quick Guide 참고하여 서버 가동
   - 소스 기반 실행: https://github.com/cloud-barista/cb-spider/wiki/Quick-Start-Guide
 
-> **인증 설정:** 서버 가동 전 `setup.env`에서 `API_USERNAME`과 `API_PASSWORD`를 반드시 설정해야 합니다.  
+> **인증 설정:** 서버 가동 전 `setup.env`에서 `SPIDER_USERNAME`과 `SPIDER_PASSWORD`를 반드시 설정해야 합니다.  
 > 미설정 시 서버가 시작되지 않습니다. 운영 환경에서는 기본 비밀번호를 반드시 변경하세요.
 
 #### 2. CLI 빌드
@@ -35,8 +35,8 @@ CLI에서 API를 호출하려면 인증 정보가 필요합니다. 두 가지 �
 
 - **방법 1: 환경변수 설정 (권장)**
   ```bash
-  export API_USERNAME=admin
-  export API_PASSWORD=your-password
+  export SPIDER_USERNAME=admin
+  export SPIDER_PASSWORD=your-password
   ```
 
 - **방법 2: 명령어 플래그 사용**
@@ -136,9 +136,9 @@ Flags:
   -h, --help          help for create
 
 Global Flags:
-  -p, --password string   API password (default: $API_PASSWORD)
+  -p, --password string   API password (default: $SPIDER_PASSWORD)
   -s, --server string     Spider server URL (default "localhost:1024")
-  -u, --username string   API username (default: $API_USERNAME)
+  -u, --username string   API username (default: $SPIDER_USERNAME)
 
 Examples:
     Example JSON for VPCCreateRequest with all fields:
