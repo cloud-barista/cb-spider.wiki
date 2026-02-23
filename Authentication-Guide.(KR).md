@@ -1,45 +1,45 @@
 # CB-Spider Authentication Guide
 
-> **Language**: [English](Authentication-Guide) | [한국어](#)
+> **Language**: [English](#) | [한국어](Authentication-Guide.(KR))
 
-CB-Spider 서버 설정 및 spctl, curl을 이용한 인증 방법이 다음과 같습니다.
+This guide describes authentication methods for CB-Spider server configuration and authentication using spctl and curl.
 
-## 서버 환경변수 설정
+## Server Environment Variables
 
-`./setup.env` 파일에서 설정:
+Configure in the `./setup.env` file:
 
 ```bash
 export SPIDER_USERNAME=admin
 export SPIDER_PASSWORD=your-password
 ```
 
-> **주의**: 비밀번호는 반드시 다른 값으로 설정
+> **Note**: Password must be changed to a different value
 
-> 변경 후에는 서버 재시작 필요
+> Server restart required after changes
 
 ---
 
-## CLI (spctl) 인증 방법
+## CLI (spctl) Authentication
 
-| 방법 | 사용 예시 |
-|------|-----------|  
-| 환경변수 설정 (권장) | `export SPIDER_USERNAME=admin`<br/>`export SPIDER_PASSWORD=your-password`<br/>`./spctl connection list` |
-| 명령어 Flag | `./spctl -u admin -p your-password connection list` |
+| Method | Usage Example |
+|--------|---------------|  
+| Environment Variables (Recommended) | `export SPIDER_USERNAME=admin`<br/>`export SPIDER_PASSWORD=your-password`<br/>`./spctl connection list` |
+| Command Flags | `./spctl -u admin -p your-password connection list` |
 
-- 명령어 Flag이 환경변수보다 우선순위 높음
+- Command flags have higher priority than environment variables
 
 <br>
 
-## curl 인증 방법
+## curl Authentication
 
-| 방법 | 사용 예시 |
-|------|-----------|  
-| `-u` 옵션 직접 입력 | `curl -u admin:your-password http://localhost:1024/spider/connectionconfig` |
-| Authorization 헤더(base64 encoding) | `curl -H 'Authorization: Basic YWRtaW46c2FtcGxl' http://localhost:1024/spider/connectionconfig` |
+| Method | Usage Example |
+|--------|---------------|  
+| `-u` Option | `curl -u admin:your-password http://localhost:1024/spider/connectionconfig` |
+| Authorization Header (base64 encoding) | `curl -H 'Authorization: Basic YWRtaW46c2FtcGxl' http://localhost:1024/spider/connectionconfig` |
 
-| 작업 | 명령어 | 예시 |
-|------|--------|------|
-| 인코딩 | `echo -n "username:password" \| base64` | `admin:sample` → `YWRtaW46c2FtcGxl` |
-| 디코딩 | `echo "인코딩값" \| base64 -d` | `YWRtaW46c2FtcGxl` → `admin:sample` |
+| Operation | Command | Example |
+|-----------|---------|---------|
+| Encoding | `echo -n "username:password" \| base64` | `admin:sample` → `YWRtaW46c2FtcGxl` |
+| Decoding | `echo "encoded-value" \| base64 -d` | `YWRtaW46c2FtcGxl` → `admin:sample` |
 
 ---
