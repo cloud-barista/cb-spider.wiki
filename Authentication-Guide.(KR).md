@@ -21,10 +21,10 @@ export SPIDER_PASSWORD=your-password
 
 ## CLI (spctl) 인증 방법
 
-| 방법 | 설명 | 사용 예시 |
-|------|------|-----------|  
-| 환경변수 설정 (권장) | 환경변수 설정 후 간단히 활용 | `export SPIDER_USERNAME=admin`<br/>`export SPIDER_PASSWORD=your-password`<br/>`./spctl connection list` |
-| 명령어 Flag | 명령어 실행 시 직접 전달 | `./spctl -u admin -p your-password connection list` |
+| 방법 | 사용 예시 |
+|------|-----------|  
+| 환경변수 설정 (권장) | `export SPIDER_USERNAME=admin`<br/>`export SPIDER_PASSWORD=your-password`<br/>`./spctl connection list` |
+| 명령어 Flag | `./spctl -u admin -p your-password connection list` |
 
 - 명령어 Flag이 환경변수보다 우선순위 높음
 
@@ -32,10 +32,10 @@ export SPIDER_PASSWORD=your-password
 
 ## curl 인증 방법
 
-| 방법 | 설명 | 사용 예시 |
-|------|------|-----------|  
-| `-u` 옵션 직접 입력 | 인증 정보를 직접 입력 | `curl -u admin:your-password http://localhost:1024/spider/connectionconfig` |
-| Authorization 헤더 | Base64 인코딩된 값을 헤더로 전달 | `curl -H 'Authorization: Basic YWRtaW46c2FtcGxl' http://localhost:1024/spider/connectionconfig` |
+| 방법 | 사용 예시 |
+|------|-----------|  
+| `-u` 옵션 직접 입력 | `curl -u admin:your-password http://localhost:1024/spider/connectionconfig` |
+| Authorization 헤더(base64 encoding) | `curl -H 'Authorization: Basic YWRtaW46c2FtcGxl' http://localhost:1024/spider/connectionconfig` |
 
 | 작업 | 명령어 | 예시 |
 |------|--------|------|
