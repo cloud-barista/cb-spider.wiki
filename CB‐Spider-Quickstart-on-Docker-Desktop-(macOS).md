@@ -3,7 +3,7 @@
 - Docker Desktop (macOS) **does not support** `--network host`.
 - This Guide makes CB-Spider accessible from your **host Mac** at http://localhost:1024
 
-> ⚠️ You **must** pass `-e API_USERNAME` and `-e API_PASSWORD` for the server to start.  
+> ⚠️ You **must** pass `-e SPIDER_USERNAME` and `-e SPIDER_PASSWORD` for the server to start.  
 > **Change the default password before deploying to production!**
 
 ## [Contents]
@@ -20,7 +20,7 @@
 docker run -d --name cb-spider \
   -p 1024:1024 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
-  -e API_USERNAME="admin" -e API_PASSWORD="your-password" \
+  -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-password" \
   cloudbaristaorg/cb-spider:latest
 ```
 
@@ -67,8 +67,8 @@ services:
     volumes:
       - ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db
     environment:
-      - API_USERNAME=admin
-      - API_PASSWORD=your-password
+      - SPIDER_USERNAME=admin
+      - SPIDER_PASSWORD=your-password
     restart: unless-stopped
 
   cb-spider-proxy:
@@ -88,7 +88,7 @@ services:
       '
 ```
 
-> Change `API_USERNAME` and `API_PASSWORD` values above before deploying to production.
+> Change `SPIDER_USERNAME` and `SPIDER_PASSWORD` values above before deploying to production.
 
 <br>
 
