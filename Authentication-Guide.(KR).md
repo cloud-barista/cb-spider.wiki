@@ -1,6 +1,6 @@
 # CB-Spider Authentication Guide
 
-> **Language**: [English](Authentication-Guide.md) | [한국어](#)
+> **Language**: [English](Authentication-Guide) | [한국어](#)
 
 CB-Spider 서버 설정 및 spctl, curl을 이용한 인증 방법이 다음과 같습니다.
 
