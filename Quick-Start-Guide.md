@@ -28,7 +28,7 @@
   vi $HOME/cb-spider/setup.env
   ```
 
-  > ⚠️ **Authentication:** `API_USERNAME` and `API_PASSWORD` must be set in `setup.env`.  
+  > ⚠️ **Authentication:** `SPIDER_USERNAME` and `SPIDER_PASSWORD` must be set in `setup.env`.  
   > **The server will not start if either is empty.**  
 
 - **setup CB-Spider Run environment**
