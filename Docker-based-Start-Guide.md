@@ -13,13 +13,13 @@
 
 - **Start CB-Spider Server(latest)**
 
-  > ⚠️ You **must** pass `-e API_USERNAME` and `-e API_PASSWORD` for the server to start.  
+  > ⚠️ You **must** pass `-e SPIDER_USERNAME` and `-e SPIDER_PASSWORD` for the server to start.  
   > **Change the default password before deploying to production!**
 
   ```
   sudo docker run --rm -p 1024:1024 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
-  -e API_USERNAME="admin" -e API_PASSWORD="your-password" \
+  -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-password" \
   --name cb-spider \
   cloudbaristaorg/cb-spider
   ```
@@ -30,7 +30,7 @@
   sudo docker run --rm -p 1024:1024 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
   --name cb-spider \
-  -e API_USERNAME="myadmin" -e API_PASSWORD="mysecretpassword" \
+  -e SPIDER_USERNAME="myadmin" -e SPIDER_PASSWORD="mysecretpassword" \
   cloudbaristaorg/cb-spider
   ```
 
@@ -38,7 +38,7 @@
   ```
   sudo docker run --rm -p 1024:1024 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
-  -e API_USERNAME="admin" -e API_PASSWORD="your-password" \
+  -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-password" \
   --name cb-spider \
   cloudbaristaorg/cb-spider:0.12.6
   ```
@@ -47,7 +47,7 @@
   ```
   sudo docker run --rm -p 1024:1024 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
-  -e API_USERNAME="admin" -e API_PASSWORD="your-password" \
+  -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-password" \
   -e SPIDER_LOG_LEVEL="info" -e SPIDER_HISCALL_LOG_LEVEL="info" \
   --name cb-spider \
   cloudbaristaorg/cb-spider
@@ -64,7 +64,7 @@
   ```
   sudo docker run --rm -p 1024:1024 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
-  -e API_USERNAME="admin" -e API_PASSWORD="your-password" \
+  -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-password" \
   -e SERVICE_ADDRESS="1.2.3.4:1024" \
   --name cb-spider \
   cloudbaristaorg/cb-spider
