@@ -6,16 +6,16 @@ This guide describes authentication methods for CB-Spider server configuration a
 
 ## Server Environment Variables
 
-Configure CB-Spider server authentication credentials in the `setup.env` file:
+Configure in the `./setup.env` file:
 
 ```bash
 export SPIDER_USERNAME=admin
 export SPIDER_PASSWORD=your-password
 ```
 
-> **Security Notice**: Change the default password in production environments.
+> **Note**: Password must be changed to a different value
 
-> **Important**: Restart CB-Spider server after changing environment variables.
+> Server restart required after changes
 
 ---
 
