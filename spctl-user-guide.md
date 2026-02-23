@@ -44,8 +44,8 @@
   - CLI에서 API를 호출하려면 인증 정보가 필요합니다.
   - **환경변수 설정 (권장)
     ```bash
-    export API_USERNAME=admin
-    export API_PASSWORD=your-password
+    export SPIDER_USERNAME=admin
+    export SPIDER_PASSWORD=your-password
     ```
   - **명령어 플래그 사용:** 각 명령에 `-u`, `-p` 플래그로 직접 지정 가능
     ```bash
@@ -57,7 +57,7 @@
 
 ```
 이하 Terminal-2에서 실행
-※ 이하 예시는 환경변수(API_USERNAME, API_PASSWORD)로 인증 정보가 설정된 상태를 가정합니다.
+※ 이하 예시는 환경변수(SPIDER_USERNAME, SPIDER_PASSWORD)로 인증 정보가 설정된 상태를 가정합니다.
   플래그 방식을 사용하려면 각 명령에 -u <username> -p <password>를 추가하세요.
 ```
 
