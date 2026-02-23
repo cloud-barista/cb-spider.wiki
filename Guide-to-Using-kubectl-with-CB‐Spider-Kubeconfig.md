@@ -67,7 +67,7 @@ CSP에 따라 두 가지 방식의 kubeconfig를 제공합니다:
 - **kubectl** 설치 ([Install kubectl](https://kubernetes.io/docs/tasks/tools/))
 - **curl** 설치 (Dynamic Token 방식에서 사용)
 - **Connection Config** 설정 완료 (CSP credential, region 등)
-- CB-Spider **인증 정보** 확인 (`API_USERNAME`, `API_PASSWORD`)
+- CB-Spider **인증 정보** 확인 (`SPIDER_USERNAME`, `SPIDER_PASSWORD`)
 
 ---
 
@@ -77,13 +77,13 @@ CSP에 따라 두 가지 방식의 kubeconfig를 제공합니다:
 
 ```bash
 # Spider 인증 정보
-export API_USERNAME=${API_USERNAME:-admin}
-export API_PASSWORD=${API_PASSWORD:-your-password}
+export SPIDER_USERNAME=${SPIDER_USERNAME:-admin}
+export SPIDER_PASSWORD=${SPIDER_PASSWORD:-your-password}
 export SPIDER_URL="http://localhost:1024/spider"
 
 # Cluster 생성 (AWS EKS 예시)
 curl -s -X POST "$SPIDER_URL/cluster" \
-  -u $API_USERNAME:$API_PASSWORD \
+  -u $SPIDER_USERNAME:$SPIDER_PASSWORD \
   -H "Content-Type: application/json" \
   -d '{
     "ConnectionName": "aws-connection",
@@ -113,10 +113,10 @@ curl -s -X POST "$SPIDER_URL/cluster" \
 ### spctl
 
 ```bash
-export API_USERNAME=${API_USERNAME:-admin}
-export API_PASSWORD=${API_PASSWORD:-your-password}
+export SPIDER_USERNAME=${SPIDER_USERNAME:-admin}
+export SPIDER_PASSWORD=${SPIDER_PASSWORD:-your-password}
 
-spctl -u "$API_USERNAME" -p "$API_PASSWORD" cluster create -i json -d '{
+spctl -u "$SPIDER_USERNAME" -p "$SPIDER_PASSWORD" cluster create -i json -d '{
   "ConnectionName": "aws-connection",
   "ReqInfo": {
     "Name": "my-cluster",
@@ -136,7 +136,7 @@ spctl -u "$API_USERNAME" -p "$API_PASSWORD" cluster create -i json -d '{
 ```bash
 # Cluster 조회
 curl -s -X GET "$SPIDER_URL/cluster/my-cluster?ConnectionName=aws-connection" \
-  -u $API_USERNAME:$API_PASSWORD | jq -r '.AccessInfo.Kubeconfig'
+  -u $SPIDER_USERNAME:$SPIDER_PASSWORD | jq -r '.AccessInfo.Kubeconfig'
 ```
 
 ### kubeconfig 파일로 저장
@@ -144,7 +144,7 @@ curl -s -X GET "$SPIDER_URL/cluster/my-cluster?ConnectionName=aws-connection" \
 ```bash
 # kubeconfig 추출 후 파일로 저장
 curl -s -X GET "$SPIDER_URL/cluster/my-cluster?ConnectionName=aws-connection" \
-  -u $API_USERNAME:$API_PASSWORD \
+  -u $SPIDER_USERNAME:$SPIDER_PASSWORD \
   | jq -r '.AccessInfo.Kubeconfig' > ~/.kube/spider-my-cluster.yaml
 ```
 
@@ -190,7 +190,7 @@ users:
 | 항목 | 설명 |
 |------|------|
 | `exec.command` | `curl`을 사용하여 Spider Token API 호출 |
-| `-u` 옵션 | Spider REST API Basic Auth 인증 (`API_USERNAME:API_PASSWORD`) |
+| `-u` 옵션 | Spider REST API Basic Auth 인증 (`SPIDER_USERNAME:SPIDER_PASSWORD`) |
 | Token API URL | `http://<SPIDER_SERVER>/spider/cluster/{Name}/token?ConnectionName={ConnectionName}` |
 | 응답 형식 | `ExecCredential` (kubectl이 이해하는 표준 형식) |
 | 토큰 갱신 | kubectl이 실행할 때마다 자동으로 새 토큰 획득 |
@@ -314,8 +314,8 @@ Static Embedded 방식의 CSP에는 해당하지 않습니다.
 | 환경변수 | 설명 | 기본값 |
 |----------|------|--------|
 | `SERVER_ADDRESS` | Spider 서버 주소 (kubeconfig의 Token API URL에 반영) | `localhost:1024` |
-| `API_USERNAME` | Spider REST API 인증 사용자명 (kubeconfig의 curl `-u`에 반영) | `admin` |
-| `API_PASSWORD` | Spider REST API 인증 비밀번호 (kubeconfig의 curl `-u`에 반영) | `your-password` |
+| `SPIDER_USERNAME` | Spider REST API 인증 사용자명 (kubeconfig의 curl `-u`에 반영) | `admin` |
+| `SPIDER_PASSWORD` | Spider REST API 인증 비밀번호 (kubeconfig의 curl `-u`에 반영) | `your-password` |
 
 ### SERVER_ADDRESS 설정 예시
 
@@ -374,11 +374,11 @@ export SERVER_ADDRESS="1.2.3.4:31024"
   ```
 
 #### 5. `401 Unauthorized` (Spider API)
-- kubeconfig 내 `-u` 옵션의 인증 정보가 Spider 서버의 `API_USERNAME`/`API_PASSWORD`와 일치하는지 확인
+- kubeconfig 내 `-u` 옵션의 인증 정보가 Spider 서버의 `SPIDER_USERNAME`/`SPIDER_PASSWORD`와 일치하는지 확인
 - Spider 서버에서 비밀번호를 변경한 경우, kubeconfig를 다시 추출해야 합니다:
   ```bash
   curl -s -X GET "$SPIDER_URL/cluster/my-cluster?ConnectionName=aws-connection" \
-    -u $API_USERNAME:$API_PASSWORD \
+    -u $SPIDER_USERNAME:$SPIDER_PASSWORD \
     | jq -r '.AccessInfo.Kubeconfig' > ~/.kube/spider-my-cluster.yaml
   ```
 
@@ -396,7 +396,7 @@ export SERVER_ADDRESS="1.2.3.4:31024"
 - Spider에서 Cluster를 다시 조회하여 kubeconfig를 재추출하면 새로운 인증 정보를 받을 수 있습니다:
   ```bash
   curl -s -X GET "$SPIDER_URL/cluster/my-cluster?ConnectionName=azure-connection" \
-    -u $API_USERNAME:$API_PASSWORD \
+    -u $SPIDER_USERNAME:$SPIDER_PASSWORD \
     | jq -r '.AccessInfo.Kubeconfig' > ~/.kube/spider-my-cluster.yaml
   ```
 
