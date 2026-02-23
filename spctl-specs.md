@@ -21,12 +21,12 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 |----------------------|-----------------------------------------------|
 | `-v, --version`      | Print the version information                 |
 | `-s, --server string` | Spider server URL (default `"localhost:1024"`)|
-| `-u, --username string` | API username (default: `$API_USERNAME`)     |
-| `-p, --password string` | API password (default: `$API_PASSWORD`)     |
+| `-u, --username string` | API username (default: `$SPIDER_USERNAME`)     |
+| `-p, --password string` | API password (default: `$SPIDER_PASSWORD`)     |
 | `-h, --help`          | Help for `spctl`                              |
 
 > **Authentication:** Both username and password are required for API access.  
-> Credentials can be provided via flags (`-u`, `-p`) or environment variables (`API_USERNAME`, `API_PASSWORD`).  
+> Credentials can be provided via flags (`-u`, `-p`) or environment variables (`SPIDER_USERNAME`, `SPIDER_PASSWORD`).  
 > Flags take precedence over environment variables.
 
 ---
@@ -264,9 +264,9 @@ Flags:
   -h, --help   help for vpc
 
 Global Flags:
-  -p, --password string   API password (default: $API_PASSWORD)
+  -p, --password string   API password (default: $SPIDER_PASSWORD)
   -s, --server string     Spider server URL (default "localhost:1024")
-  -u, --username string   API username (default: $API_USERNAME)
+  -u, --username string   API username (default: $SPIDER_USERNAME)
 
 Use "spctl vpc [command] --help" for more information about a command.
 ```
@@ -286,9 +286,9 @@ Flags:
   -h, --help          help for create
 
 Global Flags:
-  -p, --password string   API password (default: $API_PASSWORD)
+  -p, --password string   API password (default: $SPIDER_PASSWORD)
   -s, --server string     Spider server URL (default "localhost:1024")
-  -u, --username string   API username (default: $API_USERNAME)
+  -u, --username string   API username (default: $SPIDER_USERNAME)
 
 Examples:
     Example JSON for VPCCreateRequest with all fields:
