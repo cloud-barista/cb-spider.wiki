@@ -6,16 +6,16 @@ CB-Spider 서버 설정 및 spctl, curl을 이용한 인증 방법이 다음과 
 
 ## 서버 환경변수 설정
 
-CB-Spider 서버의 인증 정보는 `setup.env` 파일에서 설정합니다:
+`./setup.env` 파일에서 설정:
 
 ```bash
 export SPIDER_USERNAME=admin
 export SPIDER_PASSWORD=your-password
 ```
 
-> **보안 주의**: 실제 운영 환경에서는 기본 비밀번호를 반드시 변경하세요.
+> **주의**: 비밀번호는 반드시 다른 값으로 설정
 
-> **중요**: 환경변수 변경 후 CB-Spider 서버를 재시작해야 적용됩니다.
+> 변경 후에는 서버 재시작 필요
 
 ---
 
