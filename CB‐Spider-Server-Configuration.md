@@ -5,7 +5,8 @@
 ### How to Configure the CB-Spider Server
 ---
 ```
-Configures CB-Spider server access methods, passwords, and other settings.
+• Configures CB-Spider server access methods, passwords, and other settings.
+• In most cases, only setting SPIDER_PASSWORD is sufficient for local operation.
 ```
 
 - #### Configuration Information
