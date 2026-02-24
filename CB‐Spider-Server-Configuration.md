@@ -1,3 +1,7 @@
+# CB-Spider Server Configuration
+
+> **Language**: [English](#) | [한국어](CB-Spider-Server-Configuration.(KR))
+
 ### How to Configure the CB-Spider Server
 ---
 ```
@@ -15,13 +19,13 @@ CB-Spider uses environment variables to configure the server's operation root pa
    |      ID_TRANSFORM_MODE      | Option to set whether to perform ID transformation when creating resources. When set to OFF, requests the ID entered by the user to the CSP without converting it to UUID format (When set to OFF, the user must consider CSP-specific naming restrictions). <br> cf) [ID Transform ON/OFF Guide](ID-Transformation-ON-OFF-Guide) | ID_TRANSFORM_MODE=ON                                    |
    |          CBLOG_ROOT         | Set the root path of [cb-log](https://github.com/cloud-barista/cb-log) for log output; used by cb-log to locate configuration files, etc.  | CBSTORE_ROOT=$CBSPIDER_ROOT  |
    |           ADMINWEB          | Option to enable or disable the AdminWeb UI and Swagger UI. When set to OFF, both AdminWeb and Swagger UI are disabled. <br> cf) [[AdminWeb ON/OFF Guide](AdminWeb-ON-OFF-Guide)] | ADMINWEB=ON |
-   | SPIDER_USERNAME / SPIDER_PASSWORD | Set ID/PW for REST API authentication (Basic Auth). <br> **⚠️ IMPORTANT: Both must be set. The server will not start if either is empty.** | SPIDER_USERNAME=admin <br> SPIDER_PASSWORD=  |
+   | SPIDER_USERNAME / SPIDER_PASSWORD | Set ID/PW for REST API authentication (Basic Auth). <br> **⚠️ IMPORTANT: Both must be set. The server will not start if either is empty.** <br> cf) [Authentication Guide](Authentication-Guide) | SPIDER_USERNAME=admin <br> SPIDER_PASSWORD=  |
 
 <br>
 
 - #### Configuration File: ./setup.env
 
-   ```
+   ```bash
 	#!/bin/bash
 
 	# root path of cb-spider
@@ -69,6 +73,6 @@ CB-Spider uses environment variables to configure the server's operation root pa
 > **⚠️ Authentication Required:** Both `SPIDER_USERNAME` and `SPIDER_PASSWORD` must be set for the server to start.  
 > If either is missing, the server will terminate with `log.Fatal`.  
 > For the CLI (`spctl`), credentials can be provided via environment variables or `-u`/`-p` flags.  
-> See the [CLI Install Guide](CLI-Tool-Install-Guide) for details.
+> See the [Authentication Guide](Authentication-Guide) and [CLI Install Guide](CLI-Tool-Install-Guide) for details.
 
 - #### If you modify the setup.env file, you must restart the server for the changes to take effect.
