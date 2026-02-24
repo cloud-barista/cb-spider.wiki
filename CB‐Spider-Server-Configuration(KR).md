@@ -1,11 +1,12 @@
 # CB-Spider 서버 설정
 
-> **Language**: [English](CB‐Spider-Server-Configuration) | [한국어](#)
+> **Language**: [English](CB-Spider-Server-Configuration) | [한국어](#)
 
 ### CB-Spider 서버 설정 방법
 ---
 ```
-CB-Spider 서버의 접근 방식 및 비밀번호 등을 설정합니다.
+• CB-Spider 서버의 접근 방식 및 비밀번호 등을 설정합니다.
+• 보통 비밀번호(SPIDER_PASSWORD)만 설정하면 로컬 운영 가능합니다.
 ```
 
 - #### 설정 정보
