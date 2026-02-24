@@ -1,6 +1,6 @@
 # CB-Spider Server Configuration
 
-> **Language**: [English](#) | [한국어](CB-Spider-Server-Configuration(KR))
+> **Language**: [English](#) | [한국어](CB‐Spider-Server-Configuration(KR))
 
 ### How to Configure the CB-Spider Server
 ---
