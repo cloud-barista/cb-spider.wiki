@@ -8,8 +8,8 @@
   * [Quick Start Guide](Quick-Start-Guide)
   * [Docker-based Start Guide](Docker-based-Start-Guide)
   * [Version Check Guide](Version-Check-Guide)
-  * [Authentication Guide](Authentication-Guide)
   * [Server Configurations](CB‐Spider-Server-Configuration)
+  * [Authentication Guide](Authentication-Guide)
 
 * Features & Usage
   * [User Guide](features-and-usages)
