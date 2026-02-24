@@ -1,3 +1,5 @@
+# @todo 최신 현황으로 변경 필요
+
 ### CB-Spider Address 설정(v0.4.4부터 제공)
 - Server Address(SERVER_ADDRESS) 설정과 Service Address(SERVICE_ADDRESS) 설정이 존재한다.(설정위치:./setup.env)
 - SERVICE_ADDRESS를 명시적으로 설정하지 않으면, SERVER_ADDRESS 설정 값과 동일하게 설정 된다. 
