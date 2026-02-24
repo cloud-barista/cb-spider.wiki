@@ -1,6 +1,6 @@
 # CB-Spider Authentication Guide
 
-> **Language**: [English](#) | [한국어](Authentication-Guide.(KR))
+> **Language**: [English](#) | [한국어](Authentication-Guide(KR))
 
 This guide describes authentication methods for CB-Spider server configuration and authentication using spctl and curl.
 
