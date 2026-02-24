@@ -50,7 +50,7 @@ export SPIDER_PASSWORD=your-password
 |------|-----------|  
 | 웹 브라우저 로그인 | <a href="http://localhost:1024/spider/adminweb" target="_blank">http://localhost:1024/spider/adminweb</a> 접속 후 로그인 |
 
-### 세션 관리
+#### 세션 관리
 
 - 세션 유효기간: 4시간 (Sliding Expiry)
 - 로그아웃: 즉시 세션 삭제
