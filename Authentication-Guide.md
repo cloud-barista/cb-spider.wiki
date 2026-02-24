@@ -41,5 +41,17 @@ export SPIDER_PASSWORD=your-password
 |-----------|---------|---------|
 | Encoding | `echo -n "username:password" \| base64` | `admin:sample` → `YWRtaW46c2FtcGxl` |
 | Decoding | `echo "encoded-value" \| base64 -d` | `YWRtaW46c2FtcGxl` → `admin:sample` |
+<br>
 
+## AdminWeb Authentication
+
+| Method | Usage Example |
+|--------|---------------|  
+| Web Browser Login | Access <a href="http://localhost:1024/spider/adminweb" target="_blank">http://localhost:1024/spider/adminweb</a> and login |
+
+#### Session Management
+
+- Session Validity: 4 hours (Sliding Expiry)
+- Logout: Immediate session deletion
+- Server Restart: All sessions destroyed
 ---
