@@ -20,6 +20,7 @@
    |      ID_TRANSFORM_MODE      | 리소스 생성 시 ID 변환 수행 여부를 설정하는 옵션. <br> OFF로 설정하면 사용자가 입력한 ID를 UUID 형식으로 변환하지 않고 CSP에 요청합니다(OFF로 설정 시 사용자는 CSP별 명명 제약사항을 고려해야 합니다). <br> 참고) [ID Transform ON/OFF Guide](ID-Transformation-ON-OFF-Guide) | ID_TRANSFORM_MODE=ON                                    |
    |          CBLOG_ROOT         | 로그 출력을 위한 [cb-log](https://github.com/cloud-barista/cb-log)의 루트 경로 설정; cb-log가 설정 파일 등을 찾는 데 사용됩니다.  | CBSTORE_ROOT=$CBSPIDER_ROOT  |
    |           ADMINWEB          | AdminWeb UI 및 Swagger UI 활성화/비활성화 옵션. OFF로 설정하면 AdminWeb과 Swagger UI가 모두 비활성화됩니다. <br> 참고) [[AdminWeb ON/OFF Guide](AdminWeb-ON-OFF-Guide)] | ADMINWEB=ON |
+   |      MC_INSIGHT_API_TOKEN   | 멀티클라우드 메타데이터 검색을 위한 MC-Insight API 토큰 설정. <br> MC-Insight 서비스 관리자로부터 토큰을 발급받아 설정합니다. 비어있으면 MC-Insight 기능이 비활성화됩니다.  | MC_INSIGHT_API_TOKEN=c72df1af9b1f0c29 |
    | SPIDER_USERNAME / SPIDER_PASSWORD | REST API 인증(Basic Auth)을 위한 ID/PW 설정. <br> **⚠️ 중요: 두 값 모두 반드시 설정해야 합니다. 둘 중 하나라도 비어있으면 서버가 시작되지 않습니다.** <br> 참고) [인증 가이드](Authentication-Guide.(KR).md) | SPIDER_USERNAME=admin <br> SPIDER_PASSWORD=  |
 
 <br>
