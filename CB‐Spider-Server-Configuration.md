@@ -5,7 +5,7 @@
 ### How to Configure the CB-Spider Server
 ---
 ```
-CB-Spider uses environment variables to configure the server's operation root path and operation method. 
+Configures CB-Spider server access methods, passwords, and other settings.
 ```
 
 - #### Configuration Information
@@ -13,8 +13,8 @@ CB-Spider uses environment variables to configure the server's operation root pa
    |    Environment Variables    | Descriptions  | Default  |
    | :-------------------------: | :------------------------------- | :------------------------------ |
    |        CBSPIDER_ROOT        | Set the root path of the installed CB-Spider package  | Automatically set to the location of the setup.env file |
-   |        SERVER_ADDRESS       | since v0.4.4 <br> cf) [CB-Spider Service Address Configuration](CB-Spider-Service-Address-Configuration)  | Not set |
-   |       SERVICE_ADDRESS       | since v0.4.4 <br> cf) [CB-Spider Service Address Configuration](CB-Spider-Service-Address-Configuration)  | Not set |
+   |        SERVER_ADDRESS       | Set the server address and port. <br> cf) [CB-Spider Service Address Configuration](CB-Spider-Service-Address-Configuration)  | Not set (localhost, no external access) |
+   |       SERVICE_ADDRESS       | Set the service access address and port (only required for dual-network environments, etc.). <br> cf) [CB-Spider Service Address Configuration](CB-Spider-Service-Address-Configuration)  | Not set (localhost, no external access) |
    |          PLUGIN_SW          | Option for dynamically adding and linking cloud infrastructure drivers. When set to ON, dynamically registers and manages drivers built as shared libraries.  | PLUGIN_SW=OFF  |
    |      ID_TRANSFORM_MODE      | Option to set whether to perform ID transformation when creating resources. When set to OFF, requests the ID entered by the user to the CSP without converting it to UUID format (When set to OFF, the user must consider CSP-specific naming restrictions). <br> cf) [ID Transform ON/OFF Guide](ID-Transformation-ON-OFF-Guide) | ID_TRANSFORM_MODE=ON                                    |
    |          CBLOG_ROOT         | Set the root path of [cb-log](https://github.com/cloud-barista/cb-log) for log output; used by cb-log to locate configuration files, etc.  | CBSTORE_ROOT=$CBSPIDER_ROOT  |
