@@ -150,9 +150,9 @@ kubectl → CSP authentication plugin → Generate token using local CSP credent
 ### Static Token (Azure, Alibaba, Tencent, IBM, NCP, NHN Cloud)
 
 ```
-┌──────────┐                                                     ┌─────────────────┐
+┌──────────┐                                                  ┌─────────────────┐
 │  kubectl │ ── Direct access with embedded auth credentials ──▶ │ K8s API Server  │
-└──────────┘                                                     └─────────────────┘
+└──────────┘                                                  └─────────────────┘
 ```
 
 Authentication information is directly embedded in kubeconfig → kubectl authenticates directly with K8s API (**No Spider server required**)
@@ -208,6 +208,12 @@ curl -s -X GET "$SPIDER_URL/cluster/my-cluster?ConnectionName=aws-connection&Kub
 
 > **Note**: `KubeconfigType=native` is only valid for AWS (EKS) and GCP (GKE).
 > It is ignored for other CSPs.
+
+**Extraction via AdminWeb**:
+- You can also view and copy the Kubeconfig from the **Cluster** page of the CB-Spider AdminWeb.
+- Click **Access Info** → **View Details** in the cluster list to display the Endpoint and Kubeconfig (YAML).
+- For Dynamic Token CSPs (AWS, GCP), you can select `Spider Default` or `CSP Native` from the dropdown.
+- Click the copy button at the bottom to copy the Kubeconfig to your clipboard, then save it to a file.
 
 ### 3. Using kubectl
 
