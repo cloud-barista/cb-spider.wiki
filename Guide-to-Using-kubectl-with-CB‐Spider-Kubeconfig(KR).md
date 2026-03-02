@@ -209,6 +209,12 @@ curl -s -X GET "$SPIDER_URL/cluster/my-cluster?ConnectionName=aws-connection&Kub
 > **참고**: `KubeconfigType=native`는 AWS(EKS)와 GCP(GKE)에서만 유효
 > 다른 CSP에서는 무시
 
+**AdminWeb을 통한 추출**:
+- CB-Spider AdminWeb의 **Cluster** 페이지에서도 Kubeconfig를 확인하고 복사할 수 있습니다.
+- Cluster 목록의 **Access Info** → **View Details**를 클릭하면 Endpoint와 Kubeconfig(YAML)가 표시됩니다.
+- Dynamic Token CSP(AWS, GCP)의 경우 드롭다운에서 `Spider Default` 또는 `CSP Native`를 선택할 수 있습니다.
+- 하단의 복사 버튼을 클릭하여 Kubeconfig를 클립보드에 복사한 후 파일로 저장하세요.
+
 ### 3. kubectl 사용
 
 ```bash
