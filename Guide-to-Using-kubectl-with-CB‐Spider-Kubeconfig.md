@@ -244,44 +244,6 @@ CB-Spider 서버에서 kubeconfig 생성 시 참조하는 환경변수입니다.
 
 ---
 
-## Troubleshooting
-
-### 공통
-
-| 증상 | 원인 및 해결 |
-|------|------------|
-| `Unable to connect to the server` | K8s API 서버 네트워크 접근 확인, Security Group 443 포트 확인 |
-| `Kubeconfig is not ready yet!` | 클러스터 생성 직후 발생 가능, 잠시 후 재조회 |
-
-### Spider Default
-
-| 증상 | 원인 및 해결 |
-|------|------------|
-| `Unauthorized` | Token API 수동 확인: `curl -s -u admin:password "http://localhost:1024/spider/cluster/my-cluster/token?ConnectionName=..."` |
-| `401 Unauthorized` (Spider API) | `~/.cb-spider/.spider-credential` 파일의 인증 정보가 서버와 일치하는지 확인 |
-| credential 파일 오류 | `ls -la ~/.cb-spider/.spider-credential` 확인 후 없으면 생성 |
-| 원격에서 `localhost:1024` 접근 불가 | `SERVER_ADDRESS`를 외부 IP로 설정 후 Spider 재시작 |
-| `invalid apiVersion` | kubectl v1.24+ 이상 사용 |
-
-### CSP Native
-
-| 증상 | 원인 및 해결 |
-|------|------------|
-| `exec plugin is not found` | `aws-iam-authenticator` 또는 `gke-gcloud-auth-plugin` 설치 확인 |
-| `Unauthorized` (AWS) | `aws sts get-caller-identity`로 자격증명 확인. CB-Spider와 동일한 IAM 사용자/역할 필요 |
-| `Unauthorized` (GCP) | `gcloud auth list`로 인증 확인. 적절한 GKE IAM 권한 필요 |
-
-> ⚠️ CSP Native 방식은 로컬 CSP 자격증명이 해당 클러스터에 접근 권한을 가져야 합니다. <br>
-> CB-Spider 서버 자격증명과 다른 경우 K8s RBAC에서 별도 권한 부여가 필요할 수 있습니다.
-
-### Static Token
-
-| 증상 | 원인 및 해결 |
-|------|------------|
-| 인증 정보 만료 | Spider에서 Cluster 재조회하여 kubeconfig 재추출 |
-
----
-
 ## Security Notes
 
 - kubeconfig 및 credential 파일 권한을 제한하세요:
@@ -291,3 +253,5 @@ CB-Spider 서버에서 kubeconfig 생성 시 참조하는 환경변수입니다.
   ```
 - kubeconfig 파일을 Git에 커밋하지 마세요.
 - CSP Native 사용 시 로컬 CSP 자격증명의 IAM 권한을 최소 권한 원칙으로 설정하세요.
+
+---
