@@ -12,12 +12,12 @@
     - kubectl 실행: Spider API 호출 => AWS 토큰 발급 요청 => 토큰 자동 갱신 => Kubernetes 접근
   - `Static Token 타입`: 인증 정보(인증서, 토큰)가 kubeconfig에 직접 포함
     - kubectl 실행: Kubernetes 접근
-- Dynamic Token 타입(AWS, GCP)의 경우 Spider 사용자는 다음 두 가지 인증 옵션을 선택할 수 있습니다:
+- Dynamic Token 타입(AWS, GCP)의 경우 Spider API 사용자는 다음 두 가지 인증 옵션을 선택할 수 있습니다:
 
 	| 옵션 | 처리 방법 | Spider 서버 필요 |
 	|------|------|:---:|
-	| **Spider Default** (default) | `~/.cb-spider/.spider-credential` 설정 필요 <br> Spider Token API 활용 | O |
-	| **CSP Native** (`KubeconfigType=native`) | CSP 인증 플러그인 활용 <br> (`aws-iam-authenticator`, `gke-gcloud-auth-plugin`) | X |
+	| **Spider Default** <br> (`default`) | Spider Token API 활용 <br> (`~/.cb-spider/.spider-credential` 설정 필요) | O |
+	| **CSP Native** <br> (`KubeconfigType=native`) | CSP 인증 플러그인 활용 <br> (`aws-iam-authenticator`, `gke-gcloud-auth-plugin` 설치 필요) | X |
 
 - CSP별 Kubeconfig 타입
 
