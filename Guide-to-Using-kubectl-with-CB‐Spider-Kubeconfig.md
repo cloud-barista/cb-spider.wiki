@@ -187,7 +187,7 @@ curl -Lo aws-iam-authenticator https://github.com/kubernetes-sigs/aws-iam-authen
 chmod +x aws-iam-authenticator && sudo mv aws-iam-authenticator /usr/local/bin/
 
 # GCP (Ubuntu/Linux)
-sudo apt-get install -y google-cloud-cli-gke-gcloud-auth-plugin
+sudo apt-get install -y google-cloud-sdk-gke-gcloud-auth-plugin
 ```
 
 ### 2. Kubeconfig 추출
