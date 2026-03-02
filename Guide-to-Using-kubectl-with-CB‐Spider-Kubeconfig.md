@@ -16,7 +16,7 @@
 
 	| 옵션 | 처리 방법 | Spider 서버 필요 |
 	|------|------|:---:|
-	| **Spider Default** (default) | `~/.cb-spider/.spider-credential` 설정 필요 <br> + Spider Token API | O |
+	| **Spider Default** (default) | `~/.cb-spider/.spider-credential` 설정 필요 <br> Spider Token API 활용 | O |
 	| **CSP Native** (`KubeconfigType=native`) | CSP 인증 플러그인 활용 <br> (`aws-iam-authenticator`, `gke-gcloud-auth-plugin`) | X |
 
 - CSP별 Kubeconfig 타입
