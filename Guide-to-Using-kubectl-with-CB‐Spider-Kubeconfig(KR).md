@@ -194,6 +194,9 @@ sudo apt-get install -y google-cloud-sdk-gke-gcloud-auth-plugin
 
 ### 2. Kubeconfig 추출
 
+Cluster 조회 API의 응답에 포함된 `AccessInfo.Kubeconfig` 필드에서 kubeconfig를 추출합니다.
+- API 상세: [Get Cluster (Swagger)](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BCluster%20Management%5D/get-cluster)
+
 ```bash
 # Spider Default kubeconfig (기본)
 curl -s -X GET "$SPIDER_URL/cluster/my-cluster?ConnectionName=aws-connection" \
