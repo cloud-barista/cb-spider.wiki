@@ -150,9 +150,9 @@ kubectl → CSP authentication plugin → Generate token using local CSP credent
 ### Static Token (Azure, Alibaba, Tencent, IBM, NCP, NHN Cloud)
 
 ```
-┌──────────┐                                                  ┌─────────────────┐
+┌──────────┐                                                     ┌─────────────────┐
 │  kubectl │ ── Direct access with embedded auth credentials ──▶ │ K8s API Server  │
-└──────────┘                                                  └─────────────────┘
+└──────────┘                                                     └─────────────────┘
 ```
 
 Authentication information is directly embedded in kubeconfig → kubectl authenticates directly with K8s API (**No Spider server required**)
