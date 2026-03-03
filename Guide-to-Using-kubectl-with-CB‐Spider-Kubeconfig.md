@@ -123,6 +123,8 @@ users:
 
 ### Dynamic Token — Spider Default (AWS, GCP)
 
+- kubectl → `sh -c` → Source Spider credential file → Call Spider Token API via `curl` → Obtain token → K8s authentication
+
 ```mermaid
 sequenceDiagram
     participant kubectl
@@ -140,9 +142,10 @@ sequenceDiagram
     K8s-->>kubectl: Response
 ```
 
-kubectl → `sh -c` → Source Spider credential file → Call Spider Token API via `curl` → Obtain token → K8s authentication
 
 ### Dynamic Token — CSP Native (AWS, GCP)
+
+- kubectl → CSP authentication plugin → Generate token using local CSP credentials → K8s authentication (**No Spider server required**)
 
 ```mermaid
 sequenceDiagram
@@ -159,9 +162,9 @@ sequenceDiagram
     K8s-->>kubectl: Response
 ```
 
-kubectl → CSP authentication plugin → Generate token using local CSP credentials → K8s authentication (**No Spider server required**)
-
 ### Static Token (Azure, Alibaba, Tencent, IBM, NCP, NHN Cloud)
+
+- Authentication information is directly embedded in kubeconfig → kubectl authenticates directly with K8s API (**No Spider server required**)
 
 ```mermaid
 sequenceDiagram
@@ -172,8 +175,6 @@ sequenceDiagram
     kubectl->>K8s: Direct K8s API call<br/>with embedded auth credentials
     K8s-->>kubectl: Response
 ```
-
-Authentication information is directly embedded in kubeconfig → kubectl authenticates directly with K8s API (**No Spider server required**)
 
 ---
 
