@@ -1,8 +1,3 @@
-- ### Supported Computing Infrastructure Resources
-  - **Basic Resources**: Public Image, VM Spec, VPC/Subnet, Security Group, VM KeyPair 
-  - **VM Infrastructures**: VM, NLB(Network Load Balancer), Disk, MyImage
-  - **Container Infrastructures**: PMKS(Provider-Managed K8S)
-
 - ### Supported CloudOS:
 
   | Provider, CloudOS       | CloudOS Constant          | Cloud Driver Lib. | Etc |
