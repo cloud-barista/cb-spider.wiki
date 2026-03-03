@@ -26,4 +26,5 @@
 
 <br>
 
-- ### Latest list: https://github.com/cloud-barista/cb-spider/blob/master/cloud-driver-libs/cloudos.yaml
+- ### Latest list
+  - https://github.com/cloud-barista/cb-spider/blob/master/cloud-driver-libs/cloudos.yaml
