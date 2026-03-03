@@ -45,19 +45,16 @@
       - 컨트롤 플레인은 Cluster의 전체 동작 및 실행을 관장하는 마스터로서의 역할을 담당하는 컴포넌트들의 모임이며, 
       - 관리형 Kubernetes의 경우에는 컨트롤 플레인의 관리 주체는 CSP의 Cloud 플랫폼(CloudOS)이며,
       - CSP 사용자(=CB-Spider 사용자)는 상태 확인 및 제어를 할 수 없습니다.
-      - 참고로, Control Plane은 kube-apiserver, etcd, kube-scheduler 및 kube-controller-manager, Cloud Controller Manager 등으로 구성됩니다. 
 
     #### (2) 노드 그룹(Node Group)
       - 하나의 노드 그룹은 동일한 이미지와 규격으로 생성된 VM들로 구성되며, 
       - 하나의 Cluster는 서로 다른 종류의 여러 개의 노드 그룹을 포함할 수 있습니다. 
       - 이와 같은 이질적인 노드 그룹 구성을 통하여 하나의 Cluster에서 다양한 종류의 워크로드의 실행 설정이 가능합니다. 
-      - 참고로, Node(=VM)은 컨트롤 플레인과의 협업 및 실제 Pod의 실행 처리 등을 위하여 kubelet, kube-proxy 및 Container runtime 등을 포함합니다. 
 
     #### (3) 에드온(Addons)
       - 에드온은 CNI, DNS 및 Container Resource Monitoring 등으로 
       - Cluster 수준의 기능을 제공하는 컴포넌트입니다.
       - 다양한 에드온들이 존재하며, 선택적으로 구성하여 활용할 수 있습니다. 
-
 
     #### (4) 엔드포인트(Endpoint)
       - 외부에서 Cluster에 접근할 수 있는 URL을 제공합니다.
@@ -73,33 +70,31 @@
 
 <br>
 
-- 참고: CSP별 특징 및 제약 사항은 다음 참고
-  - https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit#gid=1299745060
-  - 참고: 노드 그룹 OS로 선택 가능한 이미지 목록
-    - ###### AWS: NodeGroup 생성시 Image 설정 `임시` 가이드(Ref: [PR 1651](https://github.com/cloud-barista/cb-spider/pull/1651#issuecomment-3882778756))
-      - (1) 설정하지 않음: Default AMI Type(`AL2023_x86_64_STANDARD`)으로 자동 설정 ------- non GPU시 추천
-      - (2) Public AMI 중 AMI Type로 맵핑 가능한 Image 설정(임시) ------------------------- GPU 환경시 임시 추천
-        - Warn log 출력 후 EKS-optimized AMI로 자동 변경/배포
-        - 현재 맵핑 AMI Type 목록(static list)
+- 참고: 노드 그룹 OS로 선택 가능한 이미지 목록
+  - ###### AWS: NodeGroup 생성시 Image 설정 `임시` 가이드(Ref: [PR 1651](https://github.com/cloud-barista/cb-spider/pull/1651#issuecomment-3882778756))
+    - (1) 설정하지 않음: Default AMI Type(`AL2023_x86_64_STANDARD`)으로 자동 설정 ------- non GPU시 추천
+    - (2) Public AMI 중 AMI Type로 맵핑 가능한 Image 설정(임시) ------------------------- GPU 환경시 임시 추천
+      - Warn log 출력 후 EKS-optimized AMI로 자동 변경/배포
+      - 현재 맵핑 AMI Type 목록(static list)
 
-			<details>
-			<summary>AMI Type List</summary>
+		<details>
+		<summary>AMI Type List</summary>
 
-			- AL2023_x86_64_STANDARD  
-			- AL2023_ARM_64_STANDARD  
-			- BOTTLEROCKET_ARM_64  
-			- BOTTLEROCKET_x86_64  
-			- BOTTLEROCKET_ARM_64_NVIDIA  
-			- BOTTLEROCKET_x86_64_NVIDIA  
-			- WINDOWS_CORE_2019_x86_64  
-			- WINDOWS_FULL_2019_x86_64  
-			- WINDOWS_CORE_2022_x86_64  
-			- WINDOWS_FULL_2022_x86_64  
+		- AL2023_x86_64_STANDARD  
+		- AL2023_ARM_64_STANDARD  
+		- BOTTLEROCKET_ARM_64  
+		- BOTTLEROCKET_x86_64  
+		- BOTTLEROCKET_ARM_64_NVIDIA  
+		- BOTTLEROCKET_x86_64_NVIDIA  
+		- WINDOWS_CORE_2019_x86_64  
+		- WINDOWS_FULL_2019_x86_64  
+		- WINDOWS_CORE_2022_x86_64  
+		- WINDOWS_FULL_2022_x86_64  
 
-			</details>
+		</details>
 
-    - Tencent: 다음 목록에서 `OS Name`을 ImageId로 설정
-      - https://www.tencentcloud.com/document/product/457/46750
+  - Tencent: 다음 목록에서 `OS Name`을 ImageId로 설정
+    - https://www.tencentcloud.com/document/product/457/46750
 
 <br>
 
@@ -115,7 +110,7 @@
 |:---:|:---------------------------|
 | **AWS** | • Type-I Cluster (NodeGroup 별도 추가) <br> • 서로 다른 Zone의 2개 이상 Subnet 필요 <br> • Cluster Role, NodeGroup Role 자동 생성 |
 | **Azure** | • Type-II Cluster (최소 1개 NodeGroup 필수) <br> • Subnet CIDR 333 Address 이상 (예: `/23` 이상 권장) <br> • 관련 Role 설정 필요 |
-| **GCP** | • Type-II Cluster (최소 1개 NodeGroup 필수) <br> • gcloud 및 gke-gcloud-auth-plugin 필요 (외부 접근 시) <br> • Region별 제공 버전이 다름 |
+| **GCP** | • Type-II Cluster (최소 1개 NodeGroup 필수) <br> • Region별 제공 버전이 다름 |
 | **Alibaba** | • Type-I Cluster (NodeGroup 별도 추가) |
 | **Tencent** | • Type-I Cluster (NodeGroup 별도 추가) <br> • 관련 Role 설정 필요 <br> • 지정된 OS Name 목록에서 이미지 선택 |
 | **NHN** | • Type-II Cluster (최소 1개 NodeGroup 필수) |
@@ -503,11 +498,6 @@ curl -sX GET 'http://localhost:1024/spider/cluster/cluster-01?ConnectionName=aws
 - CB-Spider는 기본적으로 CB-Spider credential-based Kubeconfig를 제공하며, CSP native plugin을 사용하는 Native Kubeconfig도 지원합니다.
 - Kubeconfig 활용 방법 및 상세 내용은 [CB-Spider Kubeconfig 활용 가이드](https://github.com/cloud-barista/cb-spider/wiki/Guide-to-Using-kubectl-with-CB%E2%80%90Spider-Kubeconfig(KR))를 참고하세요.
 
-**Native Kubeconfig 조회 예시:**
-
-```bash
-curl -sX GET 'http://localhost:1024/spider/cluster/cluster-01?ConnectionName=aws-config01&KubeconfigType=native' | jq
-```
 
 #### 6.6 NodeGroup 추가 예시
 
@@ -737,26 +727,6 @@ curl -sX DELETE 'http://localhost:1024/spider/cluster/cluster-01?force=true' \
   }' | jq
 ```
 
-#### 6.13 Cluster Token 조회 예시
-
-- kubectl exec credential을 위한 Token을 조회하는 API 호출 예시:
-
-```bash
-curl -sX GET 'http://localhost:1024/spider/cluster/cluster-01/token?ConnectionName=aws-config01' | jq
-```
-
-**응답 예시:**
-
-```json
-{
-  "apiVersion": "client.authentication.k8s.io/v1",
-  "kind": "ExecCredential",
-  "status": {
-    "token": "k8s-aws-v1.aHR0cHM6Ly9zdHMuYXAtbm9ydGhlYXN0LTIuYW1hem9uYXdzLmNvbS8_QWN0aW9uPUdldENhbGxlcklkZW50aXR5JlZlcnNpb249MjAxMS0wNi0xNSZYLUFtei1B..."
-  }
-}
-```
-
 <br>
 
 ### 7. 주의사항 및 제약사항
@@ -795,7 +765,7 @@ curl -sX GET 'http://localhost:1024/spider/cluster/cluster-01/token?ConnectionNa
 - Kubeconfig 활용 방법 및 상세 주의사항은 [CB-Spider Kubeconfig 활용 가이드](https://github.com/cloud-barista/cb-spider/wiki/Guide-to-Using-kubectl-with-CB%E2%80%90Spider-Kubeconfig(KR))를 참고하세요.
 - **주요 주의사항**:
   - CB-Spider credential-based Kubeconfig 사용 시 CB-Spider 서버가 실행 중이어야 함
-  - Native Kubeconfig 사용 시 CSP별 CLI 도구(aws CLI, gcloud 등) 설치 및 인증 설정 필요
+  - Native Kubeconfig 사용 시 CSP별 인증 Plugin(aws-iam-authenticator, gke-gcloud-auth-plugin 등) 설치 및 인증 설정 필요
 
 #### 7.5 버전 관리 시 주의사항
 
