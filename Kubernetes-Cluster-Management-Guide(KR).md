@@ -1,6 +1,6 @@
 # Kubernetes Cluster Management Guide
 
-> **Language**: [English](Kubernetes-Cluster-Guide.md) | [한국어](#)
+> **Language**: [English](Kubernetes-Cluster-Management-Guide) | [한국어](#)
 
 ### 1. CB-Spider Kubernetes Cluster 개요
 - CB-Spider는 연동 대상 클라우드(CSP)가 제공하는 관리형 Kubernetes를 
