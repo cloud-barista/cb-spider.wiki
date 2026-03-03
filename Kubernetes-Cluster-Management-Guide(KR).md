@@ -12,10 +12,10 @@
     - 대상 클라우드의 API를 호출하여 대상 클라우드의 관리형 Kubernetes 인스턴스가 생성됩니다. 
   - ③ 사용자는 생성된 Kubernetes에 대하여 K8S CLI(kubectl) 또는 API 등의 풍부한 Kubernetes 인터페이스를 사용하여 
     - 사용자의 워크로드를 배포 및 관리할 수 있습니다. 
-    - 또한, [Lens](https://k8slens.dev/) 및 [Kubesphere](https://kubesphere.io/)와 같은 Kubernetes IDE에 연동하여 생성된 Kubernetes의 기능을 편리하게 활용할 수도 있습니다.
+    - 또한, [OpenLens](https://github.com/MuhammedKalkan/OpenLens), [Headlamp](https://headlamp.dev/), [Kubesphere](https://kubesphere.io/) 등의 Kubernetes IDE에 연동하여 생성된 Kubernetes의 기능을 편리하게 활용할 수도 있습니다.
 
 <p align="center">
-<img width=750 src="https://user-images.githubusercontent.com/46367962/182148915-9fb924eb-182d-4b8f-be0c-9fa5a115435a.png">
+<img width=700 src="https://user-images.githubusercontent.com/46367962/182148915-9fb924eb-182d-4b8f-be0c-9fa5a115435a.png">
 <br>
 <br>
 <b>[CB-Spider Kubernetes Cluster Overview]</b>
@@ -32,7 +32,7 @@
 
 
 <p align="center">
-<img width=700 src="https://user-images.githubusercontent.com/46367962/182173976-f92e3e80-ffe1-4264-afde-af133e7eecc3.png">
+<img width=650 src="https://user-images.githubusercontent.com/46367962/182173976-f92e3e80-ffe1-4264-afde-af133e7eecc3.png">
 <br>
 <br>
 <b>[CB-Spider Kubernetes Cluster Components]</b>
