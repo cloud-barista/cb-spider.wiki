@@ -10,10 +10,10 @@
   - ② User requests are processed through Spider's target driver
     - Calling the target cloud's API to create a managed Kubernetes instance in the target cloud.
   - ③ Users can deploy and manage workloads using rich Kubernetes interfaces such as K8S CLI (kubectl) or APIs
-    - Users can also conveniently utilize the created Kubernetes features by integrating with Kubernetes IDEs such as [Lens](https://k8slens.dev/) and [Kubesphere](https://kubesphere.io/).
+    - Users can also conveniently utilize the created Kubernetes features by integrating with Kubernetes IDEs such as [OpenLens](https://github.com/MuhammedKalkan/OpenLens), [Headlamp](https://headlamp.dev/), and [Kubesphere](https://kubesphere.io/).
 
 <p align="center">
-<img width=750 src="https://user-images.githubusercontent.com/46367962/182148915-9fb924eb-182d-4b8f-be0c-9fa5a115435a.png">
+<img width=700 src="https://user-images.githubusercontent.com/46367962/182148915-9fb924eb-182d-4b8f-be0c-9fa5a115435a.png">
 <br>
 <br>
 <b>[CB-Spider Kubernetes Cluster Overview]</b>
@@ -30,7 +30,7 @@
 
 
 <p align="center">
-<img width=700 src="https://user-images.githubusercontent.com/46367962/182173976-f92e3e80-ffe1-4264-afde-af133e7eecc3.png">
+<img width=650 src="https://user-images.githubusercontent.com/46367962/182173976-f92e3e80-ffe1-4264-afde-af133e7eecc3.png">
 <br>
 <br>
 <b>[CB-Spider Kubernetes Cluster Components]</b>
