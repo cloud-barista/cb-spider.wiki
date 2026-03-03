@@ -1,6 +1,6 @@
 # Kubernetes Cluster Management Guide
 
-> **Language**: [English](#) | [한국어](Kubernetes-Cluster-Guide(KR))
+> **Language**: [English](#) | [한국어](Kubernetes-Cluster-Management-Guide(KR))
 
 ### 1. CB-Spider Kubernetes Cluster Overview
 - CB-Spider provides Cluster (Kubernetes Cluster) management functionality
