@@ -124,10 +124,10 @@ users:
 ### Dynamic Token — Spider Default (AWS, GCP)
 
 ```
-┌───────────┐   kubeconfig exec    ┌───────────┐  GenerateClusterToken   ┌─────────┐
-│  kubectl  │ ──────────────────▶  │ CB-Spider │ ──────────────────────▶ │ CSP API │
-│           │  curl + Basic Auth   │  Server   │  (AWS STS / GCP IAM)    │(EKS/GKE)│
-└───────────┘                      └───────────┘                         └─────────┘
+┌───────────┐   kubeconfig exec    ┌───────────┐   GenerateClusterToken   ┌─────────┐
+│  kubectl  │ ──────────────────▶ │ CB-Spider │ ──────────────────────▶ │ CSP API │
+│           │  curl + Basic Auth   │  Server   │   (AWS STS / GCP IAM)    │(EKS/GKE)│
+└───────────┘                      └───────────┘                          └─────────┘
      │                                                                        │
      │◀───────────────── K8s API call with token ────────────────────────────▶│
 ```
