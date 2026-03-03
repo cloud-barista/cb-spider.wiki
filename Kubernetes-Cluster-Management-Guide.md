@@ -43,13 +43,11 @@
       - The control plane is a collection of components that serve as the master responsible for the overall operation and execution of the Cluster.
       - In the case of managed Kubernetes, the control plane is managed by the CSP's Cloud platform (CloudOS),
       - CSP users (= CB-Spider users) cannot check the status or control it.
-      - For reference, the Control Plane consists of kube-apiserver, etcd, kube-scheduler, kube-controller-manager, Cloud Controller Manager, etc.
 
     #### (2) Node Group
       - One node group consists of VMs created with the same image and specifications.
       - One Cluster can contain multiple node groups of different types.
       - This heterogeneous node group configuration enables execution settings for various types of workloads in one Cluster.
-      - For reference, a Node (= VM) includes kubelet, kube-proxy, and Container runtime for collaboration with the control plane and actual Pod execution processing.
 
     #### (3) Addons
       - Addons are components such as CNI, DNS, and Container Resource Monitoring
@@ -71,9 +69,7 @@
 
 <br>
 
-- Reference: CSP-specific characteristics and constraints
-  - https://docs.google.com/spreadsheets/d/1mPmfnfmyszYimVzplZMzsqO3WsBmOdes/edit#gid=1299745060
-  - Reference: List of images selectable as Node Group OS
+- Reference: List of images selectable as Node Group OS
     - ###### AWS: `Temporary` guide for setting Image when creating NodeGroup (Ref: [PR 1651](https://github.com/cloud-barista/cb-spider/pull/1651#issuecomment-3882778756))
       - (1) Not set: Automatically set to Default AMI Type(`AL2023_x86_64_STANDARD`) ------- Recommended for non-GPU
       - (2) Set Image mappable to AMI Type from Public AMI (temporary) ------------------------- Temporarily recommended for GPU environments
@@ -113,7 +109,7 @@
 |:---:|:----------|
 | **AWS** | • Type-I Cluster (add NodeGroup separately) <br> • 2 or more Subnets in different Zones required <br> • Cluster Role, NodeGroup Role automatically created |
 | **Azure** | • Type-II Cluster (at least 1 NodeGroup required) <br> • Subnet CIDR 333 Addresses or more (e.g., `/23` or higher recommended) <br> • Related Role configuration required |
-| **GCP** | • Type-II Cluster (at least 1 NodeGroup required) <br> • gcloud and gke-gcloud-auth-plugin required (for external access) <br> • Provided version varies by Region |
+| **GCP** | • Type-II Cluster (at least 1 NodeGroup required) <br> • Provided version varies by Region |
 | **Alibaba** | • Type-I Cluster (add NodeGroup separately) |
 | **Tencent** | • Type-I Cluster (add NodeGroup separately) <br> • Related Role configuration required <br> • Select image from specified OS Name list |
 | **NHN** | • Type-II Cluster (at least 1 NodeGroup required) |
@@ -501,11 +497,6 @@ curl -sX GET 'http://localhost:1024/spider/cluster/cluster-01?ConnectionName=aws
 - CB-Spider provides CB-Spider credential-based Kubeconfig by default and also supports Native Kubeconfig using CSP native plugins.
 - For detailed instructions on using Kubeconfig, please refer to [CB-Spider Kubeconfig Usage Guide](https://github.com/cloud-barista/cb-spider/wiki/Guide-to-Using-kubectl-with-CB%E2%80%90Spider-Kubeconfig).
 
-**Native Kubeconfig Retrieval Example:**
-
-```bash
-curl -sX GET 'http://localhost:1024/spider/cluster/cluster-01?ConnectionName=aws-config01&KubeconfigType=native' | jq
-```
 
 #### 6.6 NodeGroup Addition Example
 
@@ -735,26 +726,6 @@ curl -sX DELETE 'http://localhost:1024/spider/cluster/cluster-01?force=true' \
   }' | jq
 ```
 
-#### 6.13 Cluster Token Retrieval Example
-
-- API call example for retrieving a Token for kubectl exec credential:
-
-```bash
-curl -sX GET 'http://localhost:1024/spider/cluster/cluster-01/token?ConnectionName=aws-config01' | jq
-```
-
-**Response Example:**
-
-```json
-{
-  "apiVersion": "client.authentication.k8s.io/v1",
-  "kind": "ExecCredential",
-  "status": {
-    "token": "k8s-aws-v1.aHR0cHM6Ly9zdHMuYXAtbm9ydGhlYXN0LTIuYW1hem9uYXdzLmNvbS8_QWN0aW9uPUdldENhbGxlcklkZW50aXR5JlZlcnNpb249MjAxMS0wNi0xNSZYLUFtei1B..."
-  }
-}
-```
-
 <br>
 
 ### 7. Precautions and Constraints
@@ -793,7 +764,7 @@ curl -sX GET 'http://localhost:1024/spider/cluster/cluster-01/token?ConnectionNa
 - For detailed instructions and precautions on using Kubeconfig, please refer to [CB-Spider Kubeconfig Usage Guide](https://github.com/cloud-barista/cb-spider/wiki/Guide-to-Using-kubectl-with-CB%E2%80%90Spider-Kubeconfig).
 - **Key Precautions**:
   - CB-Spider server must be running when using CB-Spider credential-based Kubeconfig
-  - CSP-specific CLI tools (aws CLI, gcloud, etc.) must be installed and authenticated when using Native Kubeconfig
+  - CSP-specific authentication plugins (aws-iam-authenticator, gke-gcloud-auth-plugin, etc.) must be installed and configured when using Native Kubeconfig
 
 #### 7.5 Precautions for Version Management
 
