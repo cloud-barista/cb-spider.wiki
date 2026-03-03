@@ -123,6 +123,8 @@ users:
 
 ### Dynamic Token — Spider Default (AWS, GCP)
 
+- kubectl → `sh -c` → Spider credential 파일 소싱 → `curl`로 Spider Token API 호출 → 토큰 획득 → K8s 인증
+
 ```mermaid
 sequenceDiagram
     participant kubectl
@@ -140,9 +142,10 @@ sequenceDiagram
     K8s-->>kubectl: Response
 ```
 
-kubectl → `sh -c` → Spider credential 파일 소싱 → `curl`로 Spider Token API 호출 → 토큰 획득 → K8s 인증
 
 ### Dynamic Token — CSP Native (AWS, GCP)
+
+- kubectl → CSP 인증 플러그인 → 로컬 CSP 자격증명으로 토큰 생성 → K8s 인증 (**Spider 서버 경유 불필요**)
 
 ```mermaid
 sequenceDiagram
@@ -159,9 +162,10 @@ sequenceDiagram
     K8s-->>kubectl: Response
 ```
 
-kubectl → CSP 인증 플러그인 → 로컬 CSP 자격증명으로 토큰 생성 → K8s 인증 (**Spider 서버 경유 불필요**)
 
 ### Static Token (Azure, Alibaba, Tencent, IBM, NCP, NHN Cloud)
+
+- kubeconfig에 인증 정보가 직접 포함 → kubectl이 바로 K8s API 인증 (**Spider 서버 경유 불필요**)
 
 ```mermaid
 sequenceDiagram
@@ -172,8 +176,6 @@ sequenceDiagram
     kubectl->>K8s: kubeconfig 내장 인증 정보로<br/>직접 K8s API 호출
     K8s-->>kubectl: Response
 ```
-
-kubeconfig에 인증 정보가 직접 포함 → kubectl이 바로 K8s API 인증 (**Spider 서버 경유 불필요**)
 
 ---
 
