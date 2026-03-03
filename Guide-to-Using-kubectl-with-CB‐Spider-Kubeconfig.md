@@ -137,11 +137,11 @@ kubectl → `sh -c` → Source Spider credential file → Call Spider Token API 
 ### Dynamic Token — CSP Native (AWS, GCP)
 
 ```
-┌───────────┐  kubeconfig exec   ┌────────────────────────┐              ┌─────────┐
-│  kubectl  │ ────────────────▶  │ aws-iam-authenticator  │ ───────────▶ │ CSP API │
-│           │                    │ gke-gcloud-auth-plugin │              │(EKS/GKE)│
-└───────────┘                    └────────────────────────┘              └─────────┘
-     │                                                                        │
+┌───────────┐  kubeconfig exec   ┌────────────────────────┐               ┌─────────┐
+│  kubectl  │ ────────────────▶ │ aws-iam-authenticator  │ ───────────▶ │ CSP API │
+│           │                    │ gke-gcloud-auth-plugin │               │(EKS/GKE)│
+└───────────┘                    └────────────────────────┘               └─────────┘
+     │                                                                         │
      │◀───────────────── K8s API call with token ────────────────────────────▶│
 ```
 
@@ -150,9 +150,9 @@ kubectl → CSP authentication plugin → Generate token using local CSP credent
 ### Static Token (Azure, Alibaba, Tencent, IBM, NCP, NHN Cloud)
 
 ```
-┌──────────┐                                                  ┌─────────────────┐
+┌──────────┐                                                      ┌─────────────────┐
 │  kubectl │ ── Direct access with embedded auth credentials ──▶ │ K8s API Server  │
-└──────────┘                                                  └─────────────────┘
+└──────────┘                                                      └─────────────────┘
 ```
 
 Authentication information is directly embedded in kubeconfig → kubectl authenticates directly with K8s API (**No Spider server required**)
