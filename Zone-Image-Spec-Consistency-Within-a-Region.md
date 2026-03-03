@@ -13,4 +13,5 @@
 | KT (Single Zone) |            O            |            O           |
 | KT Classic       |            X            |            X           |
 
-> O: `Region-level Image|Spec`  X: `Zone-level Image|Spec`
+> O: `Region-level Image|Spec` <br>
+> X: `Zone-level Image|Spec`
