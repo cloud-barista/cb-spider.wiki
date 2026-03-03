@@ -69,7 +69,7 @@
 - #### (1) Type-I: Cluster 생성 후 NodeGroup 별도 추가/삭제
   - **대상 CSP: AWS, Alibaba, Tencent 등**
 - #### (2) Type-II: 최초 Cluster 생성시 최소 1개 이상의 NodeGroup을 함께 생성, 이후 NodeGroup 추가/삭제 가능
-  - **대상 CSP: Azure, GCP, IBM, NHN 등**
+  - **대상 CSP: Azure, GCP, IBM, NHN, NCP 등**
 
 <br>
 
@@ -113,13 +113,14 @@
 
 | CSP | 특이사항                   |
 |:---:|:---------------------------|
-| **AWS** | * Type-I Cluster <br> * 관련 Role 설정 필요 <br> * 서로 다른 Zone의 2개 이상 Subnet 필요 |
-| **Azure** | * Type-II Cluster <br> * 관련 Role 설정 필요 <br> * Subnet CIDR 조건: 333 Address 이상 (예: `/24`=256개, `/23`=510개) |
-| **GCP** | * Type-II Cluster <br> * gcloud 및 gke-gcloud-auth-plugin 필요 (외부 접근 시) <br> * Region별 제공 버전이 다름 |
-| **Alibaba** | * Type-I Cluster |
-| **Tencent** | * Type-I Cluster <br> * 관련 Role 설정 필요 |
-| **NHN** | * Type-II Cluster |
-| **IBM** | * Type-II Cluster |
+| **AWS** | • Type-I Cluster (NodeGroup 별도 추가) <br> • 서로 다른 Zone의 2개 이상 Subnet 필요 <br> • Cluster Role, NodeGroup Role 자동 생성 |
+| **Azure** | • Type-II Cluster (최소 1개 NodeGroup 필수) <br> • Subnet CIDR 333 Address 이상 (예: `/23` 이상 권장) <br> • 관련 Role 설정 필요 |
+| **GCP** | • Type-II Cluster (최소 1개 NodeGroup 필수) <br> • gcloud 및 gke-gcloud-auth-plugin 필요 (외부 접근 시) <br> • Region별 제공 버전이 다름 |
+| **Alibaba** | • Type-I Cluster (NodeGroup 별도 추가) |
+| **Tencent** | • Type-I Cluster (NodeGroup 별도 추가) <br> • 관련 Role 설정 필요 <br> • 지정된 OS Name 목록에서 이미지 선택 |
+| **NHN** | • Type-II Cluster (최소 1개 NodeGroup 필수) |
+| **NCP** | • Type-II Cluster (최소 1개 NodeGroup 필수) |
+| **IBM** | • Type-II Cluster (최소 1개 NodeGroup 필수) |
 
 <br>
 
@@ -496,28 +497,16 @@ curl -sX GET 'http://localhost:1024/spider/cluster/cluster-01?ConnectionName=aws
 
 **응답 결과는 6.3의 개별 Cluster 정보와 동일**
 
-#### 6.5 Native Kubeconfig 조회 예시
+#### 6.5 Kubeconfig를 활용한 kubectl 연동
 
-- CSP native plugin(aws-iam-authenticator, gke-gcloud-auth-plugin 등)을 사용하는 Kubeconfig를 조회:
+- Cluster 생성 후 Kubeconfig를 활용하여 kubectl로 접근할 수 있습니다.
+- CB-Spider는 기본적으로 CB-Spider credential-based Kubeconfig를 제공하며, CSP native plugin을 사용하는 Native Kubeconfig도 지원합니다.
+- Kubeconfig 활용 방법 및 상세 내용은 [CB-Spider Kubeconfig 활용 가이드](https://github.com/cloud-barista/cb-spider/wiki/Guide-to-Using-kubectl-with-CB%E2%80%90Spider-Kubeconfig(KR))를 참고하세요.
+
+**Native Kubeconfig 조회 예시:**
 
 ```bash
 curl -sX GET 'http://localhost:1024/spider/cluster/cluster-01?ConnectionName=aws-config01&KubeconfigType=native' | jq
-```
-
-**응답 예시 (AccessInfo.Kubeconfig 부분만 차이):**
-
-```json
-{
-  "IId": {
-    "NameId": "cluster-01",
-    "SystemId": "arn:aws:eks:us-east-1:123456789012:cluster/cluster-01"
-  },
-  "AccessInfo": {
-    "Endpoint": "https://1234ABCD5678EFGH.gr7.us-east-1.eks.amazonaws.com",
-    "Kubeconfig": "apiVersion: v1\nclusters:\n- cluster:\n    certificate-authority-data: LS0tLS1CRU...\n    server: https://1234ABCD5678EFGH.gr7.us-east-1.eks.amazonaws.com\n  name: cluster-01\ncontexts:\n- context:\n    cluster: cluster-01\n    user: cluster-01-user\n  name: cluster-01-context\ncurrent-context: cluster-01-context\nkind: Config\npreferences: {}\nusers:\n- name: cluster-01-user\n  user:\n    exec:\n      apiVersion: client.authentication.k8s.io/v1beta1\n      command: aws\n      args:\n      - eks\n      - get-token\n      - --cluster-name\n      - cluster-01\n      - --region\n      - us-east-1\n"
-  },
-  ...
-}
 ```
 
 #### 6.6 NodeGroup 추가 예시
@@ -777,7 +766,7 @@ curl -sX GET 'http://localhost:1024/spider/cluster/cluster-01/token?ConnectionNa
 - **사전 준비 리소스**: VPC, Subnet, Security Group이 미리 생성되어 있어야 함
 - **Cluster Type 구분**:
   - **Type-I (AWS, Alibaba, Tencent)**: Cluster 생성 후 NodeGroup 별도 추가
-  - **Type-II (Azure, GCP, IBM, NHN)**: Cluster 생성 시 최소 1개 이상의 NodeGroup 필수
+  - **Type-II (Azure, GCP, IBM, NHN, NCP)**: Cluster 생성 시 최소 1개 이상의 NodeGroup 필수
 - **Subnet 요구사항**:
   - **AWS**: 서로 다른 Zone의 2개 이상 Subnet 필요
   - **Azure**: Subnet CIDR이 333 Address 이상 필요 (예: `/24`=256개, `/23`=510개)
@@ -802,15 +791,11 @@ curl -sX GET 'http://localhost:1024/spider/cluster/cluster-01/token?ConnectionNa
 
 #### 7.4 Kubeconfig 사용 시 주의사항
 
-- **기본 Kubeconfig (CB-Spider credential-based)**:
-  - CB-Spider를 통해 Token을 발급받아 인증
-  - Kubeconfig의 `exec` 부분이 CB-Spider API를 호출
-  - CB-Spider 서버가 실행 중이어야 함
-- **Native Kubeconfig (CSP native plugin)**:
-  - `KubeconfigType=native` 파라미터로 조회
-  - AWS: aws-iam-authenticator 또는 aws CLI 필요
-  - GCP: gcloud 및 gke-gcloud-auth-plugin 필요
-  - CSP별 CLI 도구가 설치되고 인증 설정이 되어 있어야 함
+- CB-Spider는 기본적으로 CB-Spider credential-based Kubeconfig를 제공하며, CSP native plugin을 사용하는 Native Kubeconfig도 지원합니다.
+- Kubeconfig 활용 방법 및 상세 주의사항은 [CB-Spider Kubeconfig 활용 가이드](https://github.com/cloud-barista/cb-spider/wiki/Guide-to-Using-kubectl-with-CB%E2%80%90Spider-Kubeconfig(KR))를 참고하세요.
+- **주요 주의사항**:
+  - CB-Spider credential-based Kubeconfig 사용 시 CB-Spider 서버가 실행 중이어야 함
+  - Native Kubeconfig 사용 시 CSP별 CLI 도구(aws CLI, gcloud 등) 설치 및 인증 설정 필요
 
 #### 7.5 버전 관리 시 주의사항
 
@@ -840,18 +825,6 @@ CSP별로 다음과 같이 설정이 필요합니다:
 - **NHN**: 적절한 StorageClass를 제공하지 않으므로, 기본 StorageClass를 등록([cinder-sc.yaml](https://github.com/cloud-barista/cb-tumblebug/blob/main/src/testclient/scripts/sequentialFullTest/cinder-sc.yaml))하면 가능
 - **Alibaba**: StorageClass를 제공하므로 PVC 생성시 명시하고 20GB 이상 지정 필요
 - **Tencent**: 기본 StorageClass를 제공하므로 바로 PVC 생성 가능하나 10GB 이상 지정 필요
-
-#### 7.8 CSP별 특이사항
-
-| CSP | 특이사항 |
-|:---:|----------|
-| **AWS** | • Type-I Cluster (NodeGroup 별도 추가) <br> • 서로 다른 Zone의 2개 이상 Subnet 필요 <br> • Cluster Role, NodeGroup Role 자동 생성 |
-| **Azure** | • Type-II Cluster (최소 1개 NodeGroup 필수) <br> • Subnet CIDR 333 Address 이상 (예: `/23` 이상 권장) <br> • 관련 Role 설정 필요 |
-| **GCP** | • Type-II Cluster (최소 1개 NodeGroup 필수) <br> • gcloud 및 gke-gcloud-auth-plugin 필요 (외부 접근 시) <br> • Region별 제공 버전이 다름 |
-| **Alibaba** | • Type-I Cluster (NodeGroup 별도 추가) |
-| **Tencent** | • Type-I Cluster (NodeGroup 별도 추가) <br> • 관련 Role 설정 필요 <br> • 지정된 OS Name 목록에서 이미지 선택 |
-| **NHN** | • Type-II Cluster (최소 1개 NodeGroup 필수) |
-| **IBM** | • Type-II Cluster (최소 1개 NodeGroup 필수) |
 
 <br>
 
