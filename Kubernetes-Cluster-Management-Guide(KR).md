@@ -100,9 +100,9 @@
 
 ### 4. CB-Spider Kubernetes Cluster 제공 현황
 
-- 제공 기능: Cluster 생성/삭제, NodeGroup 추가/삭제, Kubeconfig 제공 및 kubectl 활용 가능
+- 제공 기능: Cluster 생성/삭제, NodeGroup 추가/삭제, Kubeconfig 제공 등
 - 검증 필요 기능: AutoScaling 설정 변경, Upgrade (전체 또는 일부 CSP 지원, 전체 검증 필요한 기능)
-- 추후 제공 고려: Addons(구현 안됨)
+- 추후 제공 고려: Addons(현재 미구현)
 
 #### [제공 CSP 목록 및 특이사항]
 
