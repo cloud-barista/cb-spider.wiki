@@ -3,7 +3,7 @@
 * [Supported CloudOS](Supported-CloudOS)
 * [Supported Resources](Supported-Compute-Infrastructure-Resources)
 * [CB-Spider VM User](CB-Spider-VM-User)
-* [Tutorials](Tutorials)
+
 * Install & Start Guide
   * [Quick Start Guide](Quick-Start-Guide)
   * [Docker-based Start Guide](Docker-based-Start-Guide)
@@ -43,6 +43,7 @@
     * [Region/Zone Info Guide](REST-API-Region-Zone-Information-Guide)
     * [How to get Image List](How-to-get-Image-List-with-REST-API)
 
+* [Tutorials](Tutorials)
 * Developer Guide
   * [CB-Spider Overview](CB-Spider-Overview)
   * [CB-Spider Architecture](CB-Spider-Architecture)
