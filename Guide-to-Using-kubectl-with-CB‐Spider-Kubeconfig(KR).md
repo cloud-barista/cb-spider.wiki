@@ -123,36 +123,54 @@ users:
 
 ### Dynamic Token — Spider Default (AWS, GCP)
 
-```
-┌───────────┐   kubeconfig exec    ┌───────────┐  GenerateClusterToken   ┌─────────┐
-│  kubectl  │ ──────────────────▶  │ CB-Spider │ ──────────────────────▶ │ CSP API │
-│           │  curl + Basic Auth   │  Server   │  (AWS STS / GCP IAM)    │(EKS/GKE)│
-└───────────┘                      └───────────┘                         └─────────┘
-     │                                                                        │
-     │◀───────────────── K8s API call with token ────────────────────────────▶│
+```mermaid
+sequenceDiagram
+    participant kubectl
+    participant sh as sh -c<br/>(credential 파일 소싱)
+    participant Spider as CB-Spider<br/>Server
+    participant CSP as CSP API<br/>(EKS/GKE)
+    participant K8s as K8s API Server
+
+    kubectl->>sh: kubeconfig exec
+    sh->>Spider: curl + Basic Auth<br/>(Token API)
+    Spider->>CSP: GenerateClusterToken<br/>(AWS STS / GCP IAM)
+    CSP-->>Spider: Token
+    Spider-->>kubectl: Token
+    kubectl->>K8s: K8s API call with token
+    K8s-->>kubectl: Response
 ```
 
 kubectl → `sh -c` → Spider credential 파일 소싱 → `curl`로 Spider Token API 호출 → 토큰 획득 → K8s 인증
 
 ### Dynamic Token — CSP Native (AWS, GCP)
 
-```
-┌───────────┐  kubeconfig exec   ┌────────────────────────┐              ┌─────────┐
-│  kubectl  │ ────────────────▶  │ aws-iam-authenticator  │ ───────────▶ │ CSP API │
-│           │                    │ gke-gcloud-auth-plugin │              │(EKS/GKE)│
-└───────────┘                    └────────────────────────┘              └─────────┘
-     │                                                                        │
-     │◀───────────────── K8s API call with token ────────────────────────────▶│
+```mermaid
+sequenceDiagram
+    participant kubectl
+    participant Plugin as CSP 인증 플러그인<br/>(aws-iam-authenticator<br/>gke-gcloud-auth-plugin)
+    participant CSP as CSP API<br/>(EKS/GKE)
+    participant K8s as K8s API Server
+
+    kubectl->>Plugin: kubeconfig exec
+    Plugin->>CSP: Generate token<br/>(로컬 CSP 자격증명 사용)
+    CSP-->>Plugin: Token
+    Plugin-->>kubectl: Token
+    kubectl->>K8s: K8s API call with token
+    K8s-->>kubectl: Response
 ```
 
 kubectl → CSP 인증 플러그인 → 로컬 CSP 자격증명으로 토큰 생성 → K8s 인증 (**Spider 서버 경유 불필요**)
 
 ### Static Token (Azure, Alibaba, Tencent, IBM, NCP, NHN Cloud)
 
-```
-┌──────────┐                                        ┌─────────────────┐
-│  kubectl │ ── kubeconfig 내장 인증 정보로 직접 접근 ──▶ │ K8s API Server  │
-└──────────┘                                        └─────────────────┘
+```mermaid
+sequenceDiagram
+    participant kubectl
+    participant K8s as K8s API Server
+
+    Note over kubectl: 내장 인증 정보<br/>(client-certificate-data,<br/>client-key-data)
+    kubectl->>K8s: kubeconfig 내장 인증 정보로<br/>직접 K8s API 호출
+    K8s-->>kubectl: Response
 ```
 
 kubeconfig에 인증 정보가 직접 포함 → kubectl이 바로 K8s API 인증 (**Spider 서버 경유 불필요**)
