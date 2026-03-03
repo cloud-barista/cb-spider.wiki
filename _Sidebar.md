@@ -22,6 +22,8 @@
   * [VM Management](VM-Management-Guide)
   * [Disk Management](Disk-Management-Guide)
   * [Network Load Balancer(NLB) Management](Network-Load-Balancer(NLB)-Guide)
+  * [Kubernetes Cluster Management](Kubernetes-Cluster-Management-Guide)
+    * [Kubeconfig](Guide-to-Using-kubectl-with-CB‐Spider-Kubeconfig)
   * [Object Storage(S3) Management](Object-Storage-and-S3-API-Guide)
   * [Function Menu](CB-Spider-Menu)
   * [Cloud Driver Capability Info](Cloud-Driver-Capability-Info-Guide)
