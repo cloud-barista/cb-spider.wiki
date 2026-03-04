@@ -1,68 +1,205 @@
-<br>
+# How to Get CSP Credentials
 
-***
+CB-Spider requires cloud credentials to connect and control each cloud provider.
+This guide covers how to obtain credentials for major supported CSPs.
 
-<p align="center">
-<img src="https://user-images.githubusercontent.com/46367962/118132774-07b05980-b43b-11eb-9377-3b119c8ea777.png">
-<br>
-<b>CB-Spider 활용 개요도</b>
-</p>
+---
 
-***
+## AWS
+
+**Required keys:** `ClientId` (Access Key ID), `ClientSecret` (Secret Access Key)
+
+1. Sign in to [AWS Console](https://console.aws.amazon.com/)
+2. Go to **IAM** → **Users** → select your user
+3. Click **Security credentials** tab → **Create access key**
+4. Download the `.csv` file or copy the keys immediately
 
 ```
-위 그림에서 보는 바와 같이,
-CB-Spider를 이용한 멀티클라우드 제어를 위해서는 가장 먼저 연동 대상 CSP의 Credential 정보를 준비해야 한다.
-Credential 정보를 얻는 방법 또한 CSP별로 상이하며, 주요 CSP의 Credential 정보를 획득하는 방법이 다음과 같다. 
+ClientId:     AKIAIOSFODNN7EXAMPLE
+ClientSecret: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 ```
 
+> 📖 Reference: [AWS IAM — Managing access keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html)
 
-### [요약 버전]
+---
 
+## Azure
 
-#### AWS
-- AWS Guide 참고하여: https://docs.aws.amazon.com/ko_kr/sdk-for-go/v1/developer-guide/setting-up.html
-  - Web Console에서 .csv 파일 다운로드
+**Required keys:** `ClientId`, `ClientSecret`, `TenantId`, `SubscriptionId`
 
-#### Azure
-- Azure CLI `az`를 제공하는 Docker Container 실행 
-  ```
-  sudo docker run -it mcr.microsoft.com/azure-cli
-  ```
-- 성공하면, 다음처럼 container에 로그인 됨
-  ```
-  bash-5.1#
-  ```
-- az login을 실행하여 현재 az 실행하고자 하는 시스템(컨테이너)을 인증 받음 
-  ```
-  az login
-  ```
-- 실행하면, 아래와 같이 디바이스 인증을 위한 링크함께 인증 코드(XXXXXXXX 부분)를 화면에 제공함. 
-  ```
-  bash-5.1# az login
-  To sign in, use a web browser to open the page https://microsoft.com/devicelogin and enter the code XXXXXXXX to authenticate.
-  ```
-- Browser로 링크를 열고, 인증 코드를 입력한 후 Browser를 닫음
-- Container 터미널에서 enter를 치면, Container가 인증되어 있음.
-- Container에서 다음을 실행하여 credential 정보를 저장하고 보관함. 
-  ```
-  az ad sp create-for-rbac --sdk-auth --role="Contributor" --scopes="/subscriptions/xxxx-xxxx-xxxx-xxxx-xxxx" > credentials
-  ```
-- 참고: https://docs.microsoft.com/en-us/azure/developer/go/azure-sdk-authorization#use-file-based-authentication
+Run the Azure CLI container and generate credentials:
 
-#### GCP
-- GCP Guide 참고하여: https://cloud.google.com/iam/docs/creating-managing-service-account-keys
-  - Web Console에서 서비스 계정 키 JSON 파일 다운로드
+```bash
+# (1) Start Azure CLI container
+sudo docker run -it mcr.microsoft.com/azure-cli
 
-#### Alibaba
-- Alibaba Web Console Login 
-  - 기존 계정 활용시: Enterprise(우측상단) => Permission Management => Users(좌측메뉴) => 기존 User 선택 => Create AccessKey => Download CSV File
-  - 신규 계정 생성시: Enterprise(우측상단) => Permission Management => Users(좌측메뉴) => 'Create User'(우측버튼) => user 생성 => Download CSV File
+# (2) Log in (follow the device login URL shown)
+az login
 
-#### OpenStack
-- OpenStack Web Console Login 
-  - Project -> API Access -> View Credentials
+# (3) Create a service principal and generate credentials
+az ad sp create-for-rbac --name "cb-spider" --role Contributor \
+  --scopes "/subscriptions/<your-subscription-id>"
+```
 
-### [상세 버전]
-- [Step by Step Guide in cb-coffeehouse](https://github.com/cloud-barista/cb-coffeehouse/blob/main/docs/Public-Cloud/A-step-by-step-guide-to-creating-credentials-of-each-cloud-service-provider.md)
+The output contains the following fields mapped to CB-Spider keys:
 
+| Output field | CB-Spider key |
+|---|---|
+| `appId` | `ClientId` |
+| `password` | `ClientSecret` |
+| `tenant` | `TenantId` |
+| `<your-subscription-id>` (from `--scopes`) | `SubscriptionId` |
+
+> 📖 Reference: [Azure CLI — az ad sp create-for-rbac](https://learn.microsoft.com/en-us/cli/azure/ad/sp?view=azure-cli-latest#az-ad-sp-create-for-rbac)
+
+---
+
+## GCP
+
+**Required keys:** `PrivateKey`, `ClientEmail`, `ProjectID`
+
+1. Sign in to [GCP Console](https://console.cloud.google.com/)
+2. Go to **IAM & Admin** → **Service Accounts** → select or create a service account
+3. Click **Keys** tab → **Add Key** → **Create new key** → select **JSON**
+4. Download the JSON key file
+
+The JSON file contains:
+```json
+{
+  "project_id": "my-gcp-project-id",
+  "client_email": "my-sa@my-gcp-project-id.iam.gserviceaccount.com",
+  "private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIE...\n-----END RSA PRIVATE KEY-----\n"
+}
+```
+
+> 📖 Reference: [GCP — Create and delete service account keys](https://docs.cloud.google.com/iam/docs/keys-create-delete)
+
+---
+
+## Alibaba Cloud
+
+**Required keys:** `ClientId` (Access Key ID), `ClientSecret` (Access Key Secret)
+
+1. Sign in to the [RAM Console](https://ram.console.alibabacloud.com/)
+2. In the left-side navigation pane, choose **Identities** → **Users**
+3. Click the target RAM user's username → go to the **Authentication** tab
+4. In the **AccessKey** section, click **Create AccessKey**
+5. Complete the security verification, then save the **AccessKey ID** and **AccessKey Secret** immediately (the secret is shown only once)
+
+> 📖 Reference: [Alibaba Cloud RAM — Create an AccessKey pair](https://www.alibabacloud.com/help/en/ram/user-guide/create-an-accesskey-pair)
+
+---
+
+## Tencent Cloud
+
+**Required keys:** `SecretId`, `SecretKey`
+
+1. Log in to the [CAM Console](https://console.tencentcloud.com/cam)
+2. In the left-side navigation, click **Users** → select the target sub-user
+3. Click the **API Keys** tab → click **Create Key**
+4. Save the `SecretId` and `SecretKey` immediately — the `SecretKey` is shown only once
+
+> 📖 Reference: [Tencent Cloud CAM — Sub-Account Access Key Management](https://www.tencentcloud.com/document/product/598/32675)
+
+---
+
+## IBM Cloud
+
+**Required keys:** `ApiKey`
+
+1. Log in to [IBM Cloud Console](https://cloud.ibm.com/)
+2. Go to **Manage** → **Access (IAM)** → **API keys**
+3. Click **Create an IBM Cloud API key**
+4. Enter a name and description, then click **Create**
+5. Click **Show** or **Copy** to save the key — it is displayed only once
+
+> 📖 Reference: [IBM Cloud — Managing user API keys](https://cloud.ibm.com/docs/account?topic=account-userapikey)
+
+---
+
+## OpenStack
+
+**Required keys:** `IdentityEndpoint`, `Username`, `Password`, `DomainName`, `ProjectID`
+
+1. Sign in to your OpenStack Horizon Dashboard
+2. Select your project from the drop-down menu at the top left
+3. Go to **Project** → **API Access**
+4. Click **Download OpenStack RC File** → **OpenStack RC File v3**
+5. Open the downloaded `*-openrc.sh` file and note the following values:
+   - `OS_AUTH_URL` → `IdentityEndpoint`
+   - `OS_USERNAME` → `Username`
+   - `OS_PASSWORD` → `Password`
+   - `OS_USER_DOMAIN_NAME` → `DomainName`
+   - `OS_PROJECT_ID` → `ProjectID`
+
+> 📖 Reference: [OpenStack — Set environment variables using the OpenStack RC file](https://docs.openstack.org/ocata/user-guide/common/cli-set-environment-variables-using-openstack-rc.html)
+
+---
+
+## NCP (Naver Cloud)
+
+**Required keys:** `AccessKeyId`, `SecretKey`
+
+1. Log in to [NCP Console](https://console.ncloud.com/)
+2. Click **My Account** (top-right) → **Account & Security Management**
+3. Go to **Security Management** → **Access Management**
+4. In the **API Authentication Key Management** section, view the existing key or click **Create New API Authentication Key**
+5. Save the **Access Key ID** and **Secret Key** — the Secret Key is shown only once
+
+> 📖 Reference: [Ncloud API — Authentication Keys](https://api.ncloud-docs.com/docs/common-ncpapi)
+
+---
+
+## NHN Cloud
+
+**Required keys:** `UserAccessKeyID`, `SecretAccessKey`
+
+1. Log in to [NHN Cloud Console](https://console.nhncloud.com/)
+2. Hover over your account name (top-right) → click **API Security Settings**
+3. Click **+ Create User Access Key ID**
+4. Set the Token Expiration Time → click **Create**
+5. Copy the **Secret Access Key** immediately — it cannot be retrieved after closing the dialog
+
+> 📖 Reference: [NHN Cloud — User Access Key](https://docs.nhncloud.com/en/nhncloud/en/public-api/user-access-key/)
+
+---
+
+## KT Cloud
+
+KT Cloud uses an OpenStack-compatible authentication model. Credentials are obtained from the **@D Platform** console.
+
+**Required keys:** `IdentityEndpoint`, `Username`, `Password`, `DomainName`, `ProjectID`
+
+1. Log in to [KT Cloud Console](https://cloud.kt.com/portal/login) as the **root** user
+2. Select **@D Platform** from the platform selector
+3. Go to **Servers** → **Token**
+4. Note the following values from the Token page:
+   - **Project ID** → `ProjectID`
+   - **Project Name** → (for reference)
+   - **Password** → `Password`
+5. Use the following fixed values for the remaining keys:
+
+| Key | Value |
+|---|---|
+| `IdentityEndpoint` | `https://api.ucloudbiz.olleh.com/d1/identity/v3/` |
+| `Username` | your root account (login ID) |
+| `DomainName` | `default` |
+
+> ℹ️ No public API documentation found. Log in to [KT Cloud Console](https://cloud.kt.com/portal/login) to retrieve credentials.
+
+---
+
+## KT Classic Cloud
+
+KT Classic Cloud uses API key-based authentication. Credentials are obtained from the **@G1, @G2 Platform** console.
+
+**Required keys:** `ClientId` (API Key), `ClientSecret` (Secret Key)
+
+1. Log in to [KT Cloud Console](https://cloud.kt.com/portal/login) as the **root** user
+2. Select **@G1, @G2 Platform** from the platform selector
+3. Go to **API key**
+4. Use the **Default API Key** and note the following values:
+   - **API Key** → `ClientId`
+   - **Secret Key** → `ClientSecret`
+
+> ℹ️ No public API documentation found. Log in to [KT Cloud Console](https://cloud.kt.com/portal/login) to retrieve credentials.
