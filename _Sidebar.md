@@ -27,6 +27,7 @@
   * [Object Storage(S3) Management](Object-Storage-and-S3-API-Guide)
   * [Function Menu](CB-Spider-Menu)
   * [Cloud Driver Capability Info](Cloud-Driver-Capability-Info-Guide)
+  * [MetaDB Auto Backup](Meta-DB-Backup-Guide)
   * [How to get CSP Credentials](How-to-get-CSP-Credentials)
 * [User Interface](CB-Spider-User-Interface)
   * [AdminWeb Tool Guide](CB-Spider-AdminWeb-Guide)
