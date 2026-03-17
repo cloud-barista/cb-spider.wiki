@@ -258,7 +258,7 @@ curl -u "$SPIDER_USERNAME:$SPIDER_PASSWORD" -sX 'GET' 'http://localhost:1024/spi
 ### 8. 참고 자료
 
 - [CB-Spider REST API 문서](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml)
-- [AWS Console](https://ap-northeast-2.console.aws.amazon.com/servicequotas/home/services)
-- [Azure Console](https://portal.azure.com/#view/Microsoft_Azure_Capacity/QuotaMenuBlade/~/overview)
-- [GCP Console](https://console.cloud.google.com/iam-admin/quotas)
-- [Alibaba Console](https://quotas.console.alibabacloud.com/products)
+- **AWS Console**: https://ap-northeast-2.console.aws.amazon.com/servicequotas/home/services
+- **Azure Console**: https://portal.azure.com/#view/Microsoft_Azure_Capacity/QuotaMenuBlade/~/overview
+- **GCP Console**: https://console.cloud.google.com/iam-admin/quotas
+- **Alibaba Console**: https://quotas.console.alibabacloud.com/products
