@@ -246,6 +246,23 @@ curl -u "$SPIDER_USERNAME:$SPIDER_PASSWORD" -sX 'GET' 'http://localhost:1024/spi
   - `ErrorCode: QUOTA.DIMENSION.VALUE.UNSUPPORT`
 
 
+#### 6.3 Alibaba 중국 계정의 Quota 정보 언어
+
+- Alibaba **중국 계정**을 사용하는 경우, Quota API가 반환하는 `QuotaName` 및 `Description` 등이 **중국어**로 제공된다.
+- 이는 Alibaba API의 언어 옵션으로 해결할 수 없는 CSP 정책으로 추정됨
+
+```json
+{
+  "QuotaName": "单次可购买的包年包月实例的最大数量",
+  "Limit": "300",
+  "Used": "0",
+  "Available": "300",
+  "Unit": "NA",
+  "Description": "单次可购买的包年包月ecs的最大数量"
+}
+```
+
+
 ### 7. API 응답 코드
 
 | HTTP Status | 설명 |
@@ -258,7 +275,7 @@ curl -u "$SPIDER_USERNAME:$SPIDER_PASSWORD" -sX 'GET' 'http://localhost:1024/spi
 ### 8. 참고 자료
 
 - [CB-Spider REST API 문서](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml)
-- **AWS Console**: https://ap-northeast-2.console.aws.amazon.com/servicequotas/home/services
-- **Azure Console**: https://portal.azure.com/#view/Microsoft_Azure_Capacity/QuotaMenuBlade/~/overview
-- **GCP Console**: https://console.cloud.google.com/iam-admin/quotas
-- **Alibaba Console**: https://quotas.console.alibabacloud.com/products
+- [AWS Console](https://ap-northeast-2.console.aws.amazon.com/servicequotas/home/services)
+- [Azure Console](https://portal.azure.com/#view/Microsoft_Azure_Capacity/QuotaMenuBlade/~/overview)
+- [GCP Console](https://console.cloud.google.com/iam-admin/quotas)
+- [Alibaba Console](https://quotas.console.alibabacloud.com/products)
