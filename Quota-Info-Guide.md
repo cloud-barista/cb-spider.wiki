@@ -1,6 +1,6 @@
 # Quota Info Guide
 
-> **Language**: [English](#) | [한국어](Quota-Info-Guide(KR).md)
+> **Language**: [English](#) | [한국어](Quota-Info-Guide(KR))
 
 ### 1. Overview
 
