@@ -235,6 +235,22 @@ curl -u "$SPIDER_USERNAME:$SPIDER_PASSWORD" -sX 'GET' 'http://localhost:1024/spi
 - Therefore, a `GetQuotaInfo` request for certain service types may return the following error:
   - `ErrorCode: QUOTA.DIMENSION.VALUE.UNSUPPORT`
 
+#### 6.3 Alibaba China Account Returns Quota Info in Chinese
+
+- When using an Alibaba **China account**, the `QuotaName` and `Description` fields returned by the Quota API are provided **in Chinese**.
+- This is presumed to be a CSP policy that cannot be overridden via API language options.
+
+```json
+{
+  "QuotaName": "单次可购买的包年包月实例的最大数量",
+  "Limit": "300",
+  "Used": "0",
+  "Available": "300",
+  "Unit": "NA",
+  "Description": "单次可购买的包年包月ecs的最大数量"
+}
+```
+
 ### 7. API Response Codes
 
 | HTTP Status | Description |
@@ -247,7 +263,10 @@ curl -u "$SPIDER_USERNAME:$SPIDER_PASSWORD" -sX 'GET' 'http://localhost:1024/spi
 ### 8. References
 
 - [CB-Spider REST API Documentation](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml)
-- **AWS Console**: https://ap-northeast-2.console.aws.amazon.com/servicequotas/home/services
-- **Azure Console**: https://portal.azure.com/#view/Microsoft_Azure_Capacity/QuotaMenuBlade/~/overview
-- **GCP Console**: https://console.cloud.google.com/iam-admin/quotas
-- **Alibaba Console**: https://quotas.console.alibabacloud.com/products
+
+**CSP Console — Where to Check Quotas**
+
+- **AWS**: https://ap-northeast-2.console.aws.amazon.com/servicequotas/home/services
+- **Azure**: https://portal.azure.com/#view/Microsoft_Azure_Capacity/QuotaMenuBlade/~/overview
+- **GCP**: https://console.cloud.google.com/iam-admin/quotas
+- **Alibaba**: https://quotas.console.alibabacloud.com/products
