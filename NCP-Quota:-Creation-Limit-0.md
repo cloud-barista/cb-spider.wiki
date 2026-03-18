@@ -1,1 +1,0 @@
-- Ref) https://github.com/cloud-barista/cm-beetle/issues/166#issuecomment-3150180987
