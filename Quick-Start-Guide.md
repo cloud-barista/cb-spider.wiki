@@ -370,4 +370,3 @@ cd $CBSPIDER_ROOT/bin && ./start.sh
 | Docker permission denied | User not in docker group | `sudo usermod -aG docker $USER && newgrp docker` |
 | VM creation fails | Wrong image/spec name | Check available images: `GET /spider/vmimage?ConnectionName=...` |
 | GCP credential error | Malformed private key | Ensure `\n` line endings in the key value (not literal newlines) |
-| Database error | First-run DB init | See [Failed to Connect to Database](How-to-Resolve-the-'Failed-to-Connect-to-Database'-Error) |
