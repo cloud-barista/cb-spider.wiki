@@ -1,4 +1,4 @@
-# CB-Spider Docker Guide
+# CB-Spider Docker-based Start Guide
 
 - **Docker Image Registry**
   - https://hub.docker.com/r/cloudbaristaorg/cb-spider/tags
