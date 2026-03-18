@@ -330,3 +330,5 @@ sudo docker stop cb-spider && rm -rf ${HOME}/cb-spider/meta_db/*
 | Docker permission denied | User not in docker group | `sudo usermod -aG docker $USER && newgrp docker` |
 | VM creation fails | Wrong image/spec name | Check available images: `GET /spider/vmimage?ConnectionName=...` |
 | GCP credential error | Malformed private key | Ensure `\n` line endings in the key value (not literal newlines) |
+
+---
