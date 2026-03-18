@@ -85,7 +85,6 @@
   * [How to Use AWS S3 with Credentials](How-to-Use-AWS-S3-with-Credentials-(curl,-Go))
   * [How to Use Alibaba ECS i1.* Instance Types](How-to-Use-Alibaba-ECS-i1.*-Instance-Types)
   * [How to provision GPU VMs](How-to-provision-VMs-with-GPU-Accelerators)
-  * [How to Resolve the 'Failed to Connect to Database' Error](How-to-Resolve-the-'Failed-to-Connect-to-Database'-Error)
   * [How to test CB Spider with Mock Driver](How-to-test-CB-Spider-with-Mock-Driver)
   * [How to install CB Spider on WSL2 under 공유기/사설망](How-to-install-CB-Spider-on-WSL2's-Ubuntu-under-공유기(in-the-private-Network))
   * [How to install CB Spider on macOS](How-to-install-CB-Spider-on-macOS)
