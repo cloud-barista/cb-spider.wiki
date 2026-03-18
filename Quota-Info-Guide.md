@@ -2,7 +2,7 @@
 
 > **Language**: [English](#) | [한국어](Quota-Info-Guide(KR))
 
-### 1. Overview
+### 1. CB-Spider Quota Info Overview
 
 - Users can retrieve quota information (limit, usage, available) per service type provided by each CSP.
 - Quota retrieval is a two-step process:
