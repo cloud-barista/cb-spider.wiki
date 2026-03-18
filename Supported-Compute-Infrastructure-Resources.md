@@ -1,18 +1,25 @@
 - ### Supported Computing Infrastructure Resources
-  - **Basic Resources**: Public Image, VM Spec, VPC/Subnet, Security Group, VM KeyPair 
+  - **Meta Info**: Region/Zone Info, Quota Info, VM Price Info, VM Image Info, VM Spec Info 
+  - **Basic Resources**: VPC/Subnet, Security Group, VM KeyPair 
   - **VM Infrastructures**: VM, Disk(Block Storage), MyImage(Snapshot), NLB(Network Load Balancer)
   - **Container Infrastructures**: Cluster(Kubernetes Cluster)
   - **Storage Infrastructures**: Object Storage(S3 API Compatible)
  
 - ### Supported Resource Features
+  - **Meta Info**
+
+    | Resources \ Features| Create | List | Get | Delete |
+    |:---------:|:---------:|:---------:|:---------:|:---------:|
+    | Region/Zone Info| - | O | O | - |
+    | Quota Info | - | O | O | - |
+    | VM Price Info | - | O | O | - |
+    | VM Image Info | - | O | O | - |
+    | VM Spec Info| - | O | O | - |
+
   - **Basic Resources**
 
     | Resources \ Features| Create | List | Get | Delete |
     |:---------:|:---------:|:---------:|:---------:|:---------:|
-    | VM Price Info | - | O | O | - |
-    | Region/Zone | - | O | O | - |
-    | Public Image | - | O | O | - |
-    | VM Spec | - | O | O | - |
     | VPC/Subnet | O | O | O | O |
     | SecurityGroup | O | O | O | O |
     | VM KeyPair | O | O | O | O |
