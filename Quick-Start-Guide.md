@@ -8,9 +8,9 @@
 
 > This guide is based on a **Linux environment** (Ubuntu recommended).
 
-- **Docker**: [Docker Engine](https://docs.docker.com/engine/install/), (quick install: `curl -fsSL https://get.docker.com | sh`)
+- **Docker**: `curl -fsSL https://get.docker.com | sh`
+- **jq**: `sudo apt install -y jq`
 - **Cloud Credentials**: AWS Access Key + GCP Service Account Key (see [How to get CSP Credentials](How-to-get-CSP-Credentials))
-- **Tools**: `curl`, `jq`(`sudo apt install -y jq`)
 
 > 💡 Don't have both CSPs? You can follow along with just AWS **or** just GCP — skip the other provider's steps.
 
