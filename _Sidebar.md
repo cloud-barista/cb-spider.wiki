@@ -7,6 +7,7 @@
 * Install & Start Guide
   * [Quick Start Guide](Quick-Start-Guide)
   * [Docker-based Start Guide](Docker-based-Start-Guide)
+  * [Source-based Start Guide](Source-based-Start-Guide)
   * [Version Check Guide](Version-Check-Guide)
   * [Server Configurations](CB‐Spider-Server-Configuration)
   * [Authentication Guide](Authentication-Guide)
