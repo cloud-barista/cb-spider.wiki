@@ -6,11 +6,11 @@
 
 ## Prerequisites
 
-> 📌 This guide is based on a **Linux environment** (Ubuntu recommended).
+> This guide is based on a **Linux environment** (Ubuntu recommended).
 
-- **Docker**: [Docker Engine](https://docs.docker.com/engine/install/)
+- **Docker**: [Docker Engine](https://docs.docker.com/engine/install/), (quick install: `curl -fsSL https://get.docker.com | sh`)
 - **Cloud Credentials**: AWS Access Key + GCP Service Account Key (see [How to get CSP Credentials](How-to-get-CSP-Credentials))
-- **Tools**: `curl`, `jq`
+- **Tools**: `curl`, `jq`(`sudo apt install -y jq`)
 
 > 💡 Don't have both CSPs? You can follow along with just AWS **or** just GCP — skip the other provider's steps.
 
@@ -25,6 +25,7 @@ Open **Terminal 1** and run:
 ```bash
 sudo docker run --rm -p 1024:1024 \
   -v ${HOME}/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
+  -e SERVER_ADDRESS="your-server-ip" \
   -e SPIDER_USERNAME="admin" \
   -e SPIDER_PASSWORD="your-secure-password" \
   -e MC_INSIGHT_API_TOKEN="c72df1af9b1f0c29" \
@@ -32,13 +33,16 @@ sudo docker run --rm -p 1024:1024 \
   cloudbaristaorg/cb-spider:latest
 ```
 
+> ⚠️ Set `your-server-ip` to your host machine’s IP address(e.g., 1.2.3.4). <br>
 > ⚠️ Replace `your-secure-password` with a strong password. The server **will not start** without both credentials.
+
+<br>
 
 Wait for output:
 ```
 <CB-Spider> Multi-Cloud Unified Interface Framework >> One-Code, Multi-Cloud
-   - AdminWeb: http://localhost:1024/spider/adminweb
-   - Swagger UI: http://localhost:1024/spider/api
+   - AdminWeb: http://your-server-ip:1024/spider/adminweb
+   - Swagger UI: http://your-server-ip:1024/spider/api
 ```
 
 ### Step 2: Verify Server
@@ -296,13 +300,13 @@ sudo docker stop cb-spider
 ### Run in Background
 
 ```bash
-sudo docker run -d -p 1024:1024 \
+sudo docker run -d --rm -p 1024:1024 \
   -v ${HOME}/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
+  -e SERVER_ADDRESS="your-server-ip" \
   -e SPIDER_USERNAME="admin" \
   -e SPIDER_PASSWORD="your-secure-password" \
   -e MC_INSIGHT_API_TOKEN="c72df1af9b1f0c29" \
   --name cb-spider \
-  --restart unless-stopped \
   cloudbaristaorg/cb-spider:latest
 ```
 
@@ -314,50 +318,6 @@ sudo docker logs -f cb-spider
 # Reset all metadata (removes all registered clouds/resources)
 sudo docker stop cb-spider && rm -rf ${HOME}/cb-spider/meta_db/*
 ```
-
----
-
-## Next Steps
-
-✅ **Explore more resources**: [User Guide](features-and-usages) — Disk, NLB, Kubernetes, and more  
-✅ **Use Web UI**: [AdminWeb Tool Guide](CB-Spider-AdminWeb-Guide) — Browser-based multi-cloud control  
-✅ **Advanced Docker setup**: [Docker-based Start Guide](Docker-based-Start-Guide) — Logging, compose, production config  
-✅ **Full API reference**: [REST API Examples](REST-API-Examples) | [Swagger Guide](Swagger-Guide)  
-✅ **Add more clouds**: [How to get CSP Credentials](How-to-get-CSP-Credentials) — Azure, Alibaba, NCP, and more  
-
----
-
-## Alternative: Source-based Installation
-
-For development or customization, you can build from source.
-
-**Tested on:** Ubuntu 24.04 LTS, Ubuntu 22.04 LTS
-
-```bash
-# Install dependencies
-sudo apt update && sudo apt install -y make gcc snapd git
-sudo snap install go --channel=1.23/stable --classic
-go install github.com/swaggo/swag/cmd/swag@latest
-
-# Clone and build
-git clone https://github.com/cloud-barista/cb-spider.git $HOME/cb-spider
-cd $HOME/cb-spider
-make
-
-# Configure credentials, then start
-vi $HOME/cb-spider/setup.env    # Set SPIDER_USERNAME and SPIDER_PASSWORD
-source ./setup.env && source ./develop.env
-cd $CBSPIDER_ROOT/bin && ./start.sh
-```
-
-```bash
-# Server management
-./status.sh   # Check status
-./stop.sh     # Stop server
-./start.sh    # Start again
-```
-
-📖 [Server Configuration](CB‐Spider-Server-Configuration) | [Authentication Guide](Authentication-Guide)
 
 ---
 
