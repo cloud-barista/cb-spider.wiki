@@ -91,11 +91,3 @@ Output includes: `"AWS"`, `"GCP"`, `"AZURE"`, and more.
 | Port conflict | Port 1024 in use | `sudo lsof -i :1024` then stop the conflicting process |
 
 ---
-
-## Next Steps
-
-✅ **Control VMs across clouds**: [Quick Start Guide](Quick-Start-Guide) — AWS & GCP with identical API calls  
-✅ **Use Web UI**: [AdminWeb Tool Guide](CB-Spider-AdminWeb-Guide) — Browser-based multi-cloud control  
-✅ **Docker-based setup**: [Docker-based Start Guide](Docker-based-Start-Guide) — Easier deployment without build  
-✅ **Full API reference**: [REST API Examples](REST-API-Examples) | [Swagger Guide](Swagger-Guide)  
-✅ **Add more clouds**: [How to get CSP Credentials](How-to-get-CSP-Credentials) — Azure, Alibaba, NCP, and more  
