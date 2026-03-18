@@ -13,9 +13,11 @@
 
 * Features & Usage
   * [User Guide](features-and-usages)
-  * [Public Image Info](Public-Image-Info-Guide)
-  * [VM Spec Info](VM-Spec-Info-Guide)
+  * [Region/Zone Info](REST-API-Region-Zone-Information-Guide)
+  * [Quota Info](Quota-Info-Guide)
   * [VM Price Info](VM-Price-Info-Guide)
+  * [VM Image Info](Public-Image-Info-Guide)
+  * [VM Spec Info](VM-Spec-Info-Guide)
   * [VPC/Subnet Management](VPC-Subnet-Management-Guide)
   * [Security Group Management](SecurityGroup-Management-Guide)
   * [KeyPair Management](KeyPair-Management-Guide)
@@ -41,9 +43,8 @@
     * [REST API Examples](REST-API-Examples)
     * [Simple/Sample API Guide](Simple-Sample-API-Guide)
     * [Readiness Check Guide](Readiness-Check-Guide)
-    * [Region/Zone Info Guide](REST-API-Region-Zone-Information-Guide)
     * [How to get Image List](How-to-get-Image-List-with-REST-API)
-
+---
 * [Tutorials](Tutorials)
 * Developer Guide
   * [CB-Spider Overview](CB-Spider-Overview)
