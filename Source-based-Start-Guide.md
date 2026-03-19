@@ -11,7 +11,7 @@
 - **Build Tools**: `make`, `gcc`, `git`, `snapd`
 - **Go**: 1.23 or later (`sudo snap install go --channel=1.23/stable --classic`)
 - **Swag**: for Swagger doc generation (`go install github.com/swaggo/swag/cmd/swag@latest`)
-- **jq**: for JSON parsing (`sudo apt install -y jq`)
+- **curl / jq**: for API verification (`sudo apt install -y curl jq`)
 
 ---
 
