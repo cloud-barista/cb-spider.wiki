@@ -139,11 +139,15 @@ sudo docker run -d --rm -p 1024:1024 \
   cloudbaristaorg/cb-spider
 ```
 
-### View Logs / Reset Metadata
+### View Logs
 
 ```bash
 sudo docker logs -f cb-spider
+```
 
+### Reset Metadata
+
+```bash
 # Reset all metadata (removes all registered clouds/resources)
 sudo docker stop cb-spider && rm -rf ${HOME}/cb-spider/meta_db/*
 ```
