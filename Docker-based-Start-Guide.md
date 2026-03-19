@@ -13,24 +13,16 @@
 
 - **Start CB-Spider Server(latest)**
 
-  > ⚠️ You **must** pass `-e SPIDER_USERNAME` and `-e SPIDER_PASSWORD` for the server to start.  
-  > **Change the default password before deploying to production!**
+  > ⚠️ Set `your-server-ip` to your host machine’s IP address(e.g., 1.2.3.4:1024). <br>
+  > ⚠️ **Change the default password before deploying to production!**
 
   ```
   sudo docker run --rm -p 1024:1024 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
-  -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-password" \
+  -e SERVER_ADDRESS="your-server-ip:1024" \
+  -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-secure-password" \
+  -e MC_INSIGHT_API_TOKEN="c72df1af9b1f0c29" \
   --name cb-spider \
-  cloudbaristaorg/cb-spider
-  ```
-
-- **Start CB-Spider Server with Custom Credentials**
-
-  ```
-  sudo docker run --rm -p 1024:1024 \
-  -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
-  --name cb-spider \
-  -e SPIDER_USERNAME="myadmin" -e SPIDER_PASSWORD="mysecretpassword" \
   cloudbaristaorg/cb-spider
   ```
 
@@ -38,7 +30,9 @@
   ```
   sudo docker run --rm -p 1024:1024 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
-  -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-password" \
+  -e SERVER_ADDRESS="your-server-ip:1024" \
+  -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-secure-password" \
+  -e MC_INSIGHT_API_TOKEN="c72df1af9b1f0c29" \
   --name cb-spider \
   cloudbaristaorg/cb-spider:0.12.6
   ```
@@ -47,7 +41,9 @@
   ```
   sudo docker run --rm -p 1024:1024 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
-  -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-password" \
+  -e SERVER_ADDRESS="your-server-ip:1024" \
+  -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-secure-password" \
+  -e MC_INSIGHT_API_TOKEN="c72df1af9b1f0c29" \
   -e SPIDER_LOG_LEVEL="info" -e SPIDER_HISCALL_LOG_LEVEL="info" \
   --name cb-spider \
   cloudbaristaorg/cb-spider
@@ -64,7 +60,9 @@
   ```
   sudo docker run --rm -p 1024:1024 \
   -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
-  -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-password" \
+  -e SERVER_ADDRESS="your-server-ip:1024" \
+  -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-secure-password" \
+  -e MC_INSIGHT_API_TOKEN="c72df1af9b1f0c29" \
   -e SERVICE_ADDRESS="1.2.3.4:1024" \
   --name cb-spider \
   cloudbaristaorg/cb-spider
@@ -74,13 +72,13 @@
   ```
   $ curl -sX GET http://{server}:1024/spider/readyz
       or
-  $ curl -sX GET -u admin:your-password http://{server}:1024/spider/cloudos |json_pp
+  $ curl -sX GET -u admin:your-secure-password http://{server}:1024/spider/cloudos |json_pp
       or
-  <Browser> http://{server}:1024/spider/adminweb  (login required)
+  <Browser> http://{server}:1024/spider/adminweb
 
   ```
 
-  > REST API calls require Basic Auth (e.g. `-u admin:your-password`).  
+  > REST API calls require Basic Auth (e.g. `-u admin:your-secure-password`).  
   > Health check endpoints (`/readyz`, `/healthcheck`, `/health`, `/ping`) do not require authentication.
 
 - **stop CB-Spider Server**
