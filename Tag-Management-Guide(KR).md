@@ -95,38 +95,38 @@ DELETE /spider/tag/{Key}          - Remove Tag
 
 **AddTag (POST /spider/tag)**
 
-| 파라미터 | 위치 | 설명 | 예시 |
-|---------|------|------|------|
-| ConnectionName | Body (JSON) | 대상 Connection 이름 | `aws-seoul-config` |
-| ReqInfo.ResourceType | Body (JSON) | 자원 타입 | `VPC`, `VM`, `SG` 등 |
-| ReqInfo.ResourceName | Body (JSON) | 자원 이름 | `vpc-01`, `my-vm` |
-| ReqInfo.Tag | Body (JSON) | 추가할 Tag (Key, Value 쌍) | `{"Key": "env", "Value": "prod"}` |
+| 파라미터 | 설명 | 예시 |
+|---------|------|------|
+| ConnectionName | 대상 Connection 이름 | `aws-seoul-config` |
+| ReqInfo.ResourceType | 자원 타입 | `VPC`, `VM`, `SG` 등 |
+| ReqInfo.ResourceName | 자원 이름 | `vpc-01`, `my-vm` |
+| ReqInfo.Tag | 추가할 Tag (Key, Value 쌍) | `{"Key": "env", "Value": "prod"}` |
 
 **ListTag (GET /spider/tag)**
 
-| 파라미터 | 위치 | 설명 | 예시 |
-|---------|------|------|------|
-| ConnectionName | Query | 대상 Connection 이름 | `aws-seoul-config` |
-| ResourceType | Query | 자원 타입 | `VPC`, `VM` 등 |
-| ResourceName | Query | 자원 이름 | `vpc-01` |
+| 파라미터 | 설명 | 예시 |
+|---------|------|------|
+| ConnectionName | 대상 Connection 이름 | `aws-seoul-config` |
+| ResourceType | 자원 타입 | `VPC`, `VM` 등 |
+| ResourceName | 자원 이름 | `vpc-01` |
 
 **GetTag (GET /spider/tag/{Key})**
 
-| 파라미터 | 위치 | 설명 | 예시 |
-|---------|------|------|------|
-| ConnectionName | Query | 대상 Connection 이름 | `aws-seoul-config` |
-| ResourceType | Query | 자원 타입 | `VPC`, `VM` 등 |
-| ResourceName | Query | 자원 이름 | `vpc-01` |
-| Key | Path | 조회할 Tag의 Key | `env` |
+| 파라미터 | 설명 | 예시 |
+|---------|------|------|
+| ConnectionName | 대상 Connection 이름 | `aws-seoul-config` |
+| ResourceType | 자원 타입 | `VPC`, `VM` 등 |
+| ResourceName | 자원 이름 | `vpc-01` |
+| Key | 조회할 Tag의 Key | `env` |
 
 **RemoveTag (DELETE /spider/tag/{Key})**
 
-| 파라미터 | 위치 | 설명 | 예시 |
-|---------|------|------|------|
-| ConnectionName | Body (JSON) | 대상 Connection 이름 | `aws-seoul-config` |
-| ReqInfo.ResourceType | Body (JSON) | 자원 타입 | `VPC`, `VM` 등 |
-| ReqInfo.ResourceName | Body (JSON) | 자원 이름 | `vpc-01` |
-| Key | Path | 삭제할 Tag의 Key | `env` |
+| 파라미터 | 설명 | 예시 |
+|---------|------|------|
+| ConnectionName | 대상 Connection 이름 | `aws-seoul-config` |
+| ReqInfo.ResourceType | 자원 타입 | `VPC`, `VM` 등 |
+| ReqInfo.ResourceName | 자원 이름 | `vpc-01` |
+| Key | 삭제할 Tag의 Key | `env` |
 
 #### 4.3 자원 타입 (ResourceType)
 
