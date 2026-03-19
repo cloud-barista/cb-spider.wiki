@@ -301,12 +301,11 @@ sudo docker stop cb-spider
 ```bash
 sudo docker run -d --rm -p 1024:1024 \
   -v ${HOME}/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
-  -e SERVER_ADDRESS="your-server-ip" \
-  -e SPIDER_USERNAME="admin" \
-  -e SPIDER_PASSWORD="your-secure-password" \
+  -e SERVER_ADDRESS="your-server-ip:1024" \
+  -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-secure-password" \
   -e MC_INSIGHT_API_TOKEN="c72df1af9b1f0c29" \
   --name cb-spider \
-  cloudbaristaorg/cb-spider:latest
+  cloudbaristaorg/cb-spider
 ```
 
 ### View Logs / Reset Metadata
