@@ -82,6 +82,29 @@ Output includes: `"AWS"`, `"GCP"`, `"AZURE"`, and more.
 
 ---
 
+## Managing the Server
+
+### Stop Server
+
+```bash
+cd $CBSPIDER_ROOT/bin && ./stop.sh
+```
+
+### View Logs
+
+```bash
+tail -f $HOME/cb-spider/log/cblogs.log
+```
+
+### Reset Metadata
+
+```bash
+# Removes all registered clouds/resources
+cd $CBSPIDER_ROOT/bin && ./stop.sh && rm -rf ${HOME}/cb-spider/meta_db/*
+```
+
+---
+
 ## Troubleshooting
 
 | Problem | Cause | Solution |
@@ -89,20 +112,5 @@ Output includes: `"AWS"`, `"GCP"`, `"AZURE"`, and more.
 | Server won't start | Missing credentials | Set `SPIDER_USERNAME` and `SPIDER_PASSWORD` in `setup.env` or as environment variables |
 | Build fails | Go version too old | Ensure Go 1.23+ (`go version`) |
 | Port conflict | Port 1024 in use | `sudo lsof -i :1024` then stop the conflicting process |
-
----
-
-## Initialize Meta Info
-
-```bash
-# 1. Stop server
-cd $CBSPIDER_ROOT/bin && ./stop.sh
-
-# 2. Remove metadata
-rm -rf ${HOME}/cb-spider/meta_db/*
-
-# 3. Start server again
-cd $CBSPIDER_ROOT/bin && ./start.sh
-```
 
 ---
