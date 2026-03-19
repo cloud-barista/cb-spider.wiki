@@ -75,7 +75,7 @@ curl -sX GET -u admin:your-password \
   http://localhost:1024/spider/cloudos | jq '.cloudos'
 ```
 
-> 💡 Health check endpoints (`/readyz`, `/healthcheck`, `/health`, `/ping`) do not require authentication.  
+> Health check endpoints (`/readyz`, `/healthcheck`, `/health`, `/ping`) do not require authentication.  
 > All other REST API calls require Basic Auth (e.g. `-u admin:your-password`).
 
 Output includes: `"AWS"`, `"GCP"`, `"AZURE"`, and more.
