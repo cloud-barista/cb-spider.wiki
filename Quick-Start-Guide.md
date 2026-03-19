@@ -9,10 +9,10 @@
 > This guide is based on a **Linux environment** (Ubuntu recommended).
 
 - **Cloud Credentials**: AWS Access Key + GCP Service Account Key (see [How to get CSP Credentials](How-to-get-CSP-Credentials))
-- **Docker**: `curl -fsSL https://get.docker.com | sh`
-- **jq tool**: `sudo apt install -y jq`
+- **curl** / **jq**: for API verification (`sudo apt install -y curl jq`)
+- **Docker**: Installed and running (`curl -fsSL https://get.docker.com | sh`)
 
-> 💡 Don't have both CSPs? You can follow along with just AWS **or** just GCP — skip the other provider's steps.
+> Don't have both CSPs? You can follow along with just AWS **or** just GCP — skip the other provider's steps.
 
 ---
 
