@@ -23,7 +23,7 @@
 │                                                               │
 │  (4) Cloud Connection 등록                                    │
 │       └── Driver + Credential + Region 조합                   │
-│           → 모든 API 호출에 사용할 ConnectionName 생성          │
+│           → 모든 API 호출에 사용할 ConnectionName 생성         │
 │                                                               │
 │  ┌──────────┐  ┌─────────────┐  ┌────────────┐                │
 │  │  Driver   │  │ Credential  │  │Region/Zone │               │
