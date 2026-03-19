@@ -72,7 +72,7 @@
   ```
   $ curl -sX GET http://{server}:1024/spider/readyz
       or
-  $ curl -sX GET -u admin:your-secure-password http://{server}:1024/spider/cloudos |json_pp
+  $ curl -sX GET -u admin:your-secure-password http://{server}:1024/spider/cloudos
       or
   <Browser> http://{server}:1024/spider/adminweb
 
