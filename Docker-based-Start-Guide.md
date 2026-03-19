@@ -55,7 +55,7 @@
     ```
 
 - **Start CB-Spider Server with Service Address Configuration**
-  - cf) [Service Address Configuration](CB‐Spider-Server-Configuration)
+  - cf) [Service Address](CB‐Spider-Server-Configuration)
 
   ```
   sudo docker run --rm -p 1024:1024 \
@@ -63,7 +63,7 @@
   -e SERVER_ADDRESS="your-server-ip:1024" \
   -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-secure-password" \
   -e MC_INSIGHT_API_TOKEN="c72df1af9b1f0c29" \
-  -e SERVICE_ADDRESS="1.2.3.4:1024" \
+  -e SERVICE_ADDRESS="5.6.7.8:1024" \
   --name cb-spider \
   cloudbaristaorg/cb-spider
   ```
