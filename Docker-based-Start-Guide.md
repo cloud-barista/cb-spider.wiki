@@ -1,103 +1,176 @@
 # CB-Spider Docker-based Start Guide
 
-- **Docker Image Registry**
-  - https://hub.docker.com/r/cloudbaristaorg/cb-spider/tags
+> **CB-Spider** — One unified API to control multiple clouds. This guide shows you how to **run CB-Spider using Docker** without building from source.
 
-- **Supported Docker Image Tags**
-  - `0.x.y`: Semantic versioning tag (`MAJOR.MINOR.PATCH`).
-    - `y = 0` → official release (e.g. `0.11.0`)
-    - `y ≠ 0` → pre-release (e.g. `0.11.7`)
-  - `latest`: Points to the most recent pre-release (`0.x.y`).
-  - `edge`: Built on latest PR merge; newest features, untested.
 ---
 
-- **Start CB-Spider Server(latest)**
+## Prerequisites
 
-  > ⚠️ Set `your-server-ip` to your host machine’s IP address(e.g., 1.2.3.4:1024). <br>
-  > ⚠️ **Change the default password before deploying to production!**
+> This guide is based on a **Linux environment** (Ubuntu 24.04 LTS recommended).
 
-  ```
-  sudo docker run --rm -p 1024:1024 \
-  -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
+- **Docker**: Installed and running (`curl -fsSL https://get.docker.com | sh`)
+- **curl** / **jq**: for API verification (`sudo apt install -y curl jq`)
+
+---
+
+## Docker Image Registry
+
+- https://hub.docker.com/r/cloudbaristaorg/cb-spider/tags
+
+## Supported Docker Image Tags
+
+| Tag | Description |
+|-----|-------------|
+| `0.x.y` (`y = 0`) | Official release (e.g. `0.11.0`) |
+| `0.x.y` (`y ≠ 0`) | Pre-release (e.g. `0.11.7`) |
+| `latest` | Most recent pre-release |
+| `edge` | Built on latest PR merge; newest features, untested |
+
+---
+
+## Step 1: Start CB-Spider Server
+
+### Start with Latest Image
+
+> ⚠️ Set `your-server-ip` to your host machine's IP address (e.g., `1.2.3.4:1024`).  
+> ⚠️ **Change the default password before deploying to production!**
+
+```bash
+sudo docker run --rm -p 1024:1024 \
+  -v ${HOME}/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
   -e SERVER_ADDRESS="your-server-ip:1024" \
   -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-secure-password" \
   -e MC_INSIGHT_API_TOKEN="c72df1af9b1f0c29" \
   --name cb-spider \
   cloudbaristaorg/cb-spider
-  ```
+```
 
-- **Start CB-Spider Server with the specific Tag Version**
-  ```
-  sudo docker run --rm -p 1024:1024 \
-  -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
+### Start with a Specific Tag Version
+
+```bash
+sudo docker run --rm -p 1024:1024 \
+  -v ${HOME}/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
   -e SERVER_ADDRESS="your-server-ip:1024" \
   -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-secure-password" \
   -e MC_INSIGHT_API_TOKEN="c72df1af9b1f0c29" \
   --name cb-spider \
   cloudbaristaorg/cb-spider:0.12.6
-  ```
+```
 
-- **Start CB-Spider Server with the Log Level Setup** 
-  ```
-  sudo docker run --rm -p 1024:1024 \
-  -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
+### Start with Log Level Configuration
+
+```bash
+sudo docker run --rm -p 1024:1024 \
+  -v ${HOME}/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
   -e SERVER_ADDRESS="your-server-ip:1024" \
   -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-secure-password" \
   -e MC_INSIGHT_API_TOKEN="c72df1af9b1f0c29" \
   -e SPIDER_LOG_LEVEL="info" -e SPIDER_HISCALL_LOG_LEVEL="info" \
   --name cb-spider \
   cloudbaristaorg/cb-spider
-  ```
-  - Log Level Options
-    ``` 
-    * SPIDER_LOG_LEVEL: trace | debug | info | warn/warning | error | fatal | panic
-    * SPIDER_HISCALL_LOG_LEVEL: info | error
-    ```
+```
 
-- **Start CB-Spider Server with Service Address Configuration**
-  - cf) [Service Address](CB‐Spider-Server-Configuration)
+**Log Level Options:**
 
-  ```
-  sudo docker run --rm -p 1024:1024 \
-  -v ${HOME}/cloud-barista/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
+| Environment Variable | Options |
+|---------------------|---------|
+| `SPIDER_LOG_LEVEL` | `trace` \| `debug` \| `info` \| `warn/warning` \| `error` \| `fatal` \| `panic` |
+| `SPIDER_HISCALL_LOG_LEVEL` | `info` \| `error` |
+
+### Start with Service Address Configuration
+
+```bash
+sudo docker run --rm -p 1024:1024 \
+  -v ${HOME}/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
   -e SERVER_ADDRESS="your-server-ip:1024" \
   -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-secure-password" \
   -e MC_INSIGHT_API_TOKEN="c72df1af9b1f0c29" \
   -e SERVICE_ADDRESS="5.6.7.8:1024" \
   --name cb-spider \
   cloudbaristaorg/cb-spider
-  ```
+```
 
-- **check CB-Spider Server**
-  ```
-  $ curl -sX GET http://{server}:1024/spider/readyz
-      or
-  $ curl -sX GET -u admin:your-secure-password http://{server}:1024/spider/cloudos
-      or
-  <Browser> http://{server}:1024/spider/adminweb
+📖 [Server Configuration](CB‐Spider-Server-Configuration) | [Authentication Guide](Authentication-Guide)
 
-  ```
+---
 
-  > REST API calls require Basic Auth (e.g. `-u admin:your-secure-password`).  
-  > Health check endpoints (`/readyz`, `/healthcheck`, `/health`, `/ping`) do not require authentication.
+## Step 2: Verify Server
 
-- **stop CB-Spider Server**
-  ```
-  Ctl + C
-     or
-  $ sudo docker stop cb-spider
-  ```
+```bash
+curl -sX GET http://{your-server-ip}:1024/spider/readyz
+```
 
-- **CB-Spider Configurations**
-  - [Server Configuration](CB‐Spider-Server-Configuration)
-  - [Log Configuration](CB-Spider-%EC%84%9C%EB%B2%84-%EB%A1%9C%EA%B7%B8%EC%B6%9C%EB%A0%A5-%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95-%EB%B0%A9%EB%B2%95-(Korean))
+```bash
+# List all supported cloud providers
+curl -sX GET -u admin:your-secure-password \
+  http://{your-server-ip}:1024/spider/cloudos | jq '.cloudos'
+```
 
+Or open in browser:
+```
+http://{your-server-ip}:1024/spider/adminweb
+```
 
-- **Initialize Meta Info**
-  ```
-  - stop Server
-  - $ rm -rf cb-spider/meta_db/*
-  - start Server
-  ```
+> Health check endpoints (`/readyz`, `/healthcheck`, `/health`, `/ping`) do not require authentication.  
+> All other REST API calls require Basic Auth (e.g. `-u admin:your-secure-password`).
+
+Output includes: `"AWS"`, `"GCP"`, `"AZURE"`, and more.
+
+---
+
+## Managing the Server
+
+### Stop Server
+
+```bash
+# Ctrl+C in Terminal 1, or:
+sudo docker stop cb-spider
+```
+
+### Run in Background
+
+```bash
+sudo docker run -d --rm -p 1024:1024 \
+  -v ${HOME}/cb-spider/meta_db:/root/go/src/github.com/cloud-barista/cb-spider/meta_db \
+  -e SERVER_ADDRESS="your-server-ip:1024" \
+  -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-secure-password" \
+  -e MC_INSIGHT_API_TOKEN="c72df1af9b1f0c29" \
+  --name cb-spider \
+  cloudbaristaorg/cb-spider
+```
+
+### View Logs / Reset Metadata
+
+```bash
+sudo docker logs -f cb-spider
+
+# Reset all metadata (removes all registered clouds/resources)
+sudo docker stop cb-spider && rm -rf ${HOME}/cb-spider/meta_db/*
+```
+
+---
+
+## Troubleshooting
+
+| Problem | Cause | Solution |
+|---------|-------|----------|
+| Server won't start | Missing credentials | Set `SPIDER_USERNAME` and `SPIDER_PASSWORD` as environment variables |
+| Container name conflict | Previous container not removed | `sudo docker rm cb-spider` then retry |
+| Port conflict | Port 1024 in use | `sudo lsof -i :1024` then stop the conflicting process |
+
+---
+
+## Initialize Meta Info
+
+```bash
+# 1. Stop server
+sudo docker stop cb-spider
+
+# 2. Remove metadata
+rm -rf ${HOME}/cb-spider/meta_db/*
+
+# 3. Start server again
+sudo docker run ...
+```
 
 ---
