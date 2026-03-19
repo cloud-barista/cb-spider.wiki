@@ -12,8 +12,9 @@
   * [Server Configurations](CB‐Spider-Server-Configuration)
   * [Authentication Guide](Authentication-Guide)
 
-* Features & Usage
+* Usage Guide
   * [User Guide](features-and-usages)
+  * [Register Connection](Register-Connection-Guide)
   * [Region/Zone Info](REST-API-Region-Zone-Information-Guide)
   * [Quota Info](Quota-Info-Guide)
   * [VM Price Info](VM-Price-Info-Guide)
