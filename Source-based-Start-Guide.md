@@ -91,3 +91,18 @@ Output includes: `"AWS"`, `"GCP"`, `"AZURE"`, and more.
 | Port conflict | Port 1024 in use | `sudo lsof -i :1024` then stop the conflicting process |
 
 ---
+
+## Initialize Meta Info
+
+```bash
+# 1. Stop server
+cd $CBSPIDER_ROOT/bin && ./stop.sh
+
+# 2. Remove metadata
+rm -rf ${HOME}/cb-spider/meta_db/*
+
+# 3. Start server again
+cd $CBSPIDER_ROOT/bin && ./start.sh
+```
+
+---
