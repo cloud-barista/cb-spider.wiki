@@ -101,5 +101,3 @@
   ```
 
 ---
-- **Using Docker Desktop on macOS?**  
-👉 [CB-Spider Quickstart on Docker Desktop (macOS)](CB‐Spider-Quickstart-on-Docker-Desktop-(macOS))
