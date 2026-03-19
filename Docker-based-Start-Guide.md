@@ -59,7 +59,7 @@
     ```
 
 - **Start CB-Spider Server with Service Address Configuration**
-  - cf) [Service Address Configuration](CB-Spider-Service-Address-Configuration)
+  - cf) [Service Address Configuration](CB‐Spider-Server-Configuration)
 
   ```
   sudo docker run --rm -p 1024:1024 \
