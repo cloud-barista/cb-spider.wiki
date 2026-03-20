@@ -1,8 +1,5 @@
 ### [How to Use Region/Zone Information Based on REST API]
 
-* ##### Reference: [[Region/Zone REST API Specification (since v0.8.5)](CB-Spider-User-Interface)](CB-Spider-User-Interface)
-* ##### Reference: [[AdminWeb Region/Zone Usage Guide](AdminWeb-Region-Zone-Information-Guide)](AdminWeb-Region-Zone-Information-Guide)
-
 ---
 
 ### 1. APIs Available Before Connection Configuration
