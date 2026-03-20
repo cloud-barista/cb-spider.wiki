@@ -2,8 +2,6 @@
 
 > **Language**: [English](#) | [한국어](Public-Image-Info-Guide(KR))
 
-<br>
-
 ### 1. CB-Spider Public Image Info Overview
 - Users can set a Public Image ID to request VM creation that conforms to the properties (architecture, OS, etc.) of that image.
 - The relationship between Public Image information provided by CB-Spider and the OS information of VMs created from those images is shown in the diagram below.
