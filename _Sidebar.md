@@ -13,7 +13,7 @@
   * [Authentication Guide](Authentication-Guide)
 
 * Usage Guide
-  * [User Guide](features-and-usages)
+  * [Usage Overview](features-and-usages)
   * [Connection Management](Connection-Management-Guide)
   * [Region/Zone Info](Region-Zone-Info-Guide)
   * [Quota Info](Quota-Info-Guide)
