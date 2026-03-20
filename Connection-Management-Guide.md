@@ -1,6 +1,6 @@
-# Register Connection Guide
+# Connection Management Guide
 
-> **Language**: [English](#) | [한국어](Register-Connection-Guide(KR))
+> **Language**: [English](#) | [한국어](Connection-Management-Guide(KR))
 
 ### 1. CB-Spider Connection Registration Overview
 

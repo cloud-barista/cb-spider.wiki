@@ -14,7 +14,7 @@
 
 * Usage Guide
   * [User Guide](features-and-usages)
-  * [Register Connection](Register-Connection-Guide)
+  * [Connection Management](Connection-Management-Guide)
   * [Region/Zone Info](Region-Zone-Info-Guide)
   * [Quota Info](Quota-Info-Guide)
   * [VM Price Info](VM-Price-Info-Guide)

@@ -7,7 +7,7 @@
 - CB-Spider provides Region and Zone information for each CSP through a unified API.
 - Region/Zone APIs are available in two modes:
   - **Before connection configuration**: Query using only `DriverName` and `CredentialName` (no ConnectionConfig required)
-    - Primarily used to check the list of Regions provided by the target CSP when registering a Region during [Register Connection](Register-Connection-Guide)
+    - Primarily used to check the list of Regions provided by the target CSP when registering a Region during [Connection Management](Connection-Management-Guide)
   - **After connection configuration**: Query using `ConnectionName`
 - The original Region/Zone data from the CSP is also available via the `OrgRegion` and `OrgZone` APIs.
 - Supported CSPs: **AWS, Azure, GCP, Alibaba, Tencent, OpenStack, NCP, NHN, KT, KTCLASSIC**
