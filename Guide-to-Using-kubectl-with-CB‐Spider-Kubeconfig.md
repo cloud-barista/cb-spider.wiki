@@ -14,12 +14,14 @@
     - kubectl execution: Spider API call => CSP token issuance request => automatic token refresh => Kubernetes access
   - `Static Token Type`: Authentication information (certificates, tokens) is directly embedded in the kubeconfig
     - kubectl execution: Kubernetes access
-- For Dynamic Token types (AWS, GCP), Spider API users can choose between two authentication options:
+- For Dynamic Token types (AWS, GCP, NCP), Spider API users can choose between two authentication options:
 
 	| Option | Method | Spider Server Required |
 	|--------|--------|:---:|
 	| **Spider Default** <br> (`default`) | Uses Spider Token API <br> (`~/.cb-spider/.spider-credential` setup required) | O |
 	| **CSP Native** <br> (`KubeconfigType=native`) | Uses CSP authentication plugins <br> (`aws-iam-authenticator`, `gke-gcloud-auth-plugin` installation required) | X |
+
+> ⚠️ NCP (NKS) supports Spider Default only; CSP Native option is not available.
 
 - Kubeconfig Type by CSP
 
@@ -31,14 +33,14 @@
 	| Alibaba (ACK) | Static Token |
 	| Tencent (TKE) | Static Token |
 	| IBM (IKS) | Static Token |
-	| NCP (NKS) | Static Token |
+	| NCP (NKS) | Dynamic Token |
 	| NHN Cloud | Static Token |
 
 ### Comparison
 
 | Item | Spider Default Dynamic Token | CSP Native Dynamic Token | Static Token |
 |------|:-:|:-:|:-:|
-| **Target CSPs** | AWS, GCP | AWS, GCP | Azure, Alibaba, Tencent, IBM, NCP, NHN |
+| **Target CSPs** | AWS, GCP, NCP | AWS, GCP | Azure, Alibaba, Tencent, IBM, NHN |
 | **Spider Server Required** | O | X | X |
 | **CSP Tool Installation Required** | X | O | X |
 | **Local CSP Credentials Required** | X | O | X |
@@ -65,6 +67,25 @@ users:
 
 - Sources the credential file (`~/.cb-spider/.spider-credential`) via `sh -c`, then calls the Spider Token API with `curl`
 - Automatically obtains a new token each time kubectl is executed
+- **Spider server access required**
+
+### Dynamic Token — Spider Default (NCP)
+
+```yaml
+users:
+- name: ncp-dynamic-token
+  user:
+    exec:
+      apiVersion: client.authentication.k8s.io/v1
+      interactiveMode: Never
+      command: sh
+      args:
+      - -c
+      - ". ~/.cb-spider/.spider-credential && curl -s -u \"$SPIDER_USERNAME:$SPIDER_PASSWORD\" \"http://localhost:1024/spider/cluster/my-cluster/token?ConnectionName=ncp-connection\""
+```
+
+- Same exec-plugin approach as AWS/GCP Spider Default: sources credential file via `sh -c`, then calls Spider Token API
+- **CSP Native option not available** — Spider Default only
 - **Spider server access required**
 
 ### Dynamic Token — CSP Native (AWS)
@@ -121,7 +142,7 @@ users:
 
 ## kubectl Execution Flow
 
-### Dynamic Token — Spider Default (AWS, GCP)
+### Dynamic Token — Spider Default (AWS, GCP, NCP)
 
 - kubectl → `sh -c` → Source Spider credential file → Call Spider Token API via `curl` → Obtain token → K8s authentication
 
@@ -130,12 +151,12 @@ sequenceDiagram
     participant kubectl
     participant sh as sh -c<br/>(Source credential)
     participant Spider as CB-Spider<br/>Server
-    participant CSP as CSP API<br/>(EKS/GKE)
+    participant CSP as CSP API<br/>(EKS/GKE/NKS)
     participant K8s as K8s API Server
 
     kubectl->>sh: kubeconfig exec
     sh->>Spider: curl + Basic Auth<br/>(Token API)
-    Spider->>CSP: GenerateClusterToken<br/>(AWS STS / GCP IAM)
+    Spider->>CSP: GenerateClusterToken<br/>(AWS STS / GCP IAM / NCP IAM)
     CSP-->>Spider: Token
     Spider-->>kubectl: Token
     kubectl->>K8s: K8s API call with token
@@ -162,7 +183,7 @@ sequenceDiagram
     K8s-->>kubectl: Response
 ```
 
-### Static Token (Azure, Alibaba, Tencent, IBM, NCP, NHN Cloud)
+### Static Token (Azure, Alibaba, Tencent, IBM, NHN Cloud)
 
 - Authentication information is directly embedded in kubeconfig → kubectl authenticates directly with K8s API (**No Spider server required**)
 

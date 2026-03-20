@@ -11,15 +11,17 @@
 ### Kubeconfig 타입
 - Kubeconfig는 CSP별로 포함된 인증 토큰 방식에 따라 다음과 같은 2가지 타입으로 제공됩니다. 
   - `Dynamic Token 타입`: kubectl 실행 시 토큰을 자동 갱신하는 `exec` 기반 kubeconfig
-    - kubectl 실행: Spider API 호출 => AWS 토큰 발급 요청 => 토큰 자동 갱신 => Kubernetes 접근
+    - kubectl 실행: Spider API 호출 => CSP 토큰 발급 요청 => 토큰 자동 갱신 => Kubernetes 접근
   - `Static Token 타입`: 인증 정보(인증서, 토큰)가 kubeconfig에 직접 포함
     - kubectl 실행: Kubernetes 접근
-- Dynamic Token 타입(AWS, GCP)의 경우 Spider API 사용자는 다음 두 가지 인증 옵션을 선택할 수 있습니다:
+- Dynamic Token 타입(AWS, GCP, NCP)의 경우 Spider API 사용자는 다음 두 가지 인증 옵션을 선택할 수 있습니다:
 
 	| 옵션 | 처리 방법 | Spider 서버 필요 |
 	|------|------|:---:|
 	| **Spider Default** <br> (`default`) | Spider Token API 활용 <br> (`~/.cb-spider/.spider-credential` 설정 필요) | O |
 	| **CSP Native** <br> (`KubeconfigType=native`) | CSP 인증 플러그인 활용 <br> (`aws-iam-authenticator`, `gke-gcloud-auth-plugin` 설치 필요) | X |
+
+> ⚠️ NCP(NKS)는 Spider Default만 지원하며, CSP Native 옵션은 제공하지 않습니다.
 
 - CSP별 Kubeconfig 타입
 
@@ -31,14 +33,14 @@
 	| Alibaba (ACK) | Static Token |
 	| Tencent (TKE) | Static Token |
 	| IBM (IKS) | Static Token |
-	| NCP (NKS) | Static Token |
+	| NCP (NKS) | Dynamic Token |
 	| NHN Cloud | Static Token |
 
 ### 방식 비교
 
 | 비교 항목 | Spider Default Dynamic Token | CSP Native Dynamic Token | Static Token |
 |----------|:-:|:-:|:-:|
-| **대상 CSP** | AWS, GCP | AWS, GCP | Azure, Alibaba, Tencent, IBM, NCP, NHN |
+| **대상 CSP** | AWS, GCP, NCP | AWS, GCP | Azure, Alibaba, Tencent, IBM, NHN |
 | **Spider 서버 필요** | O | X | X |
 | **CSP 도구 설치 필요** | X | O | X |
 | **로컬 CSP 자격증명 필요** | X | O | X |
@@ -65,6 +67,25 @@ users:
 
 - `sh -c`로 credential 파일(`~/.cb-spider/.spider-credential`)을 소싱한 후 `curl`로 Spider Token API 호출
 - kubectl 실행 시마다 자동으로 새 토큰 획득
+- **Spider 서버 접근 필수**
+
+### Dynamic Token — Spider Default (NCP)
+
+```yaml
+users:
+- name: ncp-dynamic-token
+  user:
+    exec:
+      apiVersion: client.authentication.k8s.io/v1
+      interactiveMode: Never
+      command: sh
+      args:
+      - -c
+      - ". ~/.cb-spider/.spider-credential && curl -s -u \"$SPIDER_USERNAME:$SPIDER_PASSWORD\" \"http://localhost:1024/spider/cluster/my-cluster/token?ConnectionName=ncp-connection\""
+```
+
+- AWS/GCP Spider Default 방식과 동일하게 `sh -c`로 credential 파일을 소싱 후 Spider Token API 호출
+- **CSP Native 옵션 없음** — Spider Default만 지원
 - **Spider 서버 접근 필수**
 
 ### Dynamic Token — CSP Native (AWS)
@@ -121,7 +142,7 @@ users:
 
 ## kubectl 실행 구조
 
-### Dynamic Token — Spider Default (AWS, GCP)
+### Dynamic Token — Spider Default (AWS, GCP, NCP)
 
 - kubectl → `sh -c` → Spider credential 파일 소싱 → `curl`로 Spider Token API 호출 → 토큰 획득 → K8s 인증
 
@@ -130,12 +151,12 @@ sequenceDiagram
     participant kubectl
     participant sh as sh -c<br/>(credential 파일 소싱)
     participant Spider as CB-Spider<br/>Server
-    participant CSP as CSP API<br/>(EKS/GKE)
+    participant CSP as CSP API<br/>(EKS/GKE/NKS)
     participant K8s as K8s API Server
 
     kubectl->>sh: kubeconfig exec
     sh->>Spider: curl + Basic Auth<br/>(Token API)
-    Spider->>CSP: GenerateClusterToken<br/>(AWS STS / GCP IAM)
+    Spider->>CSP: GenerateClusterToken<br/>(AWS STS / GCP IAM / NCP IAM)
     CSP-->>Spider: Token
     Spider-->>kubectl: Token
     kubectl->>K8s: K8s API call with token
@@ -163,7 +184,7 @@ sequenceDiagram
 ```
 
 
-### Static Token (Azure, Alibaba, Tencent, IBM, NCP, NHN Cloud)
+### Static Token (Azure, Alibaba, Tencent, IBM, NHN Cloud)
 
 - kubeconfig에 인증 정보가 직접 포함 → kubectl이 바로 K8s API 인증 (**Spider 서버 경유 불필요**)
 
