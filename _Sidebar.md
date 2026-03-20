@@ -15,7 +15,7 @@
 * Usage Guide
   * [User Guide](features-and-usages)
   * [Register Connection](Register-Connection-Guide)
-  * [Region/Zone Info](REST-API-Region-Zone-Information-Guide)
+  * [Region/Zone Info](Region-Zone-Info-Guide)
   * [Quota Info](Quota-Info-Guide)
   * [VM Price Info](VM-Price-Info-Guide)
   * [VM Image Info](Public-Image-Info-Guide)
