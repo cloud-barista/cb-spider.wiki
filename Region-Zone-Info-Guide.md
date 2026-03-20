@@ -89,8 +89,8 @@ GET /spider/orgzone                            - List original CSP Zones
 | Field | Description | Example |
 |-------|-------------|---------|
 | `Name` | Region identifier used in CB-Spider | `ap-northeast-2` |
-| `DisplayName` | Human-readable region name | `ap-northeast-2` |
-| `KeyValueList` | Additional region metadata (CSP-specific) | `[]` |
+| `DisplayName` | Region display name used in CB-Spider | `South Korea, Seoul` |
+| `CSPDisplayName` | Region display name provided by the CSP | `Asia Pacific (Seoul)` |
 | `ZoneList` | List of zones within the region | See ZoneInfo below |
 
 **ZoneInfo (per zone entry in ZoneList)**
@@ -98,9 +98,9 @@ GET /spider/orgzone                            - List original CSP Zones
 | Field | Description | Example |
 |-------|-------------|---------|
 | `Name` | Zone identifier | `ap-northeast-2a` |
-| `DisplayName` | Human-readable zone name | `ap-northeast-2a` |
+| `DisplayName` | Zone display name used in CB-Spider | `South Korea, Seoul` |
+| `CSPDisplayName` | Zone display name provided by the CSP | `Asia Pacific (Seoul)` |
 | `Status` | Zone availability status | `Available` |
-| `KeyValueList` | Additional zone metadata (CSP-specific) | `null` |
 
 > **Note**
 > - `OrgRegion` and `OrgZone` responses are passed through from the CSP as-is, and their structure varies per CSP.
@@ -124,19 +124,19 @@ curl -sX GET "http://localhost:1024/spider/preconfig/regionzone?DriverName=aws-d
 {
    "regionzone" : [
       {
-         "DisplayName" : "ap-northeast-2",
-         "KeyValueList" : [],
+         "CSPDisplayName" : "Asia Pacific (Seoul)",
+         "DisplayName" : "South Korea, Seoul",
          "Name" : "ap-northeast-2",
          "ZoneList" : [
             {
-               "DisplayName" : "ap-northeast-2a",
-               "KeyValueList" : null,
+               "CSPDisplayName" : "Asia Pacific (Seoul)",
+               "DisplayName" : "South Korea, Seoul",
                "Name" : "ap-northeast-2a",
                "Status" : "Available"
             },
             {
-               "DisplayName" : "ap-northeast-2b",
-               "KeyValueList" : null,
+               "CSPDisplayName" : "Asia Pacific (Seoul)",
+               "DisplayName" : "South Korea, Seoul",
                "Name" : "ap-northeast-2b",
                "Status" : "Available"
             }
@@ -156,13 +156,13 @@ curl -sX GET "http://localhost:1024/spider/preconfig/regionzone/ap-northeast-2?D
 
 ```json
 {
-   "DisplayName" : "ap-northeast-2",
-   "KeyValueList" : [],
+   "CSPDisplayName" : "Asia Pacific (Seoul)",
+   "DisplayName" : "South Korea, Seoul",
    "Name" : "ap-northeast-2",
    "ZoneList" : [
       {
-         "DisplayName" : "ap-northeast-2a",
-         "KeyValueList" : null,
+         "CSPDisplayName" : "Asia Pacific (Seoul)",
+         "DisplayName" : "South Korea, Seoul",
          "Name" : "ap-northeast-2a",
          "Status" : "Available"
       }
@@ -180,18 +180,20 @@ curl -sX GET "http://localhost:1024/spider/preconfig/orgregion?DriverName=aws-dr
 
 ```json
 {
-   "Regions" : [
-      {
-         "Endpoint" : "ec2.ap-south-1.amazonaws.com",
-         "OptInStatus" : "opt-in-not-required",
-         "RegionName" : "ap-south-1"
-      },
-      {
-         "Endpoint" : "ec2.eu-south-1.amazonaws.com",
-         "OptInStatus" : "opted-in",
-         "RegionName" : "eu-south-1"
-      }
-   ]
+   "RegionInfo" : {
+      "Regions" : [
+         {
+            "Endpoint" : "ec2.ap-south-1.amazonaws.com",
+            "OptInStatus" : "opt-in-not-required",
+            "RegionName" : "ap-south-1"
+         },
+         {
+            "Endpoint" : "ec2.eu-south-1.amazonaws.com",
+            "OptInStatus" : "opted-in",
+            "RegionName" : "eu-south-1"
+         }
+      ]
+   }
 }
 ```
 
@@ -224,22 +226,27 @@ curl -sX GET "http://localhost:1024/spider/orgzone?ConnectionName=aws-config01" 
 **Response example:**
 
 ```json
-[
-   {
-      "AvailabilityZones" : [
-         {
-            "GroupName" : "ap-south-1",
-            "NetworkBorderGroup" : "ap-south-1",
-            "OptInStatus" : "opt-in-not-required",
-            "RegionName" : "ap-south-1",
-            "State" : "available",
-            "ZoneId" : "aps1-az1",
-            "ZoneName" : "ap-south-1a",
-            "ZoneType" : "availability-zone"
-         }
-      ]
-   }
-]
+{
+   "ZoneInfo" : [
+      {
+         "AvailabilityZones" : [
+            {
+               "GroupName" : "ap-south-1",
+               "Messages" : null,
+               "NetworkBorderGroup" : "ap-south-1",
+               "OptInStatus" : "opt-in-not-required",
+               "ParentZoneId" : null,
+               "ParentZoneName" : null,
+               "RegionName" : "ap-south-1",
+               "State" : "available",
+               "ZoneId" : "aps1-az1",
+               "ZoneName" : "ap-south-1a",
+               "ZoneType" : "availability-zone"
+            }
+         ]
+      }
+   ]
+}
 ```
 
 ### 5. Caveats
