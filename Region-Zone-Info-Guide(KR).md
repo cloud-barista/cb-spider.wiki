@@ -89,8 +89,8 @@ GET /spider/orgzone                            - CSP 원본 Zone 목록 조회
 | 필드 | 설명 | 예시 |
 |------|------|------|
 | `Name` | CB-Spider에서 사용하는 Region 식별자 | `ap-northeast-2` |
-| `DisplayName` | 사람이 읽을 수 있는 Region 이름 | `ap-northeast-2` |
-| `KeyValueList` | 추가 Region 메타데이터 (CSP별 상이) | `[]` |
+| `DisplayName` | CB-Spider에서 사용하는 Region 표시 이름 | `South Korea, Seoul` |
+| `CSPDisplayName` | CSP가 제공하는 Region 표시 이름 | `Asia Pacific (Seoul)` |
 | `ZoneList` | 해당 Region에 속한 Zone 목록 | 아래 ZoneInfo 참고 |
 
 **ZoneInfo (ZoneList 내 Zone 항목)**
@@ -98,9 +98,9 @@ GET /spider/orgzone                            - CSP 원본 Zone 목록 조회
 | 필드 | 설명 | 예시 |
 |------|------|------|
 | `Name` | Zone 식별자 | `ap-northeast-2a` |
-| `DisplayName` | 사람이 읽을 수 있는 Zone 이름 | `ap-northeast-2a` |
+| `DisplayName` | CB-Spider에서 사용하는 Zone 표시 이름 | `South Korea, Seoul` |
+| `CSPDisplayName` | CSP가 제공하는 Zone 표시 이름 | `Asia Pacific (Seoul)` |
 | `Status` | Zone 가용 상태 | `Available` |
-| `KeyValueList` | 추가 Zone 메타데이터 (CSP별 상이) | `null` |
 
 > **참고**
 > - `OrgRegion` 및 `OrgZone` 응답은 CSP 원본 데이터를 그대로 전달하며, CSP별로 구조가 다르다.
@@ -124,19 +124,19 @@ curl -sX GET "http://localhost:1024/spider/preconfig/regionzone?DriverName=aws-d
 {
    "regionzone" : [
       {
-         "DisplayName" : "ap-northeast-2",
-         "KeyValueList" : [],
+         "CSPDisplayName" : "Asia Pacific (Seoul)",
+         "DisplayName" : "South Korea, Seoul",
          "Name" : "ap-northeast-2",
          "ZoneList" : [
             {
-               "DisplayName" : "ap-northeast-2a",
-               "KeyValueList" : null,
+               "CSPDisplayName" : "Asia Pacific (Seoul)",
+               "DisplayName" : "South Korea, Seoul",
                "Name" : "ap-northeast-2a",
                "Status" : "Available"
             },
             {
-               "DisplayName" : "ap-northeast-2b",
-               "KeyValueList" : null,
+               "CSPDisplayName" : "Asia Pacific (Seoul)",
+               "DisplayName" : "South Korea, Seoul",
                "Name" : "ap-northeast-2b",
                "Status" : "Available"
             }
@@ -156,13 +156,13 @@ curl -sX GET "http://localhost:1024/spider/preconfig/regionzone/ap-northeast-2?D
 
 ```json
 {
-   "DisplayName" : "ap-northeast-2",
-   "KeyValueList" : [],
+   "CSPDisplayName" : "Asia Pacific (Seoul)",
+   "DisplayName" : "South Korea, Seoul",
    "Name" : "ap-northeast-2",
    "ZoneList" : [
       {
-         "DisplayName" : "ap-northeast-2a",
-         "KeyValueList" : null,
+         "CSPDisplayName" : "Asia Pacific (Seoul)",
+         "DisplayName" : "South Korea, Seoul",
          "Name" : "ap-northeast-2a",
          "Status" : "Available"
       }
@@ -180,18 +180,20 @@ curl -sX GET "http://localhost:1024/spider/preconfig/orgregion?DriverName=aws-dr
 
 ```json
 {
-   "Regions" : [
-      {
-         "Endpoint" : "ec2.ap-south-1.amazonaws.com",
-         "OptInStatus" : "opt-in-not-required",
-         "RegionName" : "ap-south-1"
-      },
-      {
-         "Endpoint" : "ec2.eu-south-1.amazonaws.com",
-         "OptInStatus" : "opted-in",
-         "RegionName" : "eu-south-1"
-      }
-   ]
+   "RegionInfo" : {
+      "Regions" : [
+         {
+            "Endpoint" : "ec2.ap-south-1.amazonaws.com",
+            "OptInStatus" : "opt-in-not-required",
+            "RegionName" : "ap-south-1"
+         },
+         {
+            "Endpoint" : "ec2.eu-south-1.amazonaws.com",
+            "OptInStatus" : "opted-in",
+            "RegionName" : "eu-south-1"
+         }
+      ]
+   }
 }
 ```
 
@@ -224,22 +226,27 @@ curl -sX GET "http://localhost:1024/spider/orgzone?ConnectionName=aws-config01" 
 **응답 예시:**
 
 ```json
-[
-   {
-      "AvailabilityZones" : [
-         {
-            "GroupName" : "ap-south-1",
-            "NetworkBorderGroup" : "ap-south-1",
-            "OptInStatus" : "opt-in-not-required",
-            "RegionName" : "ap-south-1",
-            "State" : "available",
-            "ZoneId" : "aps1-az1",
-            "ZoneName" : "ap-south-1a",
-            "ZoneType" : "availability-zone"
-         }
-      ]
-   }
-]
+{
+   "ZoneInfo" : [
+      {
+         "AvailabilityZones" : [
+            {
+               "GroupName" : "ap-south-1",
+               "Messages" : null,
+               "NetworkBorderGroup" : "ap-south-1",
+               "OptInStatus" : "opt-in-not-required",
+               "ParentZoneId" : null,
+               "ParentZoneName" : null,
+               "RegionName" : "ap-south-1",
+               "State" : "available",
+               "ZoneId" : "aps1-az1",
+               "ZoneName" : "ap-south-1a",
+               "ZoneType" : "availability-zone"
+            }
+         ]
+      }
+   ]
+}
 ```
 
 ### 5. 주의 사항
