@@ -1,37 +1,41 @@
+# Public Image Info Guide
+
+> **Language**: [English](#) | [한국어](Public-Image-Info-Guide(KR))
+
 <br>
 
-### 1. CB-Spider Public Image Info 개요
-- 사용자는 Public Image ID를 설정하여 해당 Image의 속성(arch., OS 등)을 준수하는 VM을 생성 요청할 수 있다.
-- CB-Spider가 제공하는 Public Image 정보 및 제공 이미지로부터 생성된 VM의 OS 정보와의 관계가 아래 그림과 같다. 
-- 사용자는 추상화된 CB-Spider Public Image 정보를 활용하여 원하는 운영 환경(Arm, Ubuntu 22.04 등)의 VM을 생성 요청할 수 있다. 
+### 1. CB-Spider Public Image Info Overview
+- Users can set a Public Image ID to request VM creation that conforms to the properties (architecture, OS, etc.) of that image.
+- The relationship between Public Image information provided by CB-Spider and the OS information of VMs created from those images is shown in the diagram below.
+- Users can utilize the abstracted CB-Spider Public Image information to request VMs with their desired OS environment (e.g., Arm, Ubuntu 22.04).
 
   <img width="850" alt="image" src="https://github.com/user-attachments/assets/b0138609-bdcc-43a2-b860-8fb6a6d76f29">
 
 <br>
 
-### 2. CB-Spider Public Image Info API 및 제공 정보 규격
-- 사용자는 다음과 같은 [CB-Spider REST API](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BCloud%20Metadata%5D%20Public%20VM%20Image)를 이용하여 Public Image 정보를 JSON 규격으로 제공 받는다. 
+### 2. CB-Spider Public Image Info API Specification
+- Users can retrieve Public Image information in JSON format via the following [CB-Spider REST API](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BCloud%20Metadata%5D%20Public%20VM%20Image):
   ```
   GET /vmimage        - List Public Images
   GET /vmimage/{Name} - Get Public Image
   ```
-- 제공 되는 JSON 결과에 포함된 정보는 다음과 같다.
+- The information included in the returned JSON result is as follows:
 
-	속성 명칭 | 제공 정보 | 제공 값 예시
+	Field | Description | Example Values
 	-- | -- | --
-	IId(NameId, SystemId) | CSP가 관리 및 제공하는 Image ID 정보<br>(NameId=SystemId) | ● `ami-00edcba5512df4d24`,   `img-pi0ii46r`   등
-	OSArchitecture | Image로 생성되는 VM의 OS Architecture 정보 | ● `arm32`, `arm64`, `arm64_mac`, `x86_32`, `x86_32_mac`, `x86_64`, `x86_64_mac` 중 한가지 값<br> ● `NA`:   CSP가   값을 제공하지 않음
-	OSPlatform | Image로 생성되는 VM의 OS Platform 정보 | ● `Linux/UNIX`   또는   `Windows`<br> ● `NA`:   CSP가   값을 제공하지 않음
-	OSDistribution | Image로 생성되는 VM의 OS Distribution 정보 | ● `Deep Learning Base Neuron AMI (Ubuntu 22.04)` 등, CSP가 정의한 값
-	OSDiskType | Image로 생성되는 VM의 OS Disk Type 정보 | ● `ebs`, `Common BlockStorage 1` 등<br> ● `NA`:   CSP가   값을 제공하지 않음
-	OSDiskSizeGB | Image로 생성되는 VM의 OS Disk Size 또는 최소 Size 정보, CSP에 따라 OS에 필요한 임시 Disk 영역 등을 포함 가능 | ● `10`, `30` 등<br> ● `-1`:   CSP가   값을 제공하지 않음
-	ImageStatus | 현재 Image 사용 가능 상태 정보 | ● `Available`   또는 `Unavailable`<br> ● `NA`:   CSP가   값을 제공하지 않음
-	KeyValueList | CSP가 제공하는 원본 Image 정보를 Key/Value List 형태로 제공 | ● "KeyValueList" : [ <br>         { <br>            "Key" :   "Architecture",<br>            "Value" :   "x86_64"<br>         },<br>         {<br>            "Key" :   "Hypervisor",<br>            "Value" : "xen"<br>         },<br>         …<br>
+	IId(NameId, SystemId) | Image ID information managed and provided by the CSP<br>(NameId=SystemId) | ● `ami-00edcba5512df4d24`, `img-pi0ii46r`, etc.
+	OSArchitecture | OS Architecture of the VM created from the image | ● One of: `arm32`, `arm64`, `arm64_mac`, `x86_32`, `x86_32_mac`, `x86_64`, `x86_64_mac`<br> ● `NA`: value not provided by the CSP
+	OSPlatform | OS Platform of the VM created from the image | ● `Linux/UNIX` or `Windows`<br> ● `NA`: value not provided by the CSP
+	OSDistribution | OS Distribution of the VM created from the image | ● CSP-defined values such as `Deep Learning Base Neuron AMI (Ubuntu 22.04)`
+	OSDiskType | OS Disk Type of the VM created from the image | ● `ebs`, `Common BlockStorage 1`, etc.<br> ● `NA`: value not provided by the CSP
+	OSDiskSizeGB | OS Disk Size or minimum size of the VM created from the image; may include temporary disk space required by the OS depending on the CSP | ● `10`, `30`, etc.<br> ● `-1`: value not provided by the CSP
+	ImageStatus | Current availability status of the image | ● `Available` or `Unavailable`<br> ● `NA`: value not provided by the CSP
+	KeyValueList | Original image information provided by the CSP in Key/Value List format | ● "KeyValueList" : [ <br>         { <br>            "Key" : "Architecture",<br>            "Value" : "x86_64"<br>         },<br>         {<br>            "Key" : "Hypervisor",<br>            "Value" : "xen"<br>         },<br>         …
 
 <br>
 
-### 3. CB-Spider Public Image Info API 및 제공 정보 예시
-- AWS `ami-00edcba5512df4d24` Image 정보 호출 API 및 제공 정보 예시가 다음과 같다.
+### 3. CB-Spider Public Image Info API Example
+- Example API call and response for AWS image `ami-00edcba5512df4d24`:
   ```
   curl -sX 'GET' 'http://localhost:1024/spider/vmimage/ami-00edcba5512df4d24?ConnectionName=aws-config01' | json_pp
   ```
@@ -47,7 +51,7 @@
       "OSDiskSizeGB" : "-1",
       "OSDiskType" : "ebs",
       "OSDistribution" : "Deep Learning Base Neuron AMI (Ubuntu 22.04) 20241101",
-      "OSPlatform" : "Linux/UNIX“,
+      "OSPlatform" : "Linux/UNIX",
       "KeyValueList" : [
          {
             "Key" : "Architecture",
@@ -69,12 +73,12 @@
 
 <br>
 
-### 4. CB-Spider Public Image Info AdminWeb 제공 예시
-- 다음 순서로 대상 CSP 선택 및 Image 정보를 요청한다.
+### 4. CB-Spider Public Image Info AdminWeb Example
+- Select the target CSP and request Image information as shown below.
 
   <img alt="image" src="https://github.com/user-attachments/assets/4c6d291b-0d0c-43aa-bb24-ad78ad66c4f2">
 
-- AWS Image Info 제공 정보 예시가 다음과 같다.
+- Example of AWS Image Info provided:
 
   <img alt="image" src="https://github.com/user-attachments/assets/ab0ca2b9-143c-41d5-a496-608ebdbda300">
 
