@@ -449,12 +449,4 @@ CB-Spider가 제공하는 주요 기능은 다음과 같고, 세부 내용은 �
 ### 9. 멀티클라우드 VM Price 정보(Multi-Cloud VM Price Info)
 - [VM Price Info 가이드 참고](VM-Price-Info-Guide(KR))
 
- 
-<br>
-
-
-### [관련 정보]
-- [CB-Spider Interface](CB-Spider-User-Interface)
-- [CB-Spider API Guide](REST-API-Examples)
-- [CB-Spider Swagger API Documentations](Swagger-Guide)
 ***
