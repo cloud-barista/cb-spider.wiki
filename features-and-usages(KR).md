@@ -1,9 +1,9 @@
-# CB-Spider 활용 가이드
+# CB-Spider Usage Guide
 
 > **Language**: [English](features-and-usages) | [한국어](#)
 
 ***
-### [CB-Spider 활용 개요]
+### CB-Spider Usage 개요
 ***
 
 ![image](https://user-images.githubusercontent.com/46367962/205582261-77ed1423-112f-499e-b4f3-2eaebafa4f7a.png)
