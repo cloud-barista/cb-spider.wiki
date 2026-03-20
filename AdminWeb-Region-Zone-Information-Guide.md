@@ -5,7 +5,7 @@
 
 ### [Preparation Steps]
 
-1. Install/run the CB-Spider server (latest source): [Guide](Quick-Start-Guide)
+1. Install/run the CB-Spider server: [Guide](Quick-Start-Guide)
 2. AdminWeb access and usage guide (W/ Browser): [Guide](CB-Spider-AdminWeb-Guide)
 
 ### [Feature Usage]
