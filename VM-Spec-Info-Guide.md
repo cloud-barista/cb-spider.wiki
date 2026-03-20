@@ -2,8 +2,6 @@
 
 > **Language**: [English](#) | [한국어](VM-Spec-Info-Guide(KR))
 
-<br>
-
 ### 1. CB-Spider VM Spec Info Overview
 - Users can set a VM Spec Name to request VM creation that conforms to the properties of that spec (vCPU, memory size, etc.).
 - The relationship between VM Spec information provided by CB-Spider and the information of VMs created from those specs is shown in the diagram below.
