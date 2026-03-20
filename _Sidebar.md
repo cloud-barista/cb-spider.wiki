@@ -17,7 +17,7 @@
   * [Connection Management](Connection-Management-Guide)
   * [Region/Zone Info](Region-Zone-Info-Guide)
   * [Quota Info](Quota-Info-Guide)
-  * [VM Price Info](VM-Price-Info-Guide(KR))
+  * [VM Price Info](VM-Price-Info-Guide)
   * [VM Image Info](Public-Image-Info-Guide)
   * [VM Spec Info](VM-Spec-Info-Guide)
   * [VPC/Subnet Management](VPC-Subnet-Management-Guide)
