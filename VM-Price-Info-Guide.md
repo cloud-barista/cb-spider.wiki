@@ -2,8 +2,6 @@
 
 > **Language**: [English](#) | [한국어](VM-Price-Info-Guide(KR))
 
-<br>
-
 ### 1. CB-Spider VM Price Info Overview
 
 - CB-Spider provides VM pricing information from various CSPs (Cloud Service Providers) through a unified API.
