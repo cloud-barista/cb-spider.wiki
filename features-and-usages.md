@@ -3,7 +3,7 @@
 > **Language**: [English](#) | [한국어](features-and-usages(KR))
 
 ***
-### [CB-Spider Usage Overview]
+### CB-Spider Usage Overview
 ***
 
 ![image](https://user-images.githubusercontent.com/46367962/205582261-77ed1423-112f-499e-b4f3-2eaebafa4f7a.png)
@@ -437,5 +437,4 @@ The main features provided by CB-Spider are as follows:
 ### 9. Multi-Cloud VM Price Info
 - [VM Price Info Guide](VM-Price-Info-Guide)
 
- 
-<br>
+***
