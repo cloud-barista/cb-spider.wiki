@@ -182,6 +182,9 @@ curl -sX POST http://localhost:1024/spider/credential \
 
 #### 4.3 Register Cloud Region/Zone
 
+> **Tip**: To find the Region name (value) to register, use the pre-config API in the [Region/Zone Info Guide](Region-Zone-Info-Guide). <br>
+> e.g., `GET /spider/preconfig/regionzone?DriverName=aws-driver01&CredentialName=aws-credential01`
+
 Register multiple regions/zones at once (e.g., AWS Ohio and Oregon):
 
 ```bash

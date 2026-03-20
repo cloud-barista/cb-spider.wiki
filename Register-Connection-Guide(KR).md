@@ -182,6 +182,9 @@ curl -sX POST http://localhost:1024/spider/credential \
 
 #### 4.3 Cloud Region/Zone 등록
 
+> **팁**: 등록할 Region 이름(값)을 확인하려면 [Region/Zone Info Guide](Region-Zone-Info-Guide(KR))의 연결 설정 전 API를 활용하세요. <br>
+> 예: `GET /spider/preconfig/regionzone?DriverName=aws-driver01&CredentialName=aws-credential01`
+
 여러 리전/존을 한 번에 등록하는 예시 (AWS Ohio, Oregon):
 
 ```bash
