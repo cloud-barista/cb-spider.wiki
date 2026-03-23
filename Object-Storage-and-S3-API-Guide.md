@@ -164,14 +164,13 @@
 - 설치 및 사용 방법 등은 [S3 Browser](https://s3browser.com) 참고
 - CB-Spider Account 설정 방법은 다음과 같다.
   - `Account`: `S3 Compatible Storage` 선택
-  - `API`: `localhost:1024` 입력
-  - `Access Key`: `connection name` 입력
-  - `Secret Access`: 아무키나 입력
+  - `API`: `localhost:1024/spider/s3` 입력
+  - `Access Key`: `SPIDER_USERNAME@ConnectionName` 입력
+  - `Secret Access`: `SPIDER_PASSWORD` 입력
   - `Use secure transfer (SSL/TLS)`: unCheck
 
 <div align="center">
-  <img width="612" alt="image" src="https://github.com/user-attachments/assets/6c8f47f7-31ff-43e8-b4c3-18739eacd225" />
+  <img width="612" alt="image" src="https://github.com/user-attachments/assets/65acc442-ac41-4da8-bec4-ebb8ca58817e" />
 </div>
-
 
 -----------
