@@ -87,9 +87,11 @@ curl -X GET "http://localhost:1024/spider/s3?ConnectionName=aws-config01"
 ```
 
 #### AWS S3-Compatible Method
-```bash
-curl -X GET "http://localhost:1024/spider/s3" \
-  -H "Authorization: AWS4-HMAC-SHA256 Credential=aws-config01"
+```bash	
+AWS_ACCESS_KEY_ID=admin@aws-config01 \
+AWS_SECRET_ACCESS_KEY=change \
+aws s3 ls \
+  --endpoint-url http://localhost:1024/spider/s3
 ```
 
 > **Note**: AWS S3 standard method will be omitted in subsequent examples for brevity.
