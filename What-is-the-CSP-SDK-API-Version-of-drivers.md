@@ -10,7 +10,7 @@
   | ALIBABA <br> (Container Infra) | Go      | v2 | v2.0.5 [(check)](https://github.com/alibabacloud-go/darabonba-openapi/v2/releases/latest) <br> v4.5.8[(check)](https://github.com/alibabacloud-go/cs-20151215/releases/latest) <br> v4.0.1 [(check)](https://github.com/alibabacloud-go/ecs-20140526/v4/releases/latest) <br> v6.4.0 [(check)](https://github.com/alibabacloud-go/vpc-20160428/v6/releases/latest) | github.com/alibabacloud-go/darabonba-openapi/v2 <br> github.com/alibabacloud-go/cs-20151215 <br> github.com/alibabacloud-go/ecs-20140526/v4 <br> github.com/alibabacloud-go/vpc-20160428/v6 |
   | Tencent | Go   | v1.0.150  | v1.0.167  |  |
   | IBM | Go   | go-sdk-core v5.19.0<br>vpc-go-sdk v0.68.0  | go-sdk-core v5.20.1 [(check)](https://github.com/IBM/go-sdk-core/releases/latest)<br>vpc-go-sdk v0.70.1 [(check)](https://github.com/IBM/vpc-go-sdk/releases/latest)  | github.com/IBM/go-sdk-core<br>github.com/IBM/vpc-go-sdk |
-  | OPENSTACK | Go    | v1.3.0  | v2.1.0 [(check)](https://github.com/gophercloud/gophercloud/releases/latest) | github.com/gophercloud/gophercloud <br> * Tested Openstack: Queens, Stein, Train |
+  | OPENSTACK | Go    | v2.11.1  | v2.11.1 [(check)](https://github.com/gophercloud/gophercloud/releases/latest) | github.com/gophercloud/gophercloud <br> * Tested Openstack: Queens, Stein, Train |
 
 
 <br>
