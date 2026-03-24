@@ -89,7 +89,7 @@ curl -X GET "http://localhost:1024/spider/s3?ConnectionName=aws-config01"
 #### AWS S3-Compatible Method
 > Leveraging AWS Signature Version 4 (SigV4)-Supported Tools
 - AWS CLI
-  ```bash	
+  ```bash
   AWS_ACCESS_KEY_ID=admin@aws-config01 \
   AWS_SECRET_ACCESS_KEY=your-secure-password \
   aws s3 ls \
@@ -99,7 +99,6 @@ curl -X GET "http://localhost:1024/spider/s3?ConnectionName=aws-config01"
 - awscurl (install: `pip install awscurl`)
   ```
   awscurl --service s3 \
-    --region us-east-1 \
     --access_key "admin@aws-config01" \
     --secret_key "your-secure-password" \
     "http://localhost:1024/spider/s3"
@@ -118,7 +117,7 @@ curl -X GET "http://localhost:1024/spider/s3?ConnectionName=aws-config01"
   <Buckets>
     <Bucket>
       <Name>spider-test-bucket</Name>
-      <CreationDate>2025-09-04T04:18:06Z</CreationDate>
+      <CreationDate>2026-03-24T12:38:18Z</CreationDate>
     </Bucket>
   </Buckets>
 </ListAllMyBucketsResult>
@@ -133,6 +132,12 @@ curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=a
 **Response:**
 ```
 HTTP/1.1 200 OK
+Location: /spider-test-bucket
+Vary: Origin
+X-Amz-Id-2: 1774355895
+X-Amz-Request-Id: 1774355895
+Date: Tue, 24 Mar 2026 12:38:15 GMT
+Content-Length: 0
 ```
 
 ### Get Bucket Info
@@ -163,17 +168,14 @@ curl -I "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-c
 ```
 HTTP/1.1 200 OK
 Vary: Origin
-X-Amz-Id-2: 1756959525
-X-Amz-Request-Id: 1756959525
-Date: Thu, 04 Sep 2025 04:18:45 GMT
+X-Amz-Id-2: 1774355916
+X-Amz-Request-Id: 1774355916
+Date: Tue, 24 Mar 2026 12:38:36 GMT
 ```
 
 **Response for non-existing bucket:**
 ```
-HTTP/1.1 404 Not Found
-Content-Type: application/xml
-Date: Thu, 04 Sep 2025 14:11:05 GMT
-Server: CB-Spider/1.0
+HTTP/1.1 403 Forbidden
 ```
 
 ### Get Bucket Location
@@ -197,6 +199,10 @@ curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionNam
 **Response:**
 ```
 HTTP/1.1 204 No Content
+Vary: Origin
+X-Amz-Id-2: 1774357288
+X-Amz-Request-Id: 1774357288
+Date: Tue, 24 Mar 2026 13:01:28 GMT
 ```
 
 ## 2. Object Management
@@ -212,7 +218,12 @@ curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?Co
 **Response:**
 ```
 HTTP/1.1 200 OK
-ETag: "5d41402abc4b2a76b9719d911017c592"
+Etag: 37769f466d07ec997774095c91ea0665
+Vary: Origin
+X-Amz-Id-2: 1774355982
+X-Amz-Request-Id: 1774355982
+Date: Tue, 24 Mar 2026 12:39:42 GMT
+Content-Length: 0
 ```
 
 ### Upload Object (Form Data)
@@ -226,16 +237,25 @@ curl -X POST "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=
 **Response:**
 ```
 HTTP/1.1 200 OK
+Content-Length: 136
 Content-Type: application/xml
-ETag: "5d41402abc4b2a76b9719d911017c592"
-X-Amz-Request-Id: 1756965697
+Vary: Origin
+X-Amz-Request-Id: 1774355988
+Date: Tue, 24 Mar 2026 12:39:48 GMT
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<UploadResult>
+  <Bucket>spider-test-bucket</Bucket>
+  <Key>form-upload.txt</Key>
+</UploadResult>
 ```
 
 **Notes:**
 - The `key` form field specifies the object name/key
 - The `file` form field contains the file to upload
 - Optional `Content-Type` form field can be specified
-- Response includes ETag header for uploaded object
 - Supports browser-based HTML form uploads
 
 ### Download Object
@@ -247,13 +267,7 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?Co
 
 **Response:**
 ```
-HTTP/1.1 200 OK
-Content-Type: text/plain
-Content-Length: 1024
-ETag: "5d41402abc4b2a76b9719d911017c592"
-Last-Modified: Thu, 04 Sep 2025 14:15:30 GMT
-
-[File content here]
+Hello CB-Spider S3 Test!
 ```
 
 ### Get Object Info (HEAD)
@@ -265,14 +279,14 @@ curl -I "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?Connec
 **Response:**
 ```
 HTTP/1.1 200 OK
-Content-Length: 41
-Content-Type: application/octet-stream
-Etag: 1e575261e49dd31e40c50f283bbe1187
-Last-Modified: Thu, 04 Sep 2025 04:19:23 GMT
+Content-Length: 24
+Content-Type: text/plain; charset=utf-8
+Etag: 37769f466d07ec997774095c91ea0665
+Last-Modified: Tue, 24 Mar 2026 12:39:45 GMT
 Vary: Origin
-X-Amz-Id-2: 1756959581
-X-Amz-Request-Id: 1756959581
-Date: Thu, 04 Sep 2025 04:19:41 GMT
+X-Amz-Id-2: 1774355999
+X-Amz-Request-Id: 1774355999
+Date: Tue, 24 Mar 2026 12:39:59 GMT
 ```
 
 ### Delete Object
@@ -284,6 +298,10 @@ curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt
 **Response:**
 ```
 HTTP/1.1 204 No Content
+Vary: Origin
+X-Amz-Id-2: 1774356004
+X-Amz-Request-Id: 1774356004
+Date: Tue, 24 Mar 2026 12:40:04 GMT
 ```
 
 ### Delete Multiple Objects
@@ -347,7 +365,7 @@ curl -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart
 <InitiateMultipartUploadResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
   <Bucket>spider-test-bucket</Bucket>
   <Key>large-multipart-file.bin</Key>
-  <UploadId>bpV9AokiRqAUEYA2z9mhMfPZ8rUh2OHx1f22lGPmw8CdfeqLmvqSSIw9rLoAH19DoGR5zk8i0p_mc_d0kpjuu5ZuwdPE09oWQcb62irqFjtzjWg3ifjY0TeiXATCy9yCsHTRQucIqAQYSCaFFhHfPg--</UploadId>
+  <UploadId>4zAVcGgu10KL7hC5x3RwBB5VOBI0GYKC7PnvbP60zQhH9W2NQlpOnQrWVISbMLcsd64Yh1goJfDBgzjEwAhHqOCdzjrZKWWSs_HlADo35n2XJEbdboyjzoxqGc.iRZI5ljWi.XurEaEIw7y9.m060g--</UploadId>
 </InitiateMultipartUploadResult>
 ```
 
@@ -355,7 +373,7 @@ curl -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart
 
 ```bash
 # Upload Part 1 (6MB)
-curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=bpV9AokiRqAUEYA2z9mhMfPZ8rUh2OHx1f22lGPmw8CdfeqLmvqSSIw9rLoAH19DoGR5zk8i0p_mc_d0kpjuu5ZuwdPE09oWQcb62irqFjtzjWg3ifjY0TeiXATCy9yCsHTRQucIqAQYSCaFFhHfPg--&partNumber=1&ConnectionName=aws-config01" \
+curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=4zAVcGgu10KL7hC5x3RwBB5VOBI0GYKC7PnvbP60zQhH9W2NQlpOnQrWVISbMLcsd64Yh1goJfDBgzjEwAhHqOCdzjrZKWWSs_HlADo35n2XJEbdboyjzoxqGc.iRZI5ljWi.XurEaEIw7y9.m060g--&partNumber=1&ConnectionName=aws-config01" \
   --data-binary @large-part1.bin \
   -H "Content-Type: application/octet-stream"
 ```
@@ -363,32 +381,24 @@ curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-
 **Response:**
 ```
 HTTP/1.1 200 OK
-Etag: da6a0d097e307ac52ed9b4ad551801fc
+Etag: 828c4ae862c639cdf4187e12342a7685
 Vary: Origin
-X-Amz-Id-2: 1756960451
-X-Amz-Request-Id: 1756960451
-Date: Thu, 04 Sep 2025 04:34:11 GMT
+X-Amz-Id-2: 1774356083
+X-Amz-Request-Id: 1774356083
+Date: Tue, 24 Mar 2026 12:41:23 GMT
 Content-Length: 0
 ```
 
 ### Complete Multipart Upload
 
 ```bash
-curl -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=bpV9AokiRqAUEYA2z9mhMfPZ8rUh2OHx1f22lGPmw8CdfeqLmvqSSIw9rLoAH19DoGR5zk8i0p_mc_d0kpjuu5ZuwdPE09oWQcb62irqFjtzjWg3ifjY0TeiXATCy9yCsHTRQucIqAQYSCaFFhHfPg--&ConnectionName=aws-config01" \
+curl -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=4zAVcGgu10KL7hC5x3RwBB5VOBI0GYKC7PnvbP60zQhH9W2NQlpOnQrWVISbMLcsd64Yh1goJfDBgzjEwAhHqOCdzjrZKWWSs_HlADo35n2XJEbdboyjzoxqGc.iRZI5ljWi.XurEaEIw7y9.m060g--&ConnectionName=aws-config01" \
   -H "Content-Type: application/xml" \
   -d '<?xml version="1.0" encoding="UTF-8"?>
 <CompleteMultipartUpload>
   <Part>
     <PartNumber>1</PartNumber>
-    <ETag>"da6a0d097e307ac52ed9b4ad551801fc"</ETag>
-  </Part>
-  <Part>
-    <PartNumber>2</PartNumber>
-    <ETag>"0ac5c730711202deffd434a3aa9ed578"</ETag>
-  </Part>
-  <Part>
-    <PartNumber>3</PartNumber>
-    <ETag>"49d186241a929edcf287fa2bd2b05e0f"</ETag>
+    <ETag>"828c4ae862c639cdf4187e12342a7685"</ETag>
   </Part>
 </CompleteMultipartUpload>'
 ```
@@ -400,31 +410,31 @@ curl -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart
   <Location>/spider-test-bucket/large-multipart-file.bin</Location>
   <Bucket>spider-test-bucket</Bucket>
   <Key>large-multipart-file.bin</Key>
-  <ETag>"50f9c71a2e1d2cd7706f6dfd0b12c9fd-3"</ETag>
+  <ETag>067f51d908f30965e7e54129c7f0a4d6-1</ETag>
 </CompleteMultipartUploadResult>
 ```
 
-**Note**: The ETag ending with `-3` indicates this file was assembled from 3 parts.
+**Note**: The ETag ending with `-1` indicates this file was assembled from 1 part.
 
 ### Abort Multipart Upload
 
 ```bash
-curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/abort-test-file.bin?uploadId=bXbASMlldIaDaT5MMtIe.PgQqmoDh3zpvaKDs5jueADDxI9IbEAK497EuAgHX8n_nWslGtvwVvuj1hAcZ4NJnQ2BPpEocEQgji5tnR7iMk5GCHCONbohmGyMP453R0K82hcIBtvUSx0ojZd5aYhdjA--&ConnectionName=aws-config01"
+curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/abort-test-file.bin?uploadId=Gu9sj7sa8RX5rbn85EIuxtsTfQYwkgWyWaPhwJysiYYp24Gox6Ual3euKZai4otUf..O_PvTeccIl7Yn5nIRpHT0YTLkfX9ZLTl3GlCgolMroRHApHC.QhL6GfB2Z6afE2P5OLqwXK1GKzI9JrXvlg--&ConnectionName=aws-config01"
 ```
 
 **Response:**
 ```
 HTTP/1.1 204 No Content
 Vary: Origin
-X-Amz-Id-2: 1756960740
-X-Amz-Request-Id: 1756960740
-Date: Thu, 04 Sep 2025 04:39:00 GMT
+X-Amz-Id-2: 1774356177
+X-Amz-Request-Id: 1774356177
+Date: Tue, 24 Mar 2026 12:42:57 GMT
 ```
 
 ### List Parts
 
 ```bash
-curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket/multipart-test-file.txt?uploadId=5_4rVl9cerQt63BTCq21WBdNSA_j8v3f3D_D6DW0U8YlTwfSrxg0X1d7i9iB32hKSRd8WrBhGTIopaTgzxmB.Ramr3kODk.D_l74WjjYjM8DWNEaZIVVmoHO60HW6bPo_MqOavo3FXiR5uAHMHwYNw--&list-type=parts&ConnectionName=aws-config01"
+curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=4zAVcGgu10KL7hC5x3RwBB5VOBI0GYKC7PnvbP60zQhH9W2NQlpOnQrWVISbMLcsd64Yh1goJfDBgzjEwAhHqOCdzjrZKWWSs_HlADo35n2XJEbdboyjzoxqGc.iRZI5ljWi.XurEaEIw7y9.m060g--&list-type=parts&ConnectionName=aws-config01"
 ```
 
 **Response Example:**
@@ -432,19 +442,25 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket/multipart-test-f
 <?xml version="1.0" encoding="UTF-8"?>
 <ListPartsResult>
   <Bucket>spider-test-bucket</Bucket>
-  <Key>multipart-test-file.txt</Key>
-  <UploadId>5_4rVl9cerQt63BTCq21WBdNSA_j8v3f3D_D6DW0U8YlTwfSrxg0X1d7i9iB32hKSRd8WrBhGTIopaTgzxmB.Ramr3kODk.D_l74WjjYjM8DWNEaZIVVmoHO60HW6bPo_MqOavo3FXiR5uAHMHwYNw--</UploadId>
+  <Key>large-multipart-file.bin</Key>
+  <UploadId>4zAVcGgu10KL7hC5x3RwBB5VOBI0GYKC7PnvbP60zQhH9W2NQlpOnQrWVISbMLcsd64Yh1goJfDBgzjEwAhHqOCdzjrZKWWSs_HlADo35n2XJEbdboyjzoxqGc.iRZI5ljWi.XurEaEIw7y9.m060g--</UploadId>
   <PartNumberMarker>0</PartNumberMarker>
-  <NextPartNumberMarker>0</NextPartNumberMarker>
+  <NextPartNumberMarker>1</NextPartNumberMarker>
   <MaxParts>1000</MaxParts>
   <IsTruncated>false</IsTruncated>
+  <Part>
+    <PartNumber>1</PartNumber>
+    <LastModified>2026-03-24T12:41:27Z</LastModified>
+    <ETag>"828c4ae862c639cdf4187e12342a7685"</ETag>
+    <Size>6291456</Size>
+  </Part>
   <Initiator>
-    <ID>arn:aws:iam::123456789012:user/example-user</ID>
-    <DisplayName>example-user</DisplayName>
+    <ID>arn:aws:iam::635484366616:user/powerkim</ID>
+    <DisplayName>powerkim</DisplayName>
   </Initiator>
   <Owner>
     <ID>7d9f77b078e963b2aca023ffa7dc39a3cac3b138397f2214d2d66e33bee3384d</ID>
-    <DisplayName>example-owner</DisplayName>
+    <DisplayName></DisplayName>
   </Owner>
   <StorageClass>STANDARD</StorageClass>
 </ListPartsResult>
@@ -467,32 +483,32 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?uploads&Connecti
   <Bucket>spider-test-bucket</Bucket>
   <KeyMarker></KeyMarker>
   <UploadIdMarker></UploadIdMarker>
-  <NextKeyMarker>multipart-test-file.txt</NextKeyMarker>
-  <NextUploadIdMarker>n.O260Ytu6cYAqeOo1I5NR_OWLXCG1KQ8XUSrZ_4.OQXyodWwD_0fxaTN0K5U.sXuvyvLNKkgVXSsECsZwNdVdKBPXqs2pV70bbzBekYAQVcU8R1rlSoSnwHRlPxVDyQENP2PJa3BelO7AanbGtu0A--</NextUploadIdMarker>
+  <NextKeyMarker>large-multipart-file.bin</NextKeyMarker>
+  <NextUploadIdMarker>4zAVcGgu10KL7hC5x3RwBB5VOBI0GYKC7PnvbP60zQhH9W2NQlpOnQrWVISbMLcsd64Yh1goJfDBgzjEwAhHqOCdzjrZKWWSs_HlADo35n2XJEbdboyjzoxqGc.iRZI5ljWi.XurEaEIw7y9.m060g--</NextUploadIdMarker>
   <MaxUploads>1000</MaxUploads>
   <IsTruncated>false</IsTruncated>
   <Upload>
-    <Key>lifecycle-test.bin</Key>
-    <UploadId>jAGGob7vC5OEYMi.d6RZx6.4MfnVa88ZH6sKbdIXMb3Uxd1hiGdH0NwjtP9KFojcpykb6fy65j3XhwGB.S6.c8LVBsbBAsVuarc9sWlmaB7IOEkkxSPukafDjhY_.i85J_uOmuWFEfA5HIU_2t24dw--</UploadId>
-    <Initiated>2025-09-04T04:55:04Z</Initiated>
+    <Key>abort-test-file.bin</Key>
+    <UploadId>Gu9sj7sa8RX5rbn85EIuxtsTfQYwkgWyWaPhwJysiYYp24Gox6Ual3euKZai4otUf..O_PvTeccIl7Yn5nIRpHT0YTLkfX9ZLTl3GlCgolMroRHApHC.QhL6GfB2Z6afE2P5OLqwXK1GKzI9JrXvlg--</UploadId>
+    <Initiated>2026-03-24T12:42:39Z</Initiated>
     <StorageClass>STANDARD</StorageClass>
     <Initiator>
-      <ID>arn:aws:iam::123456789012:user/example-user</ID>
-      <DisplayName>example-user</DisplayName>
+      <ID>arn:aws:iam::635484366616:user/powerkim</ID>
+      <DisplayName>powerkim</DisplayName>
     </Initiator>
     <Owner>
       <ID>7d9f77b078e963b2aca023ffa7dc39a3cac3b138397f2214d2d66e33bee3384d</ID>
-      <DisplayName>example-owner</DisplayName>
+      <DisplayName></DisplayName>
     </Owner>
   </Upload>
   <Upload>
-    <Key>multipart-test-file.txt</Key>
-    <UploadId>ukiFkcnk68wgORdZCOKjSdnDNXCniobwwmHAPsPpDfH.kWfqePTSL_pIDWKVb88eQ3Kg4AFMDusX3qKEuDRdmKu4v8F4F048LyEgEDgH8UAkyK6qQhzCJ52ITloFOTeoSXcAZJhbWHWVeQUn8NfRDg--</UploadId>
-    <Initiated>2025-09-04T04:30:32Z</Initiated>
+    <Key>large-multipart-file.bin</Key>
+    <UploadId>4zAVcGgu10KL7hC5x3RwBB5VOBI0GYKC7PnvbP60zQhH9W2NQlpOnQrWVISbMLcsd64Yh1goJfDBgzjEwAhHqOCdzjrZKWWSs_HlADo35n2XJEbdboyjzoxqGc.iRZI5ljWi.XurEaEIw7y9.m060g--</UploadId>
+    <Initiated>2026-03-24T12:40:35Z</Initiated>
     <StorageClass>STANDARD</StorageClass>
     <Initiator>
-      <ID>arn:aws:iam::123456789012:user/example-user</ID>
-      <DisplayName>example-user</DisplayName>
+      <ID>arn:aws:iam::635484366616:user/powerkim</ID>
+      <DisplayName>powerkim</DisplayName>
     </Initiator>
     <Owner>
       <ID>7d9f77b078e963b2aca023ffa7dc39a3cac3b138397f2214d2d66e33bee3384d</ID>
@@ -538,8 +554,8 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?versioning&Conne
 **Response Example:**
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<VersioningConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-  <Status>Enabled</Status>
+<VersioningConfiguration>
+  <Status>Suspended</Status>
 </VersioningConfiguration>
 ```
 
@@ -557,6 +573,11 @@ curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?versioning&Conne
 **Response:**
 ```
 HTTP/1.1 200 OK
+Vary: Origin
+X-Amz-Id-2: 1774356209
+X-Amz-Request-Id: 1774356209
+Date: Tue, 24 Mar 2026 12:43:29 GMT
+Content-Length: 0
 ```
 
 **To suspend versioning:**
@@ -589,11 +610,24 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?versions&Connect
   <IsTruncated>false</IsTruncated>
   <Version>
     <Key>test-file.txt</Key>
-    <VersionId>yb4PgjnFVD2LfRZHXBjjsHBkQRHlu.TZ</VersionId>
+    <VersionId>OTYgbT5._QL2CDLpyvhlUvWtI_w5cuUq</VersionId>
     <IsLatest>true</IsLatest>
-    <LastModified>2025-09-04T04:24:12Z</LastModified>
-    <ETag>23228a38faecd0591107818c7281cece</ETag>
-    <Size>23</Size>
+    <LastModified>2026-03-24T12:54:58Z</LastModified>
+    <ETag>372c1ffe8b0788c61d80867040843dae</ETag>
+    <Size>27</Size>
+    <StorageClass>STANDARD</StorageClass>
+    <Owner>
+      <ID>aws-config01</ID>
+      <DisplayName>aws-config01</DisplayName>
+    </Owner>
+  </Version>
+  <Version>
+    <Key>test-file.txt</Key>
+    <VersionId>2d41vNuxZUgteRgjJWTpz.xXmk7PDkBT</VersionId>
+    <IsLatest>false</IsLatest>
+    <LastModified>2026-03-24T12:54:52Z</LastModified>
+    <ETag>37769f466d07ec997774095c91ea0665</ETag>
+    <Size>24</Size>
     <StorageClass>STANDARD</StorageClass>
     <Owner>
       <ID>aws-config01</ID>
@@ -606,12 +640,16 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?versions&Connect
 ### Delete Versioned Object
 
 ```bash
-curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?versionId=yb4PgjnFVD2LfRZHXBjjsHBkQRHlu.TZ&ConnectionName=aws-config01"
+curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?versionId=2d41vNuxZUgteRgjJWTpz.xXmk7PDkBT&ConnectionName=aws-config01"
 ```
 
 **Response:**
 ```
 HTTP/1.1 204 No Content
+Vary: Origin
+X-Amz-Id-2: 1774356930
+X-Amz-Request-Id: 1774356930
+Date: Tue, 24 Mar 2026 12:55:30 GMT
 ```
 
 ### Versioning Important Notes
@@ -649,16 +687,12 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionN
 <?xml version="1.0" encoding="UTF-8"?>
 <CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
   <CORSRule>
-    <AllowedOrigin>*</AllowedOrigin>
+    <AllowedOrigin>https://example.com</AllowedOrigin>
     <AllowedMethod>GET</AllowedMethod>
     <AllowedMethod>PUT</AllowedMethod>
     <AllowedMethod>POST</AllowedMethod>
-    <AllowedMethod>DELETE</AllowedMethod>
     <AllowedHeader>*</AllowedHeader>
     <ExposeHeader>ETag</ExposeHeader>
-    <ExposeHeader>x-amz-server-side-encryption</ExposeHeader>
-    <ExposeHeader>x-amz-request-id</ExposeHeader>
-    <ExposeHeader>x-amz-id-2</ExposeHeader>
     <MaxAgeSeconds>3000</MaxAgeSeconds>
   </CORSRule>
 </CORSConfiguration>
@@ -669,9 +703,9 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionN
 <?xml version="1.0" encoding="UTF-8"?>
 <Error>
   <Code>NoSuchCORSConfiguration</Code>
-  <Message>The CORS configuration does not exist</Message>
+  <Message>The CORS configuration for bucket 'spider-test-bucket' does not exist</Message>
   <Resource>/spider-test-bucket</Resource>
-  <RequestId>1756963456</RequestId>
+  <RequestId>1774351430</RequestId>
 </Error>
 ```
 
@@ -722,6 +756,11 @@ curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionN
 **Response:**
 ```
 HTTP/1.1 200 OK
+Vary: Origin
+X-Amz-Id-2: 1774356968
+X-Amz-Request-Id: 1774356968
+Date: Tue, 24 Mar 2026 12:56:08 GMT
+Content-Length: 0
 ```
 
 ### Test CORS with OPTIONS Request
@@ -755,7 +794,11 @@ curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?cors&Connecti
 
 **Response:**
 ```
-HTTP/1.1 200 OK
+HTTP/1.1 204 No Content
+Vary: Origin
+X-Amz-Id-2: 1774356990
+X-Amz-Request-Id: 1774356990
+Date: Tue, 24 Mar 2026 12:56:30 GMT
 ```
 
 ### CORS Configuration Elements
@@ -829,7 +872,7 @@ curl -X GET "http://localhost:1024/spider/s3/presigned/download/spider-test-buck
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PresignedURLResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-  <PresignedURL>https://spider-test-bucket.s3.dualstack.ap-southeast-2.amazonaws.com/test-file.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA***EXAMPLE%2F20250904%2Fap-southeast-2%2Fs3%2Faws4_request&X-Amz-Date=20250904T061448Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=***-signature</PresignedURL>
+  <PresignedURL>https://spider-test-bucket.s3.dualstack.ap-southeast-2.amazonaws.com/test-file.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA***EXAMPLE%2F20260324%2Fap-southeast-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20260324T125658Z&amp;X-Amz-Expires=3600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=***-signature</PresignedURL>
   <Expires>3600</Expires>
   <Method>GET</Method>
 </PresignedURLResult>
@@ -858,7 +901,7 @@ curl -X GET "http://localhost:1024/spider/s3/presigned/upload/spider-test-bucket
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PresignedURLResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-  <PresignedURL>https://spider-test-bucket.s3.dualstack.ap-southeast-2.amazonaws.com/test-file.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA***EXAMPLE%2F20250904%2Fap-southeast-2%2Fs3%2Faws4_request&X-Amz-Date=20250904T061457Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=***-signature</PresignedURL>
+  <PresignedURL>https://spider-test-bucket.s3.dualstack.ap-southeast-2.amazonaws.com/upload-test.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA***EXAMPLE%2F20260324%2Fap-southeast-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20260324T125704Z&amp;X-Amz-Expires=3600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=***-signature</PresignedURL>
   <Expires>3600</Expires>
   <Method>PUT</Method>
 </PresignedURLResult>
@@ -878,16 +921,19 @@ curl -X PUT "{PresignedURL}" --data-binary "@local-file.txt" -H "Content-Type: t
 ### Force Empty Bucket
 
 ```bash
-curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?empty&ConnectionName=aws-config01" \
-  -H "X-Force-Empty: true"
+curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?empty&ConnectionName=aws-config01"
 ```
 
 **Response:**
 ```
 HTTP/1.1 204 No Content
+Vary: Origin
+X-Amz-Id-2: 1774357038
+X-Amz-Request-Id: 1774357038
+Date: Tue, 24 Mar 2026 12:57:18 GMT
 ```
 
-**Error Response (without header):**
+**Error Response (when neither `?empty` parameter nor `X-Force-Empty` header is provided):**
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <Error>
@@ -916,18 +962,21 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=a
 </ListBucketResult>
 ```
 
-> Note: This feature is unique to CB-Spider and not part of AWS S3 standard. The `X-Force-Empty` header is required as a safety mechanism.
+> Note: This feature is unique to CB-Spider and not part of AWS S3 standard. The `?empty` query parameter is required as a safety mechanism (alternatively, the `X-Force-Empty` header can be used).
 
 ### Force Delete Bucket
 
 ```bash
-curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?force&ConnectionName=aws-config01" \
-  -H "X-Force-Delete: true"
+curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?force&ConnectionName=aws-config01"
 ```
 
 **Response:**
 ```
 HTTP/1.1 204 No Content
+Vary: Origin
+X-Amz-Id-2: 1774357096
+X-Amz-Request-Id: 1774357096
+Date: Tue, 24 Mar 2026 12:58:16 GMT
 ```
 
 **Error Response (bucket not empty, without force):**
@@ -937,16 +986,16 @@ HTTP/1.1 204 No Content
   <Code>BucketNotEmpty</Code>
   <Message>The bucket you tried to delete is not empty. It contains 2 objects. Use force=true parameter to force delete.</Message>
   <Resource>/spider-test-bucket</Resource>
-  <RequestId>1756963800</RequestId>
+  <RequestId>1774357090</RequestId>
 </Error>
 ```
 
-**Error Response (without header):**
+**Error Response (when `?force` parameter is not provided):**
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <Error>
   <Code>InvalidRequest</Code>
-  <Message>Force delete requires 'force' query parameter or X-Force-Delete header</Message>
+  <Message>Force delete requires 'force' query parameter</Message>
   <Resource>/spider-test-bucket</Resource>
   <RequestId>1756963817</RequestId>
 </Error>
@@ -963,10 +1012,12 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=a
 <?xml version="1.0" encoding="UTF-8"?>
 <Error>
   <Code>NoSuchBucket</Code>
-  <Message>aws-config01, spider-test-bucket: does not exist!</Message>
+  <Message>Resource 'spider-test-bucket' does not exist in connection 'aws-config01'</Message>
   <Resource>/spider-test-bucket</Resource>
   <RequestId>1756963825</RequestId>
 </Error>
 ```
 
-> Note: This feature forcefully deletes the bucket and all its contents. This feature is unique to CB-Spider and not part of AWS S3 standard. The `X-Force-Delete` header is required as a safety mechanism.
+> Note: This feature forcefully deletes the bucket and all its contents. This feature is unique to CB-Spider and not part of AWS S3 standard. The `?force` query parameter is required as a safety mechanism.
+
+---
