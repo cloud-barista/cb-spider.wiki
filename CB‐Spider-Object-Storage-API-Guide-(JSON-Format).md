@@ -311,8 +311,7 @@ curl -X POST "http://localhost:1024/spider/s3/spider-test-bucket?delete&Connecti
     {
       "Key": "file3.txt"
     }
-  ],
-  "Error": null
+  ]
 }
 ```
 
