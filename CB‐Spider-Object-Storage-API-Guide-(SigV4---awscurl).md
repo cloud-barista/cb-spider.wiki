@@ -1698,7 +1698,7 @@ awscurl --service s3 \
 </ListBucketResult>
 ```
 
-> Note: This feature is unique to CB-Spider and not part of AWS S3 standard. The `?empty` query parameter is required as a safety mechanism (alternatively, the `X-Force-Empty` header can be used).
+> Note: This feature is unique to CB-Spider and not part of AWS S3 standard. The `?empty` query parameter is required as a safety mechanism.
 
 **Cleanup (optional):**
 ```bash
@@ -1777,6 +1777,10 @@ awscurl --service s3 \
 
 > Note: This feature forcefully deletes the bucket and all its contents. This feature is unique to CB-Spider and not part of AWS S3 standard. The `?force` query parameter is required as a safety mechanism.
 
----
 
-*Response examples in this guide were captured from a real AWS (`aws-config01`, `ap-southeast-2`) environment on March 24, 2026.*
+## Related Links
+
+- [CB-Spider S3 API Reference](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BS3%20Object%20Storage%20Management%5D)
+- [AWS S3 API Reference](https://docs.aws.amazon.com/AmazonS3/latest/API/)
+
+---
