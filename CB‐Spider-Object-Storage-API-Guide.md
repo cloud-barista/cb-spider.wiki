@@ -163,8 +163,6 @@ Content-Length: 0
 
 **Prerequisites:** Create a bucket and upload a sample object so the `Contents` field is populated.
 ```bash
-# Create bucket
-curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 # Upload a sample object
 echo "Hello CB-Spider S3 Test!" > /tmp/sample.txt
 curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/sample.txt?ConnectionName=aws-config01" \
