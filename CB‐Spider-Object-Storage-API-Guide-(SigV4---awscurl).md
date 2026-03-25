@@ -1780,7 +1780,6 @@ awscurl --service s3 \
 
 ## Related Links
 
-- [CB-Spider S3 API Reference](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BS3%20Object%20Storage%20Management%5D)
 - [AWS S3 API Reference](https://docs.aws.amazon.com/AmazonS3/latest/API/)
 
 ---
