@@ -91,8 +91,19 @@ Without this header, the API returns XML format responses (default S3 behavior).
 
 ### List Buckets
 
+**Prerequisites:** Create a bucket and upload a sample object so the response contains meaningful data.
 ```bash
-curl -X GET "http://localhost:1024/spider/s3?ConnectionName=aws-config01" \
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Upload a sample object
+echo "Hello CB-Spider JSON Guide Test!" > /tmp/sample.txt
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/sample.txt?ConnectionName=aws-config01" \
+  --data-binary @/tmp/sample.txt -H "Content-Type: text/plain"
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3?ConnectionName=aws-config01" \
   -H "Accept: application/json"
 ```
 
@@ -106,17 +117,28 @@ curl -X GET "http://localhost:1024/spider/s3?ConnectionName=aws-config01" \
   "Buckets": {
     "Bucket": [
       {
-        "Name": "test-json-guide-bucket",
-        "CreationDate": "2025-09-04T16:15:25Z"
+        "IId": {
+          "NameId": "spider-test-bucket",
+          "SystemId": "spider-test-bucket"
+        },
+        "CreationDate": "2026-03-25T04:19:52Z"
       }
     ]
+  }
 }
+```
+
+**Cleanup (optional):** Remove the created resources if no longer needed.
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/sample.txt?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
 
 ### Create Bucket
 
+**Request:**
 ```bash
-curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" \
   -H "Accept: application/json"
 ```
 
@@ -127,49 +149,94 @@ HTTP/1.1 200 OK
 
 ### Get Bucket Info
 
+**Prerequisites:** Create a bucket and upload a sample object so the `Contents` field is populated.
 ```bash
-curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" \
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Upload a sample object
+echo "Hello CB-Spider JSON Guide Test!" > /tmp/sample.txt
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/sample.txt?ConnectionName=aws-config01" \
+  --data-binary @/tmp/sample.txt -H "Content-Type: text/plain"
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" \
   -H "Accept: application/json"
 ```
 
 **JSON Response Example:**
 ```json
 {
-  "Name": "spider-test-bucket",
+  "IId": {
+    "NameId": "spider-test-bucket",
+    "SystemId": "spider-test-bucket"
+  },
   "Prefix": "",
   "Marker": "",
   "MaxKeys": 1000,
   "IsTruncated": false,
-  "Contents": null
+  "Contents": [
+    {
+      "Key": "test-file.txt",
+      "LastModified": "2026-03-25T04:20:15Z",
+      "ETag": "9dbd9a7eb648df939897919cb49d6fc2",
+      "Size": 33,
+      "StorageClass": "STANDARD"
+    }
+  ]
 }
+```
+
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/sample.txt?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
 
 ### Check Bucket Exists (HEAD)
 
+**Prerequisites:** Create a bucket to test the existing-bucket response.
 ```bash
-curl -I "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -I "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
 
 **Response for existing bucket:**
 ```
 HTTP/1.1 200 OK
 Vary: Origin
-X-Amz-Id-2: 1756959525
-X-Amz-Request-Id: 1756959525
-Date: Thu, 04 Sep 2025 04:18:45 GMT
+X-Amz-Id-2: 1774412416
+X-Amz-Request-Id: 1774412416
+Date: Wed, 25 Mar 2026 04:20:16 GMT
 ```
 
 **Response for non-existing bucket:**
 ```
 HTTP/1.1 403 Forbidden
 Vary: Origin
-Date: Thu, 04 Sep 2025 16:45:31 GMT
+Date: Wed, 25 Mar 2026 04:20:16 GMT
+```
+
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
 
 ### Get Bucket Location
 
+**Prerequisites:** Create a bucket first.
 ```bash
-curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?location&ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spider-test-bucket?location&ConnectionName=aws-config01" \
   -H "Accept: application/json"
 ```
 
@@ -180,10 +247,21 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?location&Connect
 }
 ```
 
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+```
+
 ### Delete Bucket
 
+**Prerequisites:** Create a bucket first.
 ```bash
-curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
 
 **Response:**
@@ -195,9 +273,18 @@ HTTP/1.1 204 No Content
 
 ### Upload Object (From File)
 
+**Prerequisites:** Create a bucket and prepare a local file.
 ```bash
-curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
-  --data-binary @local-file.txt \
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Prepare local file
+echo "Hello CB-Spider JSON Guide Test!" > /tmp/local-file.txt
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
+  --data-binary @/tmp/local-file.txt \
   -H "Content-Type: text/plain" \
   -H "Accept: application/json"
 ```
@@ -205,24 +292,42 @@ curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?Co
 **Response:**
 ```
 HTTP/1.1 200 OK
-ETag: "5d41402abc4b2a76b9719d911017c592"
+Etag: 9dbd9a7eb648df939897919cb49d6fc2
+```
+
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
 
 ### Upload Object (Form Data)
 
+**Prerequisites:** Create a bucket and prepare a local file.
 ```bash
-curl -X POST "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" \
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Prepare local file
+echo "Hello CB-Spider JSON Guide Test!" > /tmp/local-file.txt
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" \
   -F "key=test-file.txt" \
-  -F "file=@local-file.txt" \
+  -F "file=@/tmp/local-file.txt" \
   -H "Accept: application/json"
 ```
 
-**Response:**
-```
-HTTP/1.1 200 OK
-Content-Type: application/json
-ETag: "5d41402abc4b2a76b9719d911017c592"
-X-Amz-Request-Id: 1756965697
+**JSON Response Example:**
+```json
+{
+  "IId": {
+    "NameId": "spider-test-bucket",
+    "SystemId": "spider-test-bucket"
+  },
+  "Key": "test-file.txt"
+}
 ```
 
 **Notes:**
@@ -232,47 +337,101 @@ X-Amz-Request-Id: 1756965697
 - Response includes ETag header for uploaded object
 - Supports browser-based HTML form uploads
 
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+```
+
 ### Download Object
 
+**Prerequisites:** Create a bucket and upload a sample object.
 ```bash
-curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
-  -o downloaded-file.txt
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Upload object
+echo "Hello CB-Spider JSON Guide Test!" > /tmp/local-file.txt
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
+  --data-binary @/tmp/local-file.txt -H "Content-Type: text/plain"
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
+  -o /tmp/downloaded-file.txt
 ```
 
 **Response:**
 ```
 HTTP/1.1 200 OK
-Content-Type: text/plain
-Content-Length: 1024
-ETag: "5d41402abc4b2a76b9719d911017c592"
-Last-Modified: Thu, 04 Sep 2025 14:15:30 GMT
+Content-Disposition: attachment; filename="test-file.txt"; filename*=UTF-8''test-file.txt
+Content-Type: application/octet-stream
+Vary: Origin
+X-Amz-Id-2: 1774412433
+X-Amz-Request-Id: 1774412433
+Date: Wed, 25 Mar 2026 04:20:33 GMT
+Content-Length: 33
 
-[File content here]
+Hello CB-Spider JSON Guide Test!
+```
+
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
 
 ### Get Object Info (HEAD)
 
+**Prerequisites:** Create a bucket and upload a sample object.
 ```bash
-curl -I "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Upload object
+echo "Hello CB-Spider JSON Guide Test!" > /tmp/local-file.txt
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
+  --data-binary @/tmp/local-file.txt -H "Content-Type: text/plain"
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -I "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
 ```
 
 **Response:**
 ```
 HTTP/1.1 200 OK
-Content-Length: 41
-Content-Type: application/octet-stream
-Etag: 1e575261e49dd31e40c50f283bbe1187
-Last-Modified: Thu, 04 Sep 2025 04:19:23 GMT
+Content-Length: 33
+Content-Type: text/plain; charset=utf-8
+Etag: 9dbd9a7eb648df939897919cb49d6fc2
+Last-Modified: Wed, 25 Mar 2026 04:20:34 GMT
 Vary: Origin
-X-Amz-Id-2: 1756959581
-X-Amz-Request-Id: 1756959581
-Date: Thu, 04 Sep 2025 04:19:41 GMT
+X-Amz-Id-2: 1774412435
+X-Amz-Request-Id: 1774412435
+Date: Wed, 25 Mar 2026 04:20:35 GMT
+```
+
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
 
 ### Delete Object
 
+**Prerequisites:** Create a bucket and upload an object.
 ```bash
-curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Upload object
+echo "Hello CB-Spider JSON Guide Test!" > /tmp/local-file.txt
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
+  --data-binary @/tmp/local-file.txt -H "Content-Type: text/plain"
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
 ```
 
 **Response:**
@@ -280,10 +439,28 @@ curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt
 HTTP/1.1 204 No Content
 ```
 
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+```
+
 ### Delete Multiple Objects
 
+**Prerequisites:** Create a bucket and upload multiple objects.
 ```bash
-curl -X POST "http://localhost:1024/spider/s3/spider-test-bucket?delete&ConnectionName=aws-config01" \
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Upload objects
+for f in file1.txt file2.txt file3.txt; do
+  echo "Content of $f" > /tmp/$f
+  curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/$f?ConnectionName=aws-config01" \
+    --data-binary @/tmp/$f -H "Content-Type: text/plain"
+done
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket?delete&ConnectionName=aws-config01" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
   -d '{
@@ -322,6 +499,11 @@ curl -X POST "http://localhost:1024/spider/s3/spider-test-bucket?delete&Connecti
 - Returns detailed results for each deleted object
 - `Quiet` parameter: Set to `true` to suppress successful deletion responses
 
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+```
+
 ## 3. Multipart Upload
 
 **Important Notes**:
@@ -331,8 +513,14 @@ curl -X POST "http://localhost:1024/spider/s3/spider-test-bucket?delete&Connecti
 
 ### Initiate Multipart Upload
 
+**Prerequisites:** Create a bucket first.
 ```bash
-curl -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploads&ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploads&ConnectionName=aws-config01" \
   -H "Content-Type: application/octet-stream" \
   -H "Accept: application/json"
 ```
@@ -340,43 +528,57 @@ curl -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart
 **JSON Response Example:**
 ```json
 {
-  "Bucket": "spider-test-bucket",
+  "IId": {
+    "NameId": "spider-test-bucket",
+    "SystemId": "spider-test-bucket"
+  },
   "Key": "large-multipart-file.bin",
-  "UploadId": "bpV9AokiRqAUEYA2z9mhMfPZ8rUh2OHx1f22lGPmw8CdfeqLmvqSSIw9rLoAH19DoGR5zk8i0p_mc_d0kpjuu5ZuwdPE09oWQcb62irqFjtzjWg3ifjY0TeiXATCy9yCsHTRQucIqAQYSCaFFhHfPg--"
+  "UploadId": "PpR3.h55Lu2CvvB7gMcCfe1e76V966b.odddF_kAh1tbdKo_Z4HWCVIpQkbIUvUW20q_DDDCwdkH5dQaqkO1Z23ZP4be9TOzN1N_59g0JU4ArVX0xhfyacDseG6RpV7ghHafcQb_9wC2yOgp3UJOzA--"
 }
+```
+
+**Cleanup (optional):** Abort the upload if you don't proceed to upload parts.
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId from response}&ConnectionName=aws-config01"
 ```
 
 ### Upload Part
 
+**Prerequisites:** Initiate a multipart upload and note the `UploadId` from the response. Prepare large part files (at least 5MB each, except the last part).
+```bash
+# Create a 6MB test file
+dd if=/dev/urandom of=/tmp/large-part1.bin bs=1M count=6
+```
+
+**Request:**
 ```bash
 # Upload Part 1 (6MB)
-curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=bpV9AokiRqAUEYA2z9mhMfPZ8rUh2OHx1f22lGPmw8CdfeqLmvqSSIw9rLoAH19DoGR5zk8i0p_mc_d0kpjuu5ZuwdPE09oWQcb62irqFjtzjWg3ifjY0TeiXATCy9yCsHTRQucIqAQYSCaFFhHfPg--&partNumber=1&ConnectionName=aws-config01" \
-  --data-binary @large-part1.bin \
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=PpR3.h55Lu2CvvB7gMcCfe1e76V966b.odddF_kAh1tbdKo_Z4HWCVIpQkbIUvUW20q_DDDCwdkH5dQaqkO1Z23ZP4be9TOzN1N_59g0JU4ArVX0xhfyacDseG6RpV7ghHafcQb_9wC2yOgp3UJOzA--&partNumber=1&ConnectionName=aws-config01" \
+  --data-binary @/tmp/large-part1.bin \
   -H "Content-Type: application/octet-stream"
 ```
 
 **Response:**
 ```
 HTTP/1.1 200 OK
-Etag: da6a0d097e307ac52ed9b4ad551801fc
+Etag: f1e52a8409901065abbeb82ed79ca42d
 Vary: Origin
-X-Amz-Id-2: 1756960451
-X-Amz-Request-Id: 1756960451
-Date: Thu, 04 Sep 2025 04:34:11 GMT
+X-Amz-Id-2: 1774412461
+X-Amz-Request-Id: 1774412461
+Date: Wed, 25 Mar 2026 04:21:01 GMT
 Content-Length: 0
 ```
 
 ### Complete Multipart Upload
 
+**Request:**
 ```bash
-curl -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=bpV9AokiRqAUEYA2z9mhMfPZ8rUh2OHx1f22lGPmw8CdfeqLmvqSSIw9rLoAH19DoGR5zk8i0p_mc_d0kpjuu5ZuwdPE09oWQcb62irqFjtzjWg3ifjY0TeiXATCy9yCsHTRQucIqAQYSCaFFhHfPg--&ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=PpR3.h55Lu2CvvB7gMcCfe1e76V966b.odddF_kAh1tbdKo_Z4HWCVIpQkbIUvUW20q_DDDCwdkH5dQaqkO1Z23ZP4be9TOzN1N_59g0JU4ArVX0xhfyacDseG6RpV7ghHafcQb_9wC2yOgp3UJOzA--&ConnectionName=aws-config01" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
   -d '{
     "Parts": [
-      {"PartNumber": 1, "ETag": "\"da6a0d097e307ac52ed9b4ad551801fc\""},
-      {"PartNumber": 2, "ETag": "\"0ac5c730711202deffd434a3aa9ed578\""},
-      {"PartNumber": 3, "ETag": "\"49d186241a929edcf287fa2bd2b05e0f\""}
+      {"PartNumber": 1, "ETag": "\"f1e52a8409901065abbeb82ed79ca42d\""}
     ]
   }'
 ```
@@ -385,55 +587,103 @@ curl -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart
 ```json
 {
   "Location": "/spider-test-bucket/large-multipart-file.bin",
-  "Bucket": "spider-test-bucket",
+  "IId": {
+    "NameId": "spider-test-bucket",
+    "SystemId": "spider-test-bucket"
+  },
   "Key": "large-multipart-file.bin",
-  "ETag": "\"50f9c71a2e1d2cd7706f6dfd0b12c9fd-3\""
+  "ETag": "f4c473f8709573ad54fe52859f100ff8-1"
 }
 ```
 
-**Note**: The ETag ending with `-3` indicates this file was assembled from 3 parts.
+**Note**: The ETag ending with `-1` indicates this file was assembled from 1 part.
+
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+```
 
 ### Abort Multipart Upload
 
+**Prerequisites:** Initiate a multipart upload and note the `UploadId`.
 ```bash
-curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/abort-test-file.bin?uploadId=bXbASMlldIaDaT5MMtIe.PgQqmoDh3zpvaKDs5jueADDxI9IbEAK497EuAgHX8n_nWslGtvwVvuj1hAcZ4NJnQ2BPpEocEQgji5tnR7iMk5GCHCONbohmGyMP453R0K82hcIBtvUSx0ojZd5aYhdjA--&ConnectionName=aws-config01"
+# Create bucket if needed
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Initiate upload
+curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket/abort-test-file.bin?uploads&ConnectionName=aws-config01" \
+  -H "Content-Type: application/octet-stream" -H "Accept: application/json"
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/abort-test-file.bin?uploadId=CG43ZrmI4QW32X7SK7BjLPWHpvK6S1KEAEaDMWLf4ZgGzUDm7ljIRQuX4SQ.oE46lytpZLu1DfuYZGUlsIWLs3hnchlRrOPNQbU4qRh.iYersWZmKUfFWwNGf4BqocYp0gRsMK46nc0w3heXEcCqow--&ConnectionName=aws-config01"
 ```
 
 **Response:**
 ```
 HTTP/1.1 204 No Content
 Vary: Origin
-X-Amz-Id-2: 1756960740
-X-Amz-Request-Id: 1756960740
-Date: Thu, 04 Sep 2025 04:39:00 GMT
+X-Amz-Id-2: 1774412466
+X-Amz-Request-Id: 1774412466
+Date: Wed, 25 Mar 2026 04:21:06 GMT
+```
+
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
 
 ### List Parts
 
+**Prerequisites:** Initiate a multipart upload, upload at least one part, and note the `UploadId`.
 ```bash
-curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket/multipart-test-file.txt?uploadId=5_4rVl9cerQt63BTCq21WBdNSA_j8v3f3D_D6DW0U8YlTwfSrxg0X1d7i9iB32hKSRd8WrBhGTIopaTgzxmB.Ramr3kODk.D_l74WjjYjM8DWNEaZIVVmoHO60HW6bPo_MqOavo3FXiR5uAHMHwYNw--&list-type=parts&ConnectionName=aws-config01"
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Initiate upload and capture UploadId
+curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploads&ConnectionName=aws-config01" \
+  -H "Content-Type: application/octet-stream" -H "Accept: application/json"
+# Upload Part 1 (6MB) using the UploadId from above
+dd if=/dev/urandom of=/tmp/large-part1.bin bs=1M count=6
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId}&partNumber=1&ConnectionName=aws-config01" \
+  --data-binary @/tmp/large-part1.bin -H "Content-Type: application/octet-stream"
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=PpR3.h55Lu2CvvB7gMcCfe1e76V966b.odddF_kAh1tbdKo_Z4HWCVIpQkbIUvUW20q_DDDCwdkH5dQaqkO1Z23ZP4be9TOzN1N_59g0JU4ArVX0xhfyacDseG6RpV7ghHafcQb_9wC2yOgp3UJOzA--&list-type=parts&ConnectionName=aws-config01"
 ```
 
 **JSON Response Example:**
 ```json
 {
-  "Bucket": "spider-test-bucket",
-  "Key": "multipart-test-file.txt",
-  "UploadId": "5_4rVl9cerQt63BTCq21WBdNSA_j8v3f3D_D6DW0U8YlTwfSrxg0X1d7i9iB32hKSRd8WrBhGTIopaTgzxmB.Ramr3kODk.D_l74WjjYjM8DWNEaZIVVmoHO60HW6bPo_MqOavo3FXiR5uAHMHwYNw--",
+  "IId": {
+    "NameId": "spider-test-bucket",
+    "SystemId": "spider-test-bucket"
+  },
+  "Key": "large-multipart-file.bin",
+  "UploadId": "PpR3.h55Lu2CvvB7gMcCfe1e76V966b.odddF_kAh1tbdKo_Z4HWCVIpQkbIUvUW20q_DDDCwdkH5dQaqkO1Z23ZP4be9TOzN1N_59g0JU4ArVX0xhfyacDseG6RpV7ghHafcQb_9wC2yOgp3UJOzA--",
   "PartNumberMarker": 0,
-  "NextPartNumberMarker": 0,
+  "NextPartNumberMarker": 1,
   "MaxParts": 1000,
   "IsTruncated": false,
+  "Parts": [
+    {
+      "PartNumber": 1,
+      "LastModified": "2026-03-25T04:21:01Z",
+      "ETag": "\"f1e52a8409901065abbeb82ed79ca42d\"",
+      "Size": 6291456
+    }
+  ],
   "Initiator": {
-    "ID": "arn:aws:iam::123456789012:user/example-user",
-    "DisplayName": "example-user"
+    "ID": "arn:aws:iam::635484366616:user/powerkim",
+    "DisplayName": "powerkim"
   },
   "Owner": {
     "ID": "7d9f77b078e963b2aca023ffa7dc39a3cac3b138397f2214d2d66e33bee3384d",
-    "DisplayName": "example-owner"
+    "DisplayName": ""
   },
-  "StorageClass": "STANDARD",
-  "Parts": null
+  "StorageClass": "STANDARD"
 }
 ```
 
@@ -441,36 +691,70 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket/multipart-test-f
 - `part-number-marker`: Start listing after this part number
 - `max-parts`: Maximum number of parts to return (default: 1000)
 
+**Cleanup (optional):**
+```bash
+# Abort the multipart upload
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId}&ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+```
+
 ### List Multipart Uploads
 
+**Prerequisites:** Initiate at least one multipart upload (do not complete or abort it).
 ```bash
-curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?uploads&ConnectionName=aws-config01" \
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Initiate upload (leave it pending)
+curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploads&ConnectionName=aws-config01" \
+  -H "Content-Type: application/octet-stream" -H "Accept: application/json"
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spider-test-bucket?uploads&ConnectionName=aws-config01" \
   -H "Accept: application/json"
 ```
 
 **JSON Response Example:**
 ```json
 {
-  "Bucket": "spider-test-bucket",
+  "IId": {
+    "NameId": "spider-test-bucket",
+    "SystemId": "spider-test-bucket"
+  },
   "KeyMarker": "",
   "UploadIDMarker": "",
-  "NextKeyMarker": "multipart-test.txt",
-  "NextUploadIDMarker": "UYlkOeACYiuiiSJ4OU7qvJ9hfeIge69fSqD0EPeZI4udhk4OpRU4jo7l_IP4i2USl3ozO2zhbbioTRpn_2fd61hCR2_Y11MTLOUcjxc97uvnQX3py2MjvTrLy7pyHkytNqqC4qyRmehHOx49fyu9rA--",
+  "NextKeyMarker": "large-multipart-file.bin",
+  "NextUploadIDMarker": "PpR3.h55Lu2CvvB7gMcCfe1e76V966b.odddF_kAh1tbdKo_Z4HWCVIpQkbIUvUW20q_DDDCwdkH5dQaqkO1Z23ZP4be9TOzN1N_59g0JU4ArVX0xhfyacDseG6RpV7ghHafcQb_9wC2yOgp3UJOzA--",
   "MaxUploads": 1000,
   "IsTruncated": false,
   "Uploads": [
     {
-      "Key": "multipart-test.txt",
-      "UploadID": "UYlkOeACYiuiiSJ4OU7qvJ9hfeIge69fSqD0EPeZI4udhk4OpRU4jo7l_IP4i2USl3ozO2zhbbioTRpn_2fd61hCR2_Y11MTLOUcjxc97uvnQX3py2MjvTrLy7pyHkytNqqC4qyRmehHOx49fyu9rA--",
-      "Initiated": "2025-09-04T16:16:13Z",
+      "Key": "abort-test-file.bin",
+      "UploadID": "rDPU2jkv2UIltZLI5.e.TD0iQxKrWaSrxSKylorBm5iq3VU44DBvLCAfVxpecqiDqIpvWWNCbAP5oCOmRLOzkIlG1dg2IpYVMZP_8zb0qkuipOfAdgd6xW.eIqXvpRaJRiX8a18asY4nIfjl6QmRAg--",
+      "Initiated": "2026-03-25T04:21:05Z",
       "StorageClass": "STANDARD",
       "Initiator": {
-        "ID": "arn:aws:iam::123456789012:user/example-user",
-        "DisplayName": "example-user"
+        "ID": "arn:aws:iam::635484366616:user/powerkim",
+        "DisplayName": "powerkim"
       },
       "Owner": {
         "ID": "7d9f77b078e963b2aca023ffa7dc39a3cac3b138397f2214d2d66e33bee3384d",
-        "DisplayName": "example-owner"
+        "DisplayName": ""
+      }
+    },
+    {
+      "Key": "large-multipart-file.bin",
+      "UploadID": "PpR3.h55Lu2CvvB7gMcCfe1e76V966b.odddF_kAh1tbdKo_Z4HWCVIpQkbIUvUW20q_DDDCwdkH5dQaqkO1Z23ZP4be9TOzN1N_59g0JU4ArVX0xhfyacDseG6RpV7ghHafcQb_9wC2yOgp3UJOzA--",
+      "Initiated": "2026-03-25T04:20:54Z",
+      "StorageClass": "STANDARD",
+      "Initiator": {
+        "ID": "arn:aws:iam::635484366616:user/powerkim",
+        "DisplayName": "powerkim"
+      },
+      "Owner": {
+        "ID": "7d9f77b078e963b2aca023ffa7dc39a3cac3b138397f2214d2d66e33bee3384d",
+        "DisplayName": ""
       }
     }
   ],
@@ -486,6 +770,13 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?uploads&Connecti
 - `delimiter`: Character used to group keys
 - `max-uploads`: Maximum number of uploads to return (default: 1000)
 
+**Cleanup (optional):**
+```bash
+# Abort all pending multipart uploads
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId}&ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+```
+
 ### Multipart Upload Technical Notes
 
 **Upload ID Lifecycle:**
@@ -499,15 +790,25 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?uploads&Connecti
 - Part numbers must be between 1 and 10,000
 
 **ETag Format:**
-- Single uploads: Standard MD5 hash (e.g., `"da6a0d097e307ac52ed9b4ad551801fc"`)
-- Multipart uploads: Hash with part count suffix (e.g., `"50f9c71a2e1d2cd7706f6dfd0b12c9fd-3"`)
+- Single uploads: Standard MD5 hash (e.g., `"f1e52a8409901065abbeb82ed79ca42d"`)
+- Multipart uploads: Hash with part count suffix (e.g., `"f4c473f8709573ad54fe52859f100ff8-1"`)
 
 ## 4. Versioning Management
 
 ### Get Bucket Versioning
 
+**Prerequisites:** Create a bucket and enable versioning.
 ```bash
-curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?versioning&ConnectionName=aws-config01" \
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Enable versioning
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?versioning&ConnectionName=aws-config01" \
+  -H "Content-Type: application/json" -d '{"Status": "Enabled"}'
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spider-test-bucket?versioning&ConnectionName=aws-config01" \
   -H "Accept: application/json"
 ```
 
@@ -518,10 +819,21 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?versioning&Conne
 }
 ```
 
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?force&ConnectionName=aws-config01"
+```
+
 ### Set Bucket Versioning
 
+**Prerequisites:** Create a bucket first.
 ```bash
-curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?versioning&ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?versioning&ConnectionName=aws-config01" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
   -d '{
@@ -534,9 +846,14 @@ curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?versioning&Conne
 HTTP/1.1 200 OK
 ```
 
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?force&ConnectionName=aws-config01"
+```
+
 **To suspend versioning:**
 ```bash
-curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?versioning&ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?versioning&ConnectionName=aws-config01" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
   -d '{
@@ -546,15 +863,36 @@ curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?versioning&Conne
 
 ### List Object Versions
 
+**Prerequisites:** Create a bucket, enable versioning, and upload the same object multiple times to create multiple versions.
 ```bash
-curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?versions&ConnectionName=aws-config01" \
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Enable versioning
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?versioning&ConnectionName=aws-config01" \
+  -H "Content-Type: application/json" -d '{"Status": "Enabled"}'
+# Upload version 1
+echo "Version 1 content" > /tmp/file-v1.txt
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/same-file.txt?ConnectionName=aws-config01" \
+  --data-binary @/tmp/file-v1.txt -H "Content-Type: text/plain"
+# Upload version 2 (same key)
+echo "Version 2 content" > /tmp/file-v2.txt
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/same-file.txt?ConnectionName=aws-config01" \
+  --data-binary @/tmp/file-v2.txt -H "Content-Type: text/plain"
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spider-test-bucket?versions&ConnectionName=aws-config01" \
   -H "Accept: application/json"
 ```
 
 **JSON Response Example:**
 ```json
 {
-  "Name": "spider-test-bucket",
+  "IId": {
+    "NameId": "spider-test-bucket",
+    "SystemId": "spider-test-bucket"
+  },
   "Prefix": "",
   "KeyMarker": "",
   "VersionIdMarker": "",
@@ -562,33 +900,77 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?versions&Connect
   "NextVersionIdMarker": "",
   "MaxKeys": 1000,
   "IsTruncated": false,
-  "Versions": [
+  "Version": [
     {
-      "Key": "test-file.txt",
-      "VersionId": "yb4PgjnFVD2LfRZHXBjjsHBkQRHlu.TZ",
+      "Key": "same-file.txt",
+      "VersionId": "5VJglX7_32QsswmY9VRpD2f9sY.5PWgP",
       "IsLatest": true,
-      "LastModified": "2025-09-04T04:24:12Z",
-      "ETag": "23228a38faecd0591107818c7281cece",
-      "Size": 23,
+      "LastModified": "2026-03-25T04:21:33Z",
+      "ETag": "e0ef76395fbb2af0b3213158344bd881",
+      "Size": 18,
+      "StorageClass": "STANDARD",
+      "Owner": {
+        "ID": "aws-config01",
+        "DisplayName": "aws-config01"
+      }
+    },
+    {
+      "Key": "same-file.txt",
+      "VersionId": "F5pL9PhVvBP940GcwgFijbvfnYtPUu2B",
+      "IsLatest": false,
+      "LastModified": "2026-03-25T04:21:32Z",
+      "ETag": "0e8e102783f3fd35b701b8de312415e5",
+      "Size": 18,
       "StorageClass": "STANDARD",
       "Owner": {
         "ID": "aws-config01",
         "DisplayName": "aws-config01"
       }
     }
-  ]
+  ],
+  "DeleteMarker": null
 }
+```
+
+**Cleanup (optional):**
+```bash
+# Force delete bucket with all versions
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?force&ConnectionName=aws-config01"
 ```
 
 ### Delete Versioned Object
 
+**Prerequisites:** Create a bucket with versioning enabled and upload an object with multiple versions.
 ```bash
-curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?versionId=yb4PgjnFVD2LfRZHXBjjsHBkQRHlu.TZ&ConnectionName=aws-config01"
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Enable versioning
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?versioning&ConnectionName=aws-config01" \
+  -H "Content-Type: application/json" -d '{"Status": "Enabled"}'
+# Upload 2 versions
+echo "Version 1 content" > /tmp/file-v1.txt
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
+  --data-binary @/tmp/file-v1.txt -H "Content-Type: text/plain"
+echo "Version 2 content" > /tmp/file-v2.txt
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
+  --data-binary @/tmp/file-v2.txt -H "Content-Type: text/plain"
+# Then list versions to find the versionId to delete:
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spider-test-bucket?versions&ConnectionName=aws-config01" -H "Accept: application/json"
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?versionId=F5pL9PhVvBP940GcwgFijbvfnYtPUu2B&ConnectionName=aws-config01"
 ```
 
 **Response:**
 ```
 HTTP/1.1 204 No Content
+```
+
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?force&ConnectionName=aws-config01"
 ```
 
 ### Versioning Important Notes
@@ -599,12 +981,12 @@ When versioning is enabled, uploading an object with the same key creates a new 
 ```bash
 # Upload version 1
 echo "Version 1 content" > file-v1.txt
-curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/same-file.txt?ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/same-file.txt?ConnectionName=aws-config01" \
   --data-binary @file-v1.txt -H "Content-Type: text/plain"
 
 # Upload version 2 (same key)
 echo "Version 2 content" > file-v2.txt
-curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/same-file.txt?ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/same-file.txt?ConnectionName=aws-config01" \
   --data-binary @file-v2.txt -H "Content-Type: text/plain"
 ```
 
@@ -617,20 +999,31 @@ curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/same-file.txt?Co
 
 ### Get CORS Configuration
 
+**Prerequisites:** Create a bucket and set a CORS configuration.
 ```bash
-curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionName=aws-config01" \
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Set CORS configuration
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionName=aws-config01" \
+  -H "Content-Type: application/json" \
+  -d '{"CORSRule": [{"AllowedOrigin": ["*"], "AllowedMethod": ["GET", "PUT", "POST", "DELETE"], "AllowedHeader": ["*"], "ExposeHeader": ["ETag", "x-amz-server-side-encryption", "x-amz-request-id", "x-amz-id-2"], "MaxAgeSeconds": 3000}]}'
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionName=aws-config01" \
   -H "Accept: application/json"
 ```
 
 **JSON Response Example (when CORS is configured):**
 ```json
 {
-  "CORSRules": [
+  "CORSRule": [
     {
-      "AllowedOrigins": ["*"],
-      "AllowedMethods": ["GET", "PUT", "POST", "DELETE"],
-      "AllowedHeaders": ["*"],
-      "ExposeHeaders": ["ETag", "x-amz-server-side-encryption", "x-amz-request-id", "x-amz-id-2"],
+      "AllowedOrigin": ["*"],
+      "AllowedMethod": ["GET", "PUT", "POST", "DELETE"],
+      "AllowedHeader": ["*"],
+      "ExposeHeader": ["ETag", "x-amz-server-side-encryption", "x-amz-request-id", "x-amz-id-2"],
       "MaxAgeSeconds": 3000
     }
   ]
@@ -640,20 +1033,29 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionN
 **JSON Error Response (when CORS is not configured):**
 ```json
 {
-  "Error": {
-    "Code": "NoSuchCORSConfiguration",
-    "Message": "The CORS configuration does not exist",
-    "Resource": "/spider-test-bucket",
-    "RequestId": "1756963456"
-  }
+  "Code": "NoSuchCORSConfiguration",
+  "Message": "The CORS configuration for bucket 'spider-test-bucket' does not exist",
+  "Resource": "/spider-test-bucket",
+  "RequestId": "1774400658"
 }
+```
+
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
 
 ### Set CORS Configuration
 
+**Prerequisites:** Create a bucket first.
+```bash
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+```
+
 **Basic CORS Configuration:**
 ```bash
-curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionName=aws-config01" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
   -d '{
@@ -670,7 +1072,7 @@ curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionN
 
 **Advanced CORS Configuration (Multiple Rules):**
 ```bash
-curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionName=aws-config01" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
   -d '{
@@ -696,10 +1098,31 @@ curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionN
 HTTP/1.1 200 OK
 ```
 
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+```
+
 ### Test CORS with OPTIONS Request
 
+**Prerequisites:** Create a bucket and set a CORS configuration.
 ```bash
-curl -X OPTIONS "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Upload a sample object
+echo "Hello" > /tmp/test-file.txt
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
+  --data-binary @/tmp/test-file.txt -H "Content-Type: text/plain"
+# Set CORS configuration
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionName=aws-config01" \
+  -H "Content-Type: application/json" \
+  -d '{"CORSRule": [{"AllowedOrigin": ["*"], "AllowedMethod": ["GET", "PUT", "POST", "DELETE"], "AllowedHeader": ["*"], "MaxAgeSeconds": 3000}]}'
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X OPTIONS "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
   -H "Origin: https://example.com" \
   -H "Access-Control-Request-Method: PUT" \
   -H "Access-Control-Request-Headers: Content-Type" \
@@ -716,18 +1139,41 @@ Allow: OPTIONS, DELETE, GET, HEAD, POST, PUT
 Vary: Origin
 Vary: Access-Control-Request-Method
 Vary: Access-Control-Request-Headers
-Date: Thu, 04 Sep 2025 05:26:35 GMT
+Date: Wed, 25 Mar 2026 04:22:13 GMT
+```
+
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
 
 ### Delete CORS Configuration
 
+**Prerequisites:** Create a bucket and set a CORS configuration.
 ```bash
-curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionName=aws-config01"
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Set CORS configuration
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionName=aws-config01" \
+  -H "Content-Type: application/json" \
+  -d '{"CORSRule": [{"AllowedOrigin": ["*"], "AllowedMethod": ["GET"], "MaxAgeSeconds": 300}]}'
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?cors&ConnectionName=aws-config01"
 ```
 
 **Response:**
 ```
-HTTP/1.1 200 OK
+HTTP/1.1 204 No Content
+```
+
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
 
 ### CORS Configuration Elements
@@ -745,11 +1191,11 @@ HTTP/1.1 200 OK
 **Allow All Origins (Development):**
 ```json
 {
-  "CORSRules": [
+  "CORSRule": [
     {
-      "AllowedOrigins": ["*"],
-      "AllowedMethods": ["GET", "PUT", "POST", "DELETE"],
-      "AllowedHeaders": ["*"],
+      "AllowedOrigin": ["*"],
+      "AllowedMethod": ["GET", "PUT", "POST", "DELETE"],
+      "AllowedHeader": ["*"],
       "MaxAgeSeconds": 3000
     }
   ]
@@ -759,12 +1205,12 @@ HTTP/1.1 200 OK
 **Production Configuration (Specific Domains):**
 ```json
 {
-  "CORSRules": [
+  "CORSRule": [
     {
-      "AllowedOrigins": ["https://example.com", "https://app.example.com"],
-      "AllowedMethods": ["GET", "PUT"],
-      "AllowedHeaders": ["Content-Type", "Authorization"],
-      "ExposeHeaders": ["ETag"],
+      "AllowedOrigin": ["https://example.com", "https://app.example.com"],
+      "AllowedMethod": ["GET", "PUT"],
+      "AllowedHeader": ["Content-Type", "Authorization"],
+      "ExposeHeader": ["ETag"],
       "MaxAgeSeconds": 1800
     }
   ]
@@ -774,12 +1220,12 @@ HTTP/1.1 200 OK
 **Read-Only Access:**
 ```json
 {
-  "CORSRules": [
+  "CORSRule": [
     {
-      "AllowedOrigins": ["*"],
-      "AllowedMethods": ["GET"],
-      "AllowedHeaders": ["Range"],
-      "ExposeHeaders": ["Content-Length", "Content-Range"],
+      "AllowedOrigin": ["*"],
+      "AllowedMethod": ["GET"],
+      "AllowedHeader": ["Range"],
+      "ExposeHeader": ["Content-Length", "Content-Range"],
       "MaxAgeSeconds": 300
     }
   ]
@@ -798,15 +1244,26 @@ HTTP/1.1 200 OK
 
 ### Generate PreSigned URL (Download)
 
+**Prerequisites:** Create a bucket and upload a sample object.
 ```bash
-curl -X GET "http://localhost:1024/spider/s3/presigned/download/spider-test-bucket/test-file.txt?ConnectionName=aws-config01&expires=3600" \
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Upload object
+echo "Hello CB-Spider JSON Guide Test!" > /tmp/test-file.txt
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
+  --data-binary @/tmp/test-file.txt -H "Content-Type: text/plain"
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/presigned/download/spider-test-bucket/test-file.txt?ConnectionName=aws-config01&expires=3600" \
   -H "Accept: application/json"
 ```
 
 **JSON Response Example:**
 ```json
 {
-  "PresignedURL": "https://spider-test-bucket.s3.dualstack.ap-southeast-2.amazonaws.com/test-file.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA***EXAMPLE%2F20250904%2Fap-southeast-2%2Fs3%2Faws4_request&X-Amz-Date=20250904T061448Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=***-signature",
+  "PresignedURL": "https://spider-test-bucket.s3.dualstack.ap-southeast-2.amazonaws.com/test-file.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZH5OR44MIE5O2C6Y%2F20260325%2Fap-southeast-2%2Fs3%2Faws4_request&X-Amz-Date=20260325T042239Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=1d2d8a284f5cf681b4d126dd9d7c9439e54f0c2c3568fbc7d0704eef2e30faac",
   "Expires": 3600,
   "Method": "GET"
 }
@@ -820,22 +1277,34 @@ curl -X GET "http://localhost:1024/spider/s3/presigned/download/spider-test-buck
 **Usage Example:**
 ```bash
 # Download a file using the generated PreSigned URL
-curl -X GET "{PresignedURL}" -o downloaded-file.txt
+curl -u admin:your-secure-password -X GET "{PresignedURL}" -o /tmp/downloaded-file.txt
+```
+
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
 
 > Note: This feature is unique to CB-Spider and not part of AWS S3 standard.
 
 ### Generate PreSigned URL (Upload)
 
+**Prerequisites:** Create a bucket first.
 ```bash
-curl -X GET "http://localhost:1024/spider/s3/presigned/upload/spider-test-bucket/test-file.txt?ConnectionName=aws-config01&expires=3600" \
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/presigned/upload/spider-test-bucket/test-file.txt?ConnectionName=aws-config01&expires=3600" \
   -H "Accept: application/json"
 ```
 
 **JSON Response Example:**
 ```json
 {
-  "PresignedURL": "https://spider-test-bucket.s3.dualstack.ap-southeast-2.amazonaws.com/test-file.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA***EXAMPLE%2F20250904%2Fap-southeast-2%2Fs3%2Faws4_request&X-Amz-Date=20250904T061457Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=***-signature",
+  "PresignedURL": "https://spider-test-bucket.s3.dualstack.ap-southeast-2.amazonaws.com/test-file.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZH5OR44MIE5O2C6Y%2F20260325%2Fap-southeast-2%2Fs3%2Faws4_request&X-Amz-Date=20260325T042239Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=b793567cee15cbd60553c8cb18be304f783e7ccf523ccae42d7fa2d9763ca7eb",
   "Expires": 3600,
   "Method": "PUT"
 }
@@ -847,16 +1316,33 @@ curl -X GET "http://localhost:1024/spider/s3/presigned/upload/spider-test-bucket
 **Usage Example:**
 ```bash
 # Upload a file using the generated PreSigned URL
-curl -X PUT "{PresignedURL}" --data-binary "@local-file.txt" -H "Content-Type: text/plain"
+curl -u admin:your-secure-password -X PUT "{PresignedURL}" --data-binary "@/tmp/local-file.txt" -H "Content-Type: text/plain"
+```
+
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?force&ConnectionName=aws-config01"
 ```
 
 > Note: This feature is unique to CB-Spider and not part of AWS S3 standard.
 
 ### Force Empty Bucket
 
+**Prerequisites:** Create a bucket and upload some objects.
 ```bash
-curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?empty&ConnectionName=aws-config01" \
-  -H "X-Force-Empty: true"
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Upload objects
+for f in file1.txt file2.txt file3.txt; do
+  echo "Content of $f" > /tmp/$f
+  curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/$f?ConnectionName=aws-config01" \
+    --data-binary @/tmp/$f -H "Content-Type: text/plain"
+done
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?empty&ConnectionName=aws-config01"
 ```
 
 **Response:**
@@ -864,29 +1350,30 @@ curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?empty&Connect
 HTTP/1.1 204 No Content
 ```
 
-**JSON Error Response (without header):**
+**JSON Error Response (when neither `?empty` parameter nor `X-Force-Empty` header is provided):**
 ```json
 {
-  "Error": {
-    "Code": "InvalidRequest",
-    "Message": "Force empty requires 'empty' query parameter or X-Force-Empty header",
-    "Resource": "/spider-test-bucket",
-    "RequestId": "1756963732"
-  }
+  "Code": "InvalidRequest",
+  "Message": "Force empty requires 'empty' query parameter or X-Force-Empty header",
+  "Resource": "/spider-test-bucket",
+  "RequestId": "1774400681"
 }
 ```
 
 **Verification:**
 ```bash
 # Check that bucket is now empty
-curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" \
   -H "Accept: application/json"
 ```
 
 **JSON Empty Bucket Response:**
 ```json
 {
-  "Name": "spider-test-bucket",
+  "IId": {
+    "NameId": "spider-test-bucket",
+    "SystemId": "spider-test-bucket"
+  },
   "Prefix": "",
   "Marker": "",
   "MaxKeys": 1000,
@@ -895,13 +1382,30 @@ curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=a
 }
 ```
 
-> Note: This feature is unique to CB-Spider and not part of AWS S3 standard. The `X-Force-Empty` header is required as a safety mechanism.
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+```
+
+> Note: This feature is unique to CB-Spider and not part of AWS S3 standard. The `?empty` query parameter is required as a safety mechanism (alternatively, the `X-Force-Empty` header can be used).
 
 ### Force Delete Bucket
 
+**Prerequisites:** Create a bucket and upload some objects (to demonstrate the non-empty case).
 ```bash
-curl -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?force&ConnectionName=aws-config01" \
-  -H "X-Force-Delete: true"
+# Create bucket
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+# Upload objects
+for f in file1.txt file2.txt file3.txt; do
+  echo "Content of $f" > /tmp/$f
+  curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/$f?ConnectionName=aws-config01" \
+    --data-binary @/tmp/$f -H "Content-Type: text/plain"
+done
+```
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?force&ConnectionName=aws-config01"
 ```
 
 **Response:**
@@ -912,47 +1416,41 @@ HTTP/1.1 204 No Content
 **JSON Error Response (bucket not empty, without force):**
 ```json
 {
-  "Error": {
-    "Code": "BucketNotEmpty",
-    "Message": "The bucket you tried to delete is not empty. It contains 2 objects. Use force=true parameter to force delete.",
-    "Resource": "/spider-test-bucket",
-    "RequestId": "1756963800"
-  }
+  "Code": "BucketNotEmpty",
+  "Message": "The bucket you tried to delete is not empty. It contains 1 objects. Use force=true parameter to force delete.",
+  "Resource": "/spider-test-bucket",
+  "RequestId": "1774400683"
 }
 ```
 
-**JSON Error Response (without header):**
+**JSON Error Response (when `?force` parameter is not provided):**
 ```json
 {
-  "Error": {
-    "Code": "InvalidRequest",
-    "Message": "Force delete requires 'force' query parameter or X-Force-Delete header",
-    "Resource": "/spider-test-bucket",
-    "RequestId": "1756963817"
-  }
+  "Code": "InvalidRequest",
+  "Message": "Force delete requires 'force' query parameter",
+  "Resource": "/spider-test-bucket",
+  "RequestId": "1774400683"
 }
 ```
 
 **Verification:**
 ```bash
 # Check that bucket no longer exists
-curl -X GET "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" \
   -H "Accept: application/json"
 ```
 
 **JSON Deleted Bucket Response:**
 ```json
 {
-  "Error": {
-    "Code": "NoSuchBucket",
-    "Message": "aws-config01, spider-test-bucket: does not exist!",
-    "Resource": "/spider-test-bucket",
-    "RequestId": "1756963825"
-  }
+  "Code": "NoSuchBucket",
+  "Message": "Resource 'spider-test-bucket' does not exist in connection 'aws-config01'",
+  "Resource": "/spider-test-bucket",
+  "RequestId": "1774412579"
 }
 ```
 
-> Note: This feature forcefully deletes the bucket and all its contents. This feature is unique to CB-Spider and not part of AWS S3 standard. The `X-Force-Delete` header is required as a safety mechanism.
+> Note: This feature forcefully deletes the bucket and all its contents. This feature is unique to CB-Spider and not part of AWS S3 standard. The `?force` query parameter is required as a safety mechanism.
 
 
 ## Related Links
