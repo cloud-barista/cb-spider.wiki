@@ -1421,16 +1421,6 @@ HTTP/1.1 204 No Content
 }
 ```
 
-**JSON Error Response (when `?force` parameter is not provided):**
-```json
-{
-  "Code": "InvalidRequest",
-  "Message": "Force delete requires 'force' query parameter",
-  "Resource": "/spider-test-bucket",
-  "RequestId": "1774400683"
-}
-```
-
 **Verification:**
 ```bash
 # Check that bucket no longer exists
