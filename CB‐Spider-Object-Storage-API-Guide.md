@@ -1417,17 +1417,6 @@ Date: Wed, 25 Mar 2026 05:52:59 GMT
 </Error>
 ```
 
-**Error Response (when `?force` parameter is not provided):**
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<Error>
-  <Code>InvalidRequest</Code>
-  <Message>Force delete requires 'force' query parameter</Message>
-  <Resource>/spider-test-bucket</Resource>
-  <RequestId>1756963817</RequestId>
-</Error>
-```
-
 **Verification:**
 ```bash
 # Check that bucket no longer exists
