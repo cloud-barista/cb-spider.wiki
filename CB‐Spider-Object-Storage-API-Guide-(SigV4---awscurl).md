@@ -106,6 +106,23 @@ CB-Spider SigV4 authentication encodes the spider username and connection name i
 
 ### List Buckets
 
+**Prerequisites:** Create a bucket and upload a sample object so the response shows bucket contents.
+```bash
+# Create bucket
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+# Upload a sample object
+echo "Hello CB-Spider SigV4 Guide Test!" > /tmp/sample.txt
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/sample.txt" \
+  --data-binary -d @/tmp/sample.txt -H "Content-Type: text/plain"
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
@@ -124,14 +141,27 @@ awscurl --service s3 \
   <Buckets>
     <Bucket>
       <Name>spider-test-bucket</Name>
-      <CreationDate>2026-03-24T14:02:22Z</CreationDate>
+      <CreationDate>2026-03-25T07:47:16Z</CreationDate>
     </Bucket>
   </Buckets>
 </ListAllMyBucketsResult>
 ```
 
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/sample.txt"
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
 ### Create Bucket
 
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
@@ -141,17 +171,22 @@ awscurl --service s3 \
 
 **Response:**
 ```
-HTTP/1.1 200 OK
-Location: /spider-test-bucket
-Vary: Origin
-X-Amz-Id-2: 1774361415
-X-Amz-Request-Id: 1774361415
-Date: Tue, 24 Mar 2026 14:10:15 GMT
-Content-Length: 0
 ```
 
 ### Get Bucket Info
 
+**Prerequisites:** Create a bucket and upload a sample object so the `Contents` field is populated.
+```bash
+# Upload a sample object
+echo "Hello CB-Spider SigV4 Guide Test!" > /tmp/sample.txt
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/sample.txt" \
+  --data-binary -d @/tmp/sample.txt -H "Content-Type: text/plain"
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
@@ -168,34 +203,80 @@ awscurl --service s3 \
   <Marker></Marker>
   <MaxKeys>1000</MaxKeys>
   <IsTruncated>false</IsTruncated>
+  <Contents>
+    <Key>sample.txt</Key>
+    <LastModified>2026-03-25T07:51:34Z</LastModified>
+    <ETag>e6855ab957a1674b0d2b62ed691044df</ETag>
+    <Size>34</Size>
+    <StorageClass>STANDARD</StorageClass>
+  </Contents>
 </ListBucketResult>
 ```
 
-### Check Bucket Exists (HEAD)
-
+**Cleanup (optional):**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
   --secret_key "your-secure-password" \
-  -X HEAD "http://localhost:1024/spider/s3/spider-test-bucket"
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/sample.txt"
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
+### Check Bucket Exists (HEAD)
+
+**Prerequisites:** Create a bucket to test the existing-bucket response.
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
+**Request:**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -v -X HEAD "http://localhost:1024/spider/s3/spider-test-bucket"
 ```
 
 **Response for existing bucket:**
 ```
-HTTP/1.1 200 OK
-Vary: Origin
-X-Amz-Id-2: 1774361019
-X-Amz-Request-Id: 1774361019
-Date: Tue, 24 Mar 2026 14:03:39 GMT
+...
+'Response code: 200\n'
+{'Vary': 'Origin', 'X-Amz-Id-2': '1774426905', 'X-Amz-Request-Id': '1774426905', 'Date': 'Wed, 25 Mar 2026 08:21:45 GMT'}
 ```
 
 **Response for non-existing bucket:**
 ```
-HTTP/1.1 403 Forbidden
+...
+'Response code: 403\n'
+{'Vary': 'Origin', 'Date': 'Wed, 25 Mar 2026 08:25:16 GMT'}
+''
+```
+
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
 ```
 
 ### Get Bucket Location
 
+**Prerequisites:** Create a bucket first.
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
@@ -209,8 +290,25 @@ awscurl --service s3 \
 <LocationConstraint xmlns="http://s3.amazonaws.com/doc/2006-03-01/">ap-southeast-2</LocationConstraint>
 ```
 
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
 ### Delete Bucket
 
+**Prerequisites:** Create a bucket first.
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
@@ -220,35 +318,47 @@ awscurl --service s3 \
 
 **Response:**
 ```
-HTTP/1.1 204 No Content
-Vary: Origin
-X-Amz-Id-2: 1774361418
-X-Amz-Request-Id: 1774361418
-Date: Tue, 24 Mar 2026 14:10:18 GMT
 ```
 
 ## 2. Object Management
 
 ### Upload Object (From File)
 
+**Prerequisites:** Create a bucket and prepare a local file.
+```bash
+# Create bucket
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+# Prepare local file
+echo "Hello CB-Spider S3 SigV4 Test!" > /tmp/local-file.txt
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
   --secret_key "your-secure-password" \
   -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt" \
-  --data-binary -d @local-file.txt \
+  --data-binary -d @/tmp/local-file.txt \
   -H "Content-Type: text/plain"
 ```
 
 **Response:**
 ```
-HTTP/1.1 200 OK
-Etag: ae3d5aee551ae166d418bc55af3865b5
-Vary: Origin
-X-Amz-Id-2: 1774361020
-X-Amz-Request-Id: 1774361020
-Date: Tue, 24 Mar 2026 14:03:40 GMT
-Content-Length: 0
+```
+
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt"
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
 ```
 
 ### Upload Object (Form Data)
@@ -257,12 +367,29 @@ Content-Length: 0
 
 ### Download Object
 
+**Prerequisites:** Create a bucket and upload a sample object.
+```bash
+# Create bucket
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+# Upload object
+echo "Hello CB-Spider S3 SigV4 Test!" > /tmp/local-file.txt
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt" \
+  --data-binary -d @/tmp/local-file.txt -H "Content-Type: text/plain"
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
   --secret_key "your-secure-password" \
   "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt" \
-  -o downloaded-file.txt
+  -o /tmp/downloaded-file.txt
 ```
 
 **Response:**
@@ -270,30 +397,82 @@ awscurl --service s3 \
 Hello CB-Spider S3 SigV4 Test!
 ```
 
-### Get Object Info (HEAD)
-
+**Cleanup (optional):**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
   --secret_key "your-secure-password" \
-  -X HEAD "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt"
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt"
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
+### Get Object Info (HEAD)
+
+**Prerequisites:** Create a bucket and upload a sample object.
+```bash
+# Create bucket
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+# Upload object
+echo "Hello CB-Spider S3 SigV4 Test!" > /tmp/local-file.txt
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt" \
+  --data-binary -d @/tmp/local-file.txt -H "Content-Type: text/plain"
+```
+
+**Request:**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -v -X HEAD "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt"
 ```
 
 **Response:**
 ```
-HTTP/1.1 200 OK
-Content-Length: 31
-Content-Type: text/plain; charset=utf-8
-Etag: ae3d5aee551ae166d418bc55af3865b5
-Last-Modified: Tue, 24 Mar 2026 14:03:44 GMT
-Vary: Origin
-X-Amz-Id-2: 1774361021
-X-Amz-Request-Id: 1774361021
-Date: Tue, 24 Mar 2026 14:03:41 GMT
+...
+'Response code: 200\n'
+{'Content-Length': '31', 'Content-Type': 'text/plain; charset=utf-8', 'Etag': 'ae3d5aee551ae166d418bc55af3865b5', 'Last-Modified': 'Wed, 25 Mar 2026 09:12:38 GMT', 'Vary': 'Origin', 'X-Amz-Id-2': '1774430010', 'X-Amz-Request-Id': '1774430010', 'Date': 'Wed, 25 Mar 2026 09:13:30 GMT'}
+```
+
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt"
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
 ```
 
 ### Delete Object
 
+**Prerequisites:** Create a bucket and upload an object.
+```bash
+# Create bucket
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+# Upload object
+echo "Hello CB-Spider S3 SigV4 Test!" > /tmp/local-file.txt
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt" \
+  --data-binary -d @/tmp/local-file.txt -H "Content-Type: text/plain"
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
@@ -303,15 +482,37 @@ awscurl --service s3 \
 
 **Response:**
 ```
-HTTP/1.1 204 No Content
-Vary: Origin
-X-Amz-Id-2: 1774361022
-X-Amz-Request-Id: 1774361022
-Date: Tue, 24 Mar 2026 14:03:42 GMT
+```
+
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
 ```
 
 ### Delete Multiple Objects
 
+**Prerequisites:** Create a bucket and upload multiple objects.
+```bash
+# Create bucket
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+# Upload three objects
+for f in file1.txt file2.txt file3.txt; do
+  echo "Content of $f" > /tmp/$f
+  awscurl --service s3 \
+    --access_key "admin@aws-config01" \
+    --secret_key "your-secure-password" \
+    -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/$f" \
+    --data-binary -d @/tmp/$f -H "Content-Type: text/plain"
+done
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
@@ -354,6 +555,14 @@ awscurl --service s3 \
 - Supports deleting multiple objects in a single request
 - Returns detailed results for each deleted object
 
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
 ## 3. Multipart Upload
 
 **Important Notes**:
@@ -363,6 +572,15 @@ awscurl --service s3 \
 
 ### Initiate Multipart Upload
 
+**Prerequisites:** Create a bucket first.
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
@@ -383,40 +601,49 @@ awscurl --service s3 \
 
 ### Upload Part
 
+**Prerequisites:** Initiate a multipart upload and note the `UploadId`. Prepare a large part file (at least 5MB except the last part).
+```bash
+# Create 6MB test file
+dd if=/dev/urandom of=/tmp/large-part1.bin bs=1M count=6
+```
+
+**Request:**
+> **Note:** Replace the `uploadId` value below with the `UploadId` returned from the **Initiate Multipart Upload** response above.
 ```bash
 # Upload Part 1 (6MB)
+# Replace {UploadId} with the UploadId from Initiate Multipart Upload response
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
   --secret_key "your-secure-password" \
-  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=I0IgW6DHitIuc.iMWqoTBTTxAMB2hBczsbndV78_4.Gcul49Y5y.ADqwuhazXUUUJ76R0a8wBrsyeLwp4YU6_G3oUBePrhKvjlgfJRvlrw2zkin8_qv1Aum45.LYMdFAE93wfDzTo.Vh_XNOXmWGdg--&partNumber=1" \
-  --data-binary -d @large-part1.bin \
+  -i -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId from Initiate response}&partNumber=1" \
+  --data-binary -d @/tmp/large-part1.bin \
   -H "Content-Type: application/octet-stream"
 ```
 
 **Response:**
 ```
-HTTP/1.1 200 OK
-Etag: c853c31bc491fa878d4129c6089613ea
-Vary: Origin
-X-Amz-Id-2: 1774361183
-X-Amz-Request-Id: 1774361183
-Date: Tue, 24 Mar 2026 14:06:23 GMT
-Content-Length: 0
+{'Etag': '11be3e8737b74ecddc59633f47db4800', 'Vary': 'Origin', 'X-Amz-Id-2': '1774435648', 'X-Amz-Request-Id': '1774435648', 'Date': 'Wed, 25 Mar 2026 10:47:28 GMT', 'Content-Length': '0'}
 ```
 
 ### Complete Multipart Upload
 
+**Prerequisites:** Upload all required parts and have their ETags ready.
+> **Note:** Replace `{UploadId}` with the `UploadId` from the **Initiate Multipart Upload** response, and replace `{ETag of Part 1}` with the `ETag` value from the **Upload Part** response (e.g., `"11be3e8737b74ecddc59633f47db4800"`). Get the ETag by running Upload Part with `-v` option and checking the response dict.
+
+**Request:**
 ```bash
+# Replace {UploadId} with UploadId from Initiate Multipart Upload response
+# Replace {ETag of Part 1} with ETag from Upload Part response (e.g. "c853c31bc491fa878d4129c6089613ea")
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
   --secret_key "your-secure-password" \
-  -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=I0IgW6DHitIuc.iMWqoTBTTxAMB2hBczsbndV78_4.Gcul49Y5y.ADqwuhazXUUUJ76R0a8wBrsyeLwp4YU6_G3oUBePrhKvjlgfJRvlrw2zkin8_qv1Aum45.LYMdFAE93wfDzTo.Vh_XNOXmWGdg--" \
+  -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId from Initiate response}" \
   -H "Content-Type: application/xml" \
   -d '<?xml version="1.0" encoding="UTF-8"?>
 <CompleteMultipartUpload>
   <Part>
     <PartNumber>1</PartNumber>
-    <ETag>"c853c31bc491fa878d4129c6089613ea"</ETag>
+    <ETag>"{ETag of Part 1}"</ETag>
   </Part>
 </CompleteMultipartUpload>'
 ```
@@ -428,37 +655,97 @@ awscurl --service s3 \
   <Location>/spider-test-bucket/large-multipart-file.bin</Location>
   <Bucket>spider-test-bucket</Bucket>
   <Key>large-multipart-file.bin</Key>
-  <ETag>c2f3559f4449ca8a0b1b4688283cdfa8-1</ETag>
+  <ETag>a39aa9b45765b6abb4dee2443bf897a1-1</ETag>
 </CompleteMultipartUploadResult>
 ```
 
 **Note**: The ETag ending with `-1` indicates this file was assembled from 1 part.
 
-### Abort Multipart Upload
-
+**Cleanup (optional):**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
   --secret_key "your-secure-password" \
-  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/abort-test-file.bin?uploadId=yaVv5YkO6Y4SsbcZ9KsM8.xgijh7jBIagjseCEmqJ1eWZydcIbSwJK9Upa8E4aXeDXB7m7npXzjJZFML5Twofmhe5JxLn._y.k4xHVGwfFPXenk4q9CnWq_XWOmx2Y7jw9kyZQinkounkLyjHVz0ow--"
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin"
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
+### Abort Multipart Upload
+
+**Prerequisites:** Create a bucket and initiate a multipart upload to get an `UploadId`.
+```bash
+# Create bucket
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+# Initiate upload
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X POST "http://localhost:1024/spider/s3/spider-test-bucket/abort-test-file.bin?uploads" \
+  -H "Content-Type: application/octet-stream"
+```
+
+**Request:**
+> **Note:** Replace `{UploadId}` with the `UploadId` returned from the **Initiate Multipart Upload** response above.
+```bash
+# Replace {UploadId} with the UploadId from Initiate Multipart Upload response
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/abort-test-file.bin?uploadId={UploadId from Initiate response}"
 ```
 
 **Response:**
 ```
-HTTP/1.1 204 No Content
-Vary: Origin
-X-Amz-Id-2: 1774361188
-X-Amz-Request-Id: 1774361188
-Date: Tue, 24 Mar 2026 14:06:28 GMT
 ```
 
-### List Parts
-
+**Cleanup (optional):**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
   --secret_key "your-secure-password" \
-  "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=I0IgW6DHitIuc.iMWqoTBTTxAMB2hBczsbndV78_4.Gcul49Y5y.ADqwuhazXUUUJ76R0a8wBrsyeLwp4YU6_G3oUBePrhKvjlgfJRvlrw2zkin8_qv1Aum45.LYMdFAE93wfDzTo.Vh_XNOXmWGdg--&list-type=parts"
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
+### List Parts
+
+**Prerequisites:** Initiate a multipart upload and upload at least one part.
+```bash
+# Create bucket
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+# Initiate upload and note the UploadId
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploads" \
+  -H "Content-Type: application/octet-stream"
+```
+```
+# Upload Part 1 (6MB) using the UploadId from above
+dd if=/dev/urandom of=/tmp/large-part1.bin bs=1M count=6
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId}&partNumber=1" \
+  --data-binary -d @/tmp/large-part1.bin -H "Content-Type: application/octet-stream"
+```
+
+**Request:**
+> **Note:** Replace `{UploadId}` with the `UploadId` returned from the **Initiate Multipart Upload** response in the Prerequisites above.
+```bash
+# Replace {UploadId} with the UploadId from Initiate Multipart Upload response
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId from Initiate response}&list-type=parts"
 ```
 
 **Response Example:**
@@ -467,15 +754,15 @@ awscurl --service s3 \
 <ListPartsResult>
   <Bucket>spider-test-bucket</Bucket>
   <Key>large-multipart-file.bin</Key>
-  <UploadId>I0IgW6DHitIuc.iMWqoTBTTxAMB2hBczsbndV78_4.Gcul49Y5y.ADqwuhazXUUUJ76R0a8wBrsyeLwp4YU6_G3oUBePrhKvjlgfJRvlrw2zkin8_qv1Aum45.LYMdFAE93wfDzTo.Vh_XNOXmWGdg--</UploadId>
+  <UploadId>u0n.71gq6slvttUu4JJXNGbRC9HCbj3FmSjpzObpka4btqdAJEVYrT8mksk.UV1bvZ4dJQIJpA_chMTyFbAO8_uEcH29P13B.25k58Cn5JXNHk6SwL3T7IlnZuoYT4ny9hQunw5QuxpPrOvbFXrNDg--</UploadId>
   <PartNumberMarker>0</PartNumberMarker>
   <NextPartNumberMarker>1</NextPartNumberMarker>
   <MaxParts>1000</MaxParts>
   <IsTruncated>false</IsTruncated>
   <Part>
     <PartNumber>1</PartNumber>
-    <LastModified>2026-03-24T14:06:27Z</LastModified>
-    <ETag>"c853c31bc491fa878d4129c6089613ea"</ETag>
+    <LastModified>2026-03-25T11:08:20Z</LastModified>
+    <ETag>&#34;f161f9fc81fd87cdf365cb4d78b5e70e&#34;</ETag>
     <Size>6291456</Size>
   </Part>
   <Initiator>
@@ -494,8 +781,36 @@ awscurl --service s3 \
 - `part-number-marker`: Start listing after this part number
 - `max-parts`: Maximum number of parts to return (default: 1000)
 
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId}"
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
 ### List Multipart Uploads
 
+**Prerequisites:** Initiate at least one multipart upload and leave it pending.
+```bash
+# Create bucket
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+# Initiate upload (leave pending — do not complete or abort)
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploads" \
+  -H "Content-Type: application/octet-stream"
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
@@ -511,27 +826,13 @@ awscurl --service s3 \
   <KeyMarker></KeyMarker>
   <UploadIdMarker></UploadIdMarker>
   <NextKeyMarker>large-multipart-file.bin</NextKeyMarker>
-  <NextUploadIdMarker>I0IgW6DHitIuc.iMWqoTBTTxAMB2hBczsbndV78_4.Gcul49Y5y.ADqwuhazXUUUJ76R0a8wBrsyeLwp4YU6_G3oUBePrhKvjlgfJRvlrw2zkin8_qv1Aum45.LYMdFAE93wfDzTo.Vh_XNOXmWGdg--</NextUploadIdMarker>
+  <NextUploadIdMarker>79aWWDbC.OjlK27.CTW02tn39BUDPdsHn.nQ5cUgu7hZO6RIaGsiKgHNtbJJlShOlYvbx2Y8Uqe62Ih7lkr2KqE32yrYcw17ggk8h.QJGyDgzdEodrNjtPIuJqhocioP0j9V8pe8a.FvzITB1a6nHQ--</NextUploadIdMarker>
   <MaxUploads>1000</MaxUploads>
   <IsTruncated>false</IsTruncated>
   <Upload>
     <Key>large-multipart-file.bin</Key>
-    <UploadId>jqSwC8CKb1QOqK39kEB7e7lNTOvKve3dtesmq9QzrTW.1wEsm9DMDtqMq4zZ44CmrUPm7hjjiBL6X2AU0wKSiFoD671T5Fz9cRv_ueVfJBR304vcouuKVPuYq.swgv1LQ7760JYZtDVFhKmQ82O1KQ--</UploadId>
-    <Initiated>2026-03-24T14:04:18Z</Initiated>
-    <StorageClass>STANDARD</StorageClass>
-    <Initiator>
-      <ID>arn:aws:iam::635484366616:user/powerkim</ID>
-      <DisplayName>powerkim</DisplayName>
-    </Initiator>
-    <Owner>
-      <ID>7d9f77b078e963b2aca023ffa7dc39a3cac3b138397f2214d2d66e33bee3384d</ID>
-      <DisplayName></DisplayName>
-    </Owner>
-  </Upload>
-  <Upload>
-    <Key>large-multipart-file.bin</Key>
-    <UploadId>I0IgW6DHitIuc.iMWqoTBTTxAMB2hBczsbndV78_4.Gcul49Y5y.ADqwuhazXUUUJ76R0a8wBrsyeLwp4YU6_G3oUBePrhKvjlgfJRvlrw2zkin8_qv1Aum45.LYMdFAE93wfDzTo.Vh_XNOXmWGdg--</UploadId>
-    <Initiated>2026-03-24T14:04:31Z</Initiated>
+    <UploadId>79aWWDbC.OjlK27.CTW02tn39BUDPdsHn.nQ5cUgu7hZO6RIaGsiKgHNtbJJlShOlYvbx2Y8Uqe62Ih7lkr2KqE32yrYcw17ggk8h.QJGyDgzdEodrNjtPIuJqhocioP0j9V8pe8a.FvzITB1a6nHQ--</UploadId>
+    <Initiated>2026-03-25T11:14:30Z</Initiated>
     <StorageClass>STANDARD</StorageClass>
     <Initiator>
       <ID>arn:aws:iam::635484366616:user/powerkim</ID>
@@ -554,6 +855,18 @@ awscurl --service s3 \
 - `delimiter`: Character used to group keys
 - `max-uploads`: Maximum number of uploads to return (default: 1000)
 
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId}"
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
 ### Multipart Upload Technical Notes
 
 **Upload ID Lifecycle:**
@@ -574,6 +887,23 @@ awscurl --service s3 \
 
 ### Get Bucket Versioning
 
+**Prerequisites:** Create a bucket and enable versioning.
+```bash
+# Create bucket
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+# Enable versioning
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?versioning" \
+  -H "Content-Type: application/xml" \
+  -d '<?xml version="1.0" encoding="UTF-8"?><VersioningConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Status>Enabled</Status></VersioningConfiguration>'
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
@@ -585,12 +915,29 @@ awscurl --service s3 \
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <VersioningConfiguration>
-  <Status>Suspended</Status>
+  <Status>Enabled</Status>
 </VersioningConfiguration>
+```
+
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?force"
 ```
 
 ### Set Bucket Versioning
 
+**Prerequisites:** Create a bucket first.
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
@@ -605,12 +952,6 @@ awscurl --service s3 \
 
 **Response:**
 ```
-HTTP/1.1 200 OK
-Vary: Origin
-X-Amz-Id-2: 1774361379
-X-Amz-Request-Id: 1774361379
-Date: Tue, 24 Mar 2026 14:09:39 GMT
-Content-Length: 0
 ```
 
 **To suspend versioning:**
@@ -626,8 +967,47 @@ awscurl --service s3 \
 </VersioningConfiguration>'
 ```
 
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?force"
+```
+
 ### List Object Versions
 
+**Prerequisites:** Create a bucket, enable versioning, and upload the same object multiple times to create multiple versions.
+```bash
+# Create bucket
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+# Enable versioning
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?versioning" \
+  -H "Content-Type: application/xml" \
+  -d '<?xml version="1.0" encoding="UTF-8"?><VersioningConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Status>Enabled</Status></VersioningConfiguration>'
+# Upload version 1
+echo "Version 1 content" > /tmp/file-v1.txt
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/same-file.txt" \
+  --data-binary -d @/tmp/file-v1.txt -H "Content-Type: text/plain"
+# Upload version 2 (same key)
+echo "Version 2 content" > /tmp/file-v2.txt
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/same-file.txt" \
+  --data-binary -d @/tmp/file-v2.txt -H "Content-Type: text/plain"
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
@@ -648,12 +1028,12 @@ awscurl --service s3 \
   <MaxKeys>1000</MaxKeys>
   <IsTruncated>false</IsTruncated>
   <Version>
-    <Key>test-file.txt</Key>
-    <VersionId>w7_2hE8SlZ4T438qQAG297jLGgWWt3P2</VersionId>
+    <Key>same-file.txt</Key>
+    <VersionId>EYBBHeItneF43m54Rs8GpTHfRSjGtwBQ</VersionId>
     <IsLatest>true</IsLatest>
-    <LastModified>2026-03-24T14:09:45Z</LastModified>
-    <ETag>619ef6191edc3be027f14726e9366d5d</ETag>
-    <Size>43</Size>
+    <LastModified>2026-03-25T11:40:33Z</LastModified>
+    <ETag>e0ef76395fbb2af0b3213158344bd881</ETag>
+    <Size>18</Size>
     <StorageClass>STANDARD</StorageClass>
     <Owner>
       <ID>aws-config01</ID>
@@ -661,12 +1041,12 @@ awscurl --service s3 \
     </Owner>
   </Version>
   <Version>
-    <Key>test-file.txt</Key>
-    <VersionId>IXsgGV_9drX9B4RjREfC5RtZyiyNetKJ</VersionId>
+    <Key>same-file.txt</Key>
+    <VersionId>sQH.byqZNVGHtwvCK_zs5gDEjIU3eCiV</VersionId>
     <IsLatest>false</IsLatest>
-    <LastModified>2026-03-24T14:09:44Z</LastModified>
-    <ETag>ae3d5aee551ae166d418bc55af3865b5</ETag>
-    <Size>31</Size>
+    <LastModified>2026-03-25T11:40:32Z</LastModified>
+    <ETag>0e8e102783f3fd35b701b8de312415e5</ETag>
+    <Size>18</Size>
     <StorageClass>STANDARD</StorageClass>
     <Owner>
       <ID>aws-config01</ID>
@@ -676,22 +1056,112 @@ awscurl --service s3 \
 </ListVersionsResult>
 ```
 
-### Delete Versioned Object
-
+**Cleanup (optional):**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
   --secret_key "your-secure-password" \
-  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?versionId=IXsgGV_9drX9B4RjREfC5RtZyiyNetKJ"
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?force"
+```
+
+### Delete Versioned Object
+
+**Prerequisites:** Create a bucket with versioning enabled, upload an object twice (same key), then list versions to get the `versionId`.
+```bash
+# Create bucket
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+# Enable versioning
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?versioning" \
+  -H "Content-Type: application/xml" \
+  -d '<?xml version="1.0" encoding="UTF-8"?><VersioningConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Status>Enabled</Status></VersioningConfiguration>'
+# Upload version 1
+echo "Version 1 content" > /tmp/file-v1.txt
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/same-file.txt" \
+  --data-binary -d @/tmp/file-v1.txt -H "Content-Type: text/plain"
+# Upload version 2 (same key)
+echo "Version 2 content" > /tmp/file-v2.txt
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/same-file.txt" \
+  --data-binary -d @/tmp/file-v2.txt -H "Content-Type: text/plain"
+# List versions to identify the versionId to delete
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  "http://localhost:1024/spider/s3/spider-test-bucket?versions"
+```
+
+**List Versions Response Example** (note the `VersionId` values — use one in the Request below):
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<ListVersionsResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+  <Name>spider-test-bucket</Name>
+  <Prefix></Prefix>
+  <KeyMarker></KeyMarker>
+  <VersionIdMarker></VersionIdMarker>
+  <NextKeyMarker></NextKeyMarker>
+  <NextVersionIdMarker></NextVersionIdMarker>
+  <MaxKeys>1000</MaxKeys>
+  <IsTruncated>false</IsTruncated>
+  <Version>
+    <Key>same-file.txt</Key>
+    <VersionId>XksdMz6s7r_146VV__vHM9t9GXj1h4N4</VersionId>
+    <IsLatest>true</IsLatest>
+    <LastModified>2026-03-25T11:42:11Z</LastModified>
+    <ETag>e0ef76395fbb2af0b3213158344bd881</ETag>
+    <Size>18</Size>
+    <StorageClass>STANDARD</StorageClass>
+    <Owner>
+      <ID>aws-config01</ID>
+      <DisplayName>aws-config01</DisplayName>
+    </Owner>
+  </Version>
+  <Version>
+    <Key>same-file.txt</Key>
+    <VersionId>MZ5dYcduobyVVQ_nSHfJWMtnT43gnYaN</VersionId>
+    <IsLatest>false</IsLatest>
+    <LastModified>2026-03-25T11:42:11Z</LastModified>
+    <ETag>0e8e102783f3fd35b701b8de312415e5</ETag>
+    <Size>18</Size>
+    <StorageClass>STANDARD</StorageClass>
+    <Owner>
+      <ID>aws-config01</ID>
+      <DisplayName>aws-config01</DisplayName>
+    </Owner>
+  </Version>
+</ListVersionsResult>
+```
+
+**Request:**
+> **Note:** Replace `{versionId}` with a `VersionId` from the List Versions response above.
+```bash
+# Replace {versionId} with a VersionId from the list versions response above
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/same-file.txt?versionId={versionId}"
 ```
 
 **Response:**
 ```
-HTTP/1.1 204 No Content
-Vary: Origin
-X-Amz-Id-2: 1774361384
-X-Amz-Request-Id: 1774361384
-Date: Tue, 24 Mar 2026 14:09:44 GMT
+```
+
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?force"
 ```
 
 ### Versioning Important Notes
@@ -701,21 +1171,21 @@ When versioning is enabled, uploading an object with the same key creates a new 
 
 ```bash
 # Upload version 1
-echo "Version 1 content" > file-v1.txt
+echo "Version 1 content" > /tmp/file-v1.txt
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
   --secret_key "your-secure-password" \
   -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/same-file.txt" \
-  --data-binary -d @file-v1.txt \
+  --data-binary -d @/tmp/file-v1.txt \
   -H "Content-Type: text/plain"
 
 # Upload version 2 (same key)
-echo "Version 2 content" > file-v2.txt
+echo "Version 2 content" > /tmp/file-v2.txt
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
   --secret_key "your-secure-password" \
   -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/same-file.txt" \
-  --data-binary -d @file-v2.txt \
+  --data-binary -d @/tmp/file-v2.txt \
   -H "Content-Type: text/plain"
 ```
 
@@ -728,6 +1198,23 @@ awscurl --service s3 \
 
 ### Get CORS Configuration
 
+**Prerequisites:** Create a bucket and configure CORS so the response shows the active CORS config.
+```bash
+# Create bucket
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+# Set CORS configuration
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?cors" \
+  -H "Content-Type: application/xml" \
+  -d '<?xml version="1.0" encoding="UTF-8"?><CORSConfiguration><CORSRule><AllowedOrigin>*</AllowedOrigin><AllowedMethod>GET</AllowedMethod><AllowedMethod>PUT</AllowedMethod><AllowedHeader>*</AllowedHeader><MaxAgeSeconds>3000</MaxAgeSeconds></CORSRule></CORSConfiguration>'
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
@@ -740,12 +1227,14 @@ awscurl --service s3 \
 <?xml version="1.0" encoding="UTF-8"?>
 <CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
   <CORSRule>
-    <AllowedOrigin>https://example.com</AllowedOrigin>
+    <AllowedOrigin>*</AllowedOrigin>
     <AllowedMethod>GET</AllowedMethod>
     <AllowedMethod>PUT</AllowedMethod>
-    <AllowedMethod>POST</AllowedMethod>
     <AllowedHeader>*</AllowedHeader>
     <ExposeHeader>ETag</ExposeHeader>
+    <ExposeHeader>x-amz-server-side-encryption</ExposeHeader>
+    <ExposeHeader>x-amz-request-id</ExposeHeader>
+    <ExposeHeader>x-amz-id-2</ExposeHeader>
     <MaxAgeSeconds>3000</MaxAgeSeconds>
   </CORSRule>
 </CORSConfiguration>
@@ -762,7 +1251,29 @@ awscurl --service s3 \
 </Error>
 ```
 
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?cors"
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
 ### Set CORS Configuration
+
+**Prerequisites:** Create a bucket first.
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
+**Request:**
 
 **Basic CORS Configuration:**
 ```bash
@@ -814,18 +1325,48 @@ awscurl --service s3 \
 
 **Response:**
 ```
-HTTP/1.1 200 OK
-Vary: Origin
-X-Amz-Id-2: 1774361395
-X-Amz-Request-Id: 1774361395
-Date: Tue, 24 Mar 2026 14:09:55 GMT
-Content-Length: 0
+```
+
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?cors"
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
 ```
 
 ### Test CORS with OPTIONS Request
 
 > **Note:** CORS preflight requests are sent by browsers without credentials. Use plain `curl` (no auth).
 
+**Prerequisites:** Create a bucket, upload an object, and configure CORS.
+```bash
+# Create bucket
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+# Upload test object
+echo "Hello CB-Spider S3 SigV4 Test!" > /tmp/local-file.txt
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt" \
+  --data-binary -d @/tmp/local-file.txt -H "Content-Type: text/plain"
+# Set CORS configuration
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?cors" \
+  -H "Content-Type: application/xml" \
+  -d '<?xml version="1.0" encoding="UTF-8"?><CORSConfiguration><CORSRule><AllowedOrigin>*</AllowedOrigin><AllowedMethod>GET</AllowedMethod><AllowedMethod>PUT</AllowedMethod><AllowedHeader>*</AllowedHeader><MaxAgeSeconds>3000</MaxAgeSeconds></CORSRule></CORSConfiguration>'
+```
+
+**Request:**
 ```bash
 curl -X OPTIONS "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt" \
   -H "Origin: https://example.com" \
@@ -836,19 +1377,65 @@ curl -X OPTIONS "http://localhost:1024/spider/s3/spider-test-bucket/test-file.tx
 
 **Response:**
 ```
-HTTP/1.1 204 No Content
-Access-Control-Allow-Headers: Content-Type
-Access-Control-Allow-Methods: GET,HEAD,PUT,PATCH,POST,DELETE
-Access-Control-Allow-Origin: *
-Allow: OPTIONS, DELETE, GET, HEAD, POST, PUT
-Vary: Origin
-Vary: Access-Control-Request-Method
-Vary: Access-Control-Request-Headers
-Date: Thu, 04 Sep 2025 05:26:35 GMT
+*   Trying 127.0.0.1:1024...
+* Connected to localhost (127.0.0.1) port 1024 (#0)
+> OPTIONS /spider/s3/spider-test-bucket/test-file.txt HTTP/1.1
+> Host: localhost:1024
+> User-Agent: curl/7.81.0
+> Accept: */*
+> Origin: https://example.com
+> Access-Control-Request-Method: PUT
+> Access-Control-Request-Headers: Content-Type
+>
+* Mark bundle as not supporting multiuse
+< HTTP/1.1 204 No Content
+< Access-Control-Allow-Headers: Content-Type
+< Access-Control-Allow-Methods: GET,HEAD,PUT,PATCH,POST,DELETE
+< Access-Control-Allow-Origin: *
+< Allow: OPTIONS, DELETE, GET, HEAD, POST, PUT
+< Vary: Origin
+< Vary: Access-Control-Request-Method
+< Vary: Access-Control-Request-Headers
+< Date: Wed, 25 Mar 2026 12:07:00 GMT
+<
+* Connection #0 to host localhost left intact
+```
+
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt"
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?cors"
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
 ```
 
 ### Delete CORS Configuration
 
+**Prerequisites:** Create a bucket and configure CORS first.
+```bash
+# Create bucket
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+# Set CORS
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?cors" \
+  -H "Content-Type: application/xml" \
+  -d '<?xml version="1.0" encoding="UTF-8"?><CORSConfiguration><CORSRule><AllowedOrigin>*</AllowedOrigin><AllowedMethod>GET</AllowedMethod><AllowedHeader>*</AllowedHeader></CORSRule></CORSConfiguration>'
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
@@ -858,11 +1445,14 @@ awscurl --service s3 \
 
 **Response:**
 ```
-HTTP/1.1 204 No Content
-Vary: Origin
-X-Amz-Id-2: 1774361406
-X-Amz-Request-Id: 1774361406
-Date: Tue, 24 Mar 2026 14:10:06 GMT
+```
+
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
 ```
 
 ### CORS Configuration Elements
@@ -928,6 +1518,23 @@ Date: Tue, 24 Mar 2026 14:10:06 GMT
 
 ### Generate PreSigned URL (Download)
 
+**Prerequisites:** Create a bucket and upload a sample object.
+```bash
+# Create bucket
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+# Upload object
+echo "Hello CB-Spider S3 SigV4 Test!" > /tmp/local-file.txt
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt" \
+  --data-binary -d @/tmp/local-file.txt -H "Content-Type: text/plain"
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
@@ -958,8 +1565,29 @@ curl -X GET "{PresignedURL}" -o downloaded-file.txt
 
 > Note: This feature is unique to CB-Spider and not part of AWS S3 standard.
 
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt"
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
 ### Generate PreSigned URL (Upload)
 
+**Prerequisites:** Create a bucket first.
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
@@ -982,14 +1610,51 @@ awscurl --service s3 \
 
 **Usage Example:**
 ```bash
+# Create a file to upload
+echo "Hello CB-Spider S3 SigV4 Test!" > /tmp/local-file.txt
 # Upload a file using the generated PreSigned URL
-curl -X PUT "{PresignedURL}" --data-binary "@local-file.txt" -H "Content-Type: text/plain"
+curl -X PUT "{PresignedURL}" --data-binary "@/tmp/local-file.txt" -H "Content-Type: text/plain"
 ```
 
 > Note: This feature is unique to CB-Spider and not part of AWS S3 standard.
 
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt"
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
 ### Force Empty Bucket
 
+**Prerequisites:** Create a bucket and upload some objects.
+```bash
+# Create bucket
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+# Upload objects
+echo "file1 content" > /tmp/force-empty-file1.txt
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/force-empty-file1.txt" \
+  --data-binary -d @/tmp/force-empty-file1.txt -H "Content-Type: text/plain"
+echo "file2 content" > /tmp/force-empty-file2.txt
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/force-empty-file2.txt" \
+  --data-binary -d @/tmp/force-empty-file2.txt -H "Content-Type: text/plain"
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
@@ -999,21 +1664,16 @@ awscurl --service s3 \
 
 **Response:**
 ```
-HTTP/1.1 204 No Content
-Vary: Origin
-X-Amz-Id-2: 1774361410
-X-Amz-Request-Id: 1774361410
-Date: Tue, 24 Mar 2026 14:10:10 GMT
 ```
 
 **Error Response (when neither `?empty` parameter nor `X-Force-Empty` header is provided):**
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <Error>
-  <Code>InvalidRequest</Code>
-  <Message>Force empty requires 'empty' query parameter or X-Force-Empty header</Message>
+  <Code>BucketNotEmpty</Code>
+  <Message>The bucket you tried to delete is not empty. It contains 2 objects. Use force=true parameter to force delete.</Message>
   <Resource>/spider-test-bucket</Resource>
-  <RequestId>1756963732</RequestId>
+  <RequestId>1774442507</RequestId>
 </Error>
 ```
 
@@ -1040,8 +1700,39 @@ awscurl --service s3 \
 
 > Note: This feature is unique to CB-Spider and not part of AWS S3 standard. The `?empty` query parameter is required as a safety mechanism (alternatively, the `X-Force-Empty` header can be used).
 
+**Cleanup (optional):**
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket"
+```
+
 ### Force Delete Bucket
 
+**Prerequisites:** Create a bucket and upload some objects.
+```bash
+# Create bucket
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket"
+# Upload objects
+echo "file1 content" > /tmp/force-del-file1.txt
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/force-del-file1.txt" \
+  --data-binary -d @/tmp/force-del-file1.txt -H "Content-Type: text/plain"
+echo "file2 content" > /tmp/force-del-file2.txt
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/force-del-file2.txt" \
+  --data-binary -d @/tmp/force-del-file2.txt -H "Content-Type: text/plain"
+```
+
+**Request:**
 ```bash
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
@@ -1051,11 +1742,6 @@ awscurl --service s3 \
 
 **Response:**
 ```
-HTTP/1.1 204 No Content
-Vary: Origin
-X-Amz-Id-2: 1774361413
-X-Amz-Request-Id: 1774361413
-Date: Tue, 24 Mar 2026 14:10:13 GMT
 ```
 
 **Error Response (bucket not empty, without force):**
@@ -1065,18 +1751,7 @@ Date: Tue, 24 Mar 2026 14:10:13 GMT
   <Code>BucketNotEmpty</Code>
   <Message>The bucket you tried to delete is not empty. It contains 2 objects. Use force=true parameter to force delete.</Message>
   <Resource>/spider-test-bucket</Resource>
-  <RequestId>1774361412</RequestId>
-</Error>
-```
-
-**Error Response (when `?force` parameter is not provided):**
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<Error>
-  <Code>InvalidRequest</Code>
-  <Message>Force delete requires 'force' query parameter</Message>
-  <Resource>/spider-test-bucket</Resource>
-  <RequestId>1756963817</RequestId>
+  <RequestId>1774443332</RequestId>
 </Error>
 ```
 
@@ -1103,3 +1778,5 @@ awscurl --service s3 \
 > Note: This feature forcefully deletes the bucket and all its contents. This feature is unique to CB-Spider and not part of AWS S3 standard. The `?force` query parameter is required as a safety mechanism.
 
 ---
+
+*Response examples in this guide were captured from a real AWS (`aws-config01`, `ap-southeast-2`) environment on March 24, 2026.*
