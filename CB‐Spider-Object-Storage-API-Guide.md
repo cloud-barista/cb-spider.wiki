@@ -542,10 +542,6 @@ curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spid
 </InitiateMultipartUploadResult>
 ```
 
-**Cleanup (optional):** Abort the upload if you don't proceed to upload parts.
-```bash
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId from response}&ConnectionName=aws-config01"
-```
 
 ### Upload Part
 
@@ -833,11 +829,6 @@ Date: Wed, 25 Mar 2026 05:51:44 GMT
 Content-Length: 0
 ```
 
-**Cleanup (optional):**
-```bash
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?force&ConnectionName=aws-config01"
-```
-
 **To suspend versioning:**
 ```bash
 curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?versioning&ConnectionName=aws-config01" \
@@ -846,6 +837,11 @@ curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spide
 <VersioningConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
   <Status>Suspended</Status>
 </VersioningConfiguration>'
+```
+
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?force&ConnectionName=aws-config01"
 ```
 
 ### List Object Versions
@@ -1172,6 +1168,11 @@ X-Amz-Request-Id: 1774417954
 Date: Wed, 25 Mar 2026 05:52:34 GMT
 ```
 
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+```
+
 ### CORS Configuration Elements
 
 | Element | Description | Required | Example |
@@ -1314,6 +1315,7 @@ curl -u admin:your-secure-password -X PUT "{PresignedURL}" --data-binary "@/tmp/
 
 **Cleanup (optional):**
 ```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
 curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
 
@@ -1375,7 +1377,12 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
 </ListBucketResult>
 ```
 
-> Note: This feature is unique to CB-Spider and not part of AWS S3 standard. The `?empty` query parameter is required as a safety mechanism (alternatively, the `X-Force-Empty` header can be used).
+> Note: This feature is unique to CB-Spider and not part of AWS S3 standard. The `?empty` query parameter is required as a safety mechanism.
+
+**Cleanup (optional):**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+```
 
 ### Force Delete Bucket
 
@@ -1417,6 +1424,17 @@ Date: Wed, 25 Mar 2026 05:52:59 GMT
 </Error>
 ```
 
+**Error Response (when `?force` parameter is not provided):**
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Error>
+  <Code>InvalidRequest</Code>
+  <Message>Force delete requires 'force' query parameter</Message>
+  <Resource>/spider-test-bucket</Resource>
+  <RequestId>1756963817</RequestId>
+</Error>
+```
+
 **Verification:**
 ```bash
 # Check that bucket no longer exists
@@ -1435,5 +1453,10 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
 ```
 
 > Note: This feature forcefully deletes the bucket and all its contents. This feature is unique to CB-Spider and not part of AWS S3 standard. The `?force` query parameter is required as a safety mechanism.
+
+
+## Related Links
+
+- [AWS S3 API Reference](https://docs.aws.amazon.com/AmazonS3/latest/API/)
 
 ---
