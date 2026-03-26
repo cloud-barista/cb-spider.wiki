@@ -11,6 +11,13 @@ CB-Spider provides AWS S3-compatible Object Storage API that enables unified man
 
 This guide uses **awscurl** (AWS Signature Version 4) for authentication. For the CB-Spider standard method using `curl` with `ConnectionName`, see [Object-Storage-API-Guide](CB%E2%80%90Spider-Object-Storage-API-Guide).
 
+## Key Features
+
+- **Multi-Cloud Support**: Unified management of Object Storage across AWS, IBM Cloud, GCP, and other CSPs
+- **AWS S3 Compatibility**: Provides compatibility with existing AWS S3 tools and SDKs
+- **PreSigned URL REST API**: Provides PreSigned URL generation REST API
+- **Simple Authentication**: Easy authentication with ConnectionName parameter
+
 ## Authentication
 
 CB-Spider SigV4 authentication encodes the spider username and connection name in the `--access_key` parameter:
@@ -33,13 +40,6 @@ CB-Spider SigV4 authentication encodes the spider username and connection name i
 > **Note on form uploads:** `awscurl` does not support `multipart/form-data` (`-F` flag). The [Upload Object (Form Data)](#upload-object-form-data) API is not available with awscurl.
 
 > **Note on CORS preflight:** The [Test CORS with OPTIONS](#test-cors-with-options-request) example uses plain `curl` (no auth), as browsers send CORS preflight requests without credentials.
-
-## Key Features
-
-- **Multi-Cloud Support**: Unified management of Object Storage across AWS, IBM Cloud, GCP, and other CSPs
-- **AWS S3 Compatibility**: Provides compatibility with existing AWS S3 tools and SDKs
-- **PreSigned URL REST API**: Provides PreSigned URL generation REST API
-- **Simple Authentication**: Easy authentication with ConnectionName parameter
 
 ## API List
 
