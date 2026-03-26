@@ -12,7 +12,6 @@ CB-Spider provides AWS S3-compatible Object Storage API that enables unified man
 ## Key Features
 
 - **Multi-Cloud Support**: Unified management of Object Storage across AWS, IBM Cloud, GCP, and other CSPs
-- **AWS S3 Compatibility**: Provides compatibility with existing AWS S3 tools and SDKs
 - **JSON Format Support**: Supports both XML and JSON response formats based on Accept header
 - **PreSigned URL REST API**: Provides PreSigned URL generation REST API
 - **Simple Authentication**: Easy authentication with ConnectionName parameter
