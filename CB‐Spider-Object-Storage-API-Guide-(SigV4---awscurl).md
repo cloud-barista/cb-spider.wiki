@@ -11,6 +11,8 @@ CB-Spider provides AWS S3-compatible Object Storage API that enables unified man
 
 This guide uses **awscurl** (AWS Signature Version 4) for authentication. For the CB-Spider standard method using `curl` with `ConnectionName`, see [Object-Storage-API-Guide](CB%E2%80%90Spider-Object-Storage-API-Guide).
 
+> **Prerequisite:** Install awscurl before proceeding: `pip install awscurl`
+
 ## Key Features
 
 - **Multi-Cloud Support**: Unified management of Object Storage across AWS, IBM Cloud, GCP, and other CSPs
@@ -33,7 +35,9 @@ CB-Spider SigV4 authentication encodes the spider username and connection name i
 --secret_key "your-secure-password"
 ```
 
-> **Install awscurl:** `pip install awscurl`
+> **Note**: CB-Spider uses SigV4 signing algorithm compatible with AWS S3,  
+> but credentials encode `{username}@{ConnectionName}` instead of AWS Access Key ID.  
+> Standard AWS CLI/SDK cannot connect directly without custom credential configuration.
 
 > **Note:** The `ConnectionName` is embedded in `--access_key`, so URLs do **not** need `?ConnectionName=...` query parameter.
 
