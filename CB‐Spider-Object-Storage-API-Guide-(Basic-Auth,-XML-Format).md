@@ -5,7 +5,7 @@
 
 ---
 
-# CB-Spider Object Storage API Guide (Basic Auth / curl)
+# CB-Spider Object Storage API Guide (Basic Auth / XML Format)
 
 CB-Spider provides an S3 API-compatible Object Storage interface that enables unified management of Object Storage across various Cloud Service Providers (CSPs).
 
