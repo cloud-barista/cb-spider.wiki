@@ -761,8 +761,6 @@ curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/sp
 
 **Part Size Requirements:**
 - Each part (except the last) must be at least 5MB for AWS S3 compatibility
-- Maximum of 10,000 parts per multipart upload
-- Part numbers must be between 1 and 10,000
 
 **ETag Format:**
 - Single uploads: Standard MD5 hash (e.g., `"da6a0d097e307ac52ed9b4ad551801fc"`)
