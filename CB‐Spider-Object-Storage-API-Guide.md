@@ -91,32 +91,10 @@ curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spide
   --data-binary @/tmp/sample.txt -H "Content-Type: text/plain"
 ```
 
-#### CB-Spider Standard Method
-
 **Request:**
 ```bash
 curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3?ConnectionName=aws-config01"
 ```
-
-#### AWS S3-Compatible Method
-> Leveraging AWS Signature Version 4 (SigV4)-Supported Tools
-- AWS CLI
-  ```bash
-  AWS_ACCESS_KEY_ID=admin@aws-config01 \
-  AWS_SECRET_ACCESS_KEY=your-secure-password \
-  aws s3 ls \
-    --endpoint-url http://localhost:1024/spider/s3
-  ```
-
-- awscurl (install: `pip install awscurl`)
-  ```
-  awscurl --service s3 \
-    --access_key "admin@aws-config01" \
-    --secret_key "your-secure-password" \
-    "http://localhost:1024/spider/s3"
-  ```
-
-> **Note**: AWS S3 standard method will be omitted in subsequent examples for brevity.
 
 **Response Example:**
 ```xml
