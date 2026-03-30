@@ -1265,7 +1265,7 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/presi
 **Usage Example:**
 ```bash
 # Download a file using the generated PreSigned URL
-curl -u admin:your-secure-password -X GET "{PresignedURL}" -o /tmp/downloaded-file.txt
+curl -X GET "{PresignedURL}" -o /tmp/downloaded-file.txt
 ```
 
 > Note: This feature is unique to CB-Spider and not part of AWS S3 standard.
