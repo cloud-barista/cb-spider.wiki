@@ -672,7 +672,7 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
     <Size>6291456</Size>
   </Part>
   <Initiator>
-    <ID>arn:aws:iam::635484366616:user/powerkim</ID>
+    <ID>arn:aws:iam::123456789123:user/spider</ID>
     <DisplayName>powerkim</DisplayName>
   </Initiator>
   <Owner>
@@ -727,7 +727,7 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
     <Initiated>2026-03-25T05:51:39Z</Initiated>
     <StorageClass>STANDARD</StorageClass>
     <Initiator>
-      <ID>arn:aws:iam::635484366616:user/powerkim</ID>
+      <ID>arn:aws:iam::123456789123:user/spider</ID>
       <DisplayName>powerkim</DisplayName>
     </Initiator>
     <Owner>
