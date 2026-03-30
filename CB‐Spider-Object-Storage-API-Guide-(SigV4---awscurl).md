@@ -1665,7 +1665,7 @@ awscurl --service s3 \
 ```
 ```
 
-**Error Response (when neither `?empty` parameter nor `X-Force-Empty` header is provided):**
+**JSON Error Response (when the `?empty` parameter is not used):**
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <Error>
