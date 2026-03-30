@@ -689,7 +689,6 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
 
 **Cleanup (optional):**
 ```bash
-# Abort the multipart upload
 curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId}&ConnectionName=aws-config01"
 curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
@@ -749,7 +748,6 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
 
 **Cleanup (optional):**
 ```bash
-# Abort all pending multipart uploads
 curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId}&ConnectionName=aws-config01"
 curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
