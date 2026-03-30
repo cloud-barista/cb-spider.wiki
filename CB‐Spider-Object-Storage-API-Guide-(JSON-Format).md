@@ -96,11 +96,11 @@ Without this header, the API returns XML format responses (default S3 behavior).
 **Prerequisites:** Create a bucket and upload a sample object so the response contains meaningful data.
 ```bash
 # Create bucket
-curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 # Upload a sample object
 echo "Hello CB-Spider JSON Guide Test!" > /tmp/sample.txt
 curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/sample.txt?ConnectionName=aws-config01" \
-  --data-binary @/tmp/sample.txt -H "Content-Type: text/plain"
+  --data-binary @/tmp/sample.txt -H "Content-Type: text/plain" -H "Accept: application/json"
 ```
 
 **Request:**
@@ -132,8 +132,8 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3?Conne
 
 **Cleanup (optional):** Remove the created resources if no longer needed.
 ```bash
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/sample.txt?ConnectionName=aws-config01"
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/sample.txt?ConnectionName=aws-config01" -H "Accept: application/json"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 ```
 
 ### Create Bucket
@@ -162,7 +162,7 @@ Content-Length: 0
 # Upload a sample object
 echo "Hello CB-Spider JSON Guide Test!" > /tmp/sample.txt
 curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/sample.txt?ConnectionName=aws-config01" \
-  --data-binary @/tmp/sample.txt -H "Content-Type: text/plain"
+  --data-binary @/tmp/sample.txt -H "Content-Type: text/plain" -H "Accept: application/json"
 ```
 
 **Request:**
@@ -196,20 +196,20 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
 
 **Cleanup (optional):**
 ```bash
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/sample.txt?ConnectionName=aws-config01"
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/sample.txt?ConnectionName=aws-config01" -H "Accept: application/json"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 ```
 
 ### Check Bucket Exists (HEAD)
 
 **Prerequisites:** Create a bucket to test the existing-bucket response.
 ```bash
-curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 ```
 
 **Request:**
 ```bash
-curl -u admin:your-secure-password -I "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -I "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 ```
 
 **Response for existing bucket:**
@@ -230,7 +230,7 @@ Date: Mon, 30 Mar 2026 07:06:44 GMT
 
 **Cleanup (optional):**
 ```bash
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 ```
 
 ### Get Bucket Location
@@ -255,19 +255,19 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
 
 **Cleanup (optional):**
 ```bash
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 ```
 
 ### Delete Bucket
 
 **Prerequisites:** Create a bucket first.
 ```bash
-curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 ```
 
 **Request:**
 ```bash
-curl -u admin:your-secure-password -i -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -i -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 ```
 
 **Response:**
@@ -286,7 +286,7 @@ Date: Mon, 30 Mar 2026 07:06:51 GMT
 **Prerequisites:** Create a bucket and prepare a local file.
 ```bash
 # Create bucket
-curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 # Prepare local file
 echo "Hello CB-Spider JSON Guide Test!" > /tmp/local-file.txt
 ```
@@ -312,8 +312,8 @@ Content-Length: 0
 
 **Cleanup (optional):**
 ```bash
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" -H "Accept: application/json"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 ```
 
 ### Upload Object (Form Data)
@@ -321,7 +321,7 @@ curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/sp
 **Prerequisites:** Create a bucket and prepare a local file.
 ```bash
 # Create bucket
-curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 # Prepare local file
 echo "Hello CB-Spider JSON Guide Test!" > /tmp/local-file.txt
 ```
@@ -354,8 +354,8 @@ curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spid
 
 **Cleanup (optional):**
 ```bash
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" -H "Accept: application/json"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 ```
 
 ### Download Object
@@ -363,17 +363,17 @@ curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/sp
 **Prerequisites:** Create a bucket and upload a sample object.
 ```bash
 # Create bucket
-curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 # Upload object
 echo "Hello CB-Spider JSON Guide Test!" > /tmp/local-file.txt
 curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
-  --data-binary @/tmp/local-file.txt -H "Content-Type: text/plain"
+  --data-binary @/tmp/local-file.txt -H "Content-Type: text/plain" -H "Accept: application/json"
 ```
 
 **Request:**
 ```bash
 curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
-  -o /tmp/downloaded-file.txt
+  -o /tmp/downloaded-file.txt -H "Accept: application/json"
 ```
 
 **Response:**
@@ -382,8 +382,8 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
 
 **Cleanup (optional):**
 ```bash
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" -H "Accept: application/json"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 ```
 
 ### Get Object Info (HEAD)
@@ -391,16 +391,16 @@ curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/sp
 **Prerequisites:** Create a bucket and upload a sample object.
 ```bash
 # Create bucket
-curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 # Upload object
 echo "Hello CB-Spider JSON Guide Test!" > /tmp/local-file.txt
 curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
-  --data-binary @/tmp/local-file.txt -H "Content-Type: text/plain"
+  --data-binary @/tmp/local-file.txt -H "Content-Type: text/plain" -H "Accept: application/json"
 ```
 
 **Request:**
 ```bash
-curl -u admin:your-secure-password -I "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -I "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" -H "Accept: application/json"
 ```
 
 **Response:**
@@ -418,8 +418,8 @@ Date: Mon, 30 Mar 2026 07:23:29 GMT
 
 **Cleanup (optional):**
 ```bash
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" -H "Accept: application/json"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 ```
 
 ### Delete Object
@@ -427,16 +427,16 @@ curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/sp
 **Prerequisites:** Create a bucket and upload an object.
 ```bash
 # Create bucket
-curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 # Upload object
 echo "Hello CB-Spider JSON Guide Test!" > /tmp/local-file.txt
 curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
-  --data-binary @/tmp/local-file.txt -H "Content-Type: text/plain"
+  --data-binary @/tmp/local-file.txt -H "Content-Type: text/plain" -H "Accept: application/json"
 ```
 
 **Request:**
 ```bash
-curl -u admin:your-secure-password -i -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -i -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" -H "Accept: application/json"
 ```
 
 **Response:**
@@ -450,7 +450,7 @@ Date: Mon, 30 Mar 2026 07:25:03 GMT
 
 **Cleanup (optional):**
 ```bash
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" -H "Accept: application/json"
 ```
 
 ### Delete Multiple Objects
