@@ -5,16 +5,36 @@
 
 ---
 
-# CB-Spider Object Storage API Guide
+# CB-Spider Object Storage API Guide (curl / Basic Auth)
 
-CB-Spider provides AWS S3-compatible Object Storage API that enables unified management of Object Storage across various Cloud Service Providers (CSPs).
+CB-Spider provides an S3 API-compatible Object Storage interface that enables unified management of Object Storage across various Cloud Service Providers (CSPs).
+
+This guide uses **curl with HTTP Basic Authentication**. For authentication using AWS Signature Version 4 (SigV4)-supported tools such as AWS CLI and awscurl, see [Object-Storage-API-Guide-SigV4](Object-Storage-API-Guide-SigV4).
 
 ## Key Features
 
 - **Multi-Cloud Support**: Unified management of Object Storage across AWS, IBM Cloud, GCP, and other CSPs
-- **AWS S3 Compatibility**: Provides compatibility with existing AWS S3 tools and SDKs
+- **S3-Compatible API**: S3-compatible API structure, endpoints, and XML response format
 - **PreSigned URL REST API**: Provides PreSigned URL generation REST API
-- **Simple Authentication**: Easy authentication with ConnectionName parameter
+- **Simple Authentication**: CB-Spider HTTP Basic Auth with `ConnectionName` query parameter
+
+## Authentication
+
+This guide uses **HTTP Basic Authentication** via `curl -u {username}:{password}`.
+
+| Field | Value |
+|-------|-------|
+| Username | CB-Spider username (e.g., `admin`) |
+| Password | CB-Spider password |
+
+The `ConnectionName` specifying which CSP to use is passed as a **query parameter** in every request URL:
+
+```bash
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3?ConnectionName=aws-config01"
+```
+
+> **Note**: This is CB-Spider's own authentication method and is **not compatible** with standard AWS S3 tools (AWS CLI, awscurl, boto3, etc.).  
+> For AWS SigV4-based authentication compatible with those tools, see [Object-Storage-API-Guide-SigV4](Object-Storage-API-Guide-SigV4).
 
 ## API List
 
