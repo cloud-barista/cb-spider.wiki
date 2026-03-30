@@ -1437,7 +1437,7 @@ X-Amz-Request-Id: 1774867989
 Date: Mon, 30 Mar 2026 10:53:09 GMT
 ```
 
-**JSON Error Response (when neither `?empty` parameter nor `X-Force-Empty` header is provided):**
+**JSON Error Response (when the `?empty` parameter is not used):**
 ```json
 
   "Code": "BucketNotEmpty",
