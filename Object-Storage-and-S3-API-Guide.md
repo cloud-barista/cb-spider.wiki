@@ -166,8 +166,8 @@
 - CB-Spider Account 설정 방법은 다음과 같다.
   - `Account`: `S3 Compatible Storage` 선택
   - `API`: `localhost:1024/spider/s3` 입력
-  - `Access Key`: `@SPIDER_USERNAME@ConnectionName` 입력
-  - `Secret Access`: `@SPIDER_PASSWORD` 입력
+  - `Access Key`: `SPIDER_USERNAME@ConnectionName` 입력
+  - `Secret Access`: `SPIDER_PASSWORD` 입력
   - `Use secure transfer (SSL/TLS)`: unCheck
 
 <div align="center">
