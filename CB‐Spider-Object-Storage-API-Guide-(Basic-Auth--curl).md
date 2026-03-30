@@ -9,7 +9,7 @@
 
 CB-Spider provides an S3 API-compatible Object Storage interface that enables unified management of Object Storage across various Cloud Service Providers (CSPs).
 
-This guide uses **curl with HTTP Basic Authentication**. For authentication using AWS Signature Version 4 (SigV4)-supported tools such as AWS CLI and awscurl, see [Object-Storage-API-Guide-SigV4](Object-Storage-API-Guide-SigV4).
+This guide uses **curl with HTTP Basic Authentication**. For authentication using AWS Signature Version 4 (SigV4)-supported tools such as AWS CLI and awscurl, see [Object-Storage-API-Guide-SigV4](CB‐Spider-Object-Storage-API-Guide-(SigV4---awscurl)).
 
 ## Key Features
 
