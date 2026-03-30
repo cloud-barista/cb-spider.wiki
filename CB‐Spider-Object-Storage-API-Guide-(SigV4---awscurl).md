@@ -1092,14 +1092,15 @@ awscurl --service s3 \
   --secret_key "your-secure-password" \
   -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/same-file.txt" \
   --data-binary -d @/tmp/file-v2.txt -H "Content-Type: text/plain"
-# List versions to identify the versionId to delete
+```
+
+**List Versions Response Example** (note the `VersionId` values — use one in the Request below):
+```
 awscurl --service s3 \
   --access_key "admin@aws-config01" \
   --secret_key "your-secure-password" \
   "http://localhost:1024/spider/s3/spider-test-bucket?versions"
 ```
-
-**List Versions Response Example** (note the `VersionId` values — use one in the Request below):
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <ListVersionsResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
