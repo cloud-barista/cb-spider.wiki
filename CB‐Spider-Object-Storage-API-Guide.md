@@ -1344,7 +1344,7 @@ X-Amz-Request-Id: 1774417971
 Date: Wed, 25 Mar 2026 05:52:51 GMT
 ```
 
-**Error Response (when neither `?empty` parameter nor `X-Force-Empty` header is provided):**
+**JSON Error Response (when the `?empty` parameter is not used):**
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <Error>
