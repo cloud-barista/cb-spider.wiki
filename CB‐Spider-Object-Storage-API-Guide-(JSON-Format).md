@@ -6,7 +6,8 @@
 ---
 
 # CB-Spider Object Storage API Guide (JSON Format)
-This guide uses JSON format (`Accept: application/json`). The JSON response format is **not compatible** with standard AWS S3 tools and SDKs (which expect XML). Use this guide for CB-Spider-specific JSON integrations. For AWS S3-compatible tool usage, see [CB‐Spider Object Storage API Guide](CB‐Spider-Object-Storage-API-Guide).
+This guide uses JSON format (`Accept: application/json`) for CB-Spider-specific integrations and is not compatible with standard AWS S3 tools or SDKs, which expect XML. For AWS S3-compatible usage, refer to the [CB-Spider Object Storage API Guide]((CB‐Spider-Object-Storage-API-Guide).).
+
 
 ## Key Features
 
