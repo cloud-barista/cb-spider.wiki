@@ -7,37 +7,51 @@
 
 # CB-Spider Object Storage API Guide (SigV4 / awscurl)
 
-CB-Spider provides AWS S3-compatible Object Storage API that enables unified management of Object Storage across various Cloud Service Providers (CSPs).
+CB-Spider provides an S3 API-compatible Object Storage interface that enables unified management of Object Storage across various Cloud Service Providers (CSPs).
 
-This guide uses **awscurl** (AWS Signature Version 4) for authentication. For the CB-Spider standard method using `curl` with `ConnectionName`, see [Object-Storage-API-Guide](CB%E2%80%90Spider-Object-Storage-API-Guide).
+This guide covers authentication using **AWS Signature Version 4 (SigV4)**-supported tools — including **AWS CLI** and **awscurl**. Examples in this guide use **awscurl**. For the CB-Spider standard method using `curl` with HTTP Basic Auth, see [Object-Storage-API-Guide](Object-Storage-API-Guide).
 
 > **Prerequisite:** Install awscurl before proceeding: `pip install awscurl`
 
 ## Key Features
 
 - **Multi-Cloud Support**: Unified management of Object Storage across AWS, IBM Cloud, GCP, and other CSPs
-- **AWS S3 Compatibility**: Provides compatibility with existing AWS S3 tools and SDKs
+- **S3-Compatible API**: S3-compatible API structure, endpoints, and XML response format; SigV4 authentication enables use of AWS CLI, awscurl, and other SigV4-supported tools
 - **PreSigned URL REST API**: Provides PreSigned URL generation REST API
-- **Simple Authentication**: Easy authentication with ConnectionName parameter
+- **SigV4 Authentication**: AWS Signature Version 4 authentication; credentials embed `{username}@{ConnectionName}` for CB-Spider routing
 
 ## Authentication
 
-CB-Spider SigV4 authentication encodes the spider username and connection name in the `--access_key` parameter:
+CB-Spider SigV4 authentication encodes the spider username and connection name as credentials:
 
-```
---access_key "{username}@{ConnectionName}"
---secret_key "{password}"
+| Field | Value |
+|-------|-------|
+| Access Key | `{username}@{ConnectionName}` |
+| Secret Key | `{password}` |
+
+> **Note**: CB-Spider uses the SigV4 signing algorithm compatible with AWS S3,  
+> but credentials encode `{username}@{ConnectionName}` instead of a standard AWS Access Key ID.  
+> Standard AWS CLI/SDK can connect by passing these values as environment variables or credential parameters.
+
+### AWS CLI
+
+```bash
+AWS_ACCESS_KEY_ID="admin@aws-config01" \
+AWS_SECRET_ACCESS_KEY="your-secure-password" \
+aws s3 ls \
+  --endpoint-url http://localhost:1024/spider/s3
 ```
 
-**Example:**
-```
---access_key "admin@aws-config01"
---secret_key "your-secure-password"
+### awscurl
+
+```bash
+awscurl --service s3 \
+  --access_key "admin@aws-config01" \
+  --secret_key "your-secure-password" \
+  "http://localhost:1024/spider/s3"
 ```
 
-> **Note**: CB-Spider uses SigV4 signing algorithm compatible with AWS S3,  
-> but credentials encode `{username}@{ConnectionName}` instead of AWS Access Key ID.  
-> Standard AWS CLI/SDK cannot connect directly without custom credential configuration.
+> **Note:** Examples in this guide use **awscurl**. The same credential format (`{username}@{ConnectionName}`) applies to AWS CLI as well.
 
 > **Note:** The `ConnectionName` is embedded in `--access_key`, so URLs do **not** need `?ConnectionName=...` query parameter.
 
