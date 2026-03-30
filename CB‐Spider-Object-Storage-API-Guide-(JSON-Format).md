@@ -1447,7 +1447,8 @@ Date: Mon, 30 Mar 2026 10:53:09 GMT
   "Message": "The bucket you tried to delete is not empty. It contains 3 objects. Use force=true parameter to force delete.",
   "Resource": "/spider-test-bucket",
   "RequestId": "1774868480"
-}```
+}
+```
 
 **Verification:**
 ```bash
@@ -1471,12 +1472,12 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
 }
 ```
 
+> Note: This feature is unique to CB-Spider and not part of AWS S3 standard. The `?empty` query parameter is required as a safety mechanism.
+
 **Cleanup (optional):**
 ```bash
 curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
-
-> Note: This feature is unique to CB-Spider and not part of AWS S3 standard. The `?empty` query parameter is required as a safety mechanism.
 
 ### Force Delete Bucket
 
@@ -1487,7 +1488,7 @@ curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spide
 # Upload objects
 for f in file1.txt file2.txt file3.txt; do
   echo "Content of $f" > /tmp/$f
-  curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/$f?ConnectionName=aws-config01" \
+  curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/$f?ConnectionName=aws-config01" \
     --data-binary @/tmp/$f -H "Content-Type: text/plain"
 done
 ```
@@ -1506,19 +1507,9 @@ HTTP/1.1 204 No Content
 ```json
 {
   "Code": "BucketNotEmpty",
-  "Message": "The bucket you tried to delete is not empty. It contains 1 objects. Use force=true parameter to force delete.",
+  "Message": "The bucket you tried to delete is not empty. It contains 3 objects. Use force=true parameter to force delete.",
   "Resource": "/spider-test-bucket",
-  "RequestId": "1774400683"
-}
-```
-
-**JSON Error Response (when `?force` parameter is not provided):**
-```json
-{
-  "Code": "InvalidRequest",
-  "Message": "Force delete requires 'force' query parameter",
-  "Resource": "/spider-test-bucket",
-  "RequestId": "1774400683"
+  "RequestId": "1774871856"
 }
 ```
 
