@@ -9,10 +9,13 @@
 
 CB-Spider provides AWS S3-compatible Object Storage API that enables unified management of Object Storage across various Cloud Service Providers (CSPs). This guide demonstrates JSON format input/output examples.
 
+> **Note:** This guide uses JSON format (`Accept: application/json`). The JSON response format is **not compatible** with standard AWS S3 tools and SDKs (which expect XML). Use this guide for CB-Spider-specific JSON integrations. For AWS S3-compatible tool usage, see [Object-Storage-API-Guide.md](Object-Storage-API-Guide.md).
+
 ## Key Features
 
 - **Multi-Cloud Support**: Unified management of Object Storage across AWS, IBM Cloud, GCP, and other CSPs
 - **JSON Format Support**: Supports both XML and JSON response formats based on Accept header
+- **JSON Format (CB-Spider Specific)**: Returns JSON responses via `Accept: application/json`
 - **PreSigned URL REST API**: Provides PreSigned URL generation REST API
 - **Simple Authentication**: Easy authentication with ConnectionName parameter
 
