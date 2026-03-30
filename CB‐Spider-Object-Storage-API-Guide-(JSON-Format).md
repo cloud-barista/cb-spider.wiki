@@ -123,7 +123,7 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3?Conne
           "NameId": "spider-test-bucket",
           "SystemId": "spider-test-bucket"
         },
-        "CreationDate": "2026-03-25T04:19:52Z"
+        "CreationDate": "2026-03-30T06:23:25Z"
       }
     ]
   }
@@ -140,13 +140,19 @@ curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/sp
 
 **Request:**
 ```bash
-curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -i -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01" \
   -H "Accept: application/json"
 ```
 
 **Response:**
 ```
 HTTP/1.1 200 OK
+Location: /spider-test-bucket
+Vary: Origin
+X-Amz-Id-2: 1774853768
+X-Amz-Request-Id: 1774853768
+Date: Mon, 30 Mar 2026 06:56:08 GMT
+Content-Length: 0
 ```
 
 ### Get Bucket Info
@@ -178,8 +184,8 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
   "IsTruncated": false,
   "Contents": [
     {
-      "Key": "test-file.txt",
-      "LastModified": "2026-03-25T04:20:15Z",
+      "Key": "sample.txt",
+      "LastModified": "2026-03-30T07:02:47Z",
       "ETag": "9dbd9a7eb648df939897919cb49d6fc2",
       "Size": 33,
       "StorageClass": "STANDARD"
@@ -210,16 +216,16 @@ curl -u admin:your-secure-password -I "http://localhost:1024/spider/s3/spider-te
 ```
 HTTP/1.1 200 OK
 Vary: Origin
-X-Amz-Id-2: 1774412416
-X-Amz-Request-Id: 1774412416
-Date: Wed, 25 Mar 2026 04:20:16 GMT
+X-Amz-Id-2: 1774854256
+X-Amz-Request-Id: 1774854256
+Date: Mon, 30 Mar 2026 07:04:16 GMT
 ```
 
 **Response for non-existing bucket:**
 ```
 HTTP/1.1 403 Forbidden
 Vary: Origin
-Date: Wed, 25 Mar 2026 04:20:16 GMT
+Date: Mon, 30 Mar 2026 07:06:44 GMT
 ```
 
 **Cleanup (optional):**
@@ -261,12 +267,16 @@ curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spide
 
 **Request:**
 ```bash
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -i -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
 
 **Response:**
 ```
 HTTP/1.1 204 No Content
+Vary: Origin
+X-Amz-Id-2: 1774854411
+X-Amz-Request-Id: 1774854411
+Date: Mon, 30 Mar 2026 07:06:51 GMT
 ```
 
 ## 2. Object Management
@@ -283,7 +293,7 @@ echo "Hello CB-Spider JSON Guide Test!" > /tmp/local-file.txt
 
 **Request:**
 ```bash
-curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -i -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
   --data-binary @/tmp/local-file.txt \
   -H "Content-Type: text/plain" \
   -H "Accept: application/json"
@@ -293,6 +303,11 @@ curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spide
 ```
 HTTP/1.1 200 OK
 Etag: 9dbd9a7eb648df939897919cb49d6fc2
+Vary: Origin
+X-Amz-Id-2: 1774854526
+X-Amz-Request-Id: 1774854526
+Date: Mon, 30 Mar 2026 07:08:46 GMT
+Content-Length: 0
 ```
 
 **Cleanup (optional):**
@@ -363,16 +378,6 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
 
 **Response:**
 ```
-HTTP/1.1 200 OK
-Content-Disposition: attachment; filename="test-file.txt"; filename*=UTF-8''test-file.txt
-Content-Type: application/octet-stream
-Vary: Origin
-X-Amz-Id-2: 1774412433
-X-Amz-Request-Id: 1774412433
-Date: Wed, 25 Mar 2026 04:20:33 GMT
-Content-Length: 33
-
-Hello CB-Spider JSON Guide Test!
 ```
 
 **Cleanup (optional):**
@@ -404,11 +409,11 @@ HTTP/1.1 200 OK
 Content-Length: 33
 Content-Type: text/plain; charset=utf-8
 Etag: 9dbd9a7eb648df939897919cb49d6fc2
-Last-Modified: Wed, 25 Mar 2026 04:20:34 GMT
+Last-Modified: Mon, 30 Mar 2026 07:23:26 GMT
 Vary: Origin
-X-Amz-Id-2: 1774412435
-X-Amz-Request-Id: 1774412435
-Date: Wed, 25 Mar 2026 04:20:35 GMT
+X-Amz-Id-2: 1774855409
+X-Amz-Request-Id: 1774855409
+Date: Mon, 30 Mar 2026 07:23:29 GMT
 ```
 
 **Cleanup (optional):**
@@ -431,12 +436,16 @@ curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spide
 
 **Request:**
 ```bash
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -i -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01"
 ```
 
 **Response:**
 ```
 HTTP/1.1 204 No Content
+Vary: Origin
+X-Amz-Id-2: 1774855503
+X-Amz-Request-Id: 1774855503
+Date: Mon, 30 Mar 2026 07:25:03 GMT
 ```
 
 **Cleanup (optional):**
@@ -453,7 +462,7 @@ curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spide
 # Upload objects
 for f in file1.txt file2.txt file3.txt; do
   echo "Content of $f" > /tmp/$f
-  curl -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/$f?ConnectionName=aws-config01" \
+  curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/$f?ConnectionName=aws-config01" \
     --data-binary @/tmp/$f -H "Content-Type: text/plain"
 done
 ```
@@ -489,7 +498,6 @@ curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spid
       "Key": "file3.txt"
     }
   ]
-}
 ```
 
 **Notes:**
@@ -533,7 +541,7 @@ curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spid
     "SystemId": "spider-test-bucket"
   },
   "Key": "large-multipart-file.bin",
-  "UploadId": "PpR3.h55Lu2CvvB7gMcCfe1e76V966b.odddF_kAh1tbdKo_Z4HWCVIpQkbIUvUW20q_DDDCwdkH5dQaqkO1Z23ZP4be9TOzN1N_59g0JU4ArVX0xhfyacDseG6RpV7ghHafcQb_9wC2yOgp3UJOzA--"
+  "UploadId": "DyWKrqlXNp52pMra29i0pYsNOfSwBKTky64I57qTWnJai6ntfbq34nunPJQfQYBtJkoasU1B1D5i0PRYRxkVS9N_ODo.Yp_TsewMVo3Mj1QL2HXTE7BQ5ySQguUIN3ZujX0IxMFD1vJfRxHdwXFweg--"
 }
 ```
 
@@ -549,19 +557,21 @@ dd if=/dev/urandom of=/tmp/large-part1.bin bs=1M count=6
 **Request:**
 ```bash
 # Upload Part 1 (6MB)
-curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=PpR3.h55Lu2CvvB7gMcCfe1e76V966b.odddF_kAh1tbdKo_Z4HWCVIpQkbIUvUW20q_DDDCwdkH5dQaqkO1Z23ZP4be9TOzN1N_59g0JU4ArVX0xhfyacDseG6RpV7ghHafcQb_9wC2yOgp3UJOzA--&partNumber=1&ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -i -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=DyWKrqlXNp52pMra29i0pYsNOfSwBKTky64I57qTWnJai6ntfbq34nunPJQfQYBtJkoasU1B1D5i0PRYRxkVS9N_ODo.Yp_TsewMVo3Mj1QL2HXTE7BQ5ySQguUIN3ZujX0IxMFD1vJfRxHdwXFweg--&partNumber=1&ConnectionName=aws-config01" \
   --data-binary @/tmp/large-part1.bin \
   -H "Content-Type: application/octet-stream"
 ```
 
 **Response:**
 ```
+HTTP/1.1 100 Continue
+
 HTTP/1.1 200 OK
-Etag: f1e52a8409901065abbeb82ed79ca42d
+Etag: 7387d9e076aeb5b8871e36e773868635
 Vary: Origin
-X-Amz-Id-2: 1774412461
-X-Amz-Request-Id: 1774412461
-Date: Wed, 25 Mar 2026 04:21:01 GMT
+X-Amz-Id-2: 1774856993
+X-Amz-Request-Id: 1774856993
+Date: Mon, 30 Mar 2026 07:49:53 GMT
 Content-Length: 0
 ```
 
@@ -569,12 +579,12 @@ Content-Length: 0
 
 **Request:**
 ```bash
-curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=PpR3.h55Lu2CvvB7gMcCfe1e76V966b.odddF_kAh1tbdKo_Z4HWCVIpQkbIUvUW20q_DDDCwdkH5dQaqkO1Z23ZP4be9TOzN1N_59g0JU4ArVX0xhfyacDseG6RpV7ghHafcQb_9wC2yOgp3UJOzA--&ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=DyWKrqlXNp52pMra29i0pYsNOfSwBKTky64I57qTWnJai6ntfbq34nunPJQfQYBtJkoasU1B1D5i0PRYRxkVS9N_ODo.Yp_TsewMVo3Mj1QL2HXTE7BQ5ySQguUIN3ZujX0IxMFD1vJfRxHdwXFweg--&ConnectionName=aws-config01" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
   -d '{
     "Parts": [
-      {"PartNumber": 1, "ETag": "\"f1e52a8409901065abbeb82ed79ca42d\""}
+      {"PartNumber": 1, "ETag": "\"7387d9e076aeb5b8871e36e773868635\""}
     ]
   }'
 ```
@@ -588,7 +598,7 @@ curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spid
     "SystemId": "spider-test-bucket"
   },
   "Key": "large-multipart-file.bin",
-  "ETag": "f4c473f8709573ad54fe52859f100ff8-1"
+  "ETag": "7e9b31e2e1fbea79b26cc366781259ac-1"
 }
 ```
 
@@ -620,9 +630,9 @@ curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/sp
 ```
 HTTP/1.1 204 No Content
 Vary: Origin
-X-Amz-Id-2: 1774412466
-X-Amz-Request-Id: 1774412466
-Date: Wed, 25 Mar 2026 04:21:06 GMT
+X-Amz-Id-2: 1774857693
+X-Amz-Request-Id: 1774857693
+Date: Mon, 30 Mar 2026 08:01:33 GMT
 ```
 
 **Cleanup (optional):**
@@ -639,6 +649,8 @@ curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spide
 # Initiate upload and capture UploadId
 curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploads&ConnectionName=aws-config01" \
   -H "Content-Type: application/octet-stream" -H "Accept: application/json"
+```
+```
 # Upload Part 1 (6MB) using the UploadId from above
 dd if=/dev/urandom of=/tmp/large-part1.bin bs=1M count=6
 curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId}&partNumber=1&ConnectionName=aws-config01" \
@@ -646,8 +658,9 @@ curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spide
 ```
 
 **Request:**
+> **Note:** Replace `{UploadId}` with the `UploadId` returned from the **Initiate Multipart Upload** response in the Prerequisites above.
 ```bash
-curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=PpR3.h55Lu2CvvB7gMcCfe1e76V966b.odddF_kAh1tbdKo_Z4HWCVIpQkbIUvUW20q_DDDCwdkH5dQaqkO1Z23ZP4be9TOzN1N_59g0JU4ArVX0xhfyacDseG6RpV7ghHafcQb_9wC2yOgp3UJOzA--&list-type=parts&ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId}&list-type=parts&ConnectionName=aws-config01" -H "Accept: application/json"
 ```
 
 **JSON Response Example:**
@@ -658,7 +671,7 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
     "SystemId": "spider-test-bucket"
   },
   "Key": "large-multipart-file.bin",
-  "UploadId": "PpR3.h55Lu2CvvB7gMcCfe1e76V966b.odddF_kAh1tbdKo_Z4HWCVIpQkbIUvUW20q_DDDCwdkH5dQaqkO1Z23ZP4be9TOzN1N_59g0JU4ArVX0xhfyacDseG6RpV7ghHafcQb_9wC2yOgp3UJOzA--",
+  "UploadId": "tzmFwRcpKwbvbXhdac_FpqPznAR9bd3DTp6o9Z7zOwkJHOBvbPvbXhN3_hl9BzZ55qxHfW_zABVUXY67nEjIBFWt870hCjJwof7o7dsxsHAcAUuVKOlv5N8rdcKbGBvSx0fJJWr4wkmf7rxbbb6B_Q--",
   "PartNumberMarker": 0,
   "NextPartNumberMarker": 1,
   "MaxParts": 1000,
@@ -666,14 +679,14 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
   "Parts": [
     {
       "PartNumber": 1,
-      "LastModified": "2026-03-25T04:21:01Z",
-      "ETag": "\"f1e52a8409901065abbeb82ed79ca42d\"",
+      "LastModified": "2026-03-30T08:36:09Z",
+      "ETag": "\"89c8e427615fc3ad7b37d1c0454e10e0\"",
       "Size": 6291456
     }
   ],
   "Initiator": {
-    "ID": "arn:aws:iam::635484366616:user/powerkim",
-    "DisplayName": "powerkim"
+    "ID": "arn:aws:iam::123456789123:user/spider",
+    "DisplayName": "spider"
   },
   "Owner": {
     "ID": "7d9f77b078e963b2aca023ffa7dc39a3cac3b138397f2214d2d66e33bee3384d",
@@ -689,7 +702,6 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
 
 **Cleanup (optional):**
 ```bash
-# Abort the multipart upload
 curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId}&ConnectionName=aws-config01"
 curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
@@ -721,32 +733,18 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
   "KeyMarker": "",
   "UploadIDMarker": "",
   "NextKeyMarker": "large-multipart-file.bin",
-  "NextUploadIDMarker": "PpR3.h55Lu2CvvB7gMcCfe1e76V966b.odddF_kAh1tbdKo_Z4HWCVIpQkbIUvUW20q_DDDCwdkH5dQaqkO1Z23ZP4be9TOzN1N_59g0JU4ArVX0xhfyacDseG6RpV7ghHafcQb_9wC2yOgp3UJOzA--",
+  "NextUploadIDMarker": "BD7lUV6tsO8y40ogABkRaf5kNF3azVirP3Uq54nEHLh0_nS0GPN9zsMI903hxTghq3lAfFbnnSeyUAFY8ujApmPvWM6dbPptHVcftDw1WsSp1Lh83aBSSX6SvQSCHsK69S9A.PJWYAz5yIUIh2Y3ng--",
   "MaxUploads": 1000,
   "IsTruncated": false,
   "Uploads": [
     {
-      "Key": "abort-test-file.bin",
-      "UploadID": "rDPU2jkv2UIltZLI5.e.TD0iQxKrWaSrxSKylorBm5iq3VU44DBvLCAfVxpecqiDqIpvWWNCbAP5oCOmRLOzkIlG1dg2IpYVMZP_8zb0qkuipOfAdgd6xW.eIqXvpRaJRiX8a18asY4nIfjl6QmRAg--",
-      "Initiated": "2026-03-25T04:21:05Z",
-      "StorageClass": "STANDARD",
-      "Initiator": {
-        "ID": "arn:aws:iam::635484366616:user/powerkim",
-        "DisplayName": "powerkim"
-      },
-      "Owner": {
-        "ID": "7d9f77b078e963b2aca023ffa7dc39a3cac3b138397f2214d2d66e33bee3384d",
-        "DisplayName": ""
-      }
-    },
-    {
       "Key": "large-multipart-file.bin",
-      "UploadID": "PpR3.h55Lu2CvvB7gMcCfe1e76V966b.odddF_kAh1tbdKo_Z4HWCVIpQkbIUvUW20q_DDDCwdkH5dQaqkO1Z23ZP4be9TOzN1N_59g0JU4ArVX0xhfyacDseG6RpV7ghHafcQb_9wC2yOgp3UJOzA--",
-      "Initiated": "2026-03-25T04:20:54Z",
+      "UploadID": "BD7lUV6tsO8y40ogABkRaf5kNF3azVirP3Uq54nEHLh0_nS0GPN9zsMI903hxTghq3lAfFbnnSeyUAFY8ujApmPvWM6dbPptHVcftDw1WsSp1Lh83aBSSX6SvQSCHsK69S9A.PJWYAz5yIUIh2Y3ng--",
+      "Initiated": "2026-03-30T08:28:59Z",
       "StorageClass": "STANDARD",
       "Initiator": {
-        "ID": "arn:aws:iam::635484366616:user/powerkim",
-        "DisplayName": "powerkim"
+        "ID": "arn:aws:iam::123456789123:user/spider",
+        "DisplayName": "spider"
       },
       "Owner": {
         "ID": "7d9f77b078e963b2aca023ffa7dc39a3cac3b138397f2214d2d66e33bee3384d",
@@ -768,7 +766,6 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
 
 **Cleanup (optional):**
 ```bash
-# Abort all pending multipart uploads
 curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId}&ConnectionName=aws-config01"
 curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
@@ -782,8 +779,6 @@ curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/sp
 
 **Part Size Requirements:**
 - Each part (except the last) must be at least 5MB for AWS S3 compatibility
-- Maximum of 10,000 parts per multipart upload
-- Part numbers must be between 1 and 10,000
 
 **ETag Format:**
 - Single uploads: Standard MD5 hash (e.g., `"f1e52a8409901065abbeb82ed79ca42d"`)
