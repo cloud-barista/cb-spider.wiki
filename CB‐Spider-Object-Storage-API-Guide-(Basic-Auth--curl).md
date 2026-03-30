@@ -34,7 +34,7 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3?Conne
 ```
 
 > **Note**: This is CB-Spider's own authentication method and is **not compatible** with standard AWS S3 tools (AWS CLI, awscurl, boto3, etc.).  
-> For AWS SigV4-based authentication compatible with those tools, see [Object-Storage-API-Guide-SigV4](Object-Storage-API-Guide-SigV4).
+> For AWS SigV4-based authentication compatible with those tools, see [Object Storage API Guide (SigV4)](CB‐Spider-Object-Storage-API-Guide-(SigV4---awscurl)).
 
 ## API List
 
