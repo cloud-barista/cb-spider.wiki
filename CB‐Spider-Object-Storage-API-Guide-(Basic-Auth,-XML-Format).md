@@ -564,6 +564,7 @@ Content-Length: 0
 
 ### Complete Multipart Upload
 
+**Prerequisites:** Upload all required parts and have their ETags ready.
 > **Note:** Replace `{UploadId}` with the `UploadId` from the **Initiate Multipart Upload** response, and replace `{ETag of Part 1}` with the `ETag` value from the **Upload Part** response (e.g., `"11be3e8737b74ecddc59633f47db4800"`).
 
 **Request:**
