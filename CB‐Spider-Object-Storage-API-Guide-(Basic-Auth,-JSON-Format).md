@@ -578,9 +578,9 @@ Content-Length: 0
 > **Note:** Replace `{UploadId}` with the `UploadId` from the **Initiate Multipart Upload** response, and replace `{ETag of Part 1}` with the `ETag` value from the **Upload Part** response (e.g., `"7387d9e076aeb5b8871e36e773868635"`).
 
 **Request:**
-# Replace {UploadId} with UploadId from Initiate Multipart Upload response
-# Replace {ETag of Part 1} with ETag from Upload Part response (e.g. "c853c31bc491fa878d4129c6089613ea")
 ```bash
+# Replace {UploadId} with UploadId from Initiate Multipart Upload response
+# Replace {ETag of Part 1} with ETag from Upload Part response (e.g. "7387d9e076aeb5b8871e36e773868635")
 curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId from Initiate response}&ConnectionName=aws-config01" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
