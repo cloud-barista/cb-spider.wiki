@@ -554,7 +554,7 @@ dd if=/dev/urandom of=/tmp/large-part1.bin bs=1M count=6
 **Request:**
 ```bash
 # Upload Part 1 (6MB)
-curl -u admin:your-secure-password -i -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=DyWKrqlXNp52pMra29i0pYsNOfSwBKTky64I57qTWnJai6ntfbq34nunPJQfQYBtJkoasU1B1D5i0PRYRxkVS9N_ODo.Yp_TsewMVo3Mj1QL2HXTE7BQ5ySQguUIN3ZujX0IxMFD1vJfRxHdwXFweg--&partNumber=1&ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -i -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId from Initiate response}&partNumber=1&ConnectionName=aws-config01" \
   --data-binary @/tmp/large-part1.bin \
   -H "Content-Type: application/octet-stream"
 ```
@@ -578,13 +578,15 @@ Content-Length: 0
 > **Note:** Replace `{UploadId}` with the `UploadId` from the **Initiate Multipart Upload** response, and replace `{ETag of Part 1}` with the `ETag` value from the **Upload Part** response (e.g., `"7387d9e076aeb5b8871e36e773868635"`).
 
 **Request:**
+# Replace {UploadId} with UploadId from Initiate Multipart Upload response
+# Replace {ETag of Part 1} with ETag from Upload Part response (e.g. "c853c31bc491fa878d4129c6089613ea")
 ```bash
-curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=DyWKrqlXNp52pMra29i0pYsNOfSwBKTky64I57qTWnJai6ntfbq34nunPJQfQYBtJkoasU1B1D5i0PRYRxkVS9N_ODo.Yp_TsewMVo3Mj1QL2HXTE7BQ5ySQguUIN3ZujX0IxMFD1vJfRxHdwXFweg--&ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId from Initiate response}&ConnectionName=aws-config01" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
   -d '{
     "Parts": [
-      {"PartNumber": 1, "ETag": "\"7387d9e076aeb5b8871e36e773868635\""}
+      {"PartNumber": 1, "ETag": "\"{ETag of Part 1}\""}
     ]
   }'
 ```
