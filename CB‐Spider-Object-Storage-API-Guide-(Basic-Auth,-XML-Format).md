@@ -570,6 +570,8 @@ Content-Length: 0
 
 ### Complete Multipart Upload
 
+> **Note:** Replace `{UploadId}` with the `UploadId` from the **Initiate Multipart Upload** response, and replace `{ETag of Part 1}` with the `ETag` value from the **Upload Part** response (e.g., `"11be3e8737b74ecddc59633f47db4800"`). 
+
 **Request:**
 ```bash
 curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=kV_e4h9EH4iTt7Z768Kpofte5iBAB.IZIY1JJxOeMHX0FGkLrDxIPqDMFJ.GvvgePz6ELL1GJEgFXGJv62xXNqT2EQZ_7QmGnT7A97jZOTSownfANTgybigT1MKfhJ.jya1aaH3wevwLMQrY_BJaSA--&ConnectionName=aws-config01" \
