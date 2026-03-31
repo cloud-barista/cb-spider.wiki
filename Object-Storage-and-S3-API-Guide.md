@@ -134,8 +134,8 @@
 
 ## 4. CB-Spider S3 API 활용
 - [CB-Spider Object Storage API Guide (CB 표준, Basic Auth / JSON Format)](CB‐Spider-Object-Storage-API-Guide-(Basic-Auth,-JSON-Format))
-- [CB-Spider Object Storage API Guide (AWS 호환, SigV4 / XML Format)](CB‐Spider-Object-Storage-API-Guide-(SigV4,-XML-Format))
 - [CB-Spider Object Storage API Guide (AWS 호환, Basic Auth / XML Format)](CB‐Spider-Object-Storage-API-Guide-(Basic-Auth,-XML-Format))
+- [CB-Spider Object Storage API Guide (AWS 호환, SigV4 / XML Format)](CB‐Spider-Object-Storage-API-Guide-(SigV4,-XML-Format))
 - [CB-Spider Object Storage API Swagger UI](https://cloud-barista.github.io/api/?url=https://raw.githubusercontent.com/cloud-barista/cb-spider/master/api/swagger.yaml#/%5BS3%20Object%20Storage%20Management%5D)
 
 <br>
