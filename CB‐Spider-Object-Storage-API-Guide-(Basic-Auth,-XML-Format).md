@@ -565,17 +565,19 @@ Content-Length: 0
 ### Complete Multipart Upload
 
 **Prerequisites:** Upload all required parts and have their ETags ready.
-> **Note:** Replace `{UploadId}` with the `UploadId` from the **Initiate Multipart Upload** response, and replace `{ETag of Part 1}` with the `ETag` value from the **Upload Part** response (e.g., `"11be3e8737b74ecddc59633f47db4800"`).
+> **Note:** Replace `{UploadId}` with the `UploadId` from the **Initiate Multipart Upload** response, and replace `{ETag of Part 1}` with the `ETag` value from the **Upload Part** response (e.g., `"2b669f2a67dc844c135b3cf21a5d030e"`).
 
 **Request:**
 ```bash
-curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=343OwmR5colrDYyajh4V4VK5zgOjtVzZYOR_I.EDaJ_JSQuYjo9uj12zFd3VwXhDXeg7gaysMQk6iuHmXSPWXIzBqBBVmvM6BvVJWvTXI.noOIWth5zydwoYAhKSGhhXIQLg6TxjO3eybjPzApfkoA--&ConnectionName=aws-config01" \
+# Replace {UploadId} with UploadId from Initiate Multipart Upload response
+# Replace {ETag of Part 1} with ETag from Upload Part response (e.g. "2b669f2a67dc844c135b3cf21a5d030e")
+curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId from Initiate response}&ConnectionName=aws-config01" \
   -H "Content-Type: application/xml" \
   -d '<?xml version="1.0" encoding="UTF-8"?>
 <CompleteMultipartUpload>
   <Part>
     <PartNumber>1</PartNumber>
-    <ETag>"2b669f2a67dc844c135b3cf21a5d030e"</ETag>
+    <ETag>"{ETag of Part 1}"</ETag>
   </Part>
 </CompleteMultipartUpload>'
 ```
