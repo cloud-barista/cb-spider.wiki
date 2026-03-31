@@ -127,7 +127,7 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3?Conne
   <Buckets>
     <Bucket>
       <Name>spider-test-bucket</Name>
-      <CreationDate>2026-03-25T05:50:42Z</CreationDate>
+      <CreationDate>2026-03-31T01:05:32Z</CreationDate>
     </Bucket>
   </Buckets>
 </ListAllMyBucketsResult>
@@ -143,7 +143,7 @@ curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/sp
 
 **Request:**
 ```bash
-curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -i -X PUT "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
 
 **Response:**
@@ -151,10 +151,9 @@ curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spide
 HTTP/1.1 200 OK
 Location: /spider-test-bucket
 Vary: Origin
-X-Amz-Id-2: 1774417848
-X-Amz-Request-Id: 1774417848
-Date: Wed, 25 Mar 2026 05:50:48 GMT
-Content-Length: 0
+X-Amz-Id-2: 1774919313
+X-Amz-Request-Id: 1774919313
+Date: Tue, 31 Mar
 ```
 
 ### Get Bucket Info
@@ -183,7 +182,7 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
   <IsTruncated>false</IsTruncated>
   <Contents>
     <Key>sample.txt</Key>
-    <LastModified>2026-03-25T05:50:51Z</LastModified>
+    <LastModified>2026-03-31T01:09:11Z</LastModified>
     <ETag>d90b98bda557e77b5401019d4da1c383</ETag>
     <Size>25</Size>
     <StorageClass>STANDARD</StorageClass>
@@ -213,14 +212,16 @@ curl -u admin:your-secure-password -I "http://localhost:1024/spider/s3/spider-te
 ```
 HTTP/1.1 200 OK
 Vary: Origin
-X-Amz-Id-2: 1774417852
-X-Amz-Request-Id: 1774417852
-Date: Wed, 25 Mar 2026 05:50:52 GMT
+X-Amz-Id-2: 1774919429
+X-Amz-Request-Id: 1774919429
+Date: Tue, 31 Mar 2026 01:10:29 GMT
 ```
 
 **Response for non-existing bucket:**
 ```
 HTTP/1.1 403 Forbidden
+Vary: Origin
+Date: Tue, 31 Mar 2026 01:10:51 GMT
 ```
 
 **Cleanup (optional):**
@@ -260,16 +261,16 @@ curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spide
 
 **Request:**
 ```bash
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
+curl -u admin:your-secure-password -i -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket?ConnectionName=aws-config01"
 ```
 
 **Response:**
 ```
 HTTP/1.1 204 No Content
 Vary: Origin
-X-Amz-Id-2: 1774417862
-X-Amz-Request-Id: 1774417862
-Date: Wed, 25 Mar 2026 05:51:02 GMT
+X-Amz-Id-2: 1774919561
+X-Amz-Request-Id: 1774919561
+Date: Tue, 31 Mar 2026 01:12:41 GMT
 ```
 
 ## 2. Object Management
@@ -286,7 +287,7 @@ echo "Hello CB-Spider S3 Test!" > /tmp/local-file.txt
 
 **Request:**
 ```bash
-curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -i -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/test-file.txt?ConnectionName=aws-config01" \
   --data-binary @/tmp/local-file.txt \
   -H "Content-Type: text/plain"
 ```
@@ -296,9 +297,9 @@ curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spide
 HTTP/1.1 200 OK
 Etag: d90b98bda557e77b5401019d4da1c383
 Vary: Origin
-X-Amz-Id-2: 1774417866
-X-Amz-Request-Id: 1774417866
-Date: Wed, 25 Mar 2026 05:51:06 GMT
+X-Amz-Id-2: 1774919621
+X-Amz-Request-Id: 1774919621
+Date: Tue, 31 Mar 2026 01:13:41 GMT
 Content-Length: 0
 ```
 
@@ -326,15 +327,6 @@ curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spid
 ```
 
 **Response:**
-```
-HTTP/1.1 200 OK
-Content-Length: 136
-Content-Type: application/xml
-Vary: Origin
-X-Amz-Request-Id: 1774417867
-Date: Wed, 25 Mar 2026 05:51:07 GMT
-```
-
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <UploadResult>
@@ -375,7 +367,6 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
 
 **Response:**
 ```
-Hello CB-Spider S3 Test!
 ```
 
 **Cleanup (optional):**
@@ -407,11 +398,11 @@ HTTP/1.1 200 OK
 Content-Length: 25
 Content-Type: text/plain; charset=utf-8
 Etag: d90b98bda557e77b5401019d4da1c383
-Last-Modified: Wed, 25 Mar 2026 05:51:09 GMT
+Last-Modified: Tue, 31 Mar 2026 01:19:27 GMT
 Vary: Origin
-X-Amz-Id-2: 1774417869
-X-Amz-Request-Id: 1774417869
-Date: Wed, 25 Mar 2026 05:51:09 GMT
+X-Amz-Id-2: 1774919968
+X-Amz-Request-Id: 1774919968
+Date: Tue, 31 Mar 2026 01:19:28 GMT
 ```
 
 **Cleanup (optional):**
@@ -441,9 +432,9 @@ curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/sp
 ```
 HTTP/1.1 204 No Content
 Vary: Origin
-X-Amz-Id-2: 1774417871
-X-Amz-Request-Id: 1774417871
-Date: Wed, 25 Mar 2026 05:51:11 GMT
+X-Amz-Id-2: 1774920021
+X-Amz-Request-Id: 1774920021
+Date: Tue, 31 Mar 2026 01:20:21 GMT
 ```
 
 **Cleanup (optional):**
@@ -536,7 +527,7 @@ curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spid
 <InitiateMultipartUploadResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
   <Bucket>spider-test-bucket</Bucket>
   <Key>large-multipart-file.bin</Key>
-  <UploadId>kV_e4h9EH4iTt7Z768Kpofte5iBAB.IZIY1JJxOeMHX0FGkLrDxIPqDMFJ.GvvgePz6ELL1GJEgFXGJv62xXNqT2EQZ_7QmGnT7A97jZOTSownfANTgybigT1MKfhJ.jya1aaH3wevwLMQrY_BJaSA--</UploadId>
+  <UploadId>343OwmR5colrDYyajh4V4VK5zgOjtVzZYOR_I.EDaJ_JSQuYjo9uj12zFd3VwXhDXeg7gaysMQk6iuHmXSPWXIzBqBBVmvM6BvVJWvTXI.noOIWth5zydwoYAhKSGhhXIQLg6TxjO3eybjPzApfkoA--</UploadId>
 </InitiateMultipartUploadResult>
 ```
 
@@ -550,37 +541,40 @@ dd if=/dev/urandom of=/tmp/large-part1.bin bs=1M count=6
 ```
 
 **Request:**
+> **Note:** Replace the `uploadId` value below with the `UploadId` returned from the **Initiate Multipart Upload** response above.
 ```bash
 # Upload Part 1 (6MB)
-curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=kV_e4h9EH4iTt7Z768Kpofte5iBAB.IZIY1JJxOeMHX0FGkLrDxIPqDMFJ.GvvgePz6ELL1GJEgFXGJv62xXNqT2EQZ_7QmGnT7A97jZOTSownfANTgybigT1MKfhJ.jya1aaH3wevwLMQrY_BJaSA--&partNumber=1&ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -i -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId from Initiate response}&partNumber=1&ConnectionName=aws-config01" \
   --data-binary @/tmp/large-part1.bin \
   -H "Content-Type: application/octet-stream"
 ```
 
 **Response:**
 ```
+HTTP/1.1 100 Continue
+
 HTTP/1.1 200 OK
-Etag: 2019547bb49351d2a1ef78c54c898256
+Etag: 2b669f2a67dc844c135b3cf21a5d030e
 Vary: Origin
-X-Amz-Id-2: 1774417880
-X-Amz-Request-Id: 1774417880
-Date: Wed, 25 Mar 2026 05:51:20 GMT
+X-Amz-Id-2: 1774920809
+X-Amz-Request-Id: 1774920809
+Date: Tue, 31 Mar 2026 01:33:29 GMT
 Content-Length: 0
 ```
 
 ### Complete Multipart Upload
 
-> **Note:** Replace `{UploadId}` with the `UploadId` from the **Initiate Multipart Upload** response, and replace `{ETag of Part 1}` with the `ETag` value from the **Upload Part** response (e.g., `"11be3e8737b74ecddc59633f47db4800"`). 
+> **Note:** Replace `{UploadId}` with the `UploadId` from the **Initiate Multipart Upload** response, and replace `{ETag of Part 1}` with the `ETag` value from the **Upload Part** response (e.g., `"11be3e8737b74ecddc59633f47db4800"`).
 
 **Request:**
 ```bash
-curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=kV_e4h9EH4iTt7Z768Kpofte5iBAB.IZIY1JJxOeMHX0FGkLrDxIPqDMFJ.GvvgePz6ELL1GJEgFXGJv62xXNqT2EQZ_7QmGnT7A97jZOTSownfANTgybigT1MKfhJ.jya1aaH3wevwLMQrY_BJaSA--&ConnectionName=aws-config01" \
+curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=343OwmR5colrDYyajh4V4VK5zgOjtVzZYOR_I.EDaJ_JSQuYjo9uj12zFd3VwXhDXeg7gaysMQk6iuHmXSPWXIzBqBBVmvM6BvVJWvTXI.noOIWth5zydwoYAhKSGhhXIQLg6TxjO3eybjPzApfkoA--&ConnectionName=aws-config01" \
   -H "Content-Type: application/xml" \
   -d '<?xml version="1.0" encoding="UTF-8"?>
 <CompleteMultipartUpload>
   <Part>
     <PartNumber>1</PartNumber>
-    <ETag>"2019547bb49351d2a1ef78c54c898256"</ETag>
+    <ETag>"2b669f2a67dc844c135b3cf21a5d030e"</ETag>
   </Part>
 </CompleteMultipartUpload>'
 ```
@@ -592,7 +586,7 @@ curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spid
   <Location>/spider-test-bucket/large-multipart-file.bin</Location>
   <Bucket>spider-test-bucket</Bucket>
   <Key>large-multipart-file.bin</Key>
-  <ETag>7de3476309ee7a0eefe6fdaeb452c8bc-1</ETag>
+  <ETag>1cdb33b6f6a46305cdb2500ab69d1c5b-1</ETag>
 </CompleteMultipartUploadResult>
 ```
 
