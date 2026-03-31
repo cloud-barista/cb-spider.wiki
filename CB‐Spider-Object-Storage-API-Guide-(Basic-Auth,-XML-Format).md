@@ -577,7 +577,7 @@ curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spid
 <CompleteMultipartUpload>
   <Part>
     <PartNumber>1</PartNumber>
-    <ETag>"{ETag of Part 1}"</ETag>
+    <ETag>{ETag of Part 1}</ETag>
   </Part>
 </CompleteMultipartUpload>'
 ```
