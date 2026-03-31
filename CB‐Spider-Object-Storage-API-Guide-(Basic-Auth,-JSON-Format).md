@@ -586,7 +586,7 @@ curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spid
   -H "Accept: application/json" \
   -d '{
     "Parts": [
-      {"PartNumber": 1, "ETag": "\"{ETag of Part 1}\""}
+      {"PartNumber": 1, "ETag": "{ETag of Part 1}"}
     ]
   }'
 ```
