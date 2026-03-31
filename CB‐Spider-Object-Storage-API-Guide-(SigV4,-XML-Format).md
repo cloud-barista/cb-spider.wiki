@@ -661,7 +661,7 @@ awscurl --service s3 \
 <CompleteMultipartUpload>
   <Part>
     <PartNumber>1</PartNumber>
-    <ETag>"{ETag of Part 1}"</ETag>
+    <ETag>{ETag of Part 1}</ETag>
   </Part>
 </CompleteMultipartUpload>'
 ```
