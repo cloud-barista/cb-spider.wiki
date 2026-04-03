@@ -813,7 +813,7 @@ awscurl --service s3 \
 
 ### List Multipart Uploads
 
-**Prerequisites:** Initiate at least one multipart upload and leave it pending.
+**Prerequisites:** Initiate at least one multipart upload and leave it pending (do not complete or abort it).
 ```bash
 # Create bucket
 awscurl --service s3 \
