@@ -927,7 +927,7 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
       }
     }
   ],
-  "DeleteMarker": null
+  "DeleteMarker": []
 }
 ```
 
@@ -1000,7 +1000,7 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
       }
     }
   ],
-  "DeleteMarker": null
+  "DeleteMarker": []
 }
 ```
 
@@ -1475,7 +1475,7 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
   "Marker": "",
   "MaxKeys": 1000,
   "IsTruncated": false,
-  "Contents": null
+  "Contents": []
 }
 ```
 
