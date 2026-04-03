@@ -1406,6 +1406,8 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/presi
 
 **Usage Example:**
 ```bash
+# Create a file to upload
+echo "Hello CB-Spider S3 SigV4 Test!" > /tmp/local-file.txt
 # Upload a file using the generated PreSigned URL
 curl -u admin:your-secure-password -X PUT "{PresignedURL}" --data-binary "@/tmp/local-file.txt" -H "Content-Type: text/plain"
 ```
