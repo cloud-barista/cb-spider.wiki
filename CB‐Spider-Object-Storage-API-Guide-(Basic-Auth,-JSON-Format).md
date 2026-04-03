@@ -1409,7 +1409,7 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/presi
 # Create a file to upload
 echo "Hello CB-Spider S3 SigV4 Test!" > /tmp/local-file.txt
 # Upload a file using the generated PreSigned URL
-curl -u admin:your-secure-password -X PUT "{PresignedURL}" --data-binary "@/tmp/local-file.txt" -H "Content-Type: text/plain"
+curl -X PUT "{PresignedURL}" --data-binary "@/tmp/local-file.txt" -H "Content-Type: text/plain"
 ```
 > Note: This feature is unique to CB-Spider and not part of AWS S3 standard.
 
