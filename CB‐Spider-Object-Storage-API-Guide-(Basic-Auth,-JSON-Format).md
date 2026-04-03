@@ -1176,6 +1176,8 @@ curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/sp
 
 ### Test CORS with OPTIONS Request
 
+> **Note:** CORS preflight requests are sent by browsers without credentials. Use plain `curl` (no auth).
+
 **Prerequisites:** Create a bucket and set a CORS configuration.
 ```bash
 # Create bucket
