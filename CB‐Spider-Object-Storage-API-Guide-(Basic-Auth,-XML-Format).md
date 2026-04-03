@@ -613,17 +613,18 @@ curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spid
 ```
 
 **Request:**
+> **Note:** Replace `{UploadId}` with the `UploadId` returned from the **Initiate Multipart Upload** response above.
 ```bash
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/abort-test-file.bin?uploadId=ad4N_h99yxY9bH08vEzhEu2G92VYGlfufiBmTGADdLDikRh06TjedDE2MQPFnF9t6WHmAqwdAsKqTwXEgk6cGcQQO482MimY0rdaQ0lzrRKm.3iYmAqOLa8XolWbXqxiX_5mBkYoC43Cb1YNnJ_GVw--&ConnectionName=aws-config01"
+curl -u admin:your-secure-password -i -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/abort-test-file.bin?uploadId={UploadId from Initiate response}&ConnectionName=aws-config01"
 ```
 
 **Response:**
 ```
 HTTP/1.1 204 No Content
 Vary: Origin
-X-Amz-Id-2: 1774417886
-X-Amz-Request-Id: 1774417886
-Date: Wed, 25 Mar 2026 05:51:26 GMT
+X-Amz-Id-2: 1775198576
+X-Amz-Request-Id: 1775198576
+Date: Fri, 03 Apr 2026 06:42:56 GMT
 ```
 
 **Cleanup (optional):**
@@ -640,6 +641,8 @@ curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spide
 # Initiate upload and capture UploadId
 curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploads&ConnectionName=aws-config01" \
   -H "Content-Type: application/octet-stream"
+```
+```
 # Upload Part 1 (6MB) using the UploadId from above
 dd if=/dev/urandom of=/tmp/large-part1.bin bs=1M count=6
 curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId}&partNumber=1&ConnectionName=aws-config01" \
@@ -647,8 +650,9 @@ curl -u admin:your-secure-password -X PUT "http://localhost:1024/spider/s3/spide
 ```
 
 **Request:**
+> **Note:** Replace `{UploadId}` with the `UploadId` returned from the **Initiate Multipart Upload** response in the Prerequisites above.
 ```bash
-curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId=kV_e4h9EH4iTt7Z768Kpofte5iBAB.IZIY1JJxOeMHX0FGkLrDxIPqDMFJ.GvvgePz6ELL1GJEgFXGJv62xXNqT2EQZ_7QmGnT7A97jZOTSownfANTgybigT1MKfhJ.jya1aaH3wevwLMQrY_BJaSA--&list-type=parts&ConnectionName=aws-config01"
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spider-test-bucket/large-multipart-file.bin?uploadId={UploadId from Initiate response}&list-type=parts&ConnectionName=aws-config01"
 ```
 
 **Response Example:**
@@ -657,15 +661,15 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
 <ListPartsResult>
   <Bucket>spider-test-bucket</Bucket>
   <Key>large-multipart-file.bin</Key>
-  <UploadId>kV_e4h9EH4iTt7Z768Kpofte5iBAB.IZIY1JJxOeMHX0FGkLrDxIPqDMFJ.GvvgePz6ELL1GJEgFXGJv62xXNqT2EQZ_7QmGnT7A97jZOTSownfANTgybigT1MKfhJ.jya1aaH3wevwLMQrY_BJaSA--</UploadId>
+  <UploadId>ZnkEEh._l9oTW2PiMRffyqak75ujkL_oX9gObXos1mIiAKJxCWii3fM8CsCEOXm_51caZ1yQ2fJYinYZNmqa5sIZszPMMlyDZP56v4I5efwJZ4Nf987uAMwsf0nsgmjgHEEMKqJ60YPs4ZfYooJ9TA--</UploadId>
   <PartNumberMarker>0</PartNumberMarker>
   <NextPartNumberMarker>1</NextPartNumberMarker>
   <MaxParts>1000</MaxParts>
   <IsTruncated>false</IsTruncated>
   <Part>
     <PartNumber>1</PartNumber>
-    <LastModified>2026-03-25T05:51:37Z</LastModified>
-    <ETag>"2e18ed391408e11f548ff5a9ce320ffc"</ETag>
+    <LastModified>2026-04-03T06:53:22Z</LastModified>
+    <ETag>&#34;6232919ebd4d085e3e635766b3f3e21a&#34;</ETag>
     <Size>6291456</Size>
   </Part>
   <Initiator>
@@ -714,13 +718,13 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
   <KeyMarker></KeyMarker>
   <UploadIdMarker></UploadIdMarker>
   <NextKeyMarker>large-multipart-file.bin</NextKeyMarker>
-  <NextUploadIdMarker>SUtBfloGxNjHeOxpQ7K3nOG5zYxA14z5HCkdzVEY4D.E1FwdvKd_Z_Gw6uvP3L7JXBfRxmxaVAzyYjngOmYjvMEJ4JIk6J2rYL6ToUwDEtbMmEtoFvM8rHVuP71q_BcVfz6H6u5FvZ26ZSvkZbMLxQ--</NextUploadIdMarker>
+  <NextUploadIdMarker>cR3KvhAF697kiQK1J.pKKusbjueVTwePYSUKDQW9NElQwuxUEm0dObjaDSDv4q9ZP.M2MQ_XyTE2f9DZQ1li3imz78Kmo5AJ9eATxoA88jMU_CsWqSTEpVUqWbjSqw3ig3g0Bzh_8S.EF84wZ0lugg--</NextUploadIdMarker>
   <MaxUploads>1000</MaxUploads>
   <IsTruncated>false</IsTruncated>
   <Upload>
     <Key>large-multipart-file.bin</Key>
-    <UploadId>SUtBfloGxNjHeOxpQ7K3nOG5zYxA14z5HCkdzVEY4D.E1FwdvKd_Z_Gw6uvP3L7JXBfRxmxaVAzyYjngOmYjvMEJ4JIk6J2rYL6ToUwDEtbMmEtoFvM8rHVuP71q_BcVfz6H6u5FvZ26ZSvkZbMLxQ--</UploadId>
-    <Initiated>2026-03-25T05:51:39Z</Initiated>
+    <UploadId>cR3KvhAF697kiQK1J.pKKusbjueVTwePYSUKDQW9NElQwuxUEm0dObjaDSDv4q9ZP.M2MQ_XyTE2f9DZQ1li3imz78Kmo5AJ9eATxoA88jMU_CsWqSTEpVUqWbjSqw3ig3g0Bzh_8S.EF84wZ0lugg--</UploadId>
+    <Initiated>2026-04-03T07:01:10Z</Initiated>
     <StorageClass>STANDARD</StorageClass>
     <Initiator>
       <ID>arn:aws:iam::123456789123:user/spider</ID>
