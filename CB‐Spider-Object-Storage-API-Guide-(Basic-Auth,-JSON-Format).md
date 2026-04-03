@@ -624,8 +624,9 @@ curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/s3/spid
 ```
 
 **Request:**
+> **Note:** Replace `{UploadId}` with the `UploadId` returned from the **Initiate Multipart Upload** response above.
 ```bash
-curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/abort-test-file.bin?uploadId=CG43ZrmI4QW32X7SK7BjLPWHpvK6S1KEAEaDMWLf4ZgGzUDm7ljIRQuX4SQ.oE46lytpZLu1DfuYZGUlsIWLs3hnchlRrOPNQbU4qRh.iYersWZmKUfFWwNGf4BqocYp0gRsMK46nc0w3heXEcCqow--&ConnectionName=aws-config01"
+curl -u admin:your-secure-password -i -X DELETE "http://localhost:1024/spider/s3/spider-test-bucket/abort-test-file.bin?uploadId={UploadId from Initiate response}&ConnectionName=aws-config01"
 ```
 
 **Response:**
