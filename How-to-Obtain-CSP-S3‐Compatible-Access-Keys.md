@@ -1,3 +1,27 @@
+# How to Obtain CSP S3‐Compatible Access Keys
+
+---
+
+## Azure
+* #### Storage Account 생성
+  - Azure Portal → `Storage accounts` → `+ Create`
+  - `Storage account name` 입력 (소문자/숫자만, 3-24자)
+  - 나머지 기본 설정 후 `Review + create` → `Create` 클릭
+
+* Storage Account Key 발급
+  - 대상 Storage Account 선택 → `Security + networking` → `Access keys`
+  - `Show` 클릭하여 Key 확인
+  - 발급 받은 다음 Key 값을 활용
+    ```
+    Storage account name: mystorageaccount    ← S3AccessKey (또는 StorageAccountName)
+    key1 (Key): base64encodedkey==            ← S3SecretKey (또는 StorageAccountKey)
+    ```
+
+> **참고**: Versioning Enable/Suspend/Get 등 ARM API 기능을 사용하려면 Service Principal(ClientId/ClientSecret/TenantId) 추가 설정이 필요하다. 상세 내용은 [Azure-S3-(Object-Storage)-Support-Development](Azure-S3-(Object-Storage)-Support-Development)를 참고.
+
+---
+
+
 ## GCP
 * #### Service Account 생성
   - GCP Console → `IAM & Admin` → `Service Accounts`
@@ -14,6 +38,7 @@
     Access Key: XXXX
     Secret: YYYY
     ```
+
 ---
 
 ## IBM
@@ -74,4 +99,3 @@
     Access Key: XXXX
     Secret Key: YYYY
     ```
-
