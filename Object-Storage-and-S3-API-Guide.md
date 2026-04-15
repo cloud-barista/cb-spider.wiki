@@ -61,7 +61,7 @@
 
   - #### ※ CSP별 S3 제공 특이 사항: [PR #1618 참고](https://github.com/cloud-barista/cb-spider/pull/1618)
     - Alibaba: 중국 본토 Region 제외(Domain 설정 등 추가 설정 필요)
-    - Azure: Multipart Upload / Versioning / CORS는 Azure 구조적 제약으로 미지원 ([상세 내용](azure-s3-support.md))
+    - Azure: Multipart Upload / Versioning / CORS는 Azure 구조적 제약으로 미지원 ([상세 내용](Azure-S3-(Object-Storage)-Support-Development))
   - #### ※ [Error Message Examples for Unsupported Features](S3-API-‐-Unsupported-Features-Error-Reference)
 
 <br>
