@@ -1,4 +1,3 @@
-
 ## 1. CB-Spider Object Storage 개요
 - CB-Spider는 멀티 클라우드 Object Storage를 AWS S3 표준 방법 및 호환 API를 이용하여 동일한 형상으로 관리할 수 있다.
 - 사용자는 Bucket을 생성하고, 생성한 Bucket에 Object(파일)을 유일한 Key를 부여하여 저장 및 관리할 수 있다.
@@ -48,6 +47,7 @@
     |   CSP     | Bucket | Object | Multipart Upload | Versioning | CORS | Special |
     |:---------:|:------:|:------:|:---------:|:----------:|:----:|:-------:|
     |   AWS     |   O    |   O    |     O     |     O      |  O   |    O    |
+    |   AZURE   |   O    |   O    |     NA    |     NA     |  NA  |    O    |
     |   GCP     |   O    |   O    |     O     |     O      |  O   |    O    |
     | ALIBABA<br>(중국본토제외)   |   O    |   O    |     O     |     O      |  O   |    O    |
     | TENCENT   |   O    |   O    |     O     |     O      |  O   |    O    |
@@ -61,6 +61,7 @@
 
   - #### ※ CSP별 S3 제공 특이 사항: [PR #1618 참고](https://github.com/cloud-barista/cb-spider/pull/1618)
     - Alibaba: 중국 본토 Region 제외(Domain 설정 등 추가 설정 필요)
+    - Azure: Multipart Upload / Versioning / CORS는 Azure 구조적 제약으로 미지원 ([상세 내용](azure-s3-support.md))
   - #### ※ [Error Message Examples for Unsupported Features](S3-API-‐-Unsupported-Features-Error-Reference)
 
 <br>
