@@ -170,17 +170,17 @@ ARM 작업(Versioning Enable/Suspend/Get)에는 Service Principal 인증이 필�
 | Bucket CRUD | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Object CRUD | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Object Stream | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Multipart Upload | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
+| Multipart Upload | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
 | ListMultipartUploads | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
 | Presigned URL | ✅ | ✅ | ✅(SAS) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Versioning | ✅ | ✅ | ✅⚠️ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| CORS | ✅ | ✅ | ✅⚠️ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Versioning | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
+| CORS | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
 | Delete Marker | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
 | Delete Multiple | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Force Empty | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Force Empty+Delete | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-> ✅⚠️ = 지원하나 Storage Account 전체에 적용 (Bucket 단위 아님)
+> ❌ = 미지원 (해당 CSP 구조적 제약)
 
 ---
 
@@ -190,57 +190,28 @@ ARM 작업(Versioning Enable/Suspend/Get)에는 Service Principal 인증이 필�
 
 - **사유**: Azure Blob Storage는 S3 스타일 Delete Marker를 사용하지 않는다.
 - **Azure 방식**: Soft Delete를 사용하며, 삭제된 blob은 설정된 보존 기간(retention period) 이후 자동 제거된다.
-- **처리**: `"delete markers are not supported by Azure Blob Storage"` 에러 반환
+- **처리**: `"delete markers are not supported by Azure Blob Storage"` 에러 반환 (HTTP 501)
 
-### 8.2 ListMultipartUploads
+### 8.2 Multipart Upload (전체)
 
-- **사유**: Azure Block Blob은 uncommitted blocks를 7일 후 자동 정리하며, 진행 중인 multipart upload 목록을 조회하는 API가 없다.
-- **처리**: `"ListMultipartUploads is not supported by Azure"` 에러 반환
+- **사유**: Azure Block Blob은 uncommitted blocks를 7일 후 자동 정리하며, 진행 중인 multipart upload 목록을 조회하는 API(`ListMultipartUploads`)가 없다. 목록 조회가 불가능하면 업로드 상태 관리가 불완전하므로 Multipart Upload 전체를 미지원으로 처리한다.
+- **영향 함수**: `InitiateMultipartUpload`, `UploadPart`, `CompleteMultipartUpload`, `AbortMultipartUpload`, `ListParts`, `ListMultipartUploads`
+- **처리**: `"multipart upload is not supported by ..."` 에러 반환 (HTTP 501)
+- **대안**: 단일 업로드(`PUT /bucket/object`)를 사용한다.
 
-### 8.3 Versioning 범위 차이
+### 8.3 Versioning (`EnableVersioning`, `SuspendVersioning`, `GetVersioning`, `ListObjectVersions`, `DeleteObjectVersion`)
 
-- **S3 방식**: Bucket(Container) 단위로 Versioning을 Enable/Suspend 할 수 있다.
-- **Azure 방식**: **Storage Account 전체**에 Versioning이 적용된다. 즉, 하나의 Bucket에 Versioning을 활성화하면 같은 Storage Account의 **모든 Container**에 적용된다.
-- **처리**: 정상 동작하나, 영향 범위가 다름을 로그로 경고  
-  `"NOTE: affects all containers in this storage account"`
+- **사유**: Azure Blob Storage의 Versioning은 **Storage Account 전체**에 적용되며, 개별 Container(Bucket) 단위로 제어할 수 없다. S3 API는 Bucket 단위 Versioning을 전제로 하므로 호환되지 않는다.
+- **처리**: `"bucket versioning is not supported by ..."` 에러 반환 (HTTP 501)
 
-### 8.4 CORS 범위 차이
+### 8.4 CORS (`SetBucketCORS`, `GetBucketCORS`, `DeleteBucketCORS`)
 
-- **S3 방식**: Bucket 단위로 CORS 규칙을 설정한다.
-- **Azure 방식**: **Storage Account 전체**에 CORS 규칙이 적용된다.
-- **처리**: 정상 동작하나, Versioning과 같은 범위 제약
-
-### 8.5 null Version ID 처리
-
-- **S3 방식**: Versioning 비활성화 상태에서 업로드된 객체는 `null` version ID를 가진다.
-- **Azure 방식**: 이 개념이 없으며, version ID가 없는 blob은 단순히 최신(current) blob으로 취급된다.
-- **처리**: version ID 없이 blob을 다운로드/삭제하는 것으로 대체
+- **사유**: Azure의 CORS 설정은 **Storage Account 전체**에 적용되며, 개별 Container(Bucket) 단위로 격리할 수 없다. S3 API는 Bucket 단위 CORS를 전제로 하므로 호환되지 않는다.
+- **처리**: `"CORS configuration is not supported by ..."` 에러 반환 (HTTP 501)
 
 ---
 
-## 9. Multipart Upload 구현 상세
-
-Azure는 S3의 Multipart Upload 개념 대신 **Block Blob**을 사용한다:
-
-```
-S3 Multipart                    Azure Block Blob
-─────────────                   ────────────────
-CreateMultipartUpload    →      xid로 uploadID 자체 생성 (서버 호출 없음)
-UploadPart(partN, data)  →      StageBlock(blockID, data)
-CompleteMultipartUpload  →      CommitBlockList(blockIDs)
-AbortMultipartUpload     →      No-op (7일 자동 정리)
-ListParts                →      GetBlockList(Uncommitted)
-ListMultipartUploads     →      ❌ 미지원
-```
-
-### Block ID 생성 규칙
-- 형식: `{uploadID_prefix_8chars}{partNumber_6digits}` → Base64 인코딩
-- 예시: Upload ID `abc12345-xyz` → Part 3 → `abc12345000003` → Base64
-- Azure 제약: 같은 Blob의 모든 Block ID는 동일한 길이(14 bytes)여야 함
-
----
-
-## 10. Presigned URL (SAS Token) 구현
+## 9. Presigned URL (SAS Token) 구현
 
 Azure의 SAS(Shared Access Signature)를 이용하여 S3 Presigned URL과 동일한 기능을 제공한다:
 
