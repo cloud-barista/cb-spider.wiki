@@ -72,13 +72,13 @@
 - S3 인증 등록: CB-Spider Connection의 Credential 정보에 S3 인증 추가 설정 필요
   - 기존 Credential과 동일하여 S3 인증 정보 추가가 불필요한 CSP
     ```
-    [AWS/Alibaba/NCP]
+    [AWS/Alibaba/Tencent/NCP]
     ```
 
   - 기존 Credential에 S3 인증 정보 추가가 필요한 CSP
 
 
-        [GCP/IBM/OpenStack/NHN/KT]
+        [Azure/GCP/IBM/OpenStack/NHN/KT]
 
 
     - (1) 각 CSP Web Console이 제공하는 Key Name을 그대로 활용한 추가 방법
