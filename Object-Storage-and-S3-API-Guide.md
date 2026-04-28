@@ -78,7 +78,7 @@
   - 기존 Credential에 S3 인증 정보 추가가 필요한 CSP
 
 
-        [Azure/GCP/IBM/OpenStack/NHN/KT]
+        [GCP/Azure/IBM/OpenStack/NHN/KT]
 
 
     - (1) 각 CSP Web Console이 제공하는 Key Name을 그대로 활용한 추가 방법
