@@ -102,6 +102,12 @@
               ]
             }'
 
+        [Azure]
+            ... 기존 Credential 정보
+
+            {"Key": "StorageAccountName", "Value": "***"},
+            {"Key": "StorageAccountKey", "Value": "***"}
+
         [IBM]
             ... 기존 Credential 정보
 
