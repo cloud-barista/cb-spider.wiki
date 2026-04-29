@@ -17,7 +17,7 @@
     key1 (Key): base64encodedkey==            ← S3SecretKey (또는 StorageAccountKey)
     ```
 
-> **참고**: Versioning Enable/Suspend/Get 등 ARM API 기능을 사용하려면 Service Principal(ClientId/ClientSecret/TenantId) 추가 설정이 필요하다. 상세 내용은 [Azure-S3-(Object-Storage)-Support-Development](Azure-S3-(Object-Storage)-Support-Development)를 참고.
+> **참고**: ~~Versioning Enable/Suspend/Get 등 ARM API 기능을 사용하려면 Service Principal(ClientId/ClientSecret/TenantId) 추가 설정이 필요하다.~~ 상세 내용은 [Azure-S3-(Object-Storage)-Support-Development](Azure-S3-(Object-Storage)-Support-Development)를 참고.
 
 ---
 
