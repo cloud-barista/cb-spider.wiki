@@ -49,7 +49,7 @@ Wait for output:
 Open **Terminal 2** and verify:
 
 ```bash
-curl -sX GET http://localhost:1024/spider/readyz
+curl -X GET http://localhost:1024/spider/readyz
 ```
 
 ```bash
