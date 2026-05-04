@@ -206,7 +206,7 @@ sequenceDiagram
 ```bash
 # Set Spider access information
 export SPIDER_USERNAME=${SPIDER_USERNAME:-admin}
-export SPIDER_PASSWORD=${SPIDER_PASSWORD:-your-password}
+export SPIDER_PASSWORD=${SPIDER_PASSWORD:-change-your-password}
 export SPIDER_URL="http://localhost:1024/spider"
 ```
 
@@ -216,7 +216,7 @@ export SPIDER_URL="http://localhost:1024/spider"
 mkdir -p ~/.cb-spider
 cat > ~/.cb-spider/.spider-credential << 'EOF'
 SPIDER_USERNAME=admin
-SPIDER_PASSWORD=your-password
+SPIDER_PASSWORD=change-your-password
 EOF
 chmod 600 ~/.cb-spider/.spider-credential
 ```
