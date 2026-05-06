@@ -60,7 +60,7 @@
     ● Legend: O = Provided (Supported), NA = Not Applicable (CSP does not support or unstable)
 
   - #### ※ CSP별 S3 제공 특이 사항: [PR #1618 참고](https://github.com/cloud-barista/cb-spider/pull/1618)
-    - 삭제한 bucket name은 일정 기간 동안 재사용 불가: AWS [48H-72H](https://docs.aws.amazon.com/prescriptive-guidance/latest/defining-bucket-names-data-lakes/faq.html?utm_source=chatgpt.com#q4), Azure [4H-8H](https://www.alibabacloud.com/help/en/oss/user-guide/delete-buckets) 등
+    - 삭제한 bucket name은 일정 기간 동안 재사용 불가: AWS [48H-72H](https://docs.aws.amazon.com/prescriptive-guidance/latest/defining-bucket-names-data-lakes/faq.html?utm_source=chatgpt.com#q4), Alibaba [4H-8H](https://www.alibabacloud.com/help/en/oss/user-guide/delete-buckets) 등
 
     - Alibaba: 중국 본토 Region 지원 제외(Domain 설정 등 추가 설정 필요)
     - Azure: Multipart Upload / Versioning / CORS는 Azure 구조적 제약으로 미지원 ([상세 내용](Azure-S3-(Object-Storage)-Support-Development))
