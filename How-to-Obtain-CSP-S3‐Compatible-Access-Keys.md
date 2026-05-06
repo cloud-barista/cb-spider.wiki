@@ -6,9 +6,9 @@
 * #### Storage Account 생성
   - Azure Portal → `Storage accounts` → `+ Create`
   - `Storage account name` 입력 (소문자/숫자만, 3-24자)
-    - Resource Group 설정 참고
-      - 가급적 별도 Resource Group 생성 및 관리를 추천
-      - 사유: Resource Group 삭제시 포함된 Storage Account 함께 삭제됨
+  - Resource Group 설정 참고
+    - 가급적 별도 Resource Group 생성 및 관리를 추천
+    - 사유: Resource Group 삭제시 포함된 Storage Account 함께 삭제됨
   - 나머지 기본 설정 후 `Review + create` → `Create` 클릭
 
 * Storage Account Key 발급
