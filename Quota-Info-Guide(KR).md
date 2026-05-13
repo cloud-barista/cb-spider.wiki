@@ -18,7 +18,7 @@
 │  ConnectionName (CSP + Region)                              │
 │        │                                                    │
 │        ├── ListQuotaServiceType()                           │
-│        │      └── ServiceType 목록                          │
+│        │      └── ServiceType 목록                           │
 │        │           예: ec2, eks, Compute                    │
 │        │               compute.googleapis.com, ecs          │
 │        │                                                    │
