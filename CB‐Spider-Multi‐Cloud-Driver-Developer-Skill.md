@@ -1,6 +1,6 @@
 # 🕷️ CB-Spider Multi-Cloud Driver Developer
 
-> **Language**: **[English](#)** | [한국어](https://github.com/cloud-barista/cb-spider/wiki/specialized-cb-spider-driver-developer(KR))
+> **Language**: **[English](#)** | [한국어](CB‐Spider-Multi‐Cloud-Driver-Developer-Skill(KR))
 
 > Covers the full development lifecycle for new resource types across 10 CSPs (AWS, Azure, GCP, Alibaba, Tencent, IBM, OpenStack, NCP, NHN, KT) — from API analysis and interface design through parallel driver implementation, build verification, REST API registration, and test script delivery.
 >
