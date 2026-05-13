@@ -64,6 +64,7 @@
 
     - Alibaba: 중국 본토 Region 지원 제외(Domain 설정 등 추가 설정 필요)
     - Azure: Multipart Upload / Versioning / CORS는 Azure 구조적 제약으로 미지원 ([상세 내용](Azure-S3-(Object-Storage)-Support-Development))
+    - Azure: Upload REST API 호출시 Azure 전용 Header 설정 필요 ([참고](https://github.com/cloud-barista/cb-spider/blob/99f5995530bc2e2f7ace646a35f080f0e3bc4943/test/s3-test-json-format/azure-test.sh#L19))
   - #### ※ [Error Message Examples for Unsupported Features](S3-API-‐-Unsupported-Features-Error-Reference)
 
 <br>
