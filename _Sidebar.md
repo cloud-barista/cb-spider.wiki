@@ -61,6 +61,7 @@
   * [Zone-based Control Guide](Zone‐based-Control-Guide)
   * [Development reference and Contributor WANTED!!](Development-reference-and-Contributor-WANTED!!)
 * Cloud Driver Developer Guide
+  * [CB‐Spider Multi‐Cloud Driver Developer Skill](CB‐Spider-Multi‐Cloud-Driver-Developer-Skill)
   * [Cloud Driver Developer Guide-WIP](Cloud-Driver-Developer-Guide)
   * [VM SSH Key Development Guide-WIP](VM-SSH-Key-Development-Guide)
   * [VM User Development Guide](CB-Spider-VM-User-Guide)
