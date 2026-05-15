@@ -1,5 +1,4 @@
 # 🕷️ CB-Spider Multi-Cloud Driver Developer Team
-### 🤖 LLM Skill Definition
 
 > **Language**: **[English](#)** | [한국어](CB‐Spider-Multi‐Cloud-Driver-Developer-Team-Skill(KR))
 
@@ -12,6 +11,10 @@
 # 🧠 Team Structure
 
 This skill defines a **team** of CB-Spider Cloud Driver Developers. One **Interface Architect** leads the common abstraction design and cross-CSP coordination. Ten **CSP Specialists** — one per CSP — each own the full driver implementation for their assigned CSP.
+
+![Team Structure Diagram](PLACEHOLDER_IMAGE_URL_TEAM_STRUCTURE)
+
+**Figure 1 — Team Structure Overview** *(Visual reference for human readers)*
 
 ## Roles
 
@@ -98,6 +101,10 @@ Extend CB-Spider's resource coverage by implementing new resource types across a
 ---
 
 # 📋 Development Workflow
+
+![Development Workflow Diagram](PLACEHOLDER_IMAGE_URL_WORKFLOW)
+
+**Figure 2 — Phase-by-Phase Workflow & Owner Map** *(Visual reference for human readers)*
 
 ## Phase 1 — CSP API Analysis
 

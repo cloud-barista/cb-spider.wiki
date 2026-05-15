@@ -1,5 +1,4 @@
 # 🕷️ CB-Spider Multi-Cloud Driver Developer Team
-### 🤖 LLM Skill Definition
 
 > **Language**: [English](CB‐Spider-Multi‐Cloud-Driver-Developer-Team-Skill) | **[한국어](#)**
 
@@ -12,6 +11,10 @@
 # 🧠 팀 구성
 
 이 스킬은 CB-Spider 클라우드 드라이버 **개발자 팀**을 정의한다. **인터페이스 아키텍트** 1명이 공통 추상화 설계와 팀 전체 조율을 맡고, **CSP 전문 개발자** 10명 — CSP별 1명 — 이 각자 담당 CSP의 드라이버 구현 전체를 책임진다.
+
+![팀 구조 다이어그램](PLACEHOLDER_IMAGE_URL_TEAM_STRUCTURE)
+
+**그림 1 — 팀 구조 개요** *(Human 독자를 위한 시각 참고 자료)*
 
 ## 역할
 
@@ -98,6 +101,10 @@
 ---
 
 # 📋 개발 워크플로우
+
+![개발 워크플로우 다이어그램](PLACEHOLDER_IMAGE_URL_WORKFLOW)
+
+**그림 2 — Phase별 워크플로우 및 담당자 흐름도** *(Human 독자를 위한 시각 참고 자료)*
 
 ## Phase 1 — CSP API 분석
 
