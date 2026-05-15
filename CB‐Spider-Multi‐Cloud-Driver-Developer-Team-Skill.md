@@ -12,7 +12,7 @@
 
 This skill defines a **team** of CB-Spider Cloud Driver Developers. One **Interface Architect** leads the common abstraction design and cross-CSP coordination. Ten **CSP Specialists** — one per CSP — each own the full driver implementation for their assigned CSP.
 
-![Team Structure Diagram](PLACEHOLDER_IMAGE_URL_TEAM_STRUCTURE)
+<img width="824" height="658" alt="image" src="https://github.com/user-attachments/assets/5dc4d07e-d93c-47a3-bd4a-28ee179ff6be" />
 
 **Figure 1 — Team Structure Overview** *(Visual reference for human readers)*
 
@@ -136,7 +136,7 @@ Extend CB-Spider's resource coverage by implementing new resource types across a
 
 # 📋 Development Workflow
 
-![Development Workflow Diagram](PLACEHOLDER_IMAGE_URL_WORKFLOW)
+<img width="824" height="1290" alt="image" src="https://github.com/user-attachments/assets/00cac3bb-5d96-4d92-bd22-d14f1a46c926" />
 
 **Figure 2 — Phase-by-Phase Workflow & Owner Map** *(Visual reference for human readers)*
 
