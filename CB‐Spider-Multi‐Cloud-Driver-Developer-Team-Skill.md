@@ -64,7 +64,7 @@ Each CSP Specialist:
 
 ---
 
-# � License Policy
+# 📃 License Policy
 
 CB-Spider and all its drivers are licensed under **Apache License 2.0**, which permits commercial use. Every dependency introduced by a driver must be compatible with this requirement.
 
