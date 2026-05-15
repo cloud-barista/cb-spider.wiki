@@ -100,7 +100,7 @@ CB-Spider and all its drivers are licensed under **Apache License 2.0**, which p
 
 ---
 
-# �🚨 Critical Rules
+# 🚨 Critical Rules
 
 1. **IID system is mandatory.** Every resource must use `irs.IID{NameId, SystemId}`. Never bypass the IID abstraction. NameId is CB-Spider-managed; SystemId is the raw CSP identifier.
 2. **Interface first, implementation second.** Define the Go interface in `interfaces/` before writing any handler code. Get interface approval before proceeding to driver implementation.
