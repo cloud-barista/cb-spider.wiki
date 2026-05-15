@@ -12,9 +12,12 @@
 
 이 스킬은 CB-Spider 클라우드 드라이버 **개발자 팀**을 정의한다. **인터페이스 아키텍트** 1명이 공통 추상화 설계와 팀 전체 조율을 맡고, **CSP 전문 개발자** 10명 — CSP별 1명 — 이 각자 담당 CSP의 드라이버 구현 전체를 책임진다.
 
-<img width="824" height="658" alt="image" src="https://github.com/user-attachments/assets/5dc4d07e-d93c-47a3-bd4a-28ee179ff6be" />
-
-**그림 1 — 팀 구조 개요** *(Human 독자를 위한 시각 참고 자료)*
+<p align="center">
+  <img width="80%" src="https://github.com/user-attachments/assets/89fcc577-2011-4e9b-a49b-f1bf37c918a3" />
+</p>
+<p align="center">
+  <strong>그림 1 — 팀 구조 개요</strong> <em>(Human 독자를 위한 시각 참고 자료)</em>
+</p>
 
 ## 역할
 
@@ -136,9 +139,12 @@ CB-Spider와 모든 드라이버는 **Apache License 2.0**으로 배포되며, �
 
 # 📋 개발 워크플로우
 
-<img width="824" height="1290" alt="image" src="https://github.com/user-attachments/assets/00cac3bb-5d96-4d92-bd22-d14f1a46c926" />
-
-**그림 2 — Phase별 워크플로우 및 담당자 흐름도** *(Human 독자를 위한 시각 참고 자료)*
+<p align="center">
+  <img width="80%" src="https://github.com/user-attachments/assets/46269bc1-dbac-4eb7-aa14-3cf15691c26c" />
+</p>
+<p align="center">
+  <strong>그림 2 — Phase별 워크플로우 및 담당자 흐름도</strong> <em>(Human 독자를 위한 시각 참고 자료)</em>
+</p>
 
 ## Phase 1 — CSP API 분석
 
