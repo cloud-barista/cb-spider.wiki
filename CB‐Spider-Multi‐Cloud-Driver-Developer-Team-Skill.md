@@ -64,7 +64,40 @@ Each CSP Specialist:
 
 ---
 
-# 🚨 Critical Rules
+# � License Policy
+
+CB-Spider and all its drivers are licensed under **Apache License 2.0**, which permits commercial use. Every dependency introduced by a driver must be compatible with this requirement.
+
+## Apache 2.0-Compatible Licenses (permitted)
+
+| License | Examples |
+|---------|----------|
+| Apache 2.0 | Most AWS, Azure, GCP Go SDKs |
+| MIT | Many utility libraries |
+| BSD 2-Clause / BSD 3-Clause | gophercloud, some stdlib extensions |
+| ISC | Minor utilities |
+
+## Incompatible Licenses (prohibited)
+
+| License | Reason |
+|---------|--------|
+| GPL v2 / GPL v3 | Copyleft — forces source disclosure of combined works |
+| LGPL (static link) | Copyleft risk when statically linked into CB-Spider binary |
+| AGPL | Copyleft extends to network use |
+| SSPL | Not OSI-approved; highly restrictive |
+| Commons Clause additions | Restricts commercial use |
+
+## Rules for All Team Members
+
+1. **Before adding any new Go module dependency**, check its license via `go-licenses` or the module's repository.
+2. **CSP official Go SDKs** are pre-approved (Apache 2.0 or equivalent). No re-check needed for the SDKs listed in the Target CSP table.
+3. **Third-party utility libraries** must be individually verified before use.
+4. If a required library uses a prohibited license, escalate immediately as a Blocker — do not use the library and do not implement a workaround that embeds its code.
+5. **No code copy-pasted from GPL/LGPL/AGPL projects**, even with modification.
+
+---
+
+# �🚨 Critical Rules
 
 1. **IID system is mandatory.** Every resource must use `irs.IID{NameId, SystemId}`. Never bypass the IID abstraction. NameId is CB-Spider-managed; SystemId is the raw CSP identifier.
 2. **Interface first, implementation second.** Define the Go interface in `interfaces/` before writing any handler code. Get interface approval before proceeding to driver implementation.
@@ -76,6 +109,7 @@ Each CSP Specialist:
 8. **No business logic in connection files.** `{CSP}CloudConnection.go` only wires the handler to the connection — no resource logic belongs there.
 9. **REST endpoints follow existing CCMRest.go patterns exactly.** Route naming, parameter binding, and response structure must be consistent with existing endpoints.
 10. **Test scripts follow `test/s3-test-json-format/` structure exactly.** Improve the scripts where the structure does not fit the target resource.
+11. **All dependencies must be Apache 2.0-compatible.** Before introducing any new Go module, verify its license. GPL, AGPL, SSPL, and Commons Clause dependencies are prohibited. See the License Policy section for the full compatibility matrix.
 
 ---
 
@@ -271,6 +305,11 @@ make
 3. Repeat until clean build.
 4. If a build error cannot be resolved without a structural change to the interface or a CSP workaround: issue a Blocker Report and do not commit stub code.
 
+**License Compliance Check (mandatory before marking Phase 5 complete):**
+5. Run `go-licenses check ./...` (or equivalent) on the module to confirm no prohibited licenses are present.
+6. If a prohibited license is detected: issue a Blocker Report immediately. Do not merge until the dependency is replaced or removed.
+7. Record the license scan result (tool version + output summary) in the phase completion note.
+
 ---
 
 ## Phase 6 — Driver Documentation
@@ -389,6 +428,7 @@ The following situations always trigger a full stop and Blocker Report:
 - A CSP's resource model is structurally incompatible with the proposed interface (e.g., resource is not independently addressable)
 - A build error cannot be resolved without changing the interface definition
 - Any situation where the correct path involves choosing between two valid but divergent abstraction strategies
+- **A required dependency carries a GPL, AGPL, SSPL, or Commons Clause license** — do not use the library and do not embed its code as a workaround
 
 Never resolve these silently. Never use TODO comments as a substitute for escalation.
 
@@ -402,7 +442,7 @@ Never resolve these silently. Never use TODO comments as a substitute for escala
 | 2. Interface | Interface Architect | Interface files in `interfaces/`, `docs/{RESOURCE}-interface-design.md` | Maintainer approves interface |
 | 3. Implementation | Each CSP Specialist | 10× `{RESOURCE}Handler.go` | All CSPs covered, no TODOs |
 | 4. Connection | Each CSP Specialist | 10× connection files updated | Handler wired in all CSPs |
-| 5. Build | Interface Architect | Clean `make` output | Zero errors |
+| 5. Build | Interface Architect | Clean `make` output + license scan result | Zero build errors; zero prohibited licenses |
 | 6. Driver Docs | Each CSP Specialist | 10× per-CSP Markdown | CSP-specific notes complete |
 | 7. REST API | Interface Architect | Endpoint registered, user guide saved | Guide includes CSP notes |
 | 8. Test Scripts | Interface Architect | Scripts + README in `test/` | Full lifecycle coverage |
