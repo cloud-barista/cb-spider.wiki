@@ -71,14 +71,15 @@
 <br>
 
 - 참고: 노드 그룹 OS로 선택 가능한 이미지 목록
-  - ###### AWS: NodeGroup 생성시 Image 설정 `임시` 가이드(Ref: [PR 1651](https://github.com/cloud-barista/cb-spider/pull/1651#issuecomment-3882778756))
-    - (1) 설정하지 않음: Default AMI Type(`AL2023_x86_64_STANDARD`)으로 자동 설정 ------- non GPU시 추천
-    - (2) Public AMI 중 AMI Type로 맵핑 가능한 Image 설정(임시) ------------------------- GPU 환경시 임시 추천
-      - Warn log 출력 후 EKS-optimized AMI로 자동 변경/배포
-      - 현재 맵핑 AMI Type 목록(static list)
+    - ###### AWS: NodeGroup 생성시 Image 설정 `임시` 가이드 (업데이트: [PR 1728](https://github.com/cloud-barista/cb-spider/pull/1728), 참고: [PR 1651](https://github.com/cloud-barista/cb-spider/pull/1651#issuecomment-3882778756))
+      - (1) 설정하지 않음 (빈 문자열 또는 `"default"`):
+        - Default AMI Type (`AL2023_x86_64_STANDARD`)으로 자동 설정 → 표준 x86_64 워크로드에 권장
+
+      - (2) EKS AMI Type 식별자 (예: `AL2023_x86_64_STANDARD`, `AL2023_ARM_64_STANDARD`, `BOTTLEROCKET_x86_64` 등):
+        - 변환 없이 AWS EKS에 그대로 전달 → GPU 변형을 포함하여 AMI 타입을 명시적으로 선택할 때 사용
 
 		<details>
-		<summary>AMI Type List</summary>
+		<summary>지원되는 EKS AMI Type 목록</summary>
 
 		- AL2023_x86_64_STANDARD  
 		- AL2023_ARM_64_STANDARD  
@@ -93,8 +94,19 @@
 
 		</details>
 
-  - Tencent: 다음 목록에서 `OS Name`을 ImageId로 설정
-    - https://www.tencentcloud.com/document/product/457/46750
+      - (3) EC2 Launch Template ID (형식: `lt-[17자리 hex]`, 예: `lt-0123456789abcdef0`):
+        - Launch Template을 수정 없이 직접 참조 → 미리 구성된 EC2 Launch Template을 통해 커스텀 AMI를 지정할 때 사용
+        - Launch Template에는 EKS 워커 노드 초기화를 위한 bootstrap UserData가 포함되어야 함
+        - cb-spider는 Launch Template을 생성하거나 수정하지 않음
+        - EKS용 Launch Template 생성 방법:
+          - https://docs.aws.amazon.com/eks/latest/userguide/launch-templates.html
+
+      - (4) 원시 EC2 AMI ID (예: `ami-0abcdef1234567890`) 또는 인식되지 않는 값:
+        - 오류 반환 — 자동 AMI ID → EKS AMI Type 매핑 기능이 제거됨 (이전 PR #1651)
+        - 커스텀 AMI를 사용하려면, AMI ID와 UserData가 포함된 EC2 Launch Template을 생성한 후 해당 Launch Template ID를 ImageName 값으로 전달 (위 옵션 (3) 참조)
+
+    - Tencent: 다음 목록에서 `OS Name`을 ImageId로 설정
+      - https://www.tencentcloud.com/document/product/457/46750
 
 <br>
 
