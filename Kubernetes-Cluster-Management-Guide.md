@@ -70,14 +70,15 @@
 <br>
 
 - Reference: List of images selectable as Node Group OS
-    - ###### AWS: `Temporary` guide for setting Image when creating NodeGroup (Ref: [PR 1651](https://github.com/cloud-barista/cb-spider/pull/1651#issuecomment-3882778756))
-      - (1) Not set: Automatically set to Default AMI Type(`AL2023_x86_64_STANDARD`) ------- Recommended for non-GPU
-      - (2) Set Image mappable to AMI Type from Public AMI (temporary) ------------------------- Temporarily recommended for GPU environments
-        - Automatically changed/deployed to EKS-optimized AMI after outputting warn log
-        - Current mappable AMI Type list (static list)
+    - ###### AWS: `Temporary` guide for setting Image when creating NodeGroup (Updated: [PR 1728](https://github.com/cloud-barista/cb-spider/pull/1728), Ref: [PR 1651](https://github.com/cloud-barista/cb-spider/pull/1651#issuecomment-3882778756))
+      - (1) Not set (empty string or `"default"`):
+        - Automatically set to Default AMI Type (`AL2023_x86_64_STANDARD`) → Recommended for standard x86_64 workloads
+
+      - (2) EKS AMI Type identifier (e.g. `AL2023_x86_64_STANDARD`, `AL2023_ARM_64_STANDARD`, `BOTTLEROCKET_x86_64`, etc.):
+        - Passed through to AWS EKS as-is, without any conversion → Use this to explicitly select the AMI type, including GPU variants
 
 			<details>
-			<summary>AMI Type List</summary>
+			<summary>Supported EKS AMI Type list</summary>
 
 			- AL2023_x86_64_STANDARD  
 			- AL2023_ARM_64_STANDARD  
@@ -91,6 +92,17 @@
 			- WINDOWS_FULL_2022_x86_64  
 
 			</details>
+
+      - (3) EC2 Launch Template ID (format: `lt-[17 hex chars]`, e.g. `lt-0123456789abcdef0`):
+        - The Launch Template is referenced directly without modification → Use this to specify a custom AMI via a pre-configured EC2 Launch Template
+        - The Launch Template must include bootstrap UserData for EKS worker node initialization
+        - cb-spider does not create or modify the Launch Template
+        - How to create a Launch Template for EKS:
+          - https://docs.aws.amazon.com/eks/latest/userguide/launch-templates.html
+
+      - (4) Raw EC2 AMI ID (e.g. `ami-0abcdef1234567890`) or any other unrecognized value:
+        - Returns an error — automatic AMI ID → EKS AMI Type mapping has been removed (was PR #1651)
+        - To use a custom AMI, create an EC2 Launch Template with the AMI ID and UserData, then pass its Launch Template ID as the ImageName value (see option (3) above)
 
     - Tencent: Set ImageId from `OS Name` in the following list
       - https://www.tencentcloud.com/document/product/457/46750
