@@ -239,6 +239,12 @@ CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으�
 [생성] → Available → [AssociatePublicIP] → Associated → [DisassociatePublicIP] → Available → [DeletePublicIP] → (삭제됨)
 ```
 
+#### Network Topology UI 제공
+- AdminWeb: VPC 중심의 Network Topology PoC 제공
+- Network Topology UI 예시
+<img width="941" height="616" alt="image" src="https://github.com/user-attachments/assets/e6cc21e1-d312-4e26-87b3-645d7ba0008a" />
+
+
 ---
 
 ### 3.2 배포 대상 CSP 및 제약 사항
