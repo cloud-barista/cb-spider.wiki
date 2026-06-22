@@ -243,7 +243,7 @@ CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으�
 
 ### 3.2 배포 대상 CSP 및 제약 사항
 
-#### 배포 대상 ([v0.12.33](https://github.com/cloud-barista/cb-spider/releases/tag/v0.12.33))
+#### 1차 배포 대상 CSP
 
 1차 배포는 멀티 네트워크 구성에 필요한 핵심 API(NIC 독립 생성, VM Attach, NIC별 Public IP 연결)를 모두 지원하는 CSP를 대상으로 한다.
 
@@ -299,14 +299,16 @@ CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으�
 
 ### 3.3 배포 상태 및 시험 결과
 
-#### 배포 상태
+#### 배포 버전: ([v0.12.33](https://github.com/cloud-barista/cb-spider/releases/tag/v0.12.33))
+
+#### 배포 상태: WIP
 
 | 항목 | 내용 |
 |------|------|
 | **상태** | WIP (Work In Progress) 상태로 배포 |
 | **비고** | 변경된 소스 커버리지가 넓어 조기에 코드 통합. NICHandler, PublicIPHandler 신규 추가 및 기존 VMHandler, CommonManager, REST Runtime 등 다수 파일 변경 포함 |
 
-#### 시험 결과
+#### 시험 결과: Public IP 기반 VM Multi-Network 구성만 시험
 
 | 기능 | AWS | Azure | Alibaba | Tencent | IBM | OpenStack |
 |------|:---:|:-----:|:-------:|:-------:|:---:|:---------:|
@@ -472,7 +474,7 @@ curl -sX PUT http://localhost:1024/spider/publicip/extra-pip/associate \
 ---
 
 ## 4. CB-Spider VM Multi-Network 관련 향후 추진 계획
-- Private IP 기반 Multi-Network 구성 시험
+- Private IP 기반 Multi-Network 구성 시험/개선
 - VM Multi-Network 고속 인터커넥트망 구성 지원 가능성 추가 분석
 - 참고: 필요 기능 예시
 
