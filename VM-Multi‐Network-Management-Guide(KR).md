@@ -21,9 +21,9 @@
 
 ### 1.1 정의 및 소개
 
-VM Multi-Network란 하나의 VM(가상머신)에 **복수의 네트워크 인터페이스(NIC) 또는 복수의 Private IP**를 부여하여, VM이 둘 이상의 서브넷 또는 네트워크에 동시에 속하거나 다수의 IP로 서비스를 제공할 수 있도록 구성하는 기능이다.
+VM Multi-Network란 하나의 VM(가상머신)에 **복수 개의 네트워크 인터페이스(NIC) 또는 복수 개의 Private IP**를 부여하여, VM이 둘 이상의 서브넷 또는 네트워크에 동시에 속하거나 다수의 IP로 서비스를 제공할 수 있도록 구성하는 기능이다.
 
-일반적으로 VM 생성 시 기본 NIC 1개와 Primary Private IP 1개가 부여되는 단일 네트워크 구성이 일반적이다. 그러나 AI 추론, 고가용성 서비스, 컨테이너 호스트, 보안 구간 분리 등 다양한 워크로드 제공을 위해서 VM에 다중 네트워크 구성 요구가 증가하고 있다.
+VM 생성 시 기본 NIC 1개와 Primary Private IP 1개가 부여되는 단일 네트워크 구성이 일반적이다. 그러나 AI 추론, 고가용성 서비스, 컨테이너 호스트, 보안 구간 분리 등 다양한 워크로드 제공을 위해서 VM에 다중 네트워크 구성이 필요하다.
 
 CB-Spider VM Multi-Network 구성 개념 및 주요 구성 요소가 다음과 같다.
 
@@ -74,7 +74,7 @@ VM Multi-Network 활용 예시는 다음과 같다.
 
 GPU/NPU 기반 AI 추론 서버는 VM이 다중 네트워크를 구성해야 하는 대표적인 워크로드 활용 예시다. 
 
-#### AI 추론 클러스터 전용 고속 인터커넥트망 구성
+#### AI 추론 클러스터 전용 고속 인터커넥트망 구성 예시
 
 여러 GPU/NPU 서버 간 모델 파라미터 동기화 및 병렬처리를 위한 전용 고속망이 필요하다.
 
@@ -125,7 +125,7 @@ GPU/NPU 기반 AI 추론 서버는 VM이 다중 네트워크를 구성해야 하
 
 ## 3. CB-Spider VM Multi-Network 추진 현황
 
-[참고:before]
+[참고:VM Multi-Network 지원 이전 형상]
 * VM 생성 시 할당된 Public IP 변경/추가 API 및 NIC 동적으로 추가/삭제 기능 부재
 
 | 기능 | 제공 여부 | 비고 |
@@ -142,7 +142,7 @@ GPU/NPU 기반 AI 추론 서버는 VM이 다중 네트워크를 구성해야 하
 
 ### 3.1 CB-Spider VM Multi-Network 운영 형상 및 기능
 
-CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으로 구성된다.
+CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으로 구성된다.(since [CB-Spider v0.12.32](https://github.com/cloud-barista/cb-spider/releases/tag/v0.12.32))
 
 #### 전체 운영 형상
 
@@ -248,9 +248,9 @@ CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으�
 
 ---
 
-### 3.2 배포 대상 CSP 및 제약 사항
+### 3.2 지원 대상 CSP 및 제약 사항
 
-#### 1차 배포 대상 CSP
+#### 1차 지원 대상 CSP
 
 1차 배포는 멀티 네트워크 구성에 필요한 핵심 API(NIC 독립 생성, VM Attach, NIC별 Public IP 연결)를 모두 지원하는 CSP를 대상으로 한다.
 
@@ -263,7 +263,7 @@ CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으�
 | **IBM** | O | O | O |
 | **OpenStack** | O | O | O |
 
-#### 미배포 CSP 및 제약 사항
+#### 미지원 CSP 및 제약 사항
 
 다음 CSP들은 다음과 같은 제약 등으로 인해 1차 배포에서 제외되었으며, 향후 필요 시점에 재고려한다.
 
@@ -274,7 +274,7 @@ CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으�
 | **KT** | 플랫폼에서 NIC 독립 생성 API 미지원 (POST /ports → 500). Secondary IP는 ports.Update로 구현(동작 미검증). Public IP는 StaticNAT(Secondary IP당 개별 매핑 가능) | 플랫폼 API 지원 확인 후 재고려 |
 | **NCP** | 플랫폼에서 서버 인스턴스당 Public IP 1개 제한. NIC Attach는 지원하나 Private 서브넷만 가능. Public IP는 VM 단위만 지원 | 플랫폼 정책 변경 시 재고려 |
 
-#### 1 VM에 2개 이상의 Private IP / Public IP 지원 현황 요약
+#### CSP별 1개 VM에 2개 이상의 Private IP / Public IP 지원 현황 요약
 
 | CSP | 2개 이상 Private IP | 방법 | 2개 이상 Public IP | 방법 |
 |-----|:-----------------:|------|:-----------------:|------|
@@ -291,10 +291,10 @@ CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으�
 
 #### VM Multi-Network 타입별 CSP 지원 현황 및 Spider 지원 타입
 
-* CB-Spider VM Multi-Network 지원 타입:
+* CB-Spider VM Multi-Network 지원 타입: 아래 테이블 참고
 - CB-Spider는 현재 `① 동일 서브넷 VM간` 및 `② 동일 VPC 다른 서브넷 VM간` 네트워크 구성 지원을 목표로 한다.
-- 즉, 서로 다른 VPC에 포함된 VM간 Multi-Network 구성은 현재는 제외
-  - 사유: CSP별 특성이 강한 VPC Peering, Transit Gateway 등 추상화 복잡
+- 즉, 서로 다른 VPC에 포함된 VM간 Multi-Network 구성 지원은 제외
+  - 사유: CSP별 특성이 강한 VPC Peering, Transit Gateway 등 복잡한 추상화 추가 필요
 
 | 구성 형태 | AWS·Azure·Alibaba·Tencent·IBM·OpenStack | GCP | NHN | KT | NCP |
 |--------|:--------------------------------------:|:---:|:---:|:--:|:---:|
@@ -315,7 +315,7 @@ CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으�
 | **상태** | WIP (Work In Progress) 상태로 배포 |
 | **비고** | 변경된 소스 커버리지가 넓어 조기에 코드 통합. NICHandler, PublicIPHandler 신규 추가 및 기존 VMHandler, CommonManager, REST Runtime 등 다수 파일 변경 포함 |
 
-#### 시험 결과: Public IP 기반 VM Multi-Network 구성만 시험
+#### 시험 결과: Public IP 기반 VM Multi-Network 구성만 시험 완료
 
 | 기능 | AWS | Azure | Alibaba | Tencent | IBM | OpenStack |
 |------|:---:|:-----:|:-------:|:-------:|:---:|:---------:|
@@ -536,8 +536,9 @@ curl -sX PUT http://localhost:1024/spider/publicip/extra-pip/associate \
 
 ## 4. CB-Spider VM Multi-Network 관련 향후 추진 계획
 - Private IP 기반 Multi-Network 구성 시험/개선
+- VM 기본 NIC의 기본 Public IP 착탈 등 시험/개선
 - VM Multi-Network 고속 인터커넥트망 구성 지원 가능성 추가 분석
-- 참고: 필요 기능 예시
+- 참고: 추가 필요 기능 예시
 
 | 필요 기능 | 내용 |
 |----------|------|
