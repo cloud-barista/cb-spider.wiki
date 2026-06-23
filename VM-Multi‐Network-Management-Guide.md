@@ -23,7 +23,7 @@
 
 VM Multi-Network란 하나의 VM(가상머신)에 **복수 개의 네트워크 인터페이스(NIC) 또는 복수 개의 Private IP**를 부여하여, VM이 둘 이상의 서브넷 또는 네트워크에 동시에 속하거나 다수의 IP로 서비스를 제공할 수 있도록 구성하는 기능이다.
 
-VM 생성 시 기본 NIC 1개와 Primary Private IP 1개가 부여되는 단일 네트워크 구성이 일반적이다. 그러나 AI 추론, 고가용성 서비스, 컨테이너 호스트, 보안 구간 분리 등 다양한 워크로드 제공을 위해서 VM에 다중 네트워크 구성이 필요하다.
+일반적으로 VM 생성 시 기본 NIC 1개와 Primary Private IP 1개가 부여되는 단일 네트워크 구성이 일반적이다. 그러나 AI 추론, 고가용성 서비스, 컨테이너 호스트, 보안 구간 분리 등 다양한 워크로드 제공을 위해서 VM에 다중 네트워크 구성이 필요하다.
 
 CB-Spider VM Multi-Network 구성 개념 및 주요 구성 요소가 다음과 같다.
 
@@ -72,9 +72,11 @@ VM Multi-Network 활용 예시는 다음과 같다.
 
 ## 2. AI 추론 서비스를 위한 VM Multi-Network 필요성
 
-GPU/NPU 기반 AI 추론 서버는 VM이 다중 네트워크를 구성해야 하는 대표적인 워크로드 활용 예시다. 
+ AI 추론 서비스를 위한 GPU(TPU/NPU) 기반 VM 클러스터에서 GPU 간 고속 연산을 위해서 다른 트래픽과 분리된 **인터커넥트 네트워크**를 구성하기 위해서는 VM Multi-Network 기능 제공이 필요하다.
 
-#### AI 추론 클러스터 전용 고속 인터커넥트망 구성 예시
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/a123af48-01b6-437f-b0fc-8146a54cec1e" />
+
+#### (1) AI 추론 클러스터 전용 고속 인터커넥트망 구성 예시
 
 여러 GPU/NPU 서버 간 모델 파라미터 동기화 및 병렬처리를 위한 전용 고속망이 필요하다.
 
@@ -103,7 +105,7 @@ GPU/NPU 기반 AI 추론 서버는 VM이 다중 네트워크를 구성해야 하
 
 > **참고:** 클라우드 환경에서 고속 인터커넥트는 일반 NIC 생성이 아닌 CSP 전용 인스턴스 타입(EFA, InfiniBand 지원 인스턴스) 선택으로 처리. 구체적인 Multi-네트워크 구성 및 고속 NIC 제공 방법 등은 향후 추가 분석 필요.
 
-#### 모델 서빙 네트워크 격리 예시
+#### (2) 모델 서빙 네트워크 격리 예시
 
 추론 서버의 외부 서비스 트래픽과 모델 가중치 로드용 스토리지 트래픽을 NIC 단위로 완전 분리
 
@@ -243,6 +245,7 @@ CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으�
 #### Network Topology UI 제공
 - AdminWeb: VPC 중심의 Network Topology PoC 제공
 - Network Topology UI 예시
+
 <img width="941" height="616" alt="image" src="https://github.com/user-attachments/assets/e6cc21e1-d312-4e26-87b3-645d7ba0008a" />
 
 
