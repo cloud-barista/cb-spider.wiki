@@ -19,11 +19,9 @@
 
 ## 1. VM Multi-Network 개요
 
-### 1.1 정의 및 소개
-
 VM Multi-Network란 하나의 VM(가상머신)에 **복수 개의 네트워크 인터페이스(NIC) 또는 복수 개의 Private IP**를 부여하여, VM이 둘 이상의 서브넷 또는 네트워크에 동시에 속하거나 다수의 IP로 서비스를 제공할 수 있도록 구성하는 기능이다.
 
-일반적으로 VM 생성 시 기본 NIC 1개와 Primary Private IP 1개가 부여되는 단일 네트워크 구성이 일반적이다. 그러나 AI 추론, 고가용성 서비스, 컨테이너 호스트, 보안 구간 분리 등 다양한 워크로드 제공을 위해서 VM에 다중 네트워크 구성이 필요하다.
+일반적으로 VM 생성 시 기본 NIC 1개와 Primary Private IP 1개가 부여되는 단일 네트워크 구성으로 활용되지만, AI 추론, 고가용성 서비스, 컨테이너 호스트, 보안 구간 분리 등 다양한 워크로드 제공을 위해서는 VM에 다중 네트워크 구성이 필요하다.
 
 CB-Spider VM Multi-Network 구성 개념 및 주요 구성 요소가 다음과 같다.
 
@@ -54,31 +52,15 @@ CB-Spider VM Multi-Network 구성 개념 및 주요 구성 요소가 다음과 �
 
 ---
 
-### 1.2 활용 예시
-
-VM Multi-Network 활용 예시는 다음과 같다.
-
-| 예시 | 명칭 | 설명 | 구성 예시 | 필요 기능 |
-|:---:|------|------|----------|----------|
-| 1 | 멀티 서브넷 연결 (Multi-homing) | VM이 여러 서브넷에 동시에 속해야 하는 경우 | NIC-0 → 앱 서브넷(10.0.1.x) / NIC-1 → DB 서브넷(10.0.2.x) | NIC 생성 + VM Attach (동일 VPC 다른 서브넷) |
-| 2 | 가상화 / 컨테이너 호스트 | VM 위 컨테이너·가상머신이 각각 고유 IP를 가져야 하는 경우 | 기본 NIC에 Secondary IP 다수 부여 → 컨테이너별 IP 할당 (Kubernetes 노드, Docker 호스트) | AddPrivateIP (동일 서브넷 Secondary IP 추가) |
-| 3 | 고가용성 / Failover (VIP) | 장애 시 서비스 연속성을 위해 가상 IP(VIP)를 운용하는 경우 | Secondary IP를 VIP로 운용 → 장애 시 다른 VM으로 IP 이전 (Keepalived, Pacemaker Active-Standby) | AddPrivateIP / RemovePrivateIP |
-| 4 | 멀티 서비스 바인딩 | 동일 포트를 서로 다른 IP로 복수 서비스에 바인딩해야 하는 경우 | Secondary Private IP 추가 → 서비스별 IP 바인딩 (SNI 미사용 레거시 SSL 인증서 분리) | AddPrivateIP |
-| 5 | Multi-NIC 트래픽 분리 | NIC별로 트래픽 유형을 완전히 분리하는 경우 | NIC-0(서비스망) + NIC-1(관리망) + NIC-2(스토리지망) | NIC 생성 + VM Attach |
-| 6 | 클러스터 내부 전용 통신망 | DB·분산 시스템의 노드 간 내부 통신을 서비스 트래픽과 격리하는 경우 | NIC-0(서비스망) + NIC-1(클러스터 전용 내부망) (MySQL Galera, Oracle RAC, Ceph 복제) | NIC 생성 + VM Attach |
-| 7 | 보안 구간 분리 (DMZ) | VM이 DMZ와 내부 구간 사이에서 보안 게이트웨이 역할을 하는 경우 | NIC-0(DMZ 서브넷) + NIC-1(내부 서브넷) (방화벽 VM, 프록시 서버, 배스천 호스트) | NIC 생성 + VM Attach (동일 VPC 다른 서브넷) |
-
----
-
 ## 2. AI 추론 서비스를 위한 VM Multi-Network 필요성
 
- AI 추론 서비스를 위한 GPU(TPU/NPU) 기반 VM 클러스터에서 GPU 간 고속 연산을 위해서 다른 트래픽과 분리된 **인터커넥트 네트워크**를 구성하기 위해서는 VM Multi-Network 기능 제공이 필요하다.
+ AI 추론 서비스를 위한 AI반도체(GPU/TPU/NPU 등) 기반 VM 클러스터에서 AI반도체 간 고속 연산을 위해서 타 트래픽과 분리된 **인터커넥트 네트워크**를 구성하기 위해서는 VM Multi-Network 기능 제공이 필요하다.
 
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/a123af48-01b6-437f-b0fc-8146a54cec1e" />
 
-#### (1) AI 추론 클러스터 전용 고속 인터커넥트망 구성 예시
+#### AI 추론 클러스터 전용 고속 인터커넥트망 구성 예시
 
-여러 GPU/NPU 서버 간 모델 파라미터 동기화 및 병렬처리를 위한 전용 고속망이 필요하다.
+서비스망과 GPU/NPU 서버 간 모델 파라미터 동기화 및 병렬처리를 위한 고속망으로 구성
 
 ```
 [AI 추론 클러스터 Multi-NIC 구성 예시]
@@ -105,42 +87,9 @@ VM Multi-Network 활용 예시는 다음과 같다.
 
 > **참고:** 클라우드 환경에서 고속 인터커넥트는 일반 NIC 생성이 아닌 CSP 전용 인스턴스 타입(EFA, InfiniBand 지원 인스턴스) 선택으로 처리. 구체적인 Multi-네트워크 구성 및 고속 NIC 제공 방법 등은 향후 추가 분석 필요.
 
-#### (2) 모델 서빙 네트워크 격리 예시
-
-추론 서버의 외부 서비스 트래픽과 모델 가중치 로드용 스토리지 트래픽을 NIC 단위로 완전 분리
-
-```
-[모델 서빙 Multi-NIC 구성 예시]
-
-  ┌──────────────────────────────────────┐
-  │            GPU 추론 서버 VM            │
-  │                                      │
-  │  NIC-0 (서비스망)  │  NIC-1 (스토리지망)  │
-  │  추론 요청 수신     │  모델 가중치 로드     │
-  └─────────┬──────────┴─────────┬───────┘
-            │                    │
-      [외부 클라이언트]        [모델 스토리지]
-                           (NFS/Ceph/S3)
-```
-
 ---
 
 ## 3. CB-Spider VM Multi-Network 추진 현황
-
-[참고:VM Multi-Network 지원 이전 형상]
-* VM 생성 시 할당된 Public IP 변경/추가 API 및 NIC 동적으로 추가/삭제 기능 부재
-
-| 기능 | 제공 여부 | 비고 |
-|------|:--------:|------|
-| VPC 생성/관리 | O | |
-| Subnet 생성/관리 | O | |
-| VM 생성 시 단일 NIC/IP 부여 | O | 기본 NIC 1개, Primary IP 1개 |
-| SecurityGroup 관리 | O | |
-| VM에 추가 NIC 생성/연결 | X | NICHandler 없음 |
-| Secondary Private IP 추가/삭제 | X | |
-| Public IP 독립 생성/관리 | X | PublicIPHandler 없음 |
-| Public IP ↔ VM/NIC 연결/해제 | X | |
-
 
 ### 3.1 CB-Spider VM Multi-Network 운영 형상 및 기능
 
@@ -287,7 +236,7 @@ CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으�
 | Tencent | O | ENI Secondary IP | O | ENI별 EIP |
 | IBM | O | NIC Secondary IP | O | NIC별 FloatingIP |
 | OpenStack | O | Port FixedIPs | O | 포트별 FloatingIP |
-| GCP | O 플랫폼O/Spider 미구현 | Alias IP Range | O 플랫폼O/Spider 개선 필요 | NIC별 AccessConfig |
+| GCP | O 플랫폼<br>(Spider 미구현) | Alias IP Range | O 플랫폼<br>(Spider 개선 필요) | NIC별 AccessConfig |
 | NHN | O | Port FixedIPs (동일 서브넷) | X | 플랫폼 제약 |
 | KT | O 동작 미검증 | Port FixedIPs | O | StaticNAT (PrivateIP당) |
 | NCP | O | AssignSecondaryIps | X | 플랫폼 1개 제한 |
