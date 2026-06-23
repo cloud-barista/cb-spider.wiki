@@ -5,8 +5,6 @@
 ## 목차
 
 1. [VM Multi-Network 개요](#1-vm-multi-network-개요)
-   - [1.1 정의 및 소개](#11-정의-및-소개)
-   - [1.2 활용 예시](#12-활용-예시)
 2. [AI 추론 서비스를 위한 VM Multi-Network 필요성](#2-ai-추론-서비스를-위한-vm-multi-network-필요성)
 3. [CB-Spider VM Multi-Network 추진 현황](#3-cb-spider-vm-multi-network-추진-현황)
    - [3.1 CB-Spider VM Multi-Network 운영 형상 및 기능](#31-cb-spider-vm-multi-network-운영-형상-및-기능)
