@@ -10,7 +10,7 @@
 2. [AI 추론 서비스를 위한 VM Multi-Network 필요성](#2-ai-추론-서비스를-위한-vm-multi-network-필요성)
 3. [CB-Spider VM Multi-Network 추진 현황](#3-cb-spider-vm-multi-network-추진-현황)
    - [3.1 CB-Spider VM Multi-Network 운영 형상 및 기능](#31-cb-spider-vm-multi-network-운영-형상-및-기능)
-   - [3.2 배포 대상 CSP 및 제약 사항](#32-배포-대상-csp-및-제약-사항)
+   - [3.2 지원 대상 CSP 및 제약 사항](#32-지원-대상-csp-및-제약-사항)
    - [3.3 배포 상태 및 시험 결과](#33-배포-상태-및-시험-결과)
    - [3.4 REST API 소개 및 활용 예시](#34-rest-api-소개-및-활용-예시)
 4. [CB-Spider VM Multi-Network 관련 향후 추진 계획](#4-cb-spider-vm-multi-network-관련-향후-추진-계획)
@@ -142,7 +142,7 @@ GPU/NPU 기반 AI 추론 서버는 VM이 다중 네트워크를 구성해야 하
 
 ### 3.1 CB-Spider VM Multi-Network 운영 형상 및 기능
 
-CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으로 구성된다.(since [CB-Spider v0.12.32](https://github.com/cloud-barista/cb-spider/releases/tag/v0.12.32))
+CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으로 구성된다.(since [CB-Spider v0.12.33](https://github.com/cloud-barista/cb-spider/releases/tag/v0.12.33))
 
 #### 전체 운영 형상
 
