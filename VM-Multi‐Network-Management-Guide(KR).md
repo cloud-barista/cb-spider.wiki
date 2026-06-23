@@ -130,14 +130,14 @@ GPU/NPU 기반 AI 추론 서버는 VM이 다중 네트워크를 구성해야 하
 
 | 기능 | 제공 여부 | 비고 |
 |------|:--------:|------|
-| VPC 생성/관리 | ✅ | |
-| Subnet 생성/관리 | ✅ | |
-| VM 생성 시 단일 NIC/IP 부여 | ✅ | 기본 NIC 1개, Primary IP 1개 |
-| SecurityGroup 관리 | ✅ | |
-| VM에 추가 NIC 생성/연결 | ❌ | NICHandler 없음 |
-| Secondary Private IP 추가/삭제 | ❌ | |
-| Public IP 독립 생성/관리 | ❌ | PublicIPHandler 없음 |
-| Public IP ↔ VM/NIC 연결/해제 | ❌ | |
+| VPC 생성/관리 | O | |
+| Subnet 생성/관리 | O | |
+| VM 생성 시 단일 NIC/IP 부여 | O | 기본 NIC 1개, Primary IP 1개 |
+| SecurityGroup 관리 | O | |
+| VM에 추가 NIC 생성/연결 | X | NICHandler 없음 |
+| Secondary Private IP 추가/삭제 | X | |
+| Public IP 독립 생성/관리 | X | PublicIPHandler 없음 |
+| Public IP ↔ VM/NIC 연결/해제 | X | |
 
 
 ### 3.1 CB-Spider VM Multi-Network 운영 형상 및 기능
@@ -164,8 +164,8 @@ CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으�
   │ DetachNIC      │    │    │ DisassociatePublicIP│
   │ AddPrivateIP   │    │    └────────┬────────────┘
   │ RemovePrivateIP│    │             │
-  └───────┬────────┘    │    ┌────────┴──────────┐
-          │             │    │  Private IP에 매핑  │
+  │ GetOSConfig    │    │    ┌────────┴──────────┐
+  └───────┬────────┘    │    │  Private IP에 매핑  │
           │             │    └───────────────────┘
           └─────────────┤
                    ┌────┴──────────────────────┐
@@ -188,6 +188,7 @@ CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으�
 | NIC Detach | `PUT /nic/:Name/detach` | VM에서 NIC 탈착 |
 | Secondary IP 추가 | `POST /nic/:Name/privateip` | NIC에 Secondary Private IP 추가 |
 | Secondary IP 삭제 | `DELETE /nic/:Name/privateip/:IP` | NIC의 Secondary Private IP 삭제 |
+| OS 설정 스크립트 조회 | `GET /nic/:Name/osconfigscript` | NIC Attach 후 VM 내부에서 실행할 OS 설정 스크립트 조회 |
 
 **NICInfo 구조:**
 
@@ -255,12 +256,12 @@ CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으�
 
 | CSP | NIC 생성/Attach | Secondary IP | Public IP (NIC별) |
 |-----|:--------------:|:------------:|:-----------------:|
-| **AWS** | ✅ | ✅ | ✅ |
-| **Azure** | ✅ | ✅ | ✅ |
-| **Alibaba** | ✅ | ✅ | ✅ |
-| **Tencent** | ✅ | ✅ | ✅ |
-| **IBM** | ✅ | ✅ | ✅ |
-| **OpenStack** | ✅ | ✅ | ✅ |
+| **AWS** | O | O | O |
+| **Azure** | O | O | O |
+| **Alibaba** | O | O | O |
+| **Tencent** | O | O | O |
+| **IBM** | O | O | O |
+| **OpenStack** | O | O | O |
 
 #### 미배포 CSP 및 제약 사항
 
@@ -277,29 +278,29 @@ CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으�
 
 | CSP | 2개 이상 Private IP | 방법 | 2개 이상 Public IP | 방법 |
 |-----|:-----------------:|------|:-----------------:|------|
-| AWS | ✅ | ENI Secondary IP | ✅ | ENI별 EIP |
-| Azure | ✅ | NIC IP Configuration | ✅ | NIC별 PublicIP |
-| Alibaba | ✅ | ENI Secondary IP | ✅ | ENI별 EIP |
-| Tencent | ✅ | ENI Secondary IP | ✅ | ENI별 EIP |
-| IBM | ✅ | NIC Secondary IP | ✅ | NIC별 FloatingIP |
-| OpenStack | ✅ | Port FixedIPs | ✅ | 포트별 FloatingIP |
-| GCP | ✅ 플랫폼O/Spider 미구현 | Alias IP Range | ✅ 플랫폼O/Spider 개선 필요 | NIC별 AccessConfig |
-| NHN | ✅ | Port FixedIPs (동일 서브넷) | ❌ | 플랫폼 제약 |
-| KT | ✅ 동작 미검증 | Port FixedIPs | ✅ | StaticNAT (PrivateIP당) |
-| NCP | ✅ | AssignSecondaryIps | ❌ | 플랫폼 1개 제한 |
+| AWS | O | ENI Secondary IP | O | ENI별 EIP |
+| Azure | O | NIC IP Configuration | O | NIC별 PublicIP |
+| Alibaba | O | ENI Secondary IP | O | ENI별 EIP |
+| Tencent | O | ENI Secondary IP | O | ENI별 EIP |
+| IBM | O | NIC Secondary IP | O | NIC별 FloatingIP |
+| OpenStack | O | Port FixedIPs | O | 포트별 FloatingIP |
+| GCP | O 플랫폼O/Spider 미구현 | Alias IP Range | O 플랫폼O/Spider 개선 필요 | NIC별 AccessConfig |
+| NHN | O | Port FixedIPs (동일 서브넷) | X | 플랫폼 제약 |
+| KT | O 동작 미검증 | Port FixedIPs | O | StaticNAT (PrivateIP당) |
+| NCP | O | AssignSecondaryIps | X | 플랫폼 1개 제한 |
 
 #### VM Multi-Network 타입별 CSP 지원 현황 및 Spider 지원 타입
 
 * CB-Spider VM Multi-Network 지원 타입:
-- CB-Spider는 현재 `① 동일 서브넷 VM간` 및 `② 동일 VPC 다른 서브넷 VM간` 네트워크 구성 지원을 폭표로 한다.
+- CB-Spider는 현재 `① 동일 서브넷 VM간` 및 `② 동일 VPC 다른 서브넷 VM간` 네트워크 구성 지원을 목표로 한다.
 - 즉, 서로 다른 VPC에 포함된 VM간 Multi-Network 구성은 현재는 제외
   - 사유: CSP별 특성이 강한 VPC Peering, Transit Gateway 등 추상화 복잡
 
 | 구성 형태 | AWS·Azure·Alibaba·Tencent·IBM·OpenStack | GCP | NHN | KT | NCP |
 |--------|:--------------------------------------:|:---:|:---:|:--:|:---:|
-| ① 동일 서브넷 VM간 | ✅ | ✅ | ✅ | ✅ | ✅ |
-| ② 동일 VPC 다른 서브넷 VM간 | ✅ Spider API로 가능 | ✅ Spider 개선 필요 | ❌ 플랫폼 제약 | ❌ 플랫폼 제약 | ✅ Spider API로 가능 |
-| ③ 다른 VPC VM간 | ✅ VPC Peering 등 별도 자원 추가 제어 필요 | ✅ NIC를 다른 VPC에 직접 배치 가능 | ❌ | ❌ | ✅ VPC Peering 별도 필요 |
+| ① 동일 서브넷 VM간 | O | O | O | O | O |
+| ② 동일 VPC 다른 서브넷 VM간 | O Spider API로 가능 | O Spider 개선 필요 | X 플랫폼 제약 | X 플랫폼 제약 | O Spider API로 가능 |
+| ③ 다른 VPC VM간 | O VPC Peering 등 별도 자원 추가 제어 필요 | O NIC를 다른 VPC에 직접 배치 가능 | X | X | O VPC Peering 별도 필요 |
 
 ---
 
@@ -318,14 +319,14 @@ CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으�
 
 | 기능 | AWS | Azure | Alibaba | Tencent | IBM | OpenStack |
 |------|:---:|:-----:|:-------:|:-------:|:---:|:---------:|
-| Public IP 생성 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Public IP 조회 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Public IP 삭제 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| NIC 생성 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| NIC Attach | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| NIC Detach | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Secondary IP 추가 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Secondary IP 삭제 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Public IP 생성 | O | O | O | O | O | O |
+| Public IP 조회 | O | O | O | O | O | O |
+| Public IP 삭제 | O | O | O | O | O | O |
+| NIC 생성 | O | O | O | O | O | O |
+| NIC Attach | O | O | O | O | O | O |
+| NIC Detach | O | O | O | O | O | O |
+| Secondary IP 추가 | O | O | O | O | O | O |
+| Secondary IP 삭제 | O | O | O | O | O | O |
 | AssociatePublicIP | - | - | - | - | - | - |
 | DisassociatePublicIP | - | - | - | - | - | - |
 
@@ -457,6 +458,55 @@ curl -sX PUT http://localhost:1024/spider/nic/my-nic-01/detach \
   -d '{ "ConnectionName": "aws-ap-northeast-2" }' | jq
 ```
 
+#### [9. NIC OS 설정 스크립트 조회]
+
+클라우드 API로 NIC를 VM에 Attach한 후, CSP에 따라 VM 내부 OS에서 수동으로 네트워크 인터페이스를 활성화해야 하는 경우가 있다. AWS는 DHCP 기반 자동 설정(ec2-net-utils)이 동작하므로 별도 OS 설정이 불필요하지만, Azure·Alibaba·Tencent·IBM·OpenStack은 사용자가 VM 내부에서 직접 인터페이스 설정 명령을 실행해야 한다.
+
+이 API는 해당 NIC에 맞는 OS 설정 스크립트를 반환한다. AdminWeb에서는 Provisioning Info 팝업의 NIC 목록에서 secondary NIC 항목의 `[OS Config]` 버튼을 클릭하면 스크립트를 확인할 수 있다.
+
+```bash
+curl -sX GET http://localhost:1024/spider/nic/my-nic-01/osconfigscript \
+  -H 'Content-Type: application/json' \
+  -d '{ "ConnectionName": "azure-koreacentral" }' | jq
+```
+
+**응답 예시 (Azure — OS 설정 필요):**
+
+```json
+{
+  "ConnectionName": "azure-koreacentral",
+  "NICName": "my-nic-01",
+  "Script": "#!/bin/bash\n# Azure secondary NIC OS configuration script\n# Run as root inside the VM after attaching the NIC via cloud API.\n\nNIC=$(ip -o link show | awk -F': ' '{print $2}' | grep -E '^(eth|ens)' | while read iface; do\n  ip addr show \"$iface\" | grep -q 'inet ' || echo \"$iface\"\ndone | head -1)\n\n[ -z \"$NIC\" ] && { echo 'No unconfigured NIC found.'; exit 0; }\n\nPRIV_IP=\"10.0.2.15\"\nPREFIX=\"24\"\nGW=\"10.0.2.1\"\nTABLE_ID=\"101\"\n\nip link set \"$NIC\" up\nip addr add \"${PRIV_IP}/${PREFIX}\" dev \"$NIC\"\nip route add default via \"$GW\" dev \"$NIC\" table \"$TABLE_ID\"\nip rule add from \"$PRIV_IP\" table \"$TABLE_ID\"\necho \"NIC $NIC configured: $PRIV_IP/$PREFIX via $GW (table $TABLE_ID)\"\n"
+}
+```
+
+**응답 예시 (AWS — OS 설정 불필요):**
+
+```json
+{
+  "ConnectionName": "aws-ap-northeast-2",
+  "NICName": "my-nic-01",
+  "Script": ""
+}
+```
+
+> Script가 빈 문자열이면 해당 CSP는 DHCP 등으로 자동 설정되므로 VM 내부 조작이 불필요하다.
+
+**CSP별 OS 설정 필요 여부:**
+
+| CSP | OS 설정 필요 | 비고 |
+|-----|:-----------:|------|
+| AWS | X | ec2-net-utils / cloud-init DHCP 자동 설정 |
+| Azure | O | ip link/addr/route 수동 설정 필요 |
+| Alibaba | O | ip link/addr/route 수동 설정 필요 |
+| Tencent | O | ip link/addr/route 수동 설정 필요 |
+| IBM | O | ip link/addr/route 수동 설정 필요 |
+| OpenStack | O | ip link/addr/route 수동 설정 필요 |
+| GCP | X | NIC는 인스턴스 생성 시만 지정 가능 (현재 미지원) |
+| NHN | X | AttachNIC API 미지원 (현재 미지원) |
+| KT | X | NIC 독립 생성 API 미지원 (현재 미지원) |
+| NCP | X | Private 서브넷 DHCP 자동 설정 |
+
 #### [전체 흐름 예시: VM에 추가 NIC + Public IP 구성]
 
 ```bash
@@ -468,11 +518,16 @@ curl -sX POST http://localhost:1024/spider/nic \
 curl -sX PUT http://localhost:1024/spider/nic/extra-nic/attach \
   -d '{"ConnectionName":"aws-ap-northeast-2","ReqInfo":{"VMIID":{"NameId":"my-vm"}}}'
 
-# 3. Public IP 생성
+# 3. (AWS 제외) OS 설정 스크립트 조회 후 VM 내부에서 실행
+curl -sX GET http://localhost:1024/spider/nic/extra-nic/osconfigscript \
+  -d '{"ConnectionName":"aws-ap-northeast-2"}' | jq -r '.Script'
+# 출력된 스크립트를 VM에 ssh 접속 후 root 권한으로 실행
+
+# 4. Public IP 생성
 curl -sX POST http://localhost:1024/spider/publicip \
   -d '{"ConnectionName":"aws-ap-northeast-2","ReqInfo":{"IId":{"NameId":"extra-pip"}}}'
 
-# 4. Public IP를 NIC의 Private IP에 연결
+# 5. Public IP를 NIC의 Private IP에 연결
 curl -sX PUT http://localhost:1024/spider/publicip/extra-pip/associate \
   -d '{"ConnectionName":"aws-ap-northeast-2","ReqInfo":{"NICIID":{"NameId":"extra-nic"},"PrivateIP":"10.0.2.15"}}'
 ```
@@ -490,4 +545,3 @@ curl -sX PUT http://localhost:1024/spider/publicip/extra-pip/associate \
 | 고대역폭 NIC 지정 | NIC 생성 시 대역폭 지정 (10G / 100G / 400G) |
 | Placement Group 지원 | `VMReqInfo`에 Placement Group / Cluster 배치 옵션 추가 |
 | VMSpec RDMA 정보 | VMSpec 조회 결과에 RDMA / 고속 인터커넥트 지원 여부 포함 |
-
