@@ -1,4 +1,4 @@
-# VM Multi-Network Management Guide(KR) --- WIP
+# VM Multi-Network Management Guide --- WIP
 
 ---
 
