@@ -475,10 +475,10 @@ curl -sX GET http://localhost:1024/spider/nic/my-nic-01/osconfigscript \
 | Tencent | O | ip link/addr/route 수동 설정 필요 |
 | IBM | O | ip link/addr/route 수동 설정 필요 |
 | OpenStack | O | ip link/addr/route 수동 설정 필요 |
-| GCP | X | NIC는 인스턴스 생성 시만 지정 가능 (현재 미지원) |
-| NHN | X | AttachNIC API 미지원 (현재 미지원) |
-| KT | X | NIC 독립 생성 API 미지원 (현재 미지원) |
-| NCP | X | Private 서브넷 DHCP 자동 설정 |
+| GCP(현재 미지원) | X | NIC는 인스턴스 생성 시만 지정 가능 |
+| NHN(현재 미지원) | X | AttachNIC API 미지원 |
+| KT(현재 미지원) | X | NIC 독립 생성 API 미지원 |
+| NCP(현재 미지원) | X | Private 서브넷 DHCP 자동 설정 |
 
 #### [전체 흐름 예시: VM에 추가 NIC + Public IP 구성]
 
