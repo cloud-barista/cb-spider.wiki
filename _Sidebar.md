@@ -31,7 +31,7 @@
   * [Object Storage(S3) Management](Object-Storage-and-S3-API-Guide)
   * [Tag Management](Tag-Management-Guide)
   * [Cloud Driver Capability Info](Cloud-Driver-Capability-Info-Guide)
-  * [VM Multi‐Network Management(WIP)](VM-Multi‐Network-Management-Guide)
+  * [(WIP)VM Multi‐Network Management](VM-Multi‐Network-Management-Guide)
   * [Function Menu](CB-Spider-Menu)
   * [MetaDB Auto Backup](Meta-DB-Backup-Guide)
   * [How to get CSP Credentials](How-to-get-CSP-Credentials)
