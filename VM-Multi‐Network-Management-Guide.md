@@ -19,7 +19,7 @@
 
 VM Multi-Network란 하나의 VM(가상머신)에 **복수 개의 네트워크 인터페이스(NIC) 또는 복수 개의 Private IP**를 부여하여, VM이 둘 이상의 서브넷 또는 네트워크에 동시에 속하거나 다수의 IP로 서비스를 제공할 수 있도록 구성하는 기능이다.
 
-일반적으로 VM 생성 시 기본 NIC 1개와 Primary Private IP 1개가 부여되는 단일 네트워크 구성으로 활용되지만, AI 추론, 고가용성 서비스, 컨테이너 호스트, 보안 구간 분리 등 다양한 워크로드 제공을 위해서는 VM에 다중 네트워크 구성이 필요하다.
+일반적으로 VM 생성 시 기본 NIC 1개와 Primary Private IP 1개가 부여되는 단일 네트워크 구성으로 활용되지만, 관리망 분리, AI 추론, 고가용성 서비스, 컨테이너 호스트, 보안 구간 분리 등 다양한 워크로드 제공을 위해서는 VM에 다중 네트워크 구성이 필요하다.
 
 CB-Spider VM Multi-Network 구성 개념 및 주요 구성 요소가 다음과 같다.
 
@@ -52,9 +52,29 @@ CB-Spider VM Multi-Network 구성 개념 및 주요 구성 요소가 다음과 �
 
 ## 2. AI 추론 서비스를 위한 VM Multi-Network 필요성
 
- AI 추론 서비스를 위한 AI반도체(GPU/TPU/NPU 등) 기반 VM 클러스터에서 AI반도체 간 고속 연산을 위해서 타 트래픽과 분리된 **인터커넥트 네트워크**를 구성하기 위해서는 VM Multi-Network 기능 제공이 필요하다.
+ AI 추론 서비스를 위한 AI반도체(GPU/TPU/NPU 등) 기반 VM 클러스터에서 AI반도체 간 고속 연산을 위해서 타 트래픽과 분리된 **고속 인터커넥트 네트워크**를 구성하기 위해서는 VM Multi-Network 기능 제공이 필요하다. 
+* 단, CSP별로 고속 인터커넥트 네트워크 설정 방식이 다를 수 있음(향후 추가 분석 필요)
 
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/a123af48-01b6-437f-b0fc-8146a54cec1e" />
+
+---
+
+#### * 참고: CSP별 고속 네트워크 자원 제공 현황
+
+| CSP | 기술 | 최대 대역폭 | 상용 수준 |
+|-----|------|------------|---------|
+| **AWS** | EFA (커스텀 SRD) | 28.8 Tbps (UltraServer) | ★★★★★ |
+| **Azure** | Native InfiniBand NDR | 800 Gbps/VM | ★★★★★ |
+| **GCP** | RoCEv2 + Titanium/Falcon | 3,200~3,600 Gbps | ★★★★★ |
+| **Alibaba** | RoCEv2 + Stellar | 100K GPU 클러스터 | ★★★★☆ |
+| **Tencent** | Xingmai 자체 패브릭 | 100K GPU 클러스터 | ★★★★☆ |
+| **IBM** | 일반 이더넷 (25 Gbps) | 25 Gbps | ★★☆☆☆ |
+| **OpenStack** | 배포 환경 의존 | 환경 의존 | ★★★☆☆ |
+| **NCP** | Fabric Cluster (상세 미공개) | 미공개 | ★★★☆☆ |
+| **NHN** | B200 클러스터 (상세 미공개) | 미공개 | ★★☆☆☆ |
+| **KT** | 미공개 | 미공개 | ★★☆☆☆ |
+
+---
 
 #### AI 추론 클러스터 전용 고속 인터커넥트망 구성 예시
 
