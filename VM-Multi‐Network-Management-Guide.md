@@ -1,5 +1,8 @@
 # VM Multi-Network Management Guide --- WIP
 
+```
+문서 내용에는 LLM을 이용해 수집 및 생성된 정보가 포함되어 있음
+```
 ---
 
 ## 목차
