@@ -286,7 +286,7 @@ CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으�
 | 항목 | 내용 |
 |------|------|
 | **상태** | WIP (Work In Progress) 상태로 배포 |
-| **비고** | 변경된 소스 커버리지가 넓어 조기에 코드 통합. NICHandler, PublicIPHandler 신규 추가 및 기존 VMHandler, CommonManager, REST Runtime 등 다수 파일 변경 포함 |
+| **비고** | 변경된 소스 커버리지가 넓어 조기에 코드 통합. <br> NICHandler, PublicIPHandler 신규 추가 및 <br> 기존 VMHandler, CommonManager, REST Runtime 등 다수 파일 변경 포함 |
 
 #### 시험 결과: Public IP 기반 VM Multi-Network 구성만 시험 완료
 
@@ -296,10 +296,11 @@ CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으�
 | Public IP 조회 | O | O | O | O | O | O |
 | Public IP 삭제 | O | O | O | O | O | O |
 | NIC 생성 | O | O | O | O | O | O |
-| NIC Attach | O | O | O | O | O | O |
-| NIC Detach | O | O | O | O | O | O |
+| NIC Attach to VM | O | O | O | O | O | O |
+| NIC Detach from VM | O | O | O | O | O | O |
 | Secondary IP 추가 | O | O | O | O | O | O |
 | Secondary IP 삭제 | O | O | O | O | O | O |
+| SSH Login to VM(new IP) | O | O | O | O | O | O |
 | AssociatePublicIP | - | - | - | - | - | - |
 | DisassociatePublicIP | - | - | - | - | - | - |
 
