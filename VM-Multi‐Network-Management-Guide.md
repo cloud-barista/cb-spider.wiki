@@ -1,4 +1,4 @@
-# VM Multi-Network Management Guide --- WIP
+# VM Multi-Network Management Guide
 
 ```
 문서 내용에는 LLM을 이용해 수집 및 생성된 정보가 포함되어 있음
@@ -281,7 +281,7 @@ CB-Spider VM Multi-Network는 **NIC 관리**와 **Public IP 관리** 두 축으�
 
 #### 배포 버전: ([v0.12.33](https://github.com/cloud-barista/cb-spider/releases/tag/v0.12.33))
 
-#### 배포 상태: WIP
+#### 배포 상태: WIP(현재 6개 csp만 제공)
 
 | 항목 | 내용 |
 |------|------|
@@ -520,3 +520,10 @@ curl -sX PUT http://localhost:1024/spider/publicip/extra-pip/associate \
 | 고대역폭 NIC 지정 | NIC 생성 시 대역폭 지정 (10G / 100G / 400G) |
 | Placement Group 지원 | `VMReqInfo`에 Placement Group / Cluster 배치 옵션 추가 |
 | VMSpec RDMA 정보 | VMSpec 조회 결과에 RDMA / 고속 인터커넥트 지원 여부 포함 |
+
+---
+
+### ※ 참고: CB-Spider VM Networking 지원 목표
+
+<img width="804" height="443" alt="image" src="https://github.com/user-attachments/assets/134fd398-af9e-4d08-be9a-757c4dce8afe" />
+
