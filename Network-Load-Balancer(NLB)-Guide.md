@@ -19,7 +19,7 @@
   - Developed and prioritized around Regional NLB provision
 
 <p align="center">
-<img width=600 src="https://user-images.githubusercontent.com/46367962/168013693-f1112c96-7523-4dad-bfbe-f4d4fe26ffbc.png">
+<img width=600 src="https://github.com/user-attachments/assets/9e1d016c-2438-4d34-8bb3-322eb2649df3">
 <br>
 <b>[CB-Spider Network Load Balancer Overview]</b>
 </p>
