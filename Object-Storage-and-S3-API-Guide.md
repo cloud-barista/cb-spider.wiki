@@ -184,4 +184,39 @@
   <img width="612" alt="image" src="https://github.com/user-attachments/assets/65acc442-ac41-4da8-bec4-ebb8ca58817e" />
 </div>
 
+## 6. `rclone` 다양한 클라우드 스토리지 동기화/복사 도구 활용
+- 설치 및 사용 방법 등은 [rclone](https://rclone.org) 참고
+- CB-Spider Account 설정 방법은 다음과 같다.
+  - `vi ~/.config/rclone/rclone.conf`
+    ```
+    [mydrv]
+    type = s3
+    provider = Other
+    access_key_id = `SPIDER_USERNAME@ConnectionName`
+    secret_access_key = `SPIDER_PASSWORD`
+    endpoint = http://localhost:1024/spider/s3
+    acl = public
+    location_constraint = ap-southeast-2
+    ```
+- 활용 명령 예시
+  ``` 
+  $ rclone config show
+  [mydrv]
+  type = s3
+  provider = Other
+  access_key_id = admin@aws-config01
+  secret_access_key = ****
+  endpoint = http://localhost:1024/spider/s3
+  acl = private
+  location_constraint = ap-southeast-2
+
+  $ rclone mkdir mydrv:test-bucket-powerkim-001
+  $ rclone lsd mydrv:
+          -1 2026-07-13 10:46:18        -1 test-bucket-powerkim-001
+  $ rclone copy 1.txt mydrv:test-bucket-powerkim-001
+  $ rclone ls mydrv:test-bucket-powerkim-001
+        2 1.txt
+  $ rclone purge mydrv:test-bucket-powerkim-001
+  $ rclone lsd mydrv:
+  ```
 -----------
