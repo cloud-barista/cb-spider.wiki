@@ -22,6 +22,10 @@
    |           ADMINWEB          | AdminWeb UI 및 Swagger UI 활성화/비활성화 옵션. OFF로 설정하면 AdminWeb과 Swagger UI가 모두 비활성화됩니다. <br> 참고) [[AdminWeb ON/OFF Guide](AdminWeb-ON-OFF-Guide)] | ADMINWEB=ON |
    |      MC_INSIGHT_API_TOKEN   | 멀티클라우드 메타데이터 검색을 위한 MC-Insight API 토큰 설정. <br> MC-Insight 서비스 관리자로부터 토큰을 발급받아 설정합니다. 비어있으면 MC-Insight 기능이 비활성화됩니다.  | MC_INSIGHT_API_TOKEN=c72df1af9b1f0c29 |
    | SPIDER_USERNAME / SPIDER_PASSWORD | REST API 인증(Basic Auth)을 위한 ID/PW 설정. <br> **⚠️ 중요: 두 값 모두 반드시 설정해야 합니다. 둘 중 하나라도 비어있으면 서버가 시작되지 않습니다.** <br> 참고) [인증 가이드](Authentication-Guide.(KR).md) | SPIDER_USERNAME=admin <br> SPIDER_PASSWORD=  |
+   | SPIDER_BACKUP_ENABLED | 메타 DB 자동 백업 활성화 여부 설정. | true |
+   | SPIDER_BACKUP_INTERVAL | 백업 주기 설정 (Go duration 형식, 예: 6h, 1h, 30m). | 6h |
+   | SPIDER_BACKUP_DIR | 백업 파일이 저장되는 디렉터리 경로. | $CBSPIDER_ROOT/meta_db/backups |
+   | SPIDER_BACKUP_MAX_COUNT | 보관할 최대 백업 파일 수. | 10 |
 
 <br>
 
@@ -65,6 +69,17 @@
 	# Get token from MC-Insight service administrator
 	# If empty, MC-Insight features will be disabled
 	export MC_INSIGHT_API_TOKEN=c72df1af9b1f0c29
+
+	# Meta DB Backup Configuration
+	# All settings are optional. If not set, defaults are used without errors.
+	# SPIDER_BACKUP_ENABLED: true/false (default: true)
+	# SPIDER_BACKUP_INTERVAL: Go duration format, e.g., 6h, 1h, 30m (default: 6h)
+	# SPIDER_BACKUP_DIR: Backup directory path (default: $CBSPIDER_ROOT/meta_db/backups)
+	# SPIDER_BACKUP_MAX_COUNT: Max number of backup files to keep (default: 10)
+	#export SPIDER_BACKUP_ENABLED=true
+	#export SPIDER_BACKUP_INTERVAL=6h
+	#export SPIDER_BACKUP_DIR=$CBSPIDER_ROOT/meta_db/backups
+	#export SPIDER_BACKUP_MAX_COUNT=10
 
 	# REST API Authentication (Basic Auth) - REQUIRED
 	# - Both SPIDER_USERNAME and SPIDER_PASSWORD must be set. Server will not start without them.

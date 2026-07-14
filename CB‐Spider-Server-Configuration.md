@@ -22,6 +22,10 @@
    |           ADMINWEB          | Option to enable or disable the AdminWeb UI and Swagger UI. When set to OFF, both AdminWeb and Swagger UI are disabled. <br> cf) [[AdminWeb ON/OFF Guide](AdminWeb-ON-OFF-Guide)] | ADMINWEB=ON |
    |      MC_INSIGHT_API_TOKEN   | Set the MC-Insight API token for multi-cloud metadata search. <br> Obtain the token from the MC-Insight service administrator. If empty, MC-Insight features will be disabled.  | MC_INSIGHT_API_TOKEN=c72df1af9b1f0c29 |
    | SPIDER_USERNAME / SPIDER_PASSWORD | Set ID/PW for REST API authentication (Basic Auth). <br> **⚠️ IMPORTANT: Both must be set. The server will not start if either is empty.** <br> cf) [Authentication Guide](Authentication-Guide) | SPIDER_USERNAME=admin <br> SPIDER_PASSWORD=  |
+   | SPIDER_BACKUP_ENABLED | Enable or disable automatic meta DB backup. | true |
+   | SPIDER_BACKUP_INTERVAL | Backup interval in Go duration format (e.g., 6h, 1h, 30m). | 6h |
+   | SPIDER_BACKUP_DIR | Directory path where backup files are stored. | $CBSPIDER_ROOT/meta_db/backups |
+   | SPIDER_BACKUP_MAX_COUNT | Maximum number of backup files to keep. | 10 |
 
 <br>
 
@@ -65,6 +69,17 @@
 	# Get token from MC-Insight service administrator
 	# If empty, MC-Insight features will be disabled
 	export MC_INSIGHT_API_TOKEN=c72df1af9b1f0c29
+
+	# Meta DB Backup Configuration
+	# All settings are optional. If not set, defaults are used without errors.
+	# SPIDER_BACKUP_ENABLED: true/false (default: true)
+	# SPIDER_BACKUP_INTERVAL: Go duration format, e.g., 6h, 1h, 30m (default: 6h)
+	# SPIDER_BACKUP_DIR: Backup directory path (default: $CBSPIDER_ROOT/meta_db/backups)
+	# SPIDER_BACKUP_MAX_COUNT: Max number of backup files to keep (default: 10)
+	#export SPIDER_BACKUP_ENABLED=true
+	#export SPIDER_BACKUP_INTERVAL=6h
+	#export SPIDER_BACKUP_DIR=$CBSPIDER_ROOT/meta_db/backups
+	#export SPIDER_BACKUP_MAX_COUNT=10
 
 	# REST API Authentication (Basic Auth) - REQUIRED
 	# - Both SPIDER_USERNAME and SPIDER_PASSWORD must be set. Server will not start without them.
