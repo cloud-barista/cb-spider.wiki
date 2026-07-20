@@ -60,13 +60,13 @@ sudo docker run --rm -p 1024:1024 \
 ### Start with PostgreSQL Meta DB (SPIDER_METADB_URL)
 
 ```bash
-# 3) Run CB-Spider with SPIDER_METADB_URL
+# Run CB-Spider with SPIDER_METADB_URL
 sudo docker run --rm -p 1024:1024 \
   --network cb-spider-net \
   -e SERVER_ADDRESS="your-server-ip:1024" \
   -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-secure-password" \
   -e MC_INSIGHT_API_TOKEN="c72df1af9b1f0c29" \
-  -e SPIDER_METADB_URL="postgresql://postgres:password123@spider-postgres:5432/cb_spider?sslmode=disable" \
+  -e SPIDER_METADB_URL="postgresql://postgres:password123@spider-postgres:5432/cb_spider" \
   --name cb-spider \
   cloudbaristaorg/cb-spider:0.12.37
 ```
