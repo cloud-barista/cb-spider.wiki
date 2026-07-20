@@ -60,7 +60,6 @@ sudo docker run --rm -p 1024:1024 \
 ### Start with PostgreSQL Meta DB (SPIDER_METADB_URL)
 
 ```bash
-# Run CB-Spider with SPIDER_METADB_URL
 sudo docker run --rm -p 1024:1024 \
   -e SERVER_ADDRESS="your-server-ip:1024" \
   -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-secure-password" \
