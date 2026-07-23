@@ -79,8 +79,15 @@ Without this header, the API returns XML format responses (default S3 behavior).
 | Generate PreSigned URL (Upload) | GET | `/spider/s3/presigned/upload/{bucket-name}/{object-key}` | [Example](#generate-presigned-url-upload) |
 | Force Empty Bucket | DELETE | `/spider/s3/{bucket-name}?empty` | [Example](#force-empty-bucket) |
 | Force Delete Bucket | DELETE | `/spider/s3/{bucket-name}?force` | [Example](#force-delete-bucket) |
+| Register S3 Bucket | POST | `/spider/regs3` | [Example](#register-s3-bucket) |
+| Unregister S3 Bucket | DELETE | `/spider/regs3/{Name}` | [Example](#unregister-s3-bucket) |
+| List All S3 Buckets | GET | `/spider/alls3` | [Example](#list-all-s3-buckets) |
+| List All S3 Bucket Info | GET | `/spider/alls3info` | [Example](#list-all-s3-bucket-info) |
+| Count All S3 Buckets | GET | `/spider/counts3` | [Example](#count-all-s3-buckets) |
+| Delete CSP S3 Bucket | DELETE | `/spider/csps3/{Id}` | [Example](#delete-csp-s3-bucket) |
 
 > Note: CB-Spider special features are unique to CB-Spider and not part of AWS S3 standard.
+> The Register/Unregister/ListAll/CountAll/DeleteCSP APIs support Basic Auth / JSON only (SigV4 not supported).
 
 ## API Usage Examples
 
@@ -1538,6 +1545,166 @@ curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/s3/spide
 ```
 
 > Note: This feature forcefully deletes the bucket and all its contents. This feature is unique to CB-Spider and not part of AWS S3 standard. The `?force` query parameter is required as a safety mechanism.
+
+### Register S3 Bucket
+
+Register an existing CSP bucket into CB-Spider metadata with a user-defined name.
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X POST "http://localhost:1024/spider/regs3" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "ConnectionName": "aws-config01",
+    "ReqInfo": {
+      "Name": "spider-test-bucket",
+      "CSPId": "spider-test-bucket"
+    }
+  }'
+```
+
+**JSON Response Example:**
+```json
+{
+  "NameId": "spider-test-bucket",
+  "SystemId": "spider-test-bucket",
+  "CreationDate": "2026-03-30T06:23:25Z"
+}
+```
+
+**Notes:**
+- For most CSPs (AWS, GCP, Azure, etc.), `Name` and `CSPId` should be identical
+- For Tencent COS, the AppId suffix is appended automatically — providing the base name without AppId is sufficient
+
+---
+
+### Unregister S3 Bucket
+
+Remove a bucket mapping from CB-Spider metadata without deleting it from the CSP.
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/regs3/spider-test-bucket" \
+  -H "Content-Type: application/json" \
+  -d '{"ConnectionName": "aws-config01"}'
+```
+
+**JSON Response Example:**
+```json
+{
+  "Result": "true"
+}
+```
+
+---
+
+### List All S3 Buckets
+
+Retrieve all S3 buckets for a connection, categorized into `MappedList` (in both CB-Spider and CSP), `OnlySpiderList` (only in CB-Spider metadata), and `OnlyCSPList` (only in CSP).
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/alls3?ConnectionName=aws-config01"
+```
+
+**JSON Response Example:**
+```json
+{
+  "AllList": {
+    "MappedList": [
+      {"NameId": "spider-test-bucket", "SystemId": "spider-test-bucket"}
+    ],
+    "OnlySpiderList": [
+      {"NameId": "old-bucket", "SystemId": "old-bucket"}
+    ],
+    "OnlyCSPList": [
+      {"NameId": "csp-only-bucket", "SystemId": "csp-only-bucket"}
+    ]
+  }
+}
+```
+
+---
+
+### List All S3 Bucket Info
+
+Retrieve detailed S3 bucket info for a connection, categorized into `MappedInfoList`, `OnlySpiderList`, and `OnlyCSPInfoList`.
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/alls3info?ConnectionName=aws-config01"
+```
+
+**JSON Response Example:**
+```json
+{
+  "ResourceType": "s3bucket",
+  "AllListInfo": {
+    "MappedInfoList": [
+      {
+        "NameId": "spider-test-bucket",
+        "SystemId": "spider-test-bucket",
+        "CreationDate": "2026-03-30T06:23:25Z"
+      }
+    ],
+    "OnlySpiderList": [
+      {"NameId": "old-bucket", "SystemId": "old-bucket"}
+    ],
+    "OnlyCSPInfoList": [
+      {
+        "NameId": "csp-only-bucket",
+        "SystemId": "csp-only-bucket",
+        "CreationDate": "2026-01-15T10:00:00Z"
+      }
+    ]
+  }
+}
+```
+
+---
+
+### Count All S3 Buckets
+
+Get the total number of S3 buckets registered in CB-Spider across all connections.
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/counts3"
+```
+
+**JSON Response Example:**
+```json
+{
+  "count": 5
+}
+```
+
+**Count by specific connection**:
+```bash
+curl -u admin:your-secure-password -X GET "http://localhost:1024/spider/counts3/aws-config01"
+```
+
+---
+
+### Delete CSP S3 Bucket
+
+Delete a bucket directly from the CSP by system ID without affecting CB-Spider metadata.
+
+**Request:**
+```bash
+curl -u admin:your-secure-password -X DELETE "http://localhost:1024/spider/csps3/spider-test-bucket" \
+  -H "Content-Type: application/json" \
+  -d '{"ConnectionName": "aws-config01"}'
+```
+
+**JSON Response Example:**
+```json
+{
+  "Result": "true"
+}
+```
+
+> Note: This API deletes the bucket from the CSP directly. If the bucket is registered in CB-Spider metadata, use Unregister separately to clean up the metadata.
 
 
 ## Related Links
