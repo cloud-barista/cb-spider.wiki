@@ -21,7 +21,13 @@
    |          CBLOG_ROOT         | 로그 출력을 위한 [cb-log](https://github.com/cloud-barista/cb-log)의 루트 경로 설정; cb-log가 설정 파일 등을 찾는 데 사용됩니다.  | CBSTORE_ROOT=$CBSPIDER_ROOT  |
    |           ADMINWEB          | AdminWeb UI 및 Swagger UI 활성화/비활성화 옵션. OFF로 설정하면 AdminWeb과 Swagger UI가 모두 비활성화됩니다. <br> 참고) [[AdminWeb ON/OFF Guide](AdminWeb-ON-OFF-Guide)] | ADMINWEB=ON |
    |      MC_INSIGHT_API_TOKEN   | 멀티클라우드 메타데이터 검색을 위한 MC-Insight API 토큰 설정. <br> MC-Insight 서비스 관리자로부터 토큰을 발급받아 설정합니다. 비어있으면 MC-Insight 기능이 비활성화됩니다.  | MC_INSIGHT_API_TOKEN=c72df1af9b1f0c29 |
-   |      SPIDER_METADB_URL      | Meta DB 연결 URL. 미설정 시 CB-Spider는 내장 SQLite(`$CBSPIDER_ROOT/meta_db/cb-spider.db`)를 사용합니다. 설정 시 CB-Spider는 사용자 관리형 PostgreSQL MetaDB로 동작합니다. <br> 이 모드에서는 Spider MetaDB 백업 스케줄러가 자동으로 비활성화됩니다. <br> 예시: `postgresql://postgres:password123@localhost:5432/cb_spider` | 미설정(내장 SQLite 모드) |
+	|      SPIDER_METADB_URL      | PostgreSQL URL 모드용 Meta DB 연결 URL. <br> URL 모드(`SPIDER_METADB_URL`) 또는 key-value 모드(`SPIDER_METADB_USER`, `SPIDER_METADB_PASSWORD`, `SPIDER_METADB_ENDPOINT`, `SPIDER_METADB_DATABASE`) 중 하나만 사용해야 합니다. <br> PostgreSQL 모드 사용 시 Spider는 MetaDB를 사용자 관리형으로 간주하며 백업 스케줄러가 자동 비활성화됩니다. | 미설정(내장 SQLite 모드) |
+	|    SPIDER_METADB_USER       | Meta DB key-value 모드용 PostgreSQL 사용자명. | 미설정 |
+	|  SPIDER_METADB_PASSWORD     | Meta DB key-value 모드용 PostgreSQL 비밀번호. | 미설정 |
+	|  SPIDER_METADB_ENDPOINT     | Meta DB key-value 모드용 PostgreSQL 엔드포인트 (예: `localhost:5432`). | 미설정 |
+	|  SPIDER_METADB_DATABASE     | Meta DB key-value 모드용 PostgreSQL 데이터베이스 이름. | 미설정 |
+	|   SPIDER_METADB_SSLMODE     | Meta DB key-value 모드용 선택 SSL 모드 (예: `disable`). | 미설정 |
+	| SPIDER_METADB_CONNECT_TIMEOUT | Meta DB key-value 모드용 선택 연결 타임아웃(초) (예: `10`). | 미설정 |
 	| SPIDER_BACKUP_ENABLED | 메타 DB 자동 백업 활성화 여부 설정. <br> 참고) [Meta DB Backup Guide](Meta-DB-Backup-Guide) | true |
    | SPIDER_BACKUP_INTERVAL | 백업 주기 설정 (Go duration 형식, 예: 6h, 1h, 30m). | 6h |
    | SPIDER_BACKUP_DIR | 백업 파일이 저장되는 디렉터리 경로. | $CBSPIDER_ROOT/meta_db/backups |
@@ -71,13 +77,27 @@
 	# If empty, MC-Insight features will be disabled
 	export MC_INSIGHT_API_TOKEN=c72df1af9b1f0c29
 
-	# Meta DB Configuration
-	# Default: if SPIDER_METADB_URL is not set, Spider uses embedded SQLite.
+	# Meta DB Configuration (Choose one mode only)
+	# Default: if neither mode is set, Spider uses embedded SQLite.
 	# SQLite(default) file: $CBSPIDER_ROOT/meta_db/cb-spider.db
-	# To use PostgreSQL, set SPIDER_METADB_URL as below:
-	#export SPIDER_METADB_URL=postgresql://postgres:password123@localhost:5432/cb_spider
-	# If SPIDER_METADB_URL is set, Spider treats MetaDB as user-managed PostgreSQL.
-	# In this mode, Spider MetaDB backup scheduler is automatically disabled.
+	#
+	# Option A) URL mode
+	#export SPIDER_METADB_URL="postgresql://postgres:password123@localhost:5432/cb_spider"
+	#export SPIDER_METADB_URL="postgresql://postgres:password123@localhost:5432/cb_spider?sslmode=disable&connect_timeout=10"
+	#
+	# Option B) Key-value mode
+	#export SPIDER_METADB_USER=postgres
+	#export SPIDER_METADB_PASSWORD=password123
+	#export SPIDER_METADB_ENDPOINT=localhost:5432
+	#export SPIDER_METADB_DATABASE=cb_spider
+	# Optional for key-value mode
+	#export SPIDER_METADB_SSLMODE=disable
+	#export SPIDER_METADB_CONNECT_TIMEOUT=10
+	#
+	# NOTE:
+	# - Use only one mode (URL or key-value), not both.
+	# - If PostgreSQL mode is used, Spider treats MetaDB as user-managed.
+	# - In PostgreSQL mode, Spider MetaDB backup scheduler is automatically disabled.
 
 	# Meta DB Backup Configuration
 	# All settings are optional. If not set, defaults are used without errors.
