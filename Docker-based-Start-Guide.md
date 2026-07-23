@@ -69,8 +69,26 @@ sudo docker run --rm -p 1024:1024 \
   cloudbaristaorg/cb-spider:0.12.37
 ```
 
+### Start with PostgreSQL Meta DB (SPIDER_METADB_* Key-value Mode)
+
+```bash
+sudo docker run --rm -p 1024:1024 \
+  -e SERVER_ADDRESS="your-server-ip:1024" \
+  -e SPIDER_USERNAME="admin" -e SPIDER_PASSWORD="your-secure-password" \
+  -e MC_INSIGHT_API_TOKEN="c72df1af9b1f0c29" \
+  -e SPIDER_METADB_USER="postgres" \
+  -e SPIDER_METADB_PASSWORD="password123" \
+  -e SPIDER_METADB_ENDPOINT="host.docker.internal:5432" \
+  -e SPIDER_METADB_DATABASE="cb_spider" \
+  -e SPIDER_METADB_SSLMODE="disable" \
+  -e SPIDER_METADB_CONNECT_TIMEOUT="10" \
+  --name cb-spider \
+  cloudbaristaorg/cb-spider:0.12.38
+```
+
 > When `SPIDER_METADB_URL` is set, CB-Spider uses user-managed PostgreSQL as Meta DB.
 > In this mode, Spider MetaDB backup scheduler is automatically disabled.
+> Use only one mode: URL mode (`SPIDER_METADB_URL`) or key-value mode (`SPIDER_METADB_*`), not both.
 
 ### Start with Log Level Configuration
 

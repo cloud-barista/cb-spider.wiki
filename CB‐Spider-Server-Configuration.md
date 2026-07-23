@@ -20,8 +20,14 @@
    |      ID_TRANSFORM_MODE      | Option to set whether to perform ID transformation when creating resources. When set to OFF, requests the ID entered by the user to the CSP without converting it to UUID format (When set to OFF, the user must consider CSP-specific naming restrictions). <br> cf) [ID Transform ON/OFF Guide](ID-Transformation-ON-OFF-Guide) | ID_TRANSFORM_MODE=ON                                    |
    |          CBLOG_ROOT         | Set the root path of [cb-log](https://github.com/cloud-barista/cb-log) for log output; used by cb-log to locate configuration files, etc.  | CBSTORE_ROOT=$CBSPIDER_ROOT  |
    |           ADMINWEB          | Option to enable or disable the AdminWeb UI and Swagger UI. When set to OFF, both AdminWeb and Swagger UI are disabled. <br> cf) [[AdminWeb ON/OFF Guide](AdminWeb-ON-OFF-Guide)] | ADMINWEB=ON |
-   |      MC_INSIGHT_API_TOKEN   | Set the MC-Insight API token for multi-cloud metadata search. <br> Obtain the token from the MC-Insight service administrator. If empty, MC-Insight features will be disabled.  | MC_INSIGHT_API_TOKEN=c72df1af9b1f0c29 |
-	|      SPIDER_METADB_URL      | Meta DB connection URL. If not set, CB-Spider uses embedded SQLite (`$CBSPIDER_ROOT/meta_db/cb-spider.db`). If set, CB-Spider treats MetaDB as user-managed PostgreSQL. <br> In this mode, Spider MetaDB backup scheduler is automatically disabled. <br> Example: `postgresql://postgres:password123@localhost:5432/cb_spider` | Not set (embedded SQLite mode) |
+	|      MC_INSIGHT_API_TOKEN   | Set the MC-Insight API token for multi-cloud metadata search. <br> Obtain the token from the MC-Insight service administrator. If empty, MC-Insight features will be disabled.  | MC_INSIGHT_API_TOKEN=c72df1af9b1f0c29 |
+	|      SPIDER_METADB_URL      | Meta DB connection URL for PostgreSQL URL mode. <br> Use only one mode: URL mode (`SPIDER_METADB_URL`) or key-value mode (`SPIDER_METADB_USER`, `SPIDER_METADB_PASSWORD`, `SPIDER_METADB_ENDPOINT`, `SPIDER_METADB_DATABASE`). <br> If PostgreSQL mode is used, Spider treats MetaDB as user-managed and backup scheduler is automatically disabled. | Not set (embedded SQLite mode) |
+	|    SPIDER_METADB_USER       | PostgreSQL username for Meta DB key-value mode. | Not set |
+	|  SPIDER_METADB_PASSWORD     | PostgreSQL password for Meta DB key-value mode. | Not set |
+	|  SPIDER_METADB_ENDPOINT     | PostgreSQL endpoint for Meta DB key-value mode (e.g., `localhost:5432`). | Not set |
+	|  SPIDER_METADB_DATABASE     | PostgreSQL database name for Meta DB key-value mode. | Not set |
+	|   SPIDER_METADB_SSLMODE     | Optional SSL mode for Meta DB key-value mode (e.g., `disable`). | Not set |
+	| SPIDER_METADB_CONNECT_TIMEOUT | Optional connect timeout (seconds) for Meta DB key-value mode (e.g., `10`). | Not set |
 	| SPIDER_BACKUP_ENABLED | Enable or disable automatic meta DB backup. <br> cf) [Meta DB Backup Guide](Meta-DB-Backup-Guide) | true |
    | SPIDER_BACKUP_INTERVAL | Backup interval in Go duration format (e.g., 6h, 1h, 30m). | 6h |
    | SPIDER_BACKUP_DIR | Directory path where backup files are stored. | $CBSPIDER_ROOT/meta_db/backups |
@@ -71,13 +77,27 @@
 	# If empty, MC-Insight features will be disabled
 	export MC_INSIGHT_API_TOKEN=c72df1af9b1f0c29
 
-	# Meta DB Configuration
-	# Default: if SPIDER_METADB_URL is not set, Spider uses embedded SQLite.
+	# Meta DB Configuration (Choose one mode only)
+	# Default: if neither mode is set, Spider uses embedded SQLite.
 	# SQLite(default) file: $CBSPIDER_ROOT/meta_db/cb-spider.db
-	# To use PostgreSQL, set SPIDER_METADB_URL as below:
-	#export SPIDER_METADB_URL=postgresql://postgres:password123@localhost:5432/cb_spider
-	# If SPIDER_METADB_URL is set, Spider treats MetaDB as user-managed PostgreSQL.
-	# In this mode, Spider MetaDB backup scheduler is automatically disabled.
+	#
+	# Option A) URL mode
+	#export SPIDER_METADB_URL="postgresql://postgres:password123@localhost:5432/cb_spider"
+	#export SPIDER_METADB_URL="postgresql://postgres:password123@localhost:5432/cb_spider?sslmode=disable&connect_timeout=10"
+	#
+	# Option B) Key-value mode
+	#export SPIDER_METADB_USER=postgres
+	#export SPIDER_METADB_PASSWORD=password123
+	#export SPIDER_METADB_ENDPOINT=localhost:5432
+	#export SPIDER_METADB_DATABASE=cb_spider
+	# Optional for key-value mode
+	#export SPIDER_METADB_SSLMODE=disable
+	#export SPIDER_METADB_CONNECT_TIMEOUT=10
+	#
+	# NOTE:
+	# - Use only one mode (URL or key-value), not both.
+	# - If PostgreSQL mode is used, Spider treats MetaDB as user-managed.
+	# - In PostgreSQL mode, Spider MetaDB backup scheduler is automatically disabled.
 
 	# Meta DB Backup Configuration
 	# All settings are optional. If not set, defaults are used without errors.
