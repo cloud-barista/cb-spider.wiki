@@ -36,12 +36,20 @@
     * 버킷에 대한 Cross-Origin Resource Sharing(CORS) 정책 관리 기능
     * CORS 설정 조회, 등록, 삭제 기능 제공
 
-  * #### Special(PreSigned URL 및 강제 삭제 기능)
+  * #### Special(PreSigned URL, 강제 삭제 및 메타데이터 관리 기능)
     * 인증 없이 제한된 시간 동안 객체 접근을 허용하는 PreSigned URL 생성 기능 제공
       * 객체 다운로드용 PreSigned URL
       * 객체 업로드용 PreSigned URL
     * 버킷 내 모든 객체를 강제로 삭제하는 Empty Bucket 기능 지원
     * 버킷 및 포함 객체를 강제로 삭제하는 Force Delete 기능 제공
+    * CB-Spider 메타데이터 관리 기능
+      * 버킷 등록 (Register)
+      * 버킷 등록 해제 (Unregister)
+      * 전체 버킷 목록 조회 (List All)
+      * 전체 버킷 상세 정보 조회 (List All Info)
+      * 전체 버킷 개수 조회 (Count All)
+      * CSP 버킷 직접 삭제 (Delete CSP)
+      * ※ CB-Spider 표준 REST API (Basic Auth / JSON)로만 사용 가능
 
 * ### CSP별 제공 현황
     |   CSP     | Bucket | Object | Multipart Upload | Versioning | CORS | Special |
