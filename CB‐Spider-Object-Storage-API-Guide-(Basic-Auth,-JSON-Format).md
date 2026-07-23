@@ -79,7 +79,6 @@ Without this header, the API returns XML format responses (default S3 behavior).
 | Generate PreSigned URL (Upload) | GET | `/spider/s3/presigned/upload/{bucket-name}/{object-key}` | [Example](#generate-presigned-url-upload) |
 | Force Empty Bucket | DELETE | `/spider/s3/{bucket-name}?empty` | [Example](#force-empty-bucket) |
 | Force Delete Bucket | DELETE | `/spider/s3/{bucket-name}?force` | [Example](#force-delete-bucket) |
-
 | Register S3 Bucket | POST | `/spider/regs3` | [Example](#register-s3-bucket) |
 | Unregister S3 Bucket | DELETE | `/spider/regs3/{bucket-name}` | [Example](#unregister-s3-bucket) |
 | List All S3 Buckets | GET | `/spider/alls3` | [Example](#list-all-s3-buckets) |
