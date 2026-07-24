@@ -128,8 +128,3 @@
 
 <p align="center"><image src="https://github.com/user-attachments/assets/4e770856-09d0-43e6-bf7f-1a54bde5c2b1" width="40%"></p>
 
----------------
-
-## ※ 그외 자원 관리 가이드
-- #### Disk(Volume): [AdminWeb Disk Management Guide](AdminWeb-Disk-Management-Guide)
-- #### MyImage(Snapshot): [AdminWeb MyImage Management Guide](AdminWeb-MyImage-Management-Guide)
