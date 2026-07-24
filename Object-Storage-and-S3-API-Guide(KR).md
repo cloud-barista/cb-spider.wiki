@@ -40,7 +40,7 @@
     * 버킷에 대한 Cross-Origin Resource Sharing(CORS) 정책 관리 기능
     * CORS 설정 조회, 등록, 삭제 기능 제공
 
-  * #### Special(PreSigned URL, 강제 삭제 및 메타데이터 관리 기능)
+  * #### Special (PreSigned URL, 강제 삭제 및 메타데이터 관리 기능)
     * 인증 없이 제한된 시간 동안 객체 접근을 허용하는 PreSigned URL 생성 기능 제공
       * 객체 다운로드용 PreSigned URL
       * 객체 업로드용 PreSigned URL
@@ -173,7 +173,7 @@
   - (5) 저장한 Object 다운로드
   - (6) 저장한 Object PreSigned URL 생성
   - (7) 현재 Bucket의 Object들의 Version 관리 제공 여부 선택 
-  - (8) Versioning 선택한 Bucket의 경우 Objecet들에 대한 Version 관리
+  - (8) Versioning 선택한 Bucket의 경우 Object들에 대한 Version 관리
   - (9) 현재 Bucket의 CORS 설정 및 삭제
 
 <div align="center">
