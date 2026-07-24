@@ -79,23 +79,39 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 |-------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------|
 | all-cluster             | count         | Get the total number of Clusters across all connections.                                                                |
 |                         | list          | Retrieve a comprehensive list of all Clusters associated with a specific connection, including those mapped between CB-Spider and the CSP, only registered in CB-Spider's metadata, and only existing in the CSP. |
+| all-cluster-info        | list          | Retrieve a comprehensive list of all Cluster information associated with a specific connection, categorized into MappedInfoList, OnlySpiderList, and OnlyCSPInfoList. |
 | all-connection          | count         | Get the total number of connections.                                                                                    |
 | all-disk                | count         | Get the total number of Disks across all connections.                                                                   |
 |                         | list          | Retrieve a comprehensive list of all Disks associated with a specific connection, including those mapped between CB-Spider and the CSP, only registered in CB-Spider's metadata, and only existing in the CSP. |
+| all-disk-info           | list          | Retrieve a comprehensive list of all Disk information associated with a specific connection, categorized into MappedInfoList, OnlySpiderList, and OnlyCSPInfoList. |
 | all-keypair             | count         | Get the total number of KeyPairs across all connections.                                                                |
 |                         | list          | Retrieve a comprehensive list of all KeyPairs associated with a specific connection, including those mapped between CB-Spider and the CSP, only registered in CB-Spider's metadata, and only existing in the CSP. |
+| all-keypair-info        | list          | Retrieve a comprehensive list of all KeyPair information associated with a specific connection, categorized into MappedInfoList, OnlySpiderList, and OnlyCSPInfoList. |
 | all-myimage             | count         | Get the total number of MyImages across all connections.                                                                |
 |                         | list          | Retrieve a comprehensive list of all MyImages associated with a specific connection, including those mapped between CB-Spider and the CSP, only registered in CB-Spider's metadata, and only existing in the CSP. |
+| all-myimage-info        | list          | Retrieve a comprehensive list of all MyImage information associated with a specific connection, categorized into MappedInfoList, OnlySpiderList, and OnlyCSPInfoList. |
+| all-nics                | count         | Get the total number of NICs registered across all connections.                                                         |
 | all-nlb                 | count         | Get the total number of Network Load Balancers (NLBs) across all connections.                                            |
 |                         | list          | Retrieve a comprehensive list of all Network Load Balancers (NLBs) associated with a specific connection, including those mapped between CB-Spider and the CSP, only registered in CB-Spider's metadata, and only existing in the CSP. |
+| all-nlb-info            | list          | Retrieve a comprehensive list of all NLB information associated with a specific connection, categorized into MappedInfoList, OnlySpiderList, and OnlyCSPInfoList. |
+| all-publicips           | count         | Get the total number of Public IPs registered across all connections.                                                   |
+| all-rdbms               | count         | Get the total number of RDBMS instances across all connections.                                                         |
+|                         | list          | Retrieve a comprehensive list of all RDBMS instances associated with a specific connection, including those mapped between CB-Spider and the CSP, only registered in CB-Spider's metadata, and only existing in the CSP. |
+| all-rdbms-info          | list          | Retrieve a comprehensive list of all RDBMS information associated with a specific connection, categorized into MappedInfoList, OnlySpiderList, and OnlyCSPInfoList. |
 | all-resource            | destroy       | Deletes all resources associated with a specific cloud connection. This action is irreversible.                         |
+| all-s3-bucket           | count         | Get the total number of S3 Buckets registered across all connections.                                                   |
+|                         | list          | Retrieve a comprehensive list of all S3 Buckets associated with a specific connection, including those mapped between CB-Spider and the CSP, only registered in CB-Spider's metadata, and only existing in the CSP. |
+| all-s3-bucket-info      | list          | Retrieve detailed info of all S3 Buckets associated with a specific connection, categorized into MappedInfoList, OnlySpiderList, and OnlyCSPInfoList. |
 | all-securitygroup       | count         | Get the total number of Security Groups across all connections.                                                         |
 |                         | list          | Retrieve a comprehensive list of all Security Groups associated with a specific connection, including those mapped between CB-Spider and the CSP, only registered in CB-Spider's metadata, and only existing in the CSP. |
+| all-securitygroup-info  | list          | Retrieve a comprehensive list of all Security Group information associated with a specific connection, categorized into MappedInfoList, OnlySpiderList, and OnlyCSPInfoList. |
 | all-subnet              | count         | Get the total number of Subnets across all connections.                                                                 |
 | all-vm                  | count         | Get the total number of Virtual Machines (VMs) across all connections.                                                  |
 |                         | list          | Retrieve a comprehensive list of all Virtual Machines (VMs) associated with a specific connection, including those mapped between CB-Spider and the CSP, only registered in CB-Spider's metadata, and only existing in the CSP. |
+| all-vm-info             | list          | Retrieve detailed information on all Virtual Machines associated with a specific connection, categorized into MappedInfoList, OnlySpiderList, and OnlyCSPInfoList. |
 | all-vpc                 | count         | Get the total number of VPCs across all connections.                                                                    |
 |                         | list          | Retrieve a comprehensive list of all Virtual Private Clouds (VPCs) associated with a specific connection, including those mapped between CB-Spider and the CSP, only registered in CB-Spider's metadata, and only existing in the CSP. |
+| all-vpc-info            | list          | Retrieve a comprehensive list of all VPC information associated with a specific connection, categorized into MappedInfoList, OnlySpiderList, and OnlyCSPInfoList. |
 | call                    | any           | Execute a custom function (FID) with key-value parameters through AnyCall. [[Development Guide]]                         |
 | check-health            | health        | Checks the health of CB-Spider service and its dependencies via /health endpoint. [[User Guide]]                        |
 | check-healthcheck       | health        | Checks the health of CB-Spider service and its dependencies via /healthcheck endpoint. [[User Guide]]                   |
@@ -112,6 +128,7 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 |                         | upgrade       | Upgrade a Cluster to a specified version.                                                                               |
 | cluster-by-connection   | count         | Get the total number of Clusters for a specific connection.                                                             |
 | cluster-owner-vpc       | get           | Retrieve the owner VPC of a specified Cluster.                                                                          |
+| cluster-token           | get           | Get a temporary token for accessing EKS cluster (for kubectl exec auth).                                                |
 | completion              | bash          | Generate the autocompletion script for bash.                                                                            |
 | connection              | create        | Create a new Connection Config. [[User Guide]]                                                                          |
 |                         | delete        | Delete a specific Connection Config.                                                                                    |
@@ -127,6 +144,8 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 | csp-keypair             | delete        | Delete a specified CSP KeyPair.                                                                                        |
 | csp-myimage             | delete        | Delete a specified CSP MyImage.                                                                                        |
 | csp-nlb                 | delete        | Delete a specified CSP Network Load Balancer (NLB).                                                                    |
+| csp-rdbms               | delete        | Delete a specified CSP RDBMS.                                                                                          |
+| csp-s3-bucket           | delete        | Delete a specified CSP S3 Bucket directly from the CSP without affecting CB-Spider metadata.                           |
 | csp-securitygroup       | delete        | Delete a specified CSP Security Group.                                                                                 |
 | csp-subnet              | remove        | Remove an existing CSP Subnet from a VPC.                                                                              |
 | csp-vm                  | get           | Retrieve details of a specific CSP Virtual Machine (VM).                                                               |
@@ -147,8 +166,11 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 |                         | register      | Register a new Cloud Driver. [[User Guide]]                                                                             |
 |                         | unregister    | Unregister a specific Cloud Driver.                                                                                     |
 |                         | upload        | Upload a Cloud Driver library file.                                                                                     |
+| driver-capability       | get           | Retrieve capability information of the cloud driver.                                                                    |
+| filesystem              | create        | Create a new FileSystem with the specified configuration.                                                               |
 | image                   | get           | Retrieve details of a specific Public Image. [[User Guide]]                                                             |
 |                         | list          | Retrieve a list of Public Images associated with a specific connection. [[User Guide]]                                  |
+| info                    | version       | Retrieve the version information of CB-Spider.                                                                          |
 | keypair                 | create        | Create a new KeyPair with the specified configurations. [[User Guide]]                                                  |
 |                         | delete        | Delete a specified KeyPair.                                                                                            |
 |                         | get           | Retrieve details of a specific KeyPair.                                                                                 |
@@ -156,12 +178,25 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 |                         | register      | Register a new KeyPair with the specified name and CSP ID.                                                              |
 |                         | unregister    | Unregister a KeyPair with the specified name.                                                                           |
 | keypair-by-connection   | count         | Get the total number of KeyPairs for a specific connection.                                                             |
-| myimage                 | delete        | Delete a specified MyImage.                                                                                            |
+| myimage                 | create        | Create a new MyImage snapshot from a specified VM. [[Concept Guide]], [[Snapshot-MyImage,Disk Guide]]                  |
+|                         | delete        | Delete a specified MyImage.                                                                                            |
 |                         | get           | Retrieve details of a specific MyImage.                                                                                 |
 |                         | list          | Retrieve a list of MyImages associated with a specific connection.                                                      |
 |                         | register      | Register a new MyImage with the specified name and CSP ID.                                                              |
 |                         | unregister    | Unregister a MyImage with the specified name.                                                                           |
 | myimage-by-connection   | count         | Get the total number of MyImages for a specific connection.                                                             |
+| nic                     | attach        | Attach a NIC to a VM instance.                                                                                          |
+|                         | create        | Create a new Network Interface Card (NIC).                                                                              |
+|                         | delete        | Delete a NIC.                                                                                                           |
+|                         | detach        | Detach a NIC from its VM instance.                                                                                      |
+|                         | get           | Retrieve details of a specific NIC.                                                                                     |
+|                         | list          | Retrieve a list of Network Interface Cards.                                                                             |
+|                         | register      | Register an existing NIC with the specified name and CSP ID.                                                            |
+|                         | unregister    | Unregister a NIC with the specified name.                                                                               |
+| nic-by-connection       | count         | Get the total number of NICs for a specific connection.                                                                 |
+| nic-osconfigscript      | get           | Return a bash script to execute inside the VM OS after a secondary NIC is attached.                                     |
+| nic-privateip           | add           | Add a secondary private IP to a NIC. Leave PrivateIP empty for CSP auto-assignment.                                     |
+|                         | remove        | Remove a secondary private IP from a NIC.                                                                               |
 | nlb                     | create        | Create a new Network Load Balancer (NLB) with specified configurations. [[Concept Guide]]                               |
 |                         | delete        | Delete a specified Network Load Balancer (NLB).                                                                         |
 |                         | get           | Retrieve details of a specific Network Load Balancer (NLB).                                                             |
@@ -181,8 +216,31 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 |                         | list          | Retrieve a list of Original VM Specs associated with a specific connection.                                             |
 | org-zone                | list          | Retrieve a list of Original Zones associated with a specific connection.                                                |
 | preconfigured-original-org-region | list | Retrieve a list of pre-configured Original Regions based on driver and credential names.                                 |
-| price-info              | get           | Retrieve price details of a specific Product Family in a specific Region. [[Concept Guide]], [[User Guide]]             |
+| vmprice-info            | get           | Retrieve price details of a specific Product Family in a specific Region. [[Concept Guide]], [[User Guide]]             |
 | product-family          | list          | Retrieve a list of Product Families associated with a specific connection and region.                                   |
+| publicip                | associate     | Associate a Public IP address with a VM.                                                                                |
+|                         | create        | Allocate a new Public IP address.                                                                                       |
+|                         | delete        | Release (delete) a Public IP address.                                                                                   |
+|                         | disassociate  | Remove the VM association from a Public IP address.                                                                     |
+|                         | get           | Retrieve details of a specific Public IP.                                                                               |
+|                         | list          | Retrieve a list of Public IP addresses.                                                                                 |
+|                         | register      | Register a new Public IP with the specified name and CSP ID.                                                            |
+|                         | unregister    | Unregister a Public IP with the specified name.                                                                         |
+| publicip-by-connection  | count         | Get the total number of Public IPs for a specific connection.                                                           |
+| quota-info              | get           | Retrieve all quota limits and current usage for a given service type.                                                   |
+| quota-service-type      | list          | Retrieve the list of service type names for which quota information is available.                                       |
+| rdbms                   | create        | Create a new Relational Database (RDBMS) with the specified configuration.                                              |
+|                         | delete        | Delete a specified RDBMS instance.                                                                                      |
+|                         | get           | Retrieve details of a specific RDBMS instance.                                                                         |
+|                         | list          | Retrieve a list of RDBMS instances associated with a specific connection.                                               |
+|                         | register      | Register a new RDBMS with the specified name and CSP ID.                                                                |
+|                         | unregister    | Unregister an RDBMS with the specified name.                                                                            |
+| rdbms-by-connection     | count         | Get the total number of RDBMS instances for a specific connection.                                                      |
+| rdbms-database          | create        | Create a database inside an RDBMS instance using the CSP-native API.                                                    |
+|                         | delete        | Drop a database inside an RDBMS instance using the CSP-native API.                                                      |
+| rdbms-databases         | list          | List databases inside an RDBMS instance using the CSP-native API.                                                       |
+| rdbms-metainfo          | get           | Retrieve CSP-specific RDBMS capability information (supported engines, features, etc.).                                  |
+| rdbms-owner-vpc         | get           | Retrieve the Owner VPC of a given RDBMS CSP ID.                                                                         |
 | region                  | get           | Retrieve details of a specific Region.                                                                                 |
 |                         | list          | Retrieve a list of registered Regions.                                                                                 |
 |                         | register      | Register a new Region. [[User Guide]]                                                                                  |
@@ -193,6 +251,23 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 |                         | list          | Retrieve a list of pre-configured Region Zones based on driver and credential names. [[User Guide]]                     |
 | rule                    | add           | Add new rules to a Security Group.                                                                                     |
 |                         | remove        | Remove existing rules from a Security Group.                                                                           |
+| s3-bucket               | create        | Create a new S3 bucket.                                                                                                 |
+|                         | delete        | Delete an S3 bucket.                                                                                                    |
+|                         | register      | Register an existing CSP S3 bucket into CB-Spider metadata with a user-defined name.                                    |
+|                         | unregister    | Remove an S3 bucket mapping from CB-Spider metadata without deleting it from the CSP.                                   |
+| s3-bucket-get           | get           | List objects in bucket or get bucket configuration (varies by query parameter).                                         |
+| s3-bucket-head          | get           | Check if a bucket exists using HEAD request. Returns 200 if exists, 404 if not found.                                   |
+| s3-bucket-usage         | get           | Returns the total size (in bytes) of all objects stored in an S3 bucket.                                                |
+| s3-buckets              | list          | Returns a list of all buckets owned by the authenticated sender of the request.                                         |
+| s3-by-connection        | count         | Get the total number of S3 buckets for a specific connection.                                                           |
+| s3-object               | delete        | Delete an object or abort a multipart upload based on query parameters.                                                 |
+|                         | download      | Download an object from S3 or list parts of a multipart upload.                                                         |
+| s3-object-from-file     | put           | Upload a file to S3 bucket or upload a part for multipart upload based on query parameters.                             |
+| s3-object-from-form     | put           | Upload a file using HTML form (multipart/form-data) or delete multiple objects.                                         |
+| s3-object-info          | get           | Returns metadata about an object without returning the object itself.                                                   |
+| s3-object-post          | handle        | Object-level POST operations (response varies by query parameter).                                                      |
+| s3-presigned-upload-url | get           | Generate a presigned URL that can be used to upload an object to S3 without requiring credentials.                      |
+| s3-presigned-url        | get           | Generate a presigned URL that can be used to download an object from S3 without requiring credentials.                  |
 | securitygroup           | create        | Create a new Security Group with specified rules and tags. [[Concept Guide]], [[User Guide]]                            |
 |                         | delete        | Delete a specified Security Group.                                                                                     |
 |                         | get           | Retrieve details of a specific Security Group.                                                                         |
@@ -212,12 +287,15 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 |                         | list          | Retrieve a list of tags for a specified resource.                                                                      |
 |                         | remove        | Remove a specific tag from a specified resource.                                                                       |
 | tcp-port                | check         | Verifies whether a given TCP port is open on the specified host.                                                       |
+| topology-layout         | delete        | Delete one named topology layout version.                                                                               |
+|                         | get           | Get one saved topology layout version.                                                                                  |
+|                         | save          | Save a topology layout.                                                                                                 |
+| topology-layouts        | list          | List all saved topology layout versions.                                                                                |
 | udp-port                | check         | Verifies whether a given UDP port is open on the specified host.                                                       |
 | vm                      | control       | Control the state of a Virtual Machine (VM) such as suspend, resume, or reboot.                                        |
 |                         | get           | Retrieve details of a specific Virtual Machine (VM).                                                                   |
 |                         | list          | Retrieve a list of Virtual Machines (VMs) associated with a specific connection.                                       |
 |                         | register      | Register a new Virtual Machine (VM) with the specified name and CSP ID.                                                |
-|                         | snapshot      | Create a new MyImage snapshot from a specified VM. [[Concept Guide]], [[Snapshot-MyImage,Disk Guide]]                  |
 |                         | start         | Start a new Virtual Machine (VM) with specified configurations. [[User Guide]], [[Snapshot-MyImage,Disk Guide]]        |
 |                         | terminate     | Terminate a specified Virtual Machine (VM).                                                                            |
 |                         | unregister    | Unregister a Virtual Machine (VM) with the specified name.                                                             |

@@ -42,7 +42,7 @@
 
 - ##### API 인증 설정
   - CLI에서 API를 호출하려면 인증 정보가 필요합니다.
-  - **환경변수 설정 (권장)
+  - **환경변수 설정 (권장):**
     ```bash
     export SPIDER_USERNAME=admin
     export SPIDER_PASSWORD=your-password
@@ -788,7 +788,7 @@
       }
     }'
     ```
-    Rook Disk Type 및 Size 설정 예시([설정 가이드 참고](https://github.com/cloud-barista/cb-spider/wiki/VM-Root-Disk-Configuration-Guide))
+    Root Disk Type 및 Size 설정 예시([설정 가이드 참고](https://github.com/cloud-barista/cb-spider/wiki/VM-Root-Disk-Configuration-Guide))
     ```
     ./spctl vm start -d \
     '{

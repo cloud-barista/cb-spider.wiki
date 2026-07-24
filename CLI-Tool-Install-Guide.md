@@ -55,9 +55,9 @@ CLI에서 API를 호출하려면 인증 정보가 필요합니다. 두 가지 �
   ./spctl -v
   ``` 
   ``` 
-  Version:    v0.12.5-29
-  Commit SHA: cc8e6709
-  Build Time: Sun Feb 15 22:25:02 KST 2026
+  Version:    v0.12.37
+  Commit SHA: 10fa0970
+  Build Time: Thu Jul 24 00:00:00 KST 2026
   ``` 
 - help 출력(-h, --help 또는 무옵션 가능)
   ```
