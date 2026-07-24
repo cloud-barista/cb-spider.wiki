@@ -1,5 +1,3 @@
----
-
 ## `spctl` Specification
 
 - ##### ※ CB-Spider CLI spctl Documentations
@@ -112,14 +110,14 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 | all-vpc                 | count         | Get the total number of VPCs across all connections.                                                                    |
 |                         | list          | Retrieve a comprehensive list of all Virtual Private Clouds (VPCs) associated with a specific connection, including those mapped between CB-Spider and the CSP, only registered in CB-Spider's metadata, and only existing in the CSP. |
 | all-vpc-info            | list          | Retrieve a comprehensive list of all VPC information associated with a specific connection, categorized into MappedInfoList, OnlySpiderList, and OnlyCSPInfoList. |
-| call                    | any           | Execute a custom function (FID) with key-value parameters through AnyCall. [[Development Guide]]                         |
-| check-health            | health        | Checks the health of CB-Spider service and its dependencies via /health endpoint. [[User Guide]]                        |
-| check-healthcheck       | health        | Checks the health of CB-Spider service and its dependencies via /healthcheck endpoint. [[User Guide]]                   |
-| check-ping              | health        | Checks the health of CB-Spider service and its dependencies via /ping endpoint. [[User Guide]]                          |
-| check-readyz            | health        | Checks the health of CB-Spider service and its dependencies via /readyz endpoint. [[User Guide]]                        |
+| call                    | any           | Execute a custom function (FID) with key-value parameters through AnyCall.                         |
+| check-health            | health        | Checks the health of CB-Spider service and its dependencies via /health endpoint.                        |
+| check-healthcheck       | health        | Checks the health of CB-Spider service and its dependencies via /healthcheck endpoint.                   |
+| check-ping              | health        | Checks the health of CB-Spider service and its dependencies via /ping endpoint.                          |
+| check-readyz            | health        | Checks the health of CB-Spider service and its dependencies via /readyz endpoint.                        |
 | cloudos                 | list          | Retrieve a list of supported Cloud OS.                                                                                  |
 | cloudos-metainfo        | get           | Retrieve metadata information for a specific Cloud OS.                                                                  |
-| cluster                 | create        | Create a new Cluster with specified configurations. [[Concept Guide]]                                                   |
+| cluster                 | create        | Create a new Cluster with specified configurations.                                                   |
 |                         | delete        | Delete a specified Cluster.                                                                                            |
 |                         | get           | Retrieve details of a specific Cluster.                                                                                 |
 |                         | list          | Retrieve a list of Clusters associated with a specific connection.                                                      |
@@ -130,14 +128,14 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 | cluster-owner-vpc       | get           | Retrieve the owner VPC of a specified Cluster.                                                                          |
 | cluster-token           | get           | Get a temporary token for accessing EKS cluster (for kubectl exec auth).                                                |
 | completion              | bash          | Generate the autocompletion script for bash.                                                                            |
-| connection              | create        | Create a new Connection Config. [[User Guide]]                                                                          |
+| connection              | create        | Create a new Connection Config.                                                                          |
 |                         | delete        | Delete a specific Connection Config.                                                                                    |
 |                         | get           | Retrieve details of a specific Connection Config.                                                                       |
 |                         | list          | Retrieve a list of registered Connection Configs.                                                                       |
 | connection-by-provider  | count         | Get the total number of connections for a specific provider.                                                            |
 | credential              | get           | Retrieve details of a specific Credential.                                                                              |
 |                         | list          | Retrieve a list of registered Credentials.                                                                              |
-|                         | register      | Register a new Credential. [[User Guide]]                                                                               |
+|                         | register      | Register a new Credential.                                                                               |
 |                         | unregister    | Unregister a specific Credential.                                                                                       |
 | csp-cluster             | delete        | Delete a specified CSP Cluster.                                                                                        |
 | csp-disk                | delete        | Delete a specified CSP Disk.                                                                                           |
@@ -152,7 +150,7 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 |                         | terminate     | Terminate a specified CSP Virtual Machine (VM).                                                                        |
 | csp-vpc                 | delete        | Delete a specified CSP Virtual Private Cloud (VPC).                                                                    |
 | disk                    | attach        | Attach an existing Disk to a VM.                                                                                        |
-|                         | create        | Create a new Disk with the specified configuration. [[Concept Guide]], [[Snapshot-MyImage,Disk Guide]]                  |
+|                         | create        | Create a new Disk with the specified configuration.                  |
 |                         | delete        | Delete a specified Disk.                                                                                               |
 |                         | detach        | Detach an existing Disk from a VM.                                                                                      |
 |                         | get           | Retrieve details of a specific Disk.                                                                                    |
@@ -163,22 +161,22 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 | disk-size               | increase      | Increase the size of an existing disk.                                                                                  |
 | driver                  | get           | Retrieve details of a specific Cloud Driver.                                                                            |
 |                         | list          | Retrieve a list of registered Cloud Drivers.                                                                            |
-|                         | register      | Register a new Cloud Driver. [[User Guide]]                                                                             |
+|                         | register      | Register a new Cloud Driver.                                                                             |
 |                         | unregister    | Unregister a specific Cloud Driver.                                                                                     |
 |                         | upload        | Upload a Cloud Driver library file.                                                                                     |
 | driver-capability       | get           | Retrieve capability information of the cloud driver.                                                                    |
 | filesystem              | create        | Create a new FileSystem with the specified configuration.                                                               |
-| image                   | get           | Retrieve details of a specific Public Image. [[User Guide]]                                                             |
-|                         | list          | Retrieve a list of Public Images associated with a specific connection. [[User Guide]]                                  |
+| image                   | get           | Retrieve details of a specific Public Image.                                                             |
+|                         | list          | Retrieve a list of Public Images associated with a specific connection.                                  |
 | info                    | version       | Retrieve the version information of CB-Spider.                                                                          |
-| keypair                 | create        | Create a new KeyPair with the specified configurations. [[User Guide]]                                                  |
+| keypair                 | create        | Create a new KeyPair with the specified configurations.                                                  |
 |                         | delete        | Delete a specified KeyPair.                                                                                            |
 |                         | get           | Retrieve details of a specific KeyPair.                                                                                 |
 |                         | list          | Retrieve a list of KeyPairs associated with a specific connection.                                                      |
 |                         | register      | Register a new KeyPair with the specified name and CSP ID.                                                              |
 |                         | unregister    | Unregister a KeyPair with the specified name.                                                                           |
 | keypair-by-connection   | count         | Get the total number of KeyPairs for a specific connection.                                                             |
-| myimage                 | create        | Create a new MyImage snapshot from a specified VM. [[Concept Guide]], [[Snapshot-MyImage,Disk Guide]]                  |
+| myimage                 | create        | Create a new MyImage snapshot from a specified VM.                  |
 |                         | delete        | Delete a specified MyImage.                                                                                            |
 |                         | get           | Retrieve details of a specific MyImage.                                                                                 |
 |                         | list          | Retrieve a list of MyImages associated with a specific connection.                                                      |
@@ -197,7 +195,7 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 | nic-osconfigscript      | get           | Return a bash script to execute inside the VM OS after a secondary NIC is attached.                                     |
 | nic-privateip           | add           | Add a secondary private IP to a NIC. Leave PrivateIP empty for CSP auto-assignment.                                     |
 |                         | remove        | Remove a secondary private IP from a NIC.                                                                               |
-| nlb                     | create        | Create a new Network Load Balancer (NLB) with specified configurations. [[Concept Guide]]                               |
+| nlb                     | create        | Create a new Network Load Balancer (NLB) with specified configurations.                               |
 |                         | delete        | Delete a specified Network Load Balancer (NLB).                                                                         |
 |                         | get           | Retrieve details of a specific Network Load Balancer (NLB).                                                             |
 |                         | list          | Retrieve a list of Network Load Balancers (NLBs) associated with a specific connection.                                 |
@@ -216,7 +214,7 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 |                         | list          | Retrieve a list of Original VM Specs associated with a specific connection.                                             |
 | org-zone                | list          | Retrieve a list of Original Zones associated with a specific connection.                                                |
 | preconfigured-original-org-region | list | Retrieve a list of pre-configured Original Regions based on driver and credential names.                                 |
-| vmprice-info            | get           | Retrieve price details of a specific Product Family in a specific Region. [[Concept Guide]], [[User Guide]]             |
+| vmprice-info            | get           | Retrieve price details of a specific Product Family in a specific Region.             |
 | product-family          | list          | Retrieve a list of Product Families associated with a specific connection and region.                                   |
 | publicip                | associate     | Associate a Public IP address with a VM.                                                                                |
 |                         | create        | Allocate a new Public IP address.                                                                                       |
@@ -243,12 +241,12 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 | rdbms-owner-vpc         | get           | Retrieve the Owner VPC of a given RDBMS CSP ID.                                                                         |
 | region                  | get           | Retrieve details of a specific Region.                                                                                 |
 |                         | list          | Retrieve a list of registered Regions.                                                                                 |
-|                         | register      | Register a new Region. [[User Guide]]                                                                                  |
+|                         | register      | Register a new Region.                                                                                  |
 |                         | unregister    | Unregister a specific Region.                                                                                          |
-| region-zone             | get           | Retrieve details of a specific Region Zone. [[User Guide]]                                                             |
-|                         | list          | Retrieve a list of Region Zones associated with a specific connection. [[User Guide]]                                   |
-| region-zone-preconfig   | get           | Retrieve details of a specific pre-configured Region Zone based on driver and credential names. [[User Guide]]          |
-|                         | list          | Retrieve a list of pre-configured Region Zones based on driver and credential names. [[User Guide]]                     |
+| region-zone             | get           | Retrieve details of a specific Region Zone.                                                             |
+|                         | list          | Retrieve a list of Region Zones associated with a specific connection.                                   |
+| region-zone-preconfig   | get           | Retrieve details of a specific pre-configured Region Zone based on driver and credential names.          |
+|                         | list          | Retrieve a list of pre-configured Region Zones based on driver and credential names.                     |
 | rule                    | add           | Add new rules to a Security Group.                                                                                     |
 |                         | remove        | Remove existing rules from a Security Group.                                                                           |
 | s3-bucket               | create        | Create a new S3 bucket.                                                                                                 |
@@ -268,7 +266,7 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 | s3-object-post          | handle        | Object-level POST operations (response varies by query parameter).                                                      |
 | s3-presigned-upload-url | get           | Generate a presigned URL that can be used to upload an object to S3 without requiring credentials.                      |
 | s3-presigned-url        | get           | Generate a presigned URL that can be used to download an object from S3 without requiring credentials.                  |
-| securitygroup           | create        | Create a new Security Group with specified rules and tags. [[Concept Guide]], [[User Guide]]                            |
+| securitygroup           | create        | Create a new Security Group with specified rules and tags.                            |
 |                         | delete        | Delete a specified Security Group.                                                                                     |
 |                         | get           | Retrieve details of a specific Security Group.                                                                         |
 |                         | list          | Retrieve a list of Security Groups associated with a specific connection.                                              |
@@ -296,7 +294,7 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 |                         | get           | Retrieve details of a specific Virtual Machine (VM).                                                                   |
 |                         | list          | Retrieve a list of Virtual Machines (VMs) associated with a specific connection.                                       |
 |                         | register      | Register a new Virtual Machine (VM) with the specified name and CSP ID.                                                |
-|                         | start         | Start a new Virtual Machine (VM) with specified configurations. [[User Guide]], [[Snapshot-MyImage,Disk Guide]]        |
+|                         | start         | Start a new Virtual Machine (VM) with specified configurations.        |
 |                         | terminate     | Terminate a specified Virtual Machine (VM).                                                                            |
 |                         | unregister    | Unregister a Virtual Machine (VM) with the specified name.                                                             |
 | vm-by-connection        | count         | Get the total number of Virtual Machines (VMs) for a specific connection.                                              |
@@ -304,9 +302,9 @@ $ spctl [global flag] resource [resource flag] command [command flag]
 |                         | list          | Retrieve a list of statuses for Virtual Machines (VMs) associated with a specific connection.                          |
 | vm-using-rs             | get           | Retrieve details of a VM using resource ID.                                                                            |
 | vmgroup-healthinfo      | get           | Retrieve the health information of the VM group in a specified Network Load Balancer (NLB).                             |
-| vmspec                  | get           | Retrieve details of a specific VM spec. [[User Guide]]                                                                 |
-|                         | list          | Retrieve a list of VM specs associated with a specific connection. [[User Guide]]                                       |
-| vpc                     | create        | Create a new Virtual Private Cloud (VPC) with specified subnet configurations. [[User Guide]]                          |
+| vmspec                  | get           | Retrieve details of a specific VM spec.                                                                 |
+|                         | list          | Retrieve a list of VM specs associated with a specific connection.                                       |
+| vpc                     | create        | Create a new Virtual Private Cloud (VPC) with specified subnet configurations.                          |
 |                         | delete        | Delete a specified Virtual Private Cloud (VPC).                                                                        |
 |                         | get           | Retrieve details of a specific Virtual Private Cloud (VPC).                                                            |
 |                         | list          | Retrieve a list of Virtual Private Clouds (VPCs) associated with a specific connection.                                |
