@@ -14,8 +14,8 @@
 ***
 
 #### 1. 서버 가동
-- CB-Spider Quick Guide 참고하여 서버 가동
-  - 소스 기반 실행: https://github.com/cloud-barista/cb-spider/wiki/Quick-Start-Guide
+- CB-Spider 소스 기반 실행 가이드 참고하여 서버 가동
+  - https://github.com/cloud-barista/cb-spider/wiki/Source-based-Start-Guide
 
 > **인증 설정:** 서버 가동 전 `setup.env`에서 `SPIDER_USERNAME`과 `SPIDER_PASSWORD`를 반드시 설정해야 합니다.  
 > 미설정 시 서버가 시작되지 않습니다. 운영 환경에서는 기본 비밀번호를 반드시 변경하세요.
@@ -55,9 +55,9 @@ CLI에서 API를 호출하려면 인증 정보가 필요합니다. 두 가지 �
   ./spctl -v
   ``` 
   ``` 
-  Version:    v0.12.37
+  Version:    v0.12.37-9
   Commit SHA: 10fa0970
-  Build Time: Thu Jul 24 00:00:00 KST 2026
+  Build Time: 2026년  7월 24일 금요일 14시 12분 12초 KST
   ``` 
 - help 출력(-h, --help 또는 무옵션 가능)
   ```
@@ -89,6 +89,7 @@ CLI에서 API를 호출하려면 인증 정보가 필요합니다. 두 가지 �
       "ALIBABA",
       "TENCENT",
       "IBM",
+      "ORACLE",
       "OPENSTACK",
       "NCP",
       "NHN",
