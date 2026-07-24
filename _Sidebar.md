@@ -38,9 +38,6 @@
 * [User Interface](CB-Spider-User-Interface)
   * [AdminWeb Tool Guide](CB-Spider-AdminWeb-Guide)
     * [Region/Zone Info Guide](AdminWeb-Region-Zone-Information-Guide)
-    * [Disk Management Guide](AdminWeb-Disk-Management-Guide)
-    * [MyImage Management Guide](AdminWeb-MyImage-Management-Guide)
-    * [How to get Image List](How-to-get-Image-List-with-AdminWeb)
   * [CLI Tool spctl Guide](CLI-Tool-Install-Guide)
   * REST API Guide
     * [Swagger Guide](Swagger-Guide)
