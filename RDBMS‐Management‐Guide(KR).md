@@ -157,34 +157,16 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 
 <br>
 
-### 7. CSP별 내부 데이터베이스 관리 방식
-- CB-Spider는 드라이버가 CSP 네이티브 데이터베이스 CRUD를 제공하는 경우 공통 `rdbmsDatabaseManager` 인터페이스를 사용합니다.
-- 드라이버가 해당 인터페이스를 구현하지 않으면, 공통 런타임은 master user password를 사용한 직접 SQL 방식으로 폴백합니다.
+### 7. API 호출 예시 (MySQL, RDBMS 인스턴스 기준)
 
-| CSP | 데이터베이스 관리 방식 | 비고 |
-|-----|----------------------|------|
-| AWS | 직접 SQL 폴백 | CSP 네이티브 DB CRUD 인터페이스 미구현. `masterUserPassword` 필요 |
-| IBM | 직접 SQL 폴백 | CSP 네이티브 DB CRUD 인터페이스 미구현. `masterUserPassword` 필요 |
-| Azure | CSP 네이티브 API | Azure MySQL Flexible Server ARM Databases API 사용 |
-| GCP | CSP 네이티브 API | Cloud SQL Databases API 사용 |
-| Alibaba | CSP 네이티브 API | Alibaba Cloud RDS 데이터베이스 API 사용 |
-| Tencent | CSP 네이티브 API | Tencent Cloud CDB 데이터베이스 API 사용 |
-| OpenStack | CSP 네이티브 API | Trove 데이터베이스 API 사용 |
-| NCP | CSP 네이티브 API | NCP 클라우드 네이티브 MySQL/PostgreSQL 데이터베이스 API 사용 |
-| NHN | CSP 네이티브 API | NHN Cloud RDS schema API 사용 |
-
-<br>
-
-### 8. API 호출 예시 (MySQL, RDBMS 인스턴스 기준)
-
-#### 8.1 MetaInfo 조회
+#### 7.1 MetaInfo 조회
 
 ```bash
 curl -u admin:your-secure-password -sX GET \
   "http://localhost:1024/spider/rdbmsmetainfo?ConnectionName=aws-config01&DBEngine=mysql" | jq
 ```
 
-#### 8.2 MySQL 생성 (AWS 예시)
+#### 7.2 MySQL 생성 (AWS 예시)
 
 ```bash
 curl -u admin:your-secure-password -sX POST http://localhost:1024/spider/rdbms \
@@ -207,14 +189,14 @@ curl -u admin:your-secure-password -sX POST http://localhost:1024/spider/rdbms \
   }' | jq
 ```
 
-#### 8.3 RDBMS 인스턴스 단건 조회
+#### 7.3 RDBMS 인스턴스 단건 조회
 
 ```bash
 curl -u admin:your-secure-password -sX GET \
   "http://localhost:1024/spider/rdbms/cb-spider-mysql-test?ConnectionName=aws-config01" | jq
 ```
 
-#### 8.4 내부 DB 생성/목록/삭제
+#### 7.4 내부 DB 생성/목록/삭제
 
 ```bash
 # Create Database
@@ -246,7 +228,7 @@ curl -u admin:your-secure-password -sX DELETE \
   }' | jq
 ```
 
-#### 8.5 RDBMS 인스턴스 삭제
+#### 7.5 RDBMS 인스턴스 삭제
 
 ```bash
 curl -u admin:your-secure-password -sX DELETE \
@@ -254,37 +236,5 @@ curl -u admin:your-secure-password -sX DELETE \
   -H 'Content-Type: application/json' \
   -d '{"ConnectionName": "aws-config01"}' | jq
 ```
-
-<br>
-
-### 9. 테스트 스크립트 기반 운영 검증
-- 테스트 경로: test/rdbms-mysql-test
-- 주요 스크립트
-  - run-all-csp-rdbms-tests.sh: 전체 CSP 병렬 생성/조회 검증
-  - delete-all-csp-rdbms.sh: 전체 CSP 병렬 삭제 검증
-  - common-rdbms-test.sh: 생성 -> Available 폴링 -> 정보조회
-  - common-rdbms-delete.sh: 삭제 -> 제거 완료 폴링
-
-실행 예시:
-
-```bash
-cd /Users/powerkim/cb-spider.src/cb-spider/test/rdbms-mysql-test
-export SPIDER_URL=http://localhost:1024
-export SPIDER_AUTH=admin:password
-./run-all-csp-rdbms-tests.sh
-./delete-all-csp-rdbms.sh
-```
-
-<br>
-
-### 10. Troubleshooting
-
-| 증상 | 원인 | 조치 |
-|------|------|------|
-| 생성 실패 (400) | 필수 필드 누락 또는 CSP 제약 미충족 | rdbmsmetainfo로 RequiresSubnet/RequiresSecurityGroup, 지원 Spec/Version 확인 |
-| Available 전환 지연 | CSP 내부 프로비저닝 시간 소요 | 폴링 간격/최대 대기시간 상향 |
-| 삭제 실패 | ConnectionName 미전달 | DELETE 본문에 ConnectionName 포함 |
-| 내부 데이터베이스 API 501 | 드라이버 미지원 | 해당 CSP/드라이버 지원 여부 확인 |
-| Public 접속 불가 | CSP 방화벽/보안그룹/공인접속 설정 미완료 | 보안그룹 규칙, PublicAccess, CSP 콘솔 설정 확인 |
 
 ---
