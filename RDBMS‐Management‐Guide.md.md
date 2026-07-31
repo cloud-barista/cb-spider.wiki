@@ -1,6 +1,6 @@
 # RDBMS Management Guide
 
-> **Language**: [English](#) | [한국어](RDBMS-Management-Guide(KR).md)
+> **Language**: [English](#) | [한국어](RDBMS‐Management‐Guide(KR).md)
 
 ### 1. CB-Spider RDBMS Overview
 - CB-Spider provides a unified interface for controlling managed RDBMS services across multiple CSPs.
