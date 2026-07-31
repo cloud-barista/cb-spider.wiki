@@ -157,34 +157,16 @@ GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
 
 <br>
 
-### 7. CSP-Specific Database Management Method
-- CB-Spider uses the common `rdbmsDatabaseManager` interface when a driver provides CSP-native database CRUD.
-- If a driver does not implement that interface, the common runtime falls back to direct SQL using the master user password.
+### 7. API Examples (MySQL, RDBMS instance)
 
-| CSP | Database Management Method | Notes |
-|-----|----------------------------|------|
-| AWS | Direct SQL fallback | No CSP-native database CRUD interface is implemented. `masterUserPassword` is required. |
-| IBM | Direct SQL fallback | No CSP-native database CRUD interface is implemented. `masterUserPassword` is required. |
-| Azure | CSP-native API | Uses Azure MySQL Flexible Server ARM Databases API. |
-| GCP | CSP-native API | Uses Cloud SQL Databases API. |
-| Alibaba | CSP-native API | Uses Alibaba Cloud RDS database API. |
-| Tencent | CSP-native API | Uses Tencent Cloud CDB database API. |
-| OpenStack | CSP-native API | Uses Trove database API. |
-| NCP | CSP-native API | Uses NCP cloud-native MySQL/PostgreSQL database APIs. |
-| NHN | CSP-native API | Uses NHN Cloud RDS schema APIs. |
-
-<br>
-
-### 8. API Examples (MySQL, RDBMS instance)
-
-#### 8.1 Get MetaInfo
+#### 7.1 Get MetaInfo
 
 ```bash
 curl -u admin:your-secure-password -sX GET \
   "http://localhost:1024/spider/rdbmsmetainfo?ConnectionName=aws-config01&DBEngine=mysql" | jq
 ```
 
-#### 8.2 Create MySQL (AWS example)
+#### 7.2 Create MySQL (AWS example)
 
 ```bash
 curl -u admin:your-secure-password -sX POST http://localhost:1024/spider/rdbms \
@@ -207,14 +189,14 @@ curl -u admin:your-secure-password -sX POST http://localhost:1024/spider/rdbms \
   }' | jq
 ```
 
-#### 8.3 Get RDBMS Instance
+#### 7.3 Get RDBMS Instance
 
 ```bash
 curl -u admin:your-secure-password -sX GET \
   "http://localhost:1024/spider/rdbms/cb-spider-mysql-test?ConnectionName=aws-config01" | jq
 ```
 
-#### 8.4 Create, List, and Delete a Database
+#### 7.4 Create, List, and Delete a Database
 
 ```bash
 # Create Database
@@ -246,7 +228,7 @@ curl -u admin:your-secure-password -sX DELETE \
   }' | jq
 ```
 
-#### 8.5 Delete RDBMS Instance
+#### 7.5 Delete RDBMS Instance
 
 ```bash
 curl -u admin:your-secure-password -sX DELETE \
@@ -254,37 +236,5 @@ curl -u admin:your-secure-password -sX DELETE \
   -H 'Content-Type: application/json' \
   -d '{"ConnectionName": "aws-config01"}' | jq
 ```
-
-<br>
-
-### 9. Operational Validation with Test Scripts
-- Test path: `test/rdbms-mysql-test`
-- Main scripts:
-  - `run-all-csp-rdbms-tests.sh`: parallel create/get validation across all CSPs
-  - `delete-all-csp-rdbms.sh`: parallel delete validation across all CSPs
-  - `common-rdbms-test.sh`: create -> poll until available -> get info
-  - `common-rdbms-delete.sh`: delete -> poll until fully removed
-
-Example:
-
-```bash
-cd /Users/powerkim/cb-spider.src/cb-spider/test/rdbms-mysql-test
-export SPIDER_URL=http://localhost:1024
-export SPIDER_AUTH=admin:password
-./run-all-csp-rdbms-tests.sh
-./delete-all-csp-rdbms.sh
-```
-
-<br>
-
-### 10. Troubleshooting
-
-| Symptom | Cause | Action |
-|------|------|------|
-| Create fails (400) | Missing required fields or CSP constraints not satisfied | Use `rdbmsmetainfo` to verify `RequiresSubnet`, `RequiresSecurityGroup`, supported spec, and version |
-| Slow transition to Available | CSP provisioning takes time | Increase polling interval or max wait time |
-| Delete fails | `ConnectionName` not provided | Include `ConnectionName` in the DELETE request body |
-| Database API returns 501 | Driver does not support the feature | Check CSP/driver support status |
-| Public access does not work | Firewall, security group, or CSP public access settings are incomplete | Review security group rules, `PublicAccess`, and CSP console settings |
 
 ---
