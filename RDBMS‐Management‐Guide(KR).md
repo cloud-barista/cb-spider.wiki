@@ -92,8 +92,8 @@ DELETE /spider/rdbms/{Name}                  - Delete RDBMS (Body에 ConnectionN
 #### 4.3 RDBMS 인스턴스 내부 데이터베이스 관리
 
 ```
-GET    /spider/rdbms/{Name}/databases            - List Databases
 POST   /spider/rdbms/{Name}/databases            - Create Database
+GET    /spider/rdbms/{Name}/databases            - List Databases
 DELETE /spider/rdbms/{Name}/databases/{DBName}   - Delete Database
 ```
 
