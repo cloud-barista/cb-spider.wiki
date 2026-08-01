@@ -5,15 +5,15 @@
 ### 1. CB-Spider RDBMS Overview
 - CB-Spider provides a unified interface for controlling managed RDBMS services across multiple CSPs.
 - This guide currently focuses on the MySQL engine examples and covers the following features:
-  - Create, get, list, and delete RDBMS instances
   - Retrieve RDBMS meta information such as supported versions, storage options, and capabilities
+  - Create, get, list, and delete RDBMS instances
   - Create, list, and delete databases inside an RDBMS instance
   - Register, unregister, and directly delete existing CSP RDBMS instances
 - Because standard SQL-based internal database management is provided differently across CSPs and is difficult to handle consistently, CB-Spider provides an abstracted internal database management API.
 
 #### 1.1 Terminology
-- RDBMS instance: A managed database server unit provisioned on a CSP.
 - RDBMS meta information: CSP-specific capability data used before creating an RDBMS instance, such as supported versions, specs, storage options, and network requirements.
+- RDBMS instance: A managed database server unit provisioned on a CSP.
 - Database: A logical database unit created and managed inside an RDBMS instance.
 
 <br>
@@ -33,13 +33,15 @@
 <br>
 
 ### 3. MySQL Coverage and Validation Status
+
+#### 3.1 Core Functionality Validation (based on test/rdbms-mysql-test)
 - The MySQL create/get/delete workflow is validated through the multi-CSP test scripts in `test/rdbms-mysql-test`.
 - Default test instance name: `cb-spider-mysql-test`
 - For detailed test procedures and environment setup, see: [rdbms-mysql-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/README.md)
 
 | CSP | MySQL Version | Example Spec | Example Storage | Network Note |
 |:---:|:--------------|:-------------|:----------------|:-------------|
-| AWS | 8.0 | db.t3.medium | 100GB | Requires 2 subnets in different AZs |
+| AWS | 8.0 | db.t3.medium | 100GB | Requires 2 subnets in different AZs, Security Group required |
 | Azure | 8.0.21 | Standard_B1ms | 20GB | Subnet not used |
 | GCP | 8.0 | db-custom-2-8192 | 20GB | Subnet not used |
 | Alibaba | 8.0 | mysql.n4.large.1 | 20GB | Subnet required |
@@ -49,13 +51,36 @@
 | NCP | 8.0.36 | SVR.VDBAS... | CSP-managed | Subnet required |
 | NHN | MYSQL_V8408 | m2.c2m4 | 20GB | Subnet required |
 
+#### 3.2 Per-CSP StorageType Validation (based on test/storage-type-test)
+- A parallel test suite that validates each CSP-specific `StorageType` value by actually creating an instance with it.
+- Azure and NCP are excluded (SKIP) since both have `SupportsStorageTypeSelection=false`.
+- For detailed test procedures and environment setup, see: [storage-type-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/storage-type-test/README.md)
+
+| CSP | Validated StorageType values | Notes |
+|:---:|:------------------------------|:------|
+| AWS | gp2, gp3, io1, io2, standard | io1/io2 require the `Iops` field (min. 3000) and a minimum StorageSize of 100GB |
+| GCP | PD_SSD, PD_HDD, HYPERDISK_BALANCED | Determined automatically by machine series (N2/C4A/N4, etc.), not specified directly |
+| Alibaba | cloud_auto, cloud_essd, cloud_essd2, cloud_essd3, local_ssd | essd2/3 require a minimum of 500GB/1500GB and a different spec; local_ssd is only for the rds.mysql.* spec family |
+| Tencent | local_ssd, CLOUD_HSSD, CLOUD_SSD, CLOUD_PREMIUM | - |
+| IBM | standard | - |
+| OpenStack | \_\_DEFAULT\_\_, RBD | StorageType isn't exposed via the API after creation (validated by reaching `Available` instead) |
+| NHN | General HDD, General SSD | - |
+| Azure | (not selectable) | `SupportsStorageTypeSelection=false` — storageSku is set automatically by Azure (read-only) |
+| NCP | (not selectable) | `SupportsStorageTypeSelection=false` — G3 always applies SSD automatically |
+
 <br>
 
 ### 4. CB-Spider RDBMS Instance Management API (MySQL examples)
 - The following APIs are used under the `/spider` base path.
 - Reference: Swagger guide ([Swagger-Guide](https://github.com/cloud-barista/cb-spider/wiki/Swagger-Guide))
 
-#### 4.1 Basic RDBMS Instance Management
+#### 4.1 RDBMS Meta Information
+
+```
+GET    /spider/rdbmsmetainfo                   - Get RDBMS MetaInfo (ConnectionName, DBEngine)
+```
+
+#### 4.2 Basic RDBMS Instance Management
 
 ```
 POST   /spider/rdbms                              - Create RDBMS
@@ -64,7 +89,7 @@ GET    /spider/rdbms/{Name}?ConnectionName={conn} - Get RDBMS
 DELETE /spider/rdbms/{Name}                       - Delete RDBMS (requires ConnectionName in body)
 ```
 
-#### 4.2 Database Management Inside an RDBMS Instance
+#### 4.3 Database Management Inside an RDBMS Instance
 
 ```
 GET    /spider/rdbms/{Name}/databases             - List Databases
@@ -72,10 +97,9 @@ POST   /spider/rdbms/{Name}/databases             - Create Database
 DELETE /spider/rdbms/{Name}/databases/{DBName}    - Delete Database
 ```
 
-#### 4.3 Meta, Registration, and Extended Management
+#### 4.4 Registration and Extended Management for Existing RDBMS
 
 ```
-GET    /spider/rdbmsmetainfo                   - Get RDBMS MetaInfo (ConnectionName, DBEngine)
 POST   /spider/regrdbms                        - Register existing CSP RDBMS
 DELETE /spider/regrdbms/{Name}                 - Unregister RDBMS
 DELETE /spider/csprdbms/{Id}                   - Delete CSP RDBMS directly
@@ -86,15 +110,64 @@ GET    /spider/countrdbms                      - Count all RDBMS
 GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
 ```
 
-- Request format notes (based on current `swagger.yaml`)
-  - `DELETE /spider/rdbms/{Name}`: `ConnectionName` is required in body, and query `force` is supported as optional.
-  - `GET/POST /spider/rdbms/{Name}/databases`, `DELETE /spider/rdbms/{Name}/databases/{DBName}`: use body `RDBMSDatabaseRequest` (minimum required field: `ConnectionName`).
-
 <br>
 
 ### 5. Key Request and Response Fields
 
-#### 5.1 Main Fields in RDBMS Instance Create Request (RDBMSCreateRequest.ReqInfo)
+#### 5.1 Main Fields in the MetaInfo Response (RDBMSMetaInfo)
+
+| Field | Description |
+|------|------|
+| DBEngine | Requested DB engine |
+| SupportedVersions | List of supported engine versions |
+| DBInstanceSpecOptions | List of available instance specs |
+| StorageTypeOptions | List of available storage types |
+| StorageSizeRange | Storage size range (Min/Max, in GB) |
+| SupportsHighAvailability | Whether HA can be configured |
+| SupportsBackup | Whether managed automatic backup is supported |
+| BackupRetentionRange | Backup retention range configurable at creation time |
+| SupportsPublicAccess | Whether public access can be toggled |
+| SupportsDeletionProtection | Whether deletion protection can be configured |
+| SupportsEncryption | Whether storage encryption is supported |
+| SupportsStorageTypeSelection | Whether `StorageType` can be specified at creation |
+| SupportsStorageSizeConfiguration | Whether `StorageSize` can be specified at creation |
+| RequiresSubnet | Whether `SubnetNames` is required at creation |
+| RequiresSecurityGroup | Whether `SecurityGroupNames` is required at creation |
+| DataSource (optional) | Marked `"Static"` when the value's source is not a CSP API result<br>Applies to: `SupportedVersions`, `DBInstanceSpecOptions`, `StorageTypeOptions`, `StorageSizeRange`, `StorageSizeRange.Min`, `StorageSizeRange.Max` |
+| DataSourceNotes (optional) | Reason why `DataSource` is `"Static"` |
+
+**Example response (NCP, MySQL — some fields are Static)**
+
+```json
+{
+  "DBEngine": "mysql",
+  "SupportedVersions": ["8.0.36"],
+  "DBInstanceSpecOptions": ["SVR.VDBAS.AMD.STAND.C002.M008.NET.SSD.B050.G003"],
+  "StorageTypeOptions": ["NA"],
+  "StorageSizeRange": { "Min": 10, "Max": 6000 },
+  "SupportsHighAvailability": true,
+  "SupportsBackup": true,
+  "SupportsPublicAccess": false,
+  "SupportsDeletionProtection": true,
+  "SupportsEncryption": false,
+  "SupportsStorageTypeSelection": false,
+  "SupportsStorageSizeConfiguration": false,
+  "RequiresSubnet": true,
+  "RequiresSecurityGroup": false,
+  "DataSource": {
+    "StorageTypeOptions": "Static",
+    "StorageSizeRange": "Static"
+  },
+  "DataSourceNotes": {
+    "StorageTypeOptions": "NCP G3 generation sets storage type (SSD) automatically; not user-selectable or queryable via API.",
+    "StorageSizeRange": "NCP has no storage-size query API; range shown (10-6000GB) is a known approximation, not authoritative."
+  }
+}
+```
+
+In this example, `SupportedVersions` and `DBInstanceSpecOptions` have no entry in `DataSource`, so they are live API values, while `StorageTypeOptions` and `StorageSizeRange` are `"Static"` reference values. See [8. CSP-Specific Notes](#8-csp-specific-notes-metainfo--creation-caveats) for which fields go `Static` for which CSP, and why.
+
+#### 5.2 Main Fields in RDBMS Instance Create Request (RDBMSCreateRequest.ReqInfo)
 
 | Field | Description | Example |
 |------|------|------|
@@ -115,7 +188,7 @@ GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
 | BackupRetentionDays | Backup retention days (optional) | 7 |
 | Iops | Provisioned IOPS (used by some storage types) | 3000 |
 
-#### 5.2 Main Fields in RDBMS Instance Get Response (RDBMSInfo)
+#### 5.3 Main Fields in RDBMS Instance Get Response (RDBMSInfo)
 
 | Field | Description |
 |------|------|
@@ -134,6 +207,8 @@ GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
 ### 6. Recommended RDBMS Instance Operation Flow (MySQL examples)
 1. Retrieve RDBMS Meta Information
 - Use `/spider/rdbmsmetainfo` to check supported versions, `StorageTypeOptions`, `RequiresSubnet`, and `RequiresSecurityGroup` for the target CSP.
+- Do not include `StorageType`/`StorageSize` in the create request for a CSP where `SupportsStorageTypeSelection`/`SupportsStorageSizeConfiguration` is `false` (see [8. CSP-Specific Notes](#8-csp-specific-notes-metainfo--creation-caveats)).
+- A field marked `"Static"` in `DataSource` is a reference/fixed value, not a live CSP value — re-check the CSP console/CLI if you need the current authoritative number.
 
 2. Build the Create Request
 - Set the required fields in `ReqInfo`: `Name`, `DBEngine`, `DBEngineVersion`, `DBInstanceSpec`, `MasterUserName`, `MasterUserPassword`, `StorageSize`, and `VPCName`.
@@ -236,5 +311,47 @@ curl -u admin:your-secure-password -sX DELETE \
   -H 'Content-Type: application/json' \
   -d '{"ConnectionName": "aws-config01"}' | jq
 ```
+
+<br>
+
+### 8. CSP-Specific Notes (MetaInfo / Creation Caveats)
+This section collects the issues that most often trip up API users when customizing an RDBMS create request per CSP. Always check `/spider/rdbmsmetainfo` for the target CSP before building a create request.
+
+#### 8.1 MetaInfo fields returned as fixed values (`DataSource: "Static"`)
+
+| CSP | Field | Notes |
+|---|---|---|
+| Azure | StorageTypeOptions | Always `["NA"]` — Azure sets the storage type automatically; not queryable or selectable via API |
+| GCP | StorageSizeRange.Min | Always fixed at 10GB (only Max comes from the live Cloud SQL Tiers API) |
+| Tencent | StorageTypeOptions | The live query result always has `"local_ssd"` added to it |
+| IBM | DBInstanceSpecOptions | A statically maintained list of host_flavor IDs (no live query API exists) |
+| NHN | StorageSizeRange | Always fixed at 20-2048GB |
+| OpenStack | StorageSizeRange.Min | Always fixed at 1GB |
+| OpenStack | StorageSizeRange.Max | Shown as `-1` when the project has no configured Cinder volume quota (unlimited) — this is a sentinel, not a real numeric upper bound, so don't treat it as one |
+| OpenStack, NCP | DBInstanceSpecOptions | May come back as an empty list (`[]`) if the spec-list API call fails |
+| NCP | StorageTypeOptions, StorageSizeRange | Always fixed (`["NA"]`, 10-6000GB for reference only) |
+
+Every other CSP/field combination is a live CSP API value.
+
+#### 8.2 CSPs that reject an explicit StorageType / StorageSize
+- For a CSP with `SupportsStorageTypeSelection: false` (Azure, NCP), **do not include `StorageType`** in the create request's `ReqInfo` at all. Including it returns the CSP's own error verbatim, e.g.:
+  - `"StorageType is not supported for Azure: storage type is set automatically by the CSP. See SupportsStorageTypeSelection in GetMetaInfo"`
+- For a CSP with `SupportsStorageSizeConfiguration: false` (NCP), **do not include `StorageSize`** at all. Including it returns:
+  - `"StorageSize is not configurable for NCP: NCP G3 starts at 10GB and auto-scales by 10GB increments up to 6000GB. See SupportsStorageSizeConfiguration in GetMetaInfo. Requested: 20 GB"`
+- In short: before building the create request, check `SupportsStorageTypeSelection`/`SupportsStorageSizeConfiguration` in the MetaInfo response, and omit the corresponding field entirely wherever it's `false`.
+
+#### 8.3 MasterUserPassword policy differs per CSP
+For most CSPs, CB-Spider does not validate the password format itself — it passes the password straight through to the CSP API (IBM is the exception). Since each CSP enforces its own rules, check the error message (`message` field) returned on a failed create call and adjust the password accordingly. Confirmed CSP-specific rules:
+
+| CSP | Password policy |
+|---|---|
+| NCP | 8-20 characters; must include at least one uppercase letter, one lowercase letter, one digit, and one special character. These characters are not allowed: `' " / & + \` and space |
+| IBM | 15-72 characters; only letters, digits, `-` (hyphen), and `_` (underscore) are allowed (any other special character fails); must include at least one letter and one digit; cannot start with `-` or `_` |
+| All other CSPs | Passed through to the CSP API with no CB-Spider-side validation — check the CSP's returned error message on failure |
+
+> Example: a password containing `!` or `@` will fail on IBM, while NCP requires at least one special character. Don't reuse the same password across CSPs — generate one per CSP that matches its rules.
+
+#### 8.4 AWS requires a Security Group to already exist
+AWS has `RequiresSecurityGroup: true` — a Security Group must already exist in the target VPC before creating an RDBMS instance, and it must be specified via `SecurityGroupNames` in the create request. That's why the [7.2 example](#72-create-mysql-aws-example) above includes `SecurityGroupNames: ["sg-01"]`. Most other CSPs have `RequiresSecurityGroup: false` and can be created without one.
 
 ---
