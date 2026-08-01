@@ -5,15 +5,15 @@
 ### 1. CB-Spider RDBMS 개요
 - CB-Spider는 여러 CSP의 관리형 RDBMS를 동일한 인터페이스로 제어할 수 있는 기능을 제공합니다.
 - 본 가이드는 현재 MySQL 엔진 예시를 중심으로 다음 기능을 다룹니다.
-  - RDBMS 인스턴스 생성/조회/삭제
   - RDBMS 메타정보 조회(지원 버전/스토리지/옵션)
+  - RDBMS 인스턴스 생성/조회/삭제
   - RDBMS 인스턴스 내부 데이터베이스 생성/목록/삭제
   - 기존 CSP RDBMS 인스턴스 등록/해제 및 CSP 직접 삭제
 - 표준 SQL 기반의 내부 데이터베이스 관리가 CSP별로 다르게 제공되거나 일관되게 처리되기 어려워, CB-Spider에서는 추상화된 내부 데이터베이스 관리 API를 제공합니다.
 
 #### 1.1 용어 정의
-- RDBMS 인스턴스: CSP에 생성되는 관리형 RDBMS 서버 단위 리소스입니다. (예: 하나의 MySQL Managed DB 서버)
 - RDBMS 메타정보: RDBMS 인스턴스 생성 전에 참고하는 CSP별 지원 정보입니다. (예: 지원 엔진 버전, 스펙, 스토리지 타입, Subnet/보안그룹 요구사항)
+- RDBMS 인스턴스: CSP에 생성되는 관리형 RDBMS 서버 단위 리소스입니다. (예: 하나의 MySQL Managed DB 서버)
 - 데이터베이스(Database): RDBMS 인스턴스 내부에서 생성/삭제되는 논리적 DB 단위입니다.
 
 <br>
@@ -32,14 +32,16 @@
 
 <br>
 
-### 3. MySQL 제공 및 검증 현황 (test/rdbms-mysql-test 기준)
+### 3. MySQL 제공 및 검증 현황
+
+#### 3.1 기본 기능 검증 (test/rdbms-mysql-test 기준)
 - 멀티 CSP 병렬 테스트 스크립트에서 MySQL 생성/조회/삭제를 검증합니다.
 - 기본 테스트 인스턴스명: cb-spider-mysql-test
 - 세부 테스트 절차 및 환경 설정은 다음 문서를 참고하세요: [rdbms-mysql-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/README.md)
 
 | CSP | MySQL Version | Spec 예시 | Storage 예시 | 네트워크 비고 |
 |:---:|:--------------|:----------|:-------------|:--------------|
-| AWS | 8.0 | db.t3.medium | 100GB | 서로 다른 AZ의 Subnet 2개 필요 |
+| AWS | 8.0 | db.t3.medium | 100GB | 서로 다른 AZ의 Subnet 2개 필요, SecurityGroup 필요 |
 | Azure | 8.0.21 | Standard_B1ms | 20GB | Subnet 미사용 |
 | GCP | 8.0 | db-custom-2-8192 | 20GB | Subnet 미사용 |
 | Alibaba | 8.0 | mysql.n4.large.1 | 20GB | Subnet 필요 |
@@ -49,13 +51,36 @@
 | NCP | 8.0.36 | SVR.VDBAS... | CSP 관리 | Subnet 필요 |
 | NHN | MYSQL_V8408 | m2.c2m4 | 20GB | Subnet 필요 |
 
+#### 3.2 CSP별 StorageType 설정 검증 (test/storage-type-test 기준)
+- CSP별로 지정 가능한 StorageType 값을 실제 생성 요청에 넣어 검증하는 병렬 테스트 스위트입니다.
+- Azure, NCP는 `SupportsStorageTypeSelection=false`라 테스트 대상에서 제외(SKIP)됩니다.
+- 세부 테스트 절차 및 환경 설정은 다음 문서를 참고하세요: [storage-type-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/storage-type-test/README.md)
+
+| CSP | 검증된 StorageType | 비고 |
+|:---:|:--------------------|:-----|
+| AWS | gp2, gp3, io1, io2, standard | io1/io2는 `Iops` 필드 필수(최소 3000), StorageSize 최소 100GB |
+| GCP | PD_SSD, PD_HDD, HYPERDISK_BALANCED | 머신 시리즈(N2/C4A/N4 등)에 따라 자동 결정되며 직접 지정하지 않음 |
+| Alibaba | cloud_auto, cloud_essd, cloud_essd2, cloud_essd3, local_ssd | essd2/3는 최소 500GB/1500GB 및 별도 스펙 필요, local_ssd는 rds.mysql.* 계열 전용 |
+| Tencent | local_ssd, CLOUD_HSSD, CLOUD_SSD, CLOUD_PREMIUM | - |
+| IBM | standard | - |
+| OpenStack | \_\_DEFAULT\_\_, RBD | 생성 후 StorageType이 API로 노출되지 않음(Available 여부로만 검증) |
+| NHN | General HDD, General SSD | - |
+| Azure | (선택 불가) | `SupportsStorageTypeSelection=false` — storageSku는 Azure가 자동 설정(read-only) |
+| NCP | (선택 불가) | `SupportsStorageTypeSelection=false` — G3은 SSD 자동 적용 |
+
 <br>
 
 ### 4. CB-Spider RDBMS 인스턴스 관리 API (MySQL 예시)
 - 아래 API는 /spider 경로를 기준으로 사용합니다.
 - 참고: Swagger 가이드 ([Swagger-Guide](https://github.com/cloud-barista/cb-spider/wiki/Swagger-Guide))
 
-#### 4.1 기본 RDBMS 인스턴스 관리
+#### 4.1 RDBMS 메타 정보 제공
+
+```
+GET    /spider/rdbmsmetainfo                  - RDBMS MetaInfo (ConnectionName, DBEngine)
+```
+
+#### 4.2 기본 RDBMS 인스턴스 관리
 
 ```
 POST   /spider/rdbms                         - Create RDBMS
@@ -64,7 +89,7 @@ GET    /spider/rdbms/{Name}?ConnectionName={conn} - Get RDBMS
 DELETE /spider/rdbms/{Name}                  - Delete RDBMS (Body에 ConnectionName 필요)
 ```
 
-#### 4.2 RDBMS 인스턴스 내부 데이터베이스 관리
+#### 4.3 RDBMS 인스턴스 내부 데이터베이스 관리
 
 ```
 GET    /spider/rdbms/{Name}/databases            - List Databases
@@ -72,10 +97,9 @@ POST   /spider/rdbms/{Name}/databases            - Create Database
 DELETE /spider/rdbms/{Name}/databases/{DBName}   - Delete Database
 ```
 
-#### 4.3 메타/등록/확장 관리
+#### 4.4 기존 RDBMS 등록 및 확장 관리
 
 ```
-GET    /spider/rdbmsmetainfo                  - RDBMS MetaInfo (ConnectionName, DBEngine)
 POST   /spider/regrdbms                       - Register existing CSP RDBMS
 DELETE /spider/regrdbms/{Name}                - Unregister RDBMS
 DELETE /spider/csprdbms/{Id}                  - Delete CSP RDBMS directly
@@ -86,15 +110,64 @@ GET    /spider/countrdbms                     - Count all RDBMS
 GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 ```
 
-- 요청 규격 참고(현재 swagger.yaml 기준)
-  - `DELETE /spider/rdbms/{Name}`: Body에 `ConnectionName` 필수, Query `force`(optional) 지원
-  - `GET/POST /spider/rdbms/{Name}/databases`, `DELETE /spider/rdbms/{Name}/databases/{DBName}`: Body `RDBMSDatabaseRequest`(최소 `ConnectionName`) 사용
-
 <br>
 
 ### 5. 요청/응답 주요 필드 규격
 
-#### 5.1 인스턴스 생성 요청 (RDBMSCreateRequest.ReqInfo) 주요 필드
+#### 5.1 MetaInfo 조회 응답 (RDBMSMetaInfo) 주요 필드
+
+| 필드 | 설명 |
+|------|------|
+| DBEngine | 요청한 DB 엔진 |
+| SupportedVersions | 지원하는 엔진 버전 목록 |
+| DBInstanceSpecOptions | 사용 가능한 인스턴스 스펙 목록 |
+| StorageTypeOptions | 사용 가능한 스토리지 타입 목록 |
+| StorageSizeRange | 스토리지 크기 범위(Min/Max, GB) |
+| SupportsHighAvailability | HA 구성 가능 여부 |
+| SupportsBackup | 자동 백업 지원 여부 |
+| BackupRetentionRange | 생성 시 설정 가능한 백업 보관 기간 범위 |
+| SupportsPublicAccess | Public 접근 설정 가능 여부 |
+| SupportsDeletionProtection | 삭제 방지(Deletion Protection) 설정 가능 여부 |
+| SupportsEncryption | 저장소 암호화 지원 여부 |
+| SupportsStorageTypeSelection | 생성 시 StorageType을 직접 지정할 수 있는지 여부 |
+| SupportsStorageSizeConfiguration | 생성 시 StorageSize를 직접 지정할 수 있는지 여부 |
+| RequiresSubnet | 생성 시 SubnetNames 필수 여부 |
+| RequiresSecurityGroup | 생성 시 SecurityGroupNames 필수 여부 |
+| DataSource (선택) | 정보 소스가 CSP API 결과가 아닌 경우 `"Static"`으로 표시<br>대상: `SupportedVersions`, `DBInstanceSpecOptions`, `StorageTypeOptions`, `StorageSizeRange`, `StorageSizeRange.Min`, `StorageSizeRange.Max` |
+| DataSourceNotes (선택) | `DataSource`가 `"Static"`인 사유 |
+
+**예시 응답 (NCP, MySQL — 일부 필드가 Static인 경우)**
+
+```json
+{
+  "DBEngine": "mysql",
+  "SupportedVersions": ["8.0.36"],
+  "DBInstanceSpecOptions": ["SVR.VDBAS.AMD.STAND.C002.M008.NET.SSD.B050.G003"],
+  "StorageTypeOptions": ["NA"],
+  "StorageSizeRange": { "Min": 10, "Max": 6000 },
+  "SupportsHighAvailability": true,
+  "SupportsBackup": true,
+  "SupportsPublicAccess": false,
+  "SupportsDeletionProtection": true,
+  "SupportsEncryption": false,
+  "SupportsStorageTypeSelection": false,
+  "SupportsStorageSizeConfiguration": false,
+  "RequiresSubnet": true,
+  "RequiresSecurityGroup": false,
+  "DataSource": {
+    "StorageTypeOptions": "Static",
+    "StorageSizeRange": "Static"
+  },
+  "DataSourceNotes": {
+    "StorageTypeOptions": "NCP G3 generation sets storage type (SSD) automatically; not user-selectable or queryable via API.",
+    "StorageSizeRange": "NCP has no storage-size query API; range shown (10-6000GB) is a known approximation, not authoritative."
+  }
+}
+```
+
+이 예시에서 `SupportedVersions`/`DBInstanceSpecOptions`는 `DataSource`에 키가 없으므로 실시간 API 값이고, `StorageTypeOptions`/`StorageSizeRange`는 `"Static"`이므로 참고용 고정값임을 알 수 있습니다. CSP별로 어떤 필드가 언제 `Static`이 되는지는 [8. CSP별 특이사항](#8-csp별-특이사항-metainfo--생성-시-주의사항)을 참고하세요.
+
+#### 5.2 인스턴스 생성 요청 (RDBMSCreateRequest.ReqInfo) 주요 필드
 
 | 필드 | 설명 | 예시 |
 |------|------|------|
@@ -115,7 +188,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 | BackupRetentionDays | 백업 보관일(선택) | 7 |
 | Iops | IOPS(일부 타입에서 사용) | 3000 |
 
-#### 5.2 인스턴스 조회 응답 (RDBMSInfo) 주요 필드
+#### 5.3 인스턴스 조회 응답 (RDBMSInfo) 주요 필드
 
 | 필드 | 설명 |
 |------|------|
@@ -134,6 +207,8 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 ### 6. RDBMS 인스턴스 운영 절차 (MySQL 예시)
 1. RDBMS 메타정보 조회
 - /spider/rdbmsmetainfo로 CSP별 지원 버전, StorageTypeOptions, RequiresSubnet, RequiresSecurityGroup 확인
+- `SupportsStorageTypeSelection`/`SupportsStorageSizeConfiguration`이 `false`인 CSP에는 생성 요청에 `StorageType`/`StorageSize`를 포함하지 마세요 (자세한 내용은 [8. CSP별 특이사항](#8-csp별-특이사항-metainfo--생성-시-주의사항) 참고).
+- `DataSource`에 `"Static"`으로 표시된 필드는 CSP 실시간 값이 아닌 참고용 고정값/근사값이므로, 정확한 최신 값이 필요하면 CSP 콘솔/CLI로 다시 확인하세요.
 
 2. 생성 요청 구성
 - ReqInfo에 필수 값(Name, DBEngine, DBEngineVersion, DBInstanceSpec, MasterUserName, MasterUserPassword, StorageSize, VPCName) 설정
@@ -236,5 +311,47 @@ curl -u admin:your-secure-password -sX DELETE \
   -H 'Content-Type: application/json' \
   -d '{"ConnectionName": "aws-config01"}' | jq
 ```
+
+<br>
+
+### 8. CSP별 특이사항 (MetaInfo / 생성 시 주의사항)
+RDBMS 생성 요청을 CSP별로 커스터마이징할 때 실제로 자주 걸리는 이슈들을 정리했습니다. 요청 전에 반드시 `/spider/rdbmsmetainfo`로 대상 CSP의 값을 먼저 확인하는 것을 권장합니다.
+
+#### 8.1 MetaInfo 필드가 고정값(`DataSource: "Static"`)으로 제공되는 경우
+
+| CSP | 필드 | 내용 |
+|---|---|---|
+| Azure | StorageTypeOptions | 항상 `["NA"]` — 스토리지 타입을 Azure가 자동 설정하며 API로 조회/선택 불가 |
+| GCP | StorageSizeRange.Min | 항상 10GB 고정 (Max만 실시간 Cloud SQL Tiers API 값) |
+| Tencent | StorageTypeOptions | 실시간 조회 결과에 `"local_ssd"`가 항상 추가로 포함됨 |
+| IBM | DBInstanceSpecOptions | 정적으로 관리되는 host_flavor ID 목록 (실시간 조회 API 없음) |
+| NHN | StorageSizeRange | 항상 20-2048GB 고정 |
+| OpenStack | StorageSizeRange.Min | 항상 1GB 고정 |
+| OpenStack | StorageSizeRange.Max | 프로젝트에 Cinder 볼륨 쿼터가 설정되어 있지 않으면(무제한) `-1`로 표시 — 실제 상한이 아닌 sentinel 값이므로 그대로 해석하지 말 것 |
+| OpenStack, NCP | DBInstanceSpecOptions | 스펙 조회 API가 실패하면 빈 리스트(`[]`)로 표시될 수 있음 |
+| NCP | StorageTypeOptions, StorageSizeRange | 항상 고정 (`["NA"]`, 10-6000GB 참고용) |
+
+이 외 CSP·필드 조합은 모두 CSP 실시간 API 값입니다.
+
+#### 8.2 StorageType / StorageSize를 CSP가 지정하지 못하게 하는 경우
+- `SupportsStorageTypeSelection: false`인 CSP(Azure, NCP)에는 생성 요청 `ReqInfo`에 `StorageType`을 **아예 포함하지 마세요**. 포함 시 다음과 같은 CSP 에러가 그대로 반환됩니다.
+  - `"StorageType is not supported for Azure: storage type is set automatically by the CSP. See SupportsStorageTypeSelection in GetMetaInfo"`
+- `SupportsStorageSizeConfiguration: false`인 CSP(NCP)에는 `StorageSize`를 **아예 포함하지 마세요**. 포함 시 다음과 같은 에러가 반환됩니다.
+  - `"StorageSize is not configurable for NCP: NCP G3 starts at 10GB and auto-scales by 10GB increments up to 6000GB. See SupportsStorageSizeConfiguration in GetMetaInfo. Requested: 20 GB"`
+- 즉 생성 요청을 만들기 전, MetaInfo 응답의 `SupportsStorageTypeSelection`/`SupportsStorageSizeConfiguration`이 `false`인 필드는 요청 JSON에서 생략해야 합니다.
+
+#### 8.3 MasterUserPassword 정책은 CSP마다 다릅니다
+CB-Spider는 대부분의 CSP에서 비밀번호 형식을 별도 검증하지 않고 CSP API에 그대로 전달합니다(IBM 제외). CSP마다 정책이 다르므로, 생성 실패 시 반환되는 에러 메시지(`message` 필드)를 참고해 비밀번호를 조정하세요. 확인된 CSP별 규칙은 다음과 같습니다.
+
+| CSP | 비밀번호 정책 |
+|---|---|
+| NCP | 8-20자, 영문 대/소문자·숫자·특수문자를 각각 1개 이상 포함. 다음 문자는 사용 불가: `' " / & + \` 및 공백 |
+| IBM | 15-72자, 영문자/숫자와 `-`(하이픈)·`_`(언더스코어)만 허용(다른 특수문자 사용 시 실패), 문자·숫자 각각 1개 이상 포함, `-`나 `_`로 시작 불가 |
+| 그 외 CSP | CB-Spider 자체 검증 없이 CSP API로 그대로 전달됨 — 실패 시 CSP가 반환한 에러 메시지를 확인 |
+
+> 예: IBM에 특수문자(`!`, `@` 등)가 포함된 비밀번호를 보내면 실패하고, 반대로 NCP는 특수문자가 반드시 있어야 합니다. 여러 CSP에 동일한 비밀번호를 재사용하지 말고, CSP별로 다르게 생성하는 것을 권장합니다.
+
+#### 8.4 AWS는 Security Group 사전 생성이 필요합니다
+AWS는 `RequiresSecurityGroup: true`로, RDBMS 생성 전 대상 VPC에 Security Group이 미리 만들어져 있어야 하고 생성 요청의 `SecurityGroupNames`에 지정해야 합니다. 이 문서의 [7.2 예시](#72-mysql-생성-aws-예시)에서도 `SecurityGroupNames: ["sg-01"]`가 포함되어 있는 이유입니다. 그 외 CSP는 대부분 `RequiresSecurityGroup: false`로, Security Group 없이도 생성 가능합니다.
 
 ---
