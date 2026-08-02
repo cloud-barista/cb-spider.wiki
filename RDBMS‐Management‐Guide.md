@@ -133,6 +133,7 @@ GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
 | SupportsStorageSizeConfiguration | Whether `StorageSize` can be specified at creation |
 | RequiresSubnet | Whether `SubnetNames` is required at creation |
 | RequiresSecurityGroup | Whether `SecurityGroupNames` is required at creation |
+| SupportsTag | Whether tagging is supported for RDBMS resources (true: AWS, Azure, GCP, Alibaba, Tencent, IBM / false: NCP, NHN, OpenStack) |
 | DataSource (optional) | Marked `"Static"` when the value's source is not a CSP API result<br>Applies to: `SupportedVersions`, `DBInstanceSpecOptions`, `StorageTypeOptions`, `StorageSizeRange`, `StorageSizeRange.Min`, `StorageSizeRange.Max` |
 | DataSourceNotes (optional) | Reason why `DataSource` is `"Static"` |
 
@@ -154,6 +155,7 @@ GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
   "SupportsStorageSizeConfiguration": false,
   "RequiresSubnet": true,
   "RequiresSecurityGroup": false,
+  "SupportsTag": false,
   "DataSource": {
     "StorageTypeOptions": "Static",
     "StorageSizeRange": "Static"

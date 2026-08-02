@@ -11,7 +11,7 @@
   1. **Setting Tags at resource creation**: Include a `TagList` in the resource creation request to add multiple Tags at once
   2. **Using the Tag Management API on existing resources**: Add, retrieve, and delete Tags via the Tag Management REST API
 - The Tag Management API provides 4 APIs: `AddTag`, `ListTag`, `GetTag`, `RemoveTag`.
-- Supported resource types: **VPC, SUBNET, SG, KEY(keypair), VM, NLB, DISK, MYIMAGE, CLUSTER**
+- Supported resource types: **VPC, SUBNET, SG, KEY(keypair), VM, NLB, DISK, MYIMAGE, CLUSTER, RDBMS**
 
 ```text
 ┌──────────────────────────────────────────────────────────────────┐
@@ -33,7 +33,7 @@
 │                                                                  │
 │  Supported Resource Types                                        │
 │    VPC, SUBNET, SG, KEY(keypair), VM, NLB,                       │
-│    DISK, MYIMAGE, CLUSTER                                        │
+│    DISK, MYIMAGE, CLUSTER, RDBMS                                 │
 └──────────────────────────────────────────────────────────────────┘
 ```
 
@@ -41,16 +41,16 @@
 
 - The Tag support status per CSP and resource type is as follows:
 
-	| Provider     | VPC   | Subnet | SecurityGroup | VM KeyPair | VM   | Disk | MyImage | NLB  | Cluster |
-	|:------------:|:-----:|:------:|:-------------:|:----------:|:----:|:----:|:-------:|:----:|:-------:|
-	| AWS          | O     | O      | O             | O          | O    | O    | O       | O    | O       |
-	| Azure        | O     | -    | O             | O          | O    | O    | O       | O    | O       |
-	| GCP          | -   | -    | -           | -        | O    | O    | -     | -  | O       |
-	| Alibaba      | △     | △      | O             | O          | O    | O    | O       | O    | -     |
-	| Tencent      | O     | O      | O             | O          | O    | O    | O       | O    | O     |
-	| IBM          | O     | O      | O             | O          | O    | O    | O       | O    | O       |
-	| OpenStack    | O     | O      | O             | -        | O    | -  | -     | O    | -     |
-	| KT Classic   | -   | -    | -           | -        | O    | O    | O       | -  | -     |
+	| Provider     | VPC   | Subnet | SecurityGroup | VM KeyPair | VM   | Disk | MyImage | NLB  | Cluster | RDBMS |
+	|:------------:|:-----:|:------:|:-------------:|:----------:|:----:|:----:|:-------:|:----:|:-------:|:-----:|
+	| AWS          | O     | O      | O             | O          | O    | O    | O       | O    | O       | O     |
+	| Azure        | O     | -    | O             | O          | O    | O    | O       | O    | O       | O     |
+	| GCP          | -   | -    | -           | -        | O    | O    | -     | -  | O       | O     |
+	| Alibaba      | △     | △      | O             | O          | O    | O    | O       | O    | -     | O     |
+	| Tencent      | O     | O      | O             | O          | O    | O    | O       | O    | O     | O     |
+	| IBM          | O     | O      | O             | O          | O    | O    | O       | O    | O       | O     |
+	| OpenStack    | O     | O      | O             | -        | O    | -  | -     | O    | -     | -   |
+	| KT Classic   | -   | -    | -           | -        | O    | O    | O       | -  | -     | -   |
 
   ```
   ※ △: Tagging is only supported at resource creation time

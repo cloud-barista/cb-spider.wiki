@@ -133,6 +133,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 | SupportsStorageSizeConfiguration | 생성 시 StorageSize를 직접 지정할 수 있는지 여부 |
 | RequiresSubnet | 생성 시 SubnetNames 필수 여부 |
 | RequiresSecurityGroup | 생성 시 SecurityGroupNames 필수 여부 |
+| SupportsTag | 태깅(Tag) 지원 여부 (true: AWS, Azure, GCP, Alibaba, Tencent, IBM / false: NCP, NHN, OpenStack) |
 | DataSource (선택) | 정보 소스가 CSP API 결과가 아닌 경우 `"Static"`으로 표시<br>대상: `SupportedVersions`, `DBInstanceSpecOptions`, `StorageTypeOptions`, `StorageSizeRange`, `StorageSizeRange.Min`, `StorageSizeRange.Max` |
 | DataSourceNotes (선택) | `DataSource`가 `"Static"`인 사유 |
 
@@ -154,6 +155,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
   "SupportsStorageSizeConfiguration": false,
   "RequiresSubnet": true,
   "RequiresSecurityGroup": false,
+  "SupportsTag": false,
   "DataSource": {
     "StorageTypeOptions": "Static",
     "StorageSizeRange": "Static"

@@ -11,7 +11,7 @@
   1. **자원 생성 시 Tag 설정**: 자원 생성 요청 시 `TagList`를 설정하여 여러 개의 Tag 추가 가능
   2. **기존 자원에 Tag 관리 API 사용**: Tag 관리 REST API를 통한 Tag 추가/조회/삭제 가능
 - Tag 관리 API는 `AddTag`, `ListTag`, `GetTag`, `RemoveTag` 4개의 API를 제공한다.
-- 지원 대상 자원 타입: **VPC, SUBNET, SG, KEY(keypair), VM, NLB, DISK, MYIMAGE, CLUSTER**
+- 지원 대상 자원 타입: **VPC, SUBNET, SG, KEY(keypair), VM, NLB, DISK, MYIMAGE, CLUSTER, RDBMS**
 
 ```text
 ┌──────────────────────────────────────────────────────────────────┐
@@ -33,7 +33,7 @@
 │                                                                  │
 │  지원 자원 타입                                                   │
 │    VPC, SUBNET, SG, KEY(keypair), VM, NLB,                       │
-│    DISK, MYIMAGE, CLUSTER                                        │
+│    DISK, MYIMAGE, CLUSTER, RDBMS                                 │
 └──────────────────────────────────────────────────────────────────┘
 ```
 
@@ -41,16 +41,16 @@
 
 - CSP별 자원별 Tag 제공 현황은 다음과 같다.
 
-	| Provider     | VPC   | Subnet | SecurityGroup | VM KeyPair | VM   | Disk | MyImage | NLB  | Cluster |
-	|:------------:|:-----:|:------:|:-------------:|:----------:|:----:|:----:|:-------:|:----:|:-------:|
-	| AWS          | O     | O      | O             | O          | O    | O    | O       | O    | O       |
-	| Azure        | O     | -    | O             | O          | O    | O    | O       | O    | O       |
-	| GCP          | -   | -    | -           | -        | O    | O    | -     | -  | O       |
-	| Alibaba      | △     | △      | O             | O          | O    | O    | O       | O    | -     |
-	| Tencent      | O     | O      | O             | O          | O    | O    | O       | O    | O     |
-	| IBM          | O     | O      | O             | O          | O    | O    | O       | O    | O       |
-	| OpenStack    | O     | O      | O             | -        | O    | -  | -     | O    | -     |
-	| KT Classic   | -   | -    | -           | -        | O    | O    | O       | -  | -     |
+	| Provider     | VPC   | Subnet | SecurityGroup | VM KeyPair | VM   | Disk | MyImage | NLB  | Cluster | RDBMS |
+	|:------------:|:-----:|:------:|:-------------:|:----------:|:----:|:----:|:-------:|:----:|:-------:|:-----:|
+	| AWS          | O     | O      | O             | O          | O    | O    | O       | O    | O       | O     |
+	| Azure        | O     | -    | O             | O          | O    | O    | O       | O    | O       | O     |
+	| GCP          | -   | -    | -           | -        | O    | O    | -     | -  | O       | O     |
+	| Alibaba      | △     | △      | O             | O          | O    | O    | O       | O    | -     | O     |
+	| Tencent      | O     | O      | O             | O          | O    | O    | O       | O    | O     | O     |
+	| IBM          | O     | O      | O             | O          | O    | O    | O       | O    | O       | O     |
+	| OpenStack    | O     | O      | O             | -        | O    | -  | -     | O    | -     | -   |
+	| KT Classic   | -   | -    | -           | -        | O    | O    | O       | -  | -     | -   |
 
   ```
   ※ △: 자원 생성 시에만 Tagging 제공
