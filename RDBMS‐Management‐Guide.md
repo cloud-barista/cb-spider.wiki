@@ -53,7 +53,7 @@
 
 #### 3.2 Per-CSP StorageType Validation (based on test/storage-type-test)
 - A parallel test suite that validates each CSP-specific `StorageType` value by actually creating an instance with it.
-- Azure and NCP are excluded (SKIP) since both have `SupportsStorageTypeSelection=false`.
+- Azure, IBM, and NCP are excluded (SKIP) since all three have `SupportsStorageTypeSelection=false`.
 - For detailed test procedures and environment setup, see: [storage-type-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/storage-type-test/README.md)
 
 | CSP | Validated StorageType values | Notes |
@@ -62,11 +62,49 @@
 | GCP | PD_SSD, PD_HDD, HYPERDISK_BALANCED | Determined automatically by machine series (N2/C4A/N4, etc.), not specified directly |
 | Alibaba | cloud_auto, cloud_essd, cloud_essd2, cloud_essd3, local_ssd | essd2/3 require a minimum of 500GB/1500GB and a different spec; local_ssd is only for the rds.mysql.* spec family |
 | Tencent | local_ssd, CLOUD_HSSD, CLOUD_SSD, CLOUD_PREMIUM | - |
-| IBM | standard | - |
 | OpenStack | \_\_DEFAULT\_\_, RBD | StorageType isn't exposed via the API after creation (validated by reaching `Available` instead) |
 | NHN | General HDD, General SSD | - |
 | Azure | (not selectable) | `SupportsStorageTypeSelection=false` — storageSku is set automatically by Azure (read-only) |
+| IBM | (not selectable) | `SupportsStorageTypeSelection=false` — IBM Cloud Databases has no storage type/media selection at all; only StorageSize and DBInstanceSpec (host_flavor) are configurable |
 | NCP | (not selectable) | `SupportsStorageTypeSelection=false` — G3 always applies SSD automatically |
+
+<br>
+
+#### 3.3 Database Management inside RDBMS Instance (based on test/database-test)
+- A parallel test suite that validates CreateDatabase / ListDatabases / DeleteDatabase inside a running RDBMS instance across all 9 CSPs.
+- Runs against the instance created by `run-all-csp-rdbms-tests.sh`. Each test creates `spidertestdb`, verifies it appears in the list, then deletes it and verifies removal.
+- For detailed test procedures and environment setup, see: [database-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/database-test/README.md)
+
+| CSP | Implementation | Notes |
+|:---:|:--------------|:------|
+| AWS | SQL fallback | Direct SQL (`CREATE`/`DROP DATABASE`) via `MasterUserPassword` |
+| Azure | SQL fallback | Direct SQL via `MasterUserPassword` |
+| GCP | CSP-native API | Google Cloud SQL Admin API |
+| Alibaba | CSP-native API | Alibaba Cloud RDS SDK |
+| Tencent | CSP-native API | Tencent Cloud MySQL SDK |
+| IBM | SQL fallback | Direct SQL via `MasterUserPassword` |
+| OpenStack | CSP-native API | OpenStack Trove API |
+| NCP | CSP-native API | NCP Cloud MySQL API |
+| NHN | CSP-native API | NHN Cloud RDS API |
+
+<br>
+
+#### 3.4 RDBMS Tag Management (based on test/tag-test)
+- A parallel test suite that validates AddTag / ListTag / GetTag / RemoveTag on RDBMS resources.
+- Only CSPs where `RDBMSMetaInfo.SupportsTag=true` are included; the remaining 3 CSPs are excluded.
+- For detailed test procedures and environment setup, see: [tag-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/tag-test/README.md)
+
+| CSP | SupportsTag | Notes |
+|:---:|:-----------:|:------|
+| AWS | `true` | ✅ included |
+| Azure | `true` | ✅ included |
+| GCP | `true` | ✅ included |
+| Alibaba | `true` | ✅ included |
+| Tencent | `true` | ✅ included |
+| IBM | `true` | ✅ included |
+| OpenStack | `false` | excluded |
+| NCP | `false` | excluded |
+| NHN | `false` | excluded |
 
 <br>
 
@@ -209,7 +247,7 @@ In this example, `SupportedVersions` and `DBInstanceSpecOptions` have no entry i
 ### 6. Recommended RDBMS Instance Operation Flow (MySQL examples)
 1. Retrieve RDBMS Meta Information
 - Use `/spider/rdbmsmetainfo` to check supported versions, `StorageTypeOptions`, `RequiresSubnet`, and `RequiresSecurityGroup` for the target CSP.
-- Do not include `StorageType`/`StorageSize` in the create request for a CSP where `SupportsStorageTypeSelection`/`SupportsStorageSizeConfiguration` is `false` (see [8. CSP-Specific Notes](#8-csp-specific-notes-metainfo--creation-caveats)).
+- Do not include `StorageType`/`StorageSize` in the create request for a CSP where `SupportsStorageTypeSelection`/`SupportsStorageSizeConfiguration` is `false`.
 - A field marked `"Static"` in `DataSource` is a reference/fixed value, not a live CSP value — re-check the CSP console/CLI if you need the current authoritative number.
 
 2. Build the Create Request
@@ -327,6 +365,7 @@ This section collects the issues that most often trip up API users when customiz
 | GCP | StorageSizeRange.Min | Always fixed at 10GB (only Max comes from the live Cloud SQL Tiers API) |
 | Tencent | StorageTypeOptions | The live query result always has `"local_ssd"` added to it |
 | IBM | DBInstanceSpecOptions | A statically maintained list of host_flavor IDs (no live query API exists) |
+| IBM | StorageTypeOptions | Always `["NA"]` — IBM Cloud Databases has no storage type/media selection via its API |
 | NHN | StorageSizeRange | Always fixed at 20-2048GB |
 | OpenStack | StorageSizeRange.Min | Always fixed at 1GB |
 | OpenStack | StorageSizeRange.Max | Shown as `-1` when the project has no configured Cinder volume quota (unlimited) — this is a sentinel, not a real numeric upper bound, so don't treat it as one |
@@ -335,25 +374,15 @@ This section collects the issues that most often trip up API users when customiz
 
 Every other CSP/field combination is a live CSP API value.
 
-#### 8.2 CSPs that reject an explicit StorageType / StorageSize
-- For a CSP with `SupportsStorageTypeSelection: false` (Azure, NCP), **do not include `StorageType`** in the create request's `ReqInfo` at all. Including it returns the CSP's own error verbatim, e.g.:
-  - `"StorageType is not supported for Azure: storage type is set automatically by the CSP. See SupportsStorageTypeSelection in GetMetaInfo"`
-- For a CSP with `SupportsStorageSizeConfiguration: false` (NCP), **do not include `StorageSize`** at all. Including it returns:
-  - `"StorageSize is not configurable for NCP: NCP G3 starts at 10GB and auto-scales by 10GB increments up to 6000GB. See SupportsStorageSizeConfiguration in GetMetaInfo. Requested: 20 GB"`
-- In short: before building the create request, check `SupportsStorageTypeSelection`/`SupportsStorageSizeConfiguration` in the MetaInfo response, and omit the corresponding field entirely wherever it's `false`.
+#### 8.2 MasterUserPassword policy differs per CSP
+For most CSPs, CB-Spider does not validate the password format itself — it passes the password straight through to the CSP API. Since each CSP enforces its own rules, check the error message (`message` field) returned on a failed create call and adjust the password accordingly.
 
-#### 8.3 MasterUserPassword policy differs per CSP
-For most CSPs, CB-Spider does not validate the password format itself — it passes the password straight through to the CSP API (IBM is the exception). Since each CSP enforces its own rules, check the error message (`message` field) returned on a failed create call and adjust the password accordingly. Confirmed CSP-specific rules:
+> Example: a password containing `!` or `@` will fail on IBM, while NCP requires at least one special character.
 
-| CSP | Password policy |
-|---|---|
-| NCP | 8-20 characters; must include at least one uppercase letter, one lowercase letter, one digit, and one special character. These characters are not allowed: `' " / & + \` and space |
-| IBM | 15-72 characters; only letters, digits, `-` (hyphen), and `_` (underscore) are allowed (any other special character fails); must include at least one letter and one digit; cannot start with `-` or `_` |
-| All other CSPs | Passed through to the CSP API with no CB-Spider-side validation — check the CSP's returned error message on failure |
-
-> Example: a password containing `!` or `@` will fail on IBM, while NCP requires at least one special character. Don't reuse the same password across CSPs — generate one per CSP that matches its rules.
-
-#### 8.4 AWS requires a Security Group to already exist
+#### 8.3 AWS requires a Security Group to already exist
 AWS has `RequiresSecurityGroup: true` — a Security Group must already exist in the target VPC before creating an RDBMS instance, and it must be specified via `SecurityGroupNames` in the create request. That's why the [7.2 example](#72-create-mysql-aws-example) above includes `SecurityGroupNames: ["sg-01"]`. Most other CSPs have `RequiresSecurityGroup: false` and can be created without one.
+
+#### 8.4 IBM Cloud Databases: Gen1 / Gen2 platform
+IBM Cloud Databases offers two separate infrastructure platforms per the IBM Cloud console: **Gen1** (original platform, all regions, public + private endpoints) and **Gen2** (newer platform, available only in select regions, private endpoints only). CB-Spider provisions **Gen1 only**.
 
 ---

@@ -53,7 +53,7 @@
 
 #### 3.2 CSP별 StorageType 설정 검증 (test/storage-type-test 기준)
 - CSP별로 지정 가능한 StorageType 값을 실제 생성 요청에 넣어 검증하는 병렬 테스트 스위트입니다.
-- Azure, NCP는 `SupportsStorageTypeSelection=false`라 테스트 대상에서 제외(SKIP)됩니다.
+- Azure, IBM, NCP는 `SupportsStorageTypeSelection=false`라 테스트 대상에서 제외(SKIP)됩니다.
 - 세부 테스트 절차 및 환경 설정은 다음 문서를 참고하세요: [storage-type-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/storage-type-test/README.md)
 
 | CSP | 검증된 StorageType | 비고 |
@@ -62,11 +62,49 @@
 | GCP | PD_SSD, PD_HDD, HYPERDISK_BALANCED | 머신 시리즈(N2/C4A/N4 등)에 따라 자동 결정되며 직접 지정하지 않음 |
 | Alibaba | cloud_auto, cloud_essd, cloud_essd2, cloud_essd3, local_ssd | essd2/3는 최소 500GB/1500GB 및 별도 스펙 필요, local_ssd는 rds.mysql.* 계열 전용 |
 | Tencent | local_ssd, CLOUD_HSSD, CLOUD_SSD, CLOUD_PREMIUM | - |
-| IBM | standard | - |
 | OpenStack | \_\_DEFAULT\_\_, RBD | 생성 후 StorageType이 API로 노출되지 않음(Available 여부로만 검증) |
 | NHN | General HDD, General SSD | - |
 | Azure | (선택 불가) | `SupportsStorageTypeSelection=false` — storageSku는 Azure가 자동 설정(read-only) |
+| IBM | (선택 불가) | `SupportsStorageTypeSelection=false` — IBM Cloud Databases는 스토리지 타입/미디어 선택 기능 자체가 없으며, StorageSize와 DBInstanceSpec(host_flavor)만 설정 가능 |
 | NCP | (선택 불가) | `SupportsStorageTypeSelection=false` — G3은 SSD 자동 적용 |
+
+<br>
+
+#### 3.3 RDBMS 인스턴스 내부 Database 관리 검증 (test/database-test 기준)
+- 실행 중인 RDBMS 인스턴스 안에서 CreateDatabase / ListDatabases / DeleteDatabase를 검증하는 병렬 테스트 스위트입니다. 9개 CSP 모두 대상입니다.
+- `run-all-csp-rdbms-tests.sh`로 생성된 인스턴스를 대상으로 실행합니다. 각 테스트는 `spidertestdb`를 생성하고 목록에서 확인한 뒤 삭제 후 제거 여부를 검증합니다.
+- 세부 테스트 절차 및 환경 설정은 다음 문서를 참고하세요: [database-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/database-test/README.md)
+
+| CSP | 구현 방식 | 비고 |
+|:---:|:---------|:-----|
+| AWS | SQL 직접 실행 | `MasterUserPassword`로 접속해 `CREATE`/`DROP DATABASE` 실행 |
+| Azure | SQL 직접 실행 | `MasterUserPassword`로 접속해 SQL 실행 |
+| GCP | CSP 네이티브 API | Google Cloud SQL Admin API |
+| Alibaba | CSP 네이티브 API | Alibaba Cloud RDS SDK |
+| Tencent | CSP 네이티브 API | Tencent Cloud MySQL SDK |
+| IBM | SQL 직접 실행 | `MasterUserPassword`로 접속해 SQL 실행 |
+| OpenStack | CSP 네이티브 API | OpenStack Trove API |
+| NCP | CSP 네이티브 API | NCP Cloud MySQL API |
+| NHN | CSP 네이티브 API | NHN Cloud RDS API |
+
+<br>
+
+#### 3.4 RDBMS Tag 관리 검증 (test/tag-test 기준)
+- RDBMS 리소스에 대해 AddTag / ListTag / GetTag / RemoveTag를 검증하는 병렬 테스트 스위트입니다.
+- `RDBMSMetaInfo.SupportsTag=true`인 CSP만 대상이며, 나머지 3개 CSP는 제외됩니다.
+- 세부 테스트 절차 및 환경 설정은 다음 문서를 참고하세요: [tag-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/tag-test/README.md)
+
+| CSP | SupportsTag | 비고 |
+|:---:|:-----------:|:-----|
+| AWS | `true` | ✅ 대상 |
+| Azure | `true` | ✅ 대상 |
+| GCP | `true` | ✅ 대상 |
+| Alibaba | `true` | ✅ 대상 |
+| Tencent | `true` | ✅ 대상 |
+| IBM | `true` | ✅ 대상 |
+| OpenStack | `false` | 제외 |
+| NCP | `false` | 제외 |
+| NHN | `false` | 제외 |
 
 <br>
 
@@ -209,7 +247,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 ### 6. RDBMS 인스턴스 운영 절차 (MySQL 예시)
 1. RDBMS 메타정보 조회
 - /spider/rdbmsmetainfo로 CSP별 지원 버전, StorageTypeOptions, RequiresSubnet, RequiresSecurityGroup 확인
-- `SupportsStorageTypeSelection`/`SupportsStorageSizeConfiguration`이 `false`인 CSP에는 생성 요청에 `StorageType`/`StorageSize`를 포함하지 마세요 (자세한 내용은 [8. CSP별 특이사항](#8-csp별-특이사항-metainfo--생성-시-주의사항) 참고).
+- `SupportsStorageTypeSelection`/`SupportsStorageSizeConfiguration`이 `false`인 CSP에는 생성 요청에 `StorageType`/`StorageSize`를 포함하지 마세요.
 - `DataSource`에 `"Static"`으로 표시된 필드는 CSP 실시간 값이 아닌 참고용 고정값/근사값이므로, 정확한 최신 값이 필요하면 CSP 콘솔/CLI로 다시 확인하세요.
 
 2. 생성 요청 구성
@@ -327,6 +365,7 @@ RDBMS 생성 요청을 CSP별로 커스터마이징할 때 실제로 자주 걸�
 | GCP | StorageSizeRange.Min | 항상 10GB 고정 (Max만 실시간 Cloud SQL Tiers API 값) |
 | Tencent | StorageTypeOptions | 실시간 조회 결과에 `"local_ssd"`가 항상 추가로 포함됨 |
 | IBM | DBInstanceSpecOptions | 정적으로 관리되는 host_flavor ID 목록 (실시간 조회 API 없음) |
+| IBM | StorageTypeOptions | 항상 `["NA"]` — IBM Cloud Databases는 API로 스토리지 타입/미디어를 선택하는 기능 자체가 없음 |
 | NHN | StorageSizeRange | 항상 20-2048GB 고정 |
 | OpenStack | StorageSizeRange.Min | 항상 1GB 고정 |
 | OpenStack | StorageSizeRange.Max | 프로젝트에 Cinder 볼륨 쿼터가 설정되어 있지 않으면(무제한) `-1`로 표시 — 실제 상한이 아닌 sentinel 값이므로 그대로 해석하지 말 것 |
@@ -335,25 +374,15 @@ RDBMS 생성 요청을 CSP별로 커스터마이징할 때 실제로 자주 걸�
 
 이 외 CSP·필드 조합은 모두 CSP 실시간 API 값입니다.
 
-#### 8.2 StorageType / StorageSize를 CSP가 지정하지 못하게 하는 경우
-- `SupportsStorageTypeSelection: false`인 CSP(Azure, NCP)에는 생성 요청 `ReqInfo`에 `StorageType`을 **아예 포함하지 마세요**. 포함 시 다음과 같은 CSP 에러가 그대로 반환됩니다.
-  - `"StorageType is not supported for Azure: storage type is set automatically by the CSP. See SupportsStorageTypeSelection in GetMetaInfo"`
-- `SupportsStorageSizeConfiguration: false`인 CSP(NCP)에는 `StorageSize`를 **아예 포함하지 마세요**. 포함 시 다음과 같은 에러가 반환됩니다.
-  - `"StorageSize is not configurable for NCP: NCP G3 starts at 10GB and auto-scales by 10GB increments up to 6000GB. See SupportsStorageSizeConfiguration in GetMetaInfo. Requested: 20 GB"`
-- 즉 생성 요청을 만들기 전, MetaInfo 응답의 `SupportsStorageTypeSelection`/`SupportsStorageSizeConfiguration`이 `false`인 필드는 요청 JSON에서 생략해야 합니다.
+#### 8.2 MasterUserPassword 정책은 CSP마다 다릅니다
+CB-Spider는 대부분의 CSP에서 비밀번호 형식을 별도 검증하지 않고 CSP API에 그대로 전달합니다. CSP마다 정책이 다르므로, 생성 실패 시 반환되는 에러 메시지(`message` 필드)를 참고해 비밀번호를 조정하세요.
 
-#### 8.3 MasterUserPassword 정책은 CSP마다 다릅니다
-CB-Spider는 대부분의 CSP에서 비밀번호 형식을 별도 검증하지 않고 CSP API에 그대로 전달합니다(IBM 제외). CSP마다 정책이 다르므로, 생성 실패 시 반환되는 에러 메시지(`message` 필드)를 참고해 비밀번호를 조정하세요. 확인된 CSP별 규칙은 다음과 같습니다.
+> 예: IBM에 특수문자(`!`, `@` 등)가 포함된 비밀번호를 보내면 실패하고, 반대로 NCP는 특수문자가 반드시 있어야 합니다.
 
-| CSP | 비밀번호 정책 |
-|---|---|
-| NCP | 8-20자, 영문 대/소문자·숫자·특수문자를 각각 1개 이상 포함. 다음 문자는 사용 불가: `' " / & + \` 및 공백 |
-| IBM | 15-72자, 영문자/숫자와 `-`(하이픈)·`_`(언더스코어)만 허용(다른 특수문자 사용 시 실패), 문자·숫자 각각 1개 이상 포함, `-`나 `_`로 시작 불가 |
-| 그 외 CSP | CB-Spider 자체 검증 없이 CSP API로 그대로 전달됨 — 실패 시 CSP가 반환한 에러 메시지를 확인 |
-
-> 예: IBM에 특수문자(`!`, `@` 등)가 포함된 비밀번호를 보내면 실패하고, 반대로 NCP는 특수문자가 반드시 있어야 합니다. 여러 CSP에 동일한 비밀번호를 재사용하지 말고, CSP별로 다르게 생성하는 것을 권장합니다.
-
-#### 8.4 AWS는 Security Group 사전 생성이 필요합니다
+#### 8.3 AWS는 Security Group 사전 생성이 필요합니다
 AWS는 `RequiresSecurityGroup: true`로, RDBMS 생성 전 대상 VPC에 Security Group이 미리 만들어져 있어야 하고 생성 요청의 `SecurityGroupNames`에 지정해야 합니다. 이 문서의 [7.2 예시](#72-mysql-생성-aws-예시)에서도 `SecurityGroupNames: ["sg-01"]`가 포함되어 있는 이유입니다. 그 외 CSP는 대부분 `RequiresSecurityGroup: false`로, Security Group 없이도 생성 가능합니다.
+
+#### 8.4 IBM Cloud Databases의 Gen1 / Gen2 플랫폼
+IBM Cloud Databases는 IBM Cloud 콘솔 기준으로 두 개의 별도 인프라 플랫폼을 제공합니다: **Gen1**(기존 플랫폼, 전체 리전, Public+Private 엔드포인트)과 **Gen2**(신규 플랫폼, 일부 리전에서만 제공, Private 엔드포인트만 지원). CB-Spider는 **Gen1만 프로비저닝**합니다.
 
 ---
