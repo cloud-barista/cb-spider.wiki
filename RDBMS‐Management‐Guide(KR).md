@@ -18,7 +18,36 @@
 
 <br>
 
-### 2. RDBMS 인스턴스 생성 구성 요소
+### 2. CB-Spider RDBMS 설정
+- RDBMS 사전 확인: CSP Console에서 관리형 RDBMS 서비스 사용 enable 및 권한 설정 확인 필요
+  - **NHN**: 프로젝트별로 `RDS for MySQL` 활성화 필요
+- RDBMS 인증 발급: CSP별 RDBMS 인증 정보 발급
+  - 대부분의 CSP는 VM/네트워크 관리에 사용하는 Credential과 동일 (추가 발급 불필요)
+  - **NHN**: RDS 전용 인증 정보가 별도로 필요 — [NHN RDS for MySQL 인증키 발급 가이드](How-to-Obtain-NHN-RDS-MySQL-Access-Keys) 참고
+- RDBMS 인증 등록: CB-Spider Connection의 Credential 정보에 RDBMS 인증 추가 설정 필요
+  - 기존 Credential과 동일하여 추가 인증 정보가 불필요한 CSP
+    ```
+    [AWS/Azure/GCP/Alibaba/Tencent/IBM/OpenStack/NCP]
+    ```
+
+  - 기존 Credential에 RDBMS 인증 정보 추가가 필요한 CSP
+
+
+        [NHN]
+
+
+    ```
+    [NHN]
+        ... 기존 Credential 정보 ...
+
+        {"Key": "User Access Key",   "Value": "XXXX"},
+        {"Key": "Secret Access Key", "Value": "YYYY"},
+        {"Key": "appKey",            "Value": "ZZZZ"}
+    ```
+
+<br>
+
+### 3. RDBMS 인스턴스 생성 구성 요소
 - MySQL RDBMS 인스턴스 생성 시 핵심 입력 항목은 다음과 같습니다.
   - 기본 식별: Name, ConnectionName
   - 엔진: DBEngine=mysql, DBEngineVersion
@@ -32,9 +61,9 @@
 
 <br>
 
-### 3. MySQL 제공 및 검증 현황
+### 4. MySQL 제공 및 검증 현황
 
-#### 3.1 기본 기능 검증 (test/rdbms-mysql-test 기준)
+#### 4.1 기본 기능 검증 (test/rdbms-mysql-test 기준)
 - 멀티 CSP 병렬 테스트 스크립트에서 MySQL 생성/조회/삭제를 검증합니다.
 - 기본 테스트 인스턴스명: cb-spider-mysql-test
 - 세부 테스트 절차 및 환경 설정은 다음 문서를 참고하세요: [rdbms-mysql-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/README.md)
@@ -51,7 +80,7 @@
 | NCP | 8.0.36 | SVR.VDBAS... | CSP 관리 | Subnet 필요 |
 | NHN | MYSQL_V8408 | m2.c2m4 | 20GB | Subnet 필요 |
 
-#### 3.2 CSP별 StorageType 설정 검증 (test/storage-type-test 기준)
+#### 4.2 CSP별 StorageType 설정 검증 (test/storage-type-test 기준)
 - CSP별로 지정 가능한 StorageType 값을 실제 생성 요청에 넣어 검증하는 병렬 테스트 스위트입니다.
 - Azure, IBM, NCP는 `SupportsStorageTypeSelection=false`라 테스트 대상에서 제외(SKIP)됩니다.
 - 세부 테스트 절차 및 환경 설정은 다음 문서를 참고하세요: [storage-type-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/storage-type-test/README.md)
@@ -70,7 +99,7 @@
 
 <br>
 
-#### 3.3 RDBMS 인스턴스 내부 Database 관리 검증 (test/database-test 기준)
+#### 4.3 RDBMS 인스턴스 내부 Database 관리 검증 (test/database-test 기준)
 - 실행 중인 RDBMS 인스턴스 안에서 CreateDatabase / ListDatabases / DeleteDatabase를 검증하는 병렬 테스트 스위트입니다. 9개 CSP 모두 대상입니다.
 - `run-all-csp-rdbms-tests.sh`로 생성된 인스턴스를 대상으로 실행합니다. 각 테스트는 `spidertestdb`를 생성하고 목록에서 확인한 뒤 삭제 후 제거 여부를 검증합니다.
 - 세부 테스트 절차 및 환경 설정은 다음 문서를 참고하세요: [database-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/database-test/README.md)
@@ -89,7 +118,7 @@
 
 <br>
 
-#### 3.4 RDBMS Tag 관리 검증 (test/tag-test 기준)
+#### 4.4 RDBMS Tag 관리 검증 (test/tag-test 기준)
 - RDBMS 리소스에 대해 AddTag / ListTag / GetTag / RemoveTag를 검증하는 병렬 테스트 스위트입니다.
 - `RDBMSMetaInfo.SupportsTag=true`인 CSP만 대상이며, 나머지 3개 CSP는 제외됩니다.
 - 세부 테스트 절차 및 환경 설정은 다음 문서를 참고하세요: [tag-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/tag-test/README.md)
@@ -108,17 +137,17 @@
 
 <br>
 
-### 4. CB-Spider RDBMS 인스턴스 관리 API (MySQL 예시)
+### 5. CB-Spider RDBMS 인스턴스 관리 API (MySQL 예시)
 - 아래 API는 /spider 경로를 기준으로 사용합니다.
 - 참고: Swagger 가이드 ([Swagger-Guide](https://github.com/cloud-barista/cb-spider/wiki/Swagger-Guide))
 
-#### 4.1 RDBMS 메타 정보 제공
+#### 5.1 RDBMS 메타 정보 제공
 
 ```
 GET    /spider/rdbmsmetainfo                  - RDBMS MetaInfo (ConnectionName, DBEngine)
 ```
 
-#### 4.2 기본 RDBMS 인스턴스 관리
+#### 5.2 기본 RDBMS 인스턴스 관리
 
 ```
 POST   /spider/rdbms                         - Create RDBMS
@@ -127,7 +156,7 @@ GET    /spider/rdbms/{Name}?ConnectionName={conn} - Get RDBMS
 DELETE /spider/rdbms/{Name}                  - Delete RDBMS (Body에 ConnectionName 필요)
 ```
 
-#### 4.3 RDBMS 인스턴스 내부 데이터베이스 관리
+#### 5.3 RDBMS 인스턴스 내부 데이터베이스 관리
 
 ```
 POST   /spider/rdbms/{Name}/databases            - Create Database
@@ -135,7 +164,7 @@ GET    /spider/rdbms/{Name}/databases            - List Databases
 DELETE /spider/rdbms/{Name}/databases/{DBName}   - Delete Database
 ```
 
-#### 4.4 기존 RDBMS 등록 및 확장 관리
+#### 5.4 기존 RDBMS 등록 및 확장 관리
 
 ```
 POST   /spider/regrdbms                       - Register existing CSP RDBMS
@@ -150,9 +179,9 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 
 <br>
 
-### 5. 요청/응답 주요 필드 규격
+### 6. 요청/응답 주요 필드 규격
 
-#### 5.1 MetaInfo 조회 응답 (RDBMSMetaInfo) 주요 필드
+#### 6.1 MetaInfo 조회 응답 (RDBMSMetaInfo) 주요 필드
 
 | 필드 | 설명 |
 |------|------|
@@ -205,9 +234,9 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 }
 ```
 
-이 예시에서 `SupportedVersions`/`DBInstanceSpecOptions`는 `DataSource`에 키가 없으므로 실시간 API 값이고, `StorageTypeOptions`/`StorageSizeRange`는 `"Static"`이므로 참고용 고정값임을 알 수 있습니다. CSP별로 어떤 필드가 언제 `Static`이 되는지는 [8. CSP별 특이사항](#8-csp별-특이사항-metainfo--생성-시-주의사항)을 참고하세요.
+이 예시에서 `SupportedVersions`/`DBInstanceSpecOptions`는 `DataSource`에 키가 없으므로 실시간 API 값이고, `StorageTypeOptions`/`StorageSizeRange`는 `"Static"`이므로 참고용 고정값임을 알 수 있습니다. CSP별로 어떤 필드가 언제 `Static`이 되는지는 [9. CSP별 특이사항](#9-csp별-특이사항-metainfo--생성-시-주의사항)을 참고하세요.
 
-#### 5.2 인스턴스 생성 요청 (RDBMSCreateRequest.ReqInfo) 주요 필드
+#### 6.2 인스턴스 생성 요청 (RDBMSCreateRequest.ReqInfo) 주요 필드
 
 | 필드 | 설명 | 예시 |
 |------|------|------|
@@ -228,7 +257,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 | BackupRetentionDays | 백업 보관일(선택) | 7 |
 | Iops | IOPS(일부 타입에서 사용) | 3000 |
 
-#### 5.3 인스턴스 조회 응답 (RDBMSInfo) 주요 필드
+#### 6.3 인스턴스 조회 응답 (RDBMSInfo) 주요 필드
 
 | 필드 | 설명 |
 |------|------|
@@ -244,7 +273,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 
 <br>
 
-### 6. RDBMS 인스턴스 운영 절차 (MySQL 예시)
+### 7. RDBMS 인스턴스 운영 절차 (MySQL 예시)
 1. RDBMS 메타정보 조회
 - /spider/rdbmsmetainfo로 CSP별 지원 버전, StorageTypeOptions, RequiresSubnet, RequiresSecurityGroup 확인
 - `SupportsStorageTypeSelection`/`SupportsStorageSizeConfiguration`이 `false`인 CSP에는 생성 요청에 `StorageType`/`StorageSize`를 포함하지 마세요.
@@ -272,16 +301,16 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 
 <br>
 
-### 7. API 호출 예시 (MySQL, RDBMS 인스턴스 기준)
+### 8. API 호출 예시 (MySQL, RDBMS 인스턴스 기준)
 
-#### 7.1 MetaInfo 조회
+#### 8.1 MetaInfo 조회
 
 ```bash
 curl -u admin:your-secure-password -sX GET \
   "http://localhost:1024/spider/rdbmsmetainfo?ConnectionName=aws-config01&DBEngine=mysql" | jq
 ```
 
-#### 7.2 MySQL 생성 (AWS 예시)
+#### 8.2 MySQL 생성 (AWS 예시)
 
 ```bash
 curl -u admin:your-secure-password -sX POST http://localhost:1024/spider/rdbms \
@@ -304,14 +333,14 @@ curl -u admin:your-secure-password -sX POST http://localhost:1024/spider/rdbms \
   }' | jq
 ```
 
-#### 7.3 RDBMS 인스턴스 단건 조회
+#### 8.3 RDBMS 인스턴스 단건 조회
 
 ```bash
 curl -u admin:your-secure-password -sX GET \
   "http://localhost:1024/spider/rdbms/cb-spider-mysql-test?ConnectionName=aws-config01" | jq
 ```
 
-#### 7.4 내부 DB 생성/목록/삭제
+#### 8.4 내부 DB 생성/목록/삭제
 
 ```bash
 # Create Database
@@ -343,7 +372,7 @@ curl -u admin:your-secure-password -sX DELETE \
   }' | jq
 ```
 
-#### 7.5 RDBMS 인스턴스 삭제
+#### 8.5 RDBMS 인스턴스 삭제
 
 ```bash
 curl -u admin:your-secure-password -sX DELETE \
@@ -354,10 +383,10 @@ curl -u admin:your-secure-password -sX DELETE \
 
 <br>
 
-### 8. CSP별 특이사항 (MetaInfo / 생성 시 주의사항)
+### 9. CSP별 특이사항 (MetaInfo / 생성 시 주의사항)
 RDBMS 생성 요청을 CSP별로 커스터마이징할 때 실제로 자주 걸리는 이슈들을 정리했습니다. 요청 전에 반드시 `/spider/rdbmsmetainfo`로 대상 CSP의 값을 먼저 확인하는 것을 권장합니다.
 
-#### 8.1 MetaInfo 필드가 고정값(`DataSource: "Static"`)으로 제공되는 경우
+#### 9.1 MetaInfo 필드가 고정값(`DataSource: "Static"`)으로 제공되는 경우
 
 | CSP | 필드 | 내용 |
 |---|---|---|
@@ -374,15 +403,15 @@ RDBMS 생성 요청을 CSP별로 커스터마이징할 때 실제로 자주 걸�
 
 이 외 CSP·필드 조합은 모두 CSP 실시간 API 값입니다.
 
-#### 8.2 MasterUserPassword 정책은 CSP마다 다릅니다
+#### 9.2 MasterUserPassword 정책은 CSP마다 다릅니다
 CB-Spider는 대부분의 CSP에서 비밀번호 형식을 별도 검증하지 않고 CSP API에 그대로 전달합니다. CSP마다 정책이 다르므로, 생성 실패 시 반환되는 에러 메시지(`message` 필드)를 참고해 비밀번호를 조정하세요.
 
 > 예: IBM에 특수문자(`!`, `@` 등)가 포함된 비밀번호를 보내면 실패하고, 반대로 NCP는 특수문자가 반드시 있어야 합니다.
 
-#### 8.3 AWS는 Security Group 사전 생성이 필요합니다
-AWS는 `RequiresSecurityGroup: true`로, RDBMS 생성 전 대상 VPC에 Security Group이 미리 만들어져 있어야 하고 생성 요청의 `SecurityGroupNames`에 지정해야 합니다. 이 문서의 [7.2 예시](#72-mysql-생성-aws-예시)에서도 `SecurityGroupNames: ["sg-01"]`가 포함되어 있는 이유입니다. 그 외 CSP는 대부분 `RequiresSecurityGroup: false`로, Security Group 없이도 생성 가능합니다.
+#### 9.3 AWS는 Security Group 사전 생성이 필요합니다
+AWS는 `RequiresSecurityGroup: true`로, RDBMS 생성 전 대상 VPC에 Security Group이 미리 만들어져 있어야 하고 생성 요청의 `SecurityGroupNames`에 지정해야 합니다. 이 문서의 [8.2 예시](#82-mysql-생성-aws-예시)에서도 `SecurityGroupNames: ["sg-01"]`가 포함되어 있는 이유입니다. 그 외 CSP는 대부분 `RequiresSecurityGroup: false`로, Security Group 없이도 생성 가능합니다.
 
-#### 8.4 IBM Cloud Databases의 Gen1 / Gen2 플랫폼
+#### 9.4 IBM Cloud Databases의 Gen1 / Gen2 플랫폼
 IBM Cloud Databases는 IBM Cloud 콘솔 기준으로 두 개의 별도 인프라 플랫폼을 제공합니다: **Gen1**(기존 플랫폼, 전체 리전, Public+Private 엔드포인트)과 **Gen2**(신규 플랫폼, 일부 리전에서만 제공, Private 엔드포인트만 지원). CB-Spider는 **Gen1만 프로비저닝**합니다.
 
 ---
