@@ -22,7 +22,7 @@ CB-Spider가 추상화하는 각 CSP의 실제 관리형 DB 서비스명과 Cons
 
 | CSP | MySQL | MariaDB | Console |
 |:---:|:---------------|:-----------------|:--------|
-| AWS | Amazon RDS (MySQL) | Amazon RDS (MariaDB) | [console.aws.amazon.com/rds](https://console.aws.amazon.com/rds/) |
+| AWS | Amazon RDS (MySQL) | Amazon RDS (MariaDB) | [console.aws.amazon.com/rds](https://console.aws.amazon.com/rds/) `Databases` 메뉴로 접근 |
 | Azure | Azure Database for MySQL – Flexible Server | 미지원 | [portal.azure.com](https://portal.azure.com) 로그인 후 "Azure Database for MySQL flexible servers" 검색 |
 | GCP | Cloud SQL for MySQL | 미지원 | [console.cloud.google.com/sql/instances](https://console.cloud.google.com/sql/instances) |
 | Alibaba | ApsaraDB RDS (MySQL) | ApsaraDB RDS (MariaDB) | [rdsnext.console.aliyun.com](https://rdsnext.console.aliyun.com/) (리전별 경로) |
