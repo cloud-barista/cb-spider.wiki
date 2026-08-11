@@ -22,7 +22,7 @@ The actual managed-DB service name and Console link for each CSP that CB-Spider 
 
 | CSP | MySQL | MariaDB | Console |
 |:---:|:---------------|:-----------------|:--------|
-| AWS | Amazon RDS (MySQL) | Amazon RDS (MariaDB) | [console.aws.amazon.com/rds](https://console.aws.amazon.com/rds/) |
+| AWS | Amazon RDS (MySQL) | Amazon RDS (MariaDB) | [console.aws.amazon.com/rds](https://console.aws.amazon.com/rds/) `Databases` menu|
 | Azure | Azure Database for MySQL – Flexible Server | Not supported | Log in at [portal.azure.com](https://portal.azure.com) and search for "Azure Database for MySQL flexible servers" |
 | GCP | Cloud SQL for MySQL | Not supported | [console.cloud.google.com/sql/instances](https://console.cloud.google.com/sql/instances) |
 | Alibaba | ApsaraDB RDS (MySQL) | ApsaraDB RDS (MariaDB) | [rdsnext.console.aliyun.com](https://rdsnext.console.aliyun.com/) (region-specific path) |
