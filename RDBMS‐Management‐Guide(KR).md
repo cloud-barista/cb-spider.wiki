@@ -39,8 +39,8 @@ CB-Spider가 추상화하는 각 CSP의 실제 관리형 DB 서비스명과 Cons
   - **NHN**: `RDS for MySQL`과 `RDS for MariaDB`는 별도의 서비스로, 프로젝트별로 각각 활성화 필요
 - RDBMS 인증 발급: CSP별 RDBMS 인증 정보 발급
   - 대부분의 CSP는 VM/네트워크 관리에 사용하는 Credential과 동일 (추가 발급 불필요)
-  - **NHN**: RDS 전용 인증 정보가 별도로 필요 
-    — [NHN RDS for MySQL 인증키 발급 가이드](How-to-Obtain-NHN-RDS-MySQL-Access-Keys) 참고
+  - **NHN**: RDS 전용 인증 정보가 별도로 필요
+    - [NHN RDS for MySQL 인증키 발급 가이드](How-to-Obtain-NHN-RDS-MySQL-Access-Keys) 참고
     - [NHN RDS for MariaDB 인증키 발급 가이드](How-to-Obtain-NHN-RDS-MariaDB-Access-Keys) 참고
 - RDBMS 인증 등록: CB-Spider Connection의 Credential 정보에 RDBMS 인증 추가 설정 필요
   - 기존 Credential과 동일하여 추가 인증 정보가 불필요한 CSP
