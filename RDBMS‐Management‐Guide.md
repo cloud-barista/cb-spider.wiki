@@ -40,8 +40,8 @@ The actual managed-DB service name and Console link for each CSP that CB-Spider 
 - RDBMS Credentials: Obtain the required credentials for each CSP
   - Most CSPs share the same credentials used for VM/network management (no extra step needed)
   - **NHN**: Separate RDS-specific credentials are required
-    — see [How to Obtain NHN RDS for MySQL Access Keys](How-to-Obtain-NHN-RDS-MySQL-Access-Keys)
-    - [How to Obtain NHN RDS for MariaDB Access Keys](How-to-Obtain-NHN-RDS-MariaDB-Access-Keys)
+    - see [How to Obtain NHN RDS for MySQL Access Keys](How-to-Obtain-NHN-RDS-MySQL-Access-Keys)
+    - see [How to Obtain NHN RDS for MariaDB Access Keys](How-to-Obtain-NHN-RDS-MariaDB-Access-Keys)
 - RDBMS Credential Registration: RDBMS credentials must be added to CB-Spider Connection's Credential information
   - CSPs where existing Credentials are identical and no additional RDBMS credentials are needed
     ```
