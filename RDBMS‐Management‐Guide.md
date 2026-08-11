@@ -4,26 +4,44 @@
 
 ### 1. CB-Spider RDBMS Overview
 - CB-Spider provides a unified interface for controlling managed RDBMS services across multiple CSPs.
-- This guide currently focuses on the MySQL engine examples and covers the following features:
+- CB-Spider provides both MySQL (`DBEngine=mysql`) and MariaDB (`DBEngine=mariadb`) as RDBMS engines.
+- This guide primarily describes the following features centered on the MySQL engine (`DBEngine=mysql`):
   - Retrieve RDBMS meta information such as supported versions, storage options, and capabilities
   - Create, get, list, and delete RDBMS instances
   - Create, list, and delete databases inside an RDBMS instance
   - Register, unregister, and directly delete existing CSP RDBMS instances
-- Because standard SQL-based internal database management is provided differently across CSPs and is difficult to handle consistently, CB-Spider provides an abstracted internal database management API.
+  - ※ Because some CSPs don't provide standard SQL-based internal database management, CB-Spider inevitably provides an abstracted internal database management API
 
 #### 1.1 Terminology
 - RDBMS meta information: CSP-specific capability data used before creating an RDBMS instance, such as supported versions, specs, storage options, and network requirements.
 - RDBMS instance: A managed database server unit provisioned on a CSP.
 - Database: A logical database unit created and managed inside an RDBMS instance.
 
+#### 1.2 Target Service and Console per CSP
+The actual managed-DB service name and Console link for each CSP that CB-Spider abstracts. For some CSPs the Console varies by project/region context and has no fixed deep link, in which case the login URL plus in-console menu path is shown instead.
+
+| CSP | MySQL | MariaDB | Console |
+|:---:|:---------------|:-----------------|:--------|
+| AWS | Amazon RDS (MySQL) | Amazon RDS (MariaDB) | [console.aws.amazon.com/rds](https://console.aws.amazon.com/rds/) |
+| Azure | Azure Database for MySQL – Flexible Server | Not supported | Log in at [portal.azure.com](https://portal.azure.com) and search for "Azure Database for MySQL flexible servers" |
+| GCP | Cloud SQL for MySQL | Not supported | [console.cloud.google.com/sql/instances](https://console.cloud.google.com/sql/instances) |
+| Alibaba | ApsaraDB RDS (MySQL) | ApsaraDB RDS (MariaDB) | [rdsnext.console.aliyun.com](https://rdsnext.console.aliyun.com/) (region-specific path) |
+| Tencent | TencentDB for MySQL | TencentDB for MariaDB (not currently supported by CB-Spider) | [console.tencentcloud.com/cdb](https://console.tencentcloud.com/cdb) |
+| IBM | IBM Cloud Databases for MySQL (Gen1) | Not supported | [cloud.ibm.com/databases-overview/resources](https://cloud.ibm.com/databases-overview/resources) |
+| OpenStack | Horizon Database (MySQL) | Horizon Database (MariaDB) | Horizon: accessible via the `Project → Database → Instances` menu |
+| NCP | Cloud DB for MySQL | Not supported | Log in at [console.ncloud.com](https://console.ncloud.com) then `Services → Database → Cloud DB for MySQL` |
+| NHN | RDS for MySQL | RDS for MariaDB | Log in at [console.nhncloud.com](https://console.nhncloud.com/), select a Project, then `Database → RDS for MySQL` / `Database → RDS for MariaDB` |
+
 <br>
 
 ### 2. CB-Spider RDBMS Configuration
 - RDBMS Pre-check: Verify that the managed RDBMS service is enabled and permissions are configured in the CSP Console
-  - **NHN**: `RDS for MySQL` must be activated per project
+  - **NHN**: `RDS for MySQL` and `RDS for MariaDB` are separate services and must each be activated per project
 - RDBMS Credentials: Obtain the required credentials for each CSP
   - Most CSPs share the same credentials used for VM/network management (no extra step needed)
-  - **NHN**: Separate RDS-specific credentials are required — see [How to Obtain NHN RDS for MySQL Access Keys](How-to-Obtain-NHN-RDS-MySQL-Access-Keys)
+  - **NHN**: Separate RDS-specific credentials are required
+    — see [How to Obtain NHN RDS for MySQL Access Keys](How-to-Obtain-NHN-RDS-MySQL-Access-Keys)
+    - [How to Obtain NHN RDS for MariaDB Access Keys](How-to-Obtain-NHN-RDS-MariaDB-Access-Keys)
 - RDBMS Credential Registration: RDBMS credentials must be added to CB-Spider Connection's Credential information
   - CSPs where existing Credentials are identical and no additional RDBMS credentials are needed
     ```
@@ -40,17 +58,18 @@
     [NHN]
         ... existing Credential information ...
 
-        {"Key": "User Access Key",   "Value": "XXXX"},
-        {"Key": "Secret Access Key", "Value": "YYYY"},
-        {"Key": "appKey",            "Value": "ZZZZ"}
+        {"Key": "User Access Key",   "Value": "WWWW"},
+        {"Key": "Secret Access Key", "Value": "XXXX"},
+        {"Key": "mysqlAppKey",       "Value": "YYYY"},
+        {"Key": "mariadbAppKey",     "Value": "ZZZZ"}
     ```
 
 <br>
 
 ### 3. RDBMS Configuration Components
-- The main input fields for creating a MySQL RDBMS instance are:
+- The main input fields for creating an RDBMS instance are:
   - Basic identity: Name, ConnectionName
-  - Engine: DBEngine=mysql, DBEngineVersion
+  - Engine: `DBEngine=mysql|mariadb`, DBEngineVersion (format differs per CSP)
   - Spec and storage: DBInstanceSpec, StorageSize, StorageType (optional)
   - Network: VPCName, SubnetNames (required by some CSPs), SecurityGroupNames (required by some CSPs)
   - Authentication: MasterUserName, MasterUserPassword
@@ -119,7 +138,7 @@
 <br>
 
 #### 4.4 RDBMS Tag Management (based on test/tag-test)
-- A parallel test suite that validates AddTag / ListTag / GetTag / RemoveTag on RDBMS resources.
+- A parallel test suite that validates AddTag / ListTag / GetTag / RemoveTag on RDBMS instances.
 - Only CSPs where `RDBMSMetaInfo.SupportsTag=true` are included; the remaining 3 CSPs are excluded.
 - For detailed test procedures and environment setup, see: [tag-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/tag-test/README.md)
 
@@ -137,17 +156,71 @@
 
 <br>
 
-### 5. CB-Spider RDBMS Instance Management API (MySQL examples)
-- The following APIs are used under the `/spider` base path.
+### 5. MariaDB Coverage and Validation Status
+- MariaDB-supported CSPs: AWS, Alibaba, OpenStack, NHN
+  - Tencent: Tencent's own documentation lists a MariaDB offering, but API calls return a "not supported" error (needs re-verification)
+- MariaDB-unsupported CSPs: Azure, GCP, IBM, NCP
+
+#### 5.1 Core Functionality Validation (based on test/rdbms-mariadb-test)
+- The MariaDB create/get/delete workflow is validated through the multi-CSP test scripts in `test/rdbms-mariadb-test`.
+- Default test instance name: `cb-spider-mariadb-test`
+- For detailed test procedures and environment setup, see: [rdbms-mariadb-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mariadb-test/README.md)
+
+| CSP | MariaDB Version | Example Spec | Example Storage | Network Note |
+|:---:|:--------------|:-------------|:----------------|:-------------|
+| AWS | 10.6 (returned as 10.6.27) | db.t3.medium | 100GB | Requires 2 subnets in different AZs, Security Group required |
+| Alibaba | 10.6 | mariadb.n2.medium.2c (queried dynamically from MetaInfo; falls back to rds.mariadb.s4.large if the query fails) | 20GB | Subnet required |
+| OpenStack | 10.6 | m1.small | 20GB | Subnet not used; MariaDB not yet provisioned on Trove (expected to work normally once provisioned) |
+| NHN | `MARIADB_V101118` | m2.c2m4 | 20GB | Subnet required |
+
+#### 5.2 Per-CSP StorageType Validation (based on test/rdbms-mariadb-test/storage-type-test)
+- A parallel test suite that validates each CSP-specific `StorageType` value by actually creating an instance with it.
+- For detailed test procedures and environment setup, see: [storage-type-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mariadb-test/storage-type-test/README.md)
+
+| CSP | Validated StorageType values | Notes |
+|:---:|:------------------------------|:------|
+| AWS | gp2, gp3, io1, io2 | io1/io2 require the `Iops` field (min. 3000) — same constraint as MySQL |
+| Alibaba | cloud_essd, cloud_essd2, cloud_essd3 | essd2/essd3 require a minimum StorageSize of 500GB/1500GB respectively |
+| OpenStack | \_\_DEFAULT\_\_, RBD | Currently fails with `CREATE_ERROR` in the tested environment because the MariaDB Trove datastore isn't provisioned yet |
+| NHN | General HDD, General SSD | - |
+
+#### 5.3 Database Management inside RDBMS Instance (based on test/rdbms-mariadb-test/database-test)
+- A parallel test suite that validates CreateDatabase / ListDatabases / DeleteDatabase inside a running MariaDB instance.
+- For detailed test procedures and environment setup, see: [database-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mariadb-test/database-test/README.md)
+
+| CSP | Implementation | Notes |
+|:---:|:--------------|:------|
+| AWS | SQL fallback | Direct SQL (`CREATE`/`DROP DATABASE`) via `MasterUserPassword` |
+| Alibaba | CSP-native API | Alibaba Cloud RDS SDK |
+| OpenStack | CSP-native API | OpenStack Trove API, not tested |
+| NHN | CSP-native API | Same as MySQL |
+
+#### 5.4 RDBMS Tag Management (based on test/rdbms-mariadb-test/tag-test)
+- A parallel test suite that validates AddTag / ListTag / GetTag / RemoveTag on MariaDB instances.
+- Only CSPs where `SupportsTag=true` and MariaDB is supported are included.
+- For detailed test procedures and environment setup, see: [tag-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mariadb-test/tag-test/README.md)
+
+| CSP | MariaDB Support | SupportsTag | Included in Tag Test |
+|:---:|:---------------:|:-----------:|:---------------------:|
+| AWS | ✅ | `true` | ✅ |
+| Alibaba | ✅ | `true` | ✅ |
+| OpenStack | ⚠️ (not provisioned / not tested) | `false` | ❌ (excluded by SupportsTag) |
+| NHN | ✅ | `false` | ❌ (excluded by SupportsTag) |
+
+<br>
+
+### 6. CB-Spider RDBMS Instance Management API
+- The following APIs are used under the `/spider` base path and apply to both `mysql` and `mariadb`,
+  — simply set the `DBEngine` value accordingly in the request.
 - Reference: Swagger guide ([Swagger-Guide](https://github.com/cloud-barista/cb-spider/wiki/Swagger-Guide))
 
-#### 5.1 RDBMS Meta Information
+#### 6.1 RDBMS Meta Information
 
 ```
 GET    /spider/rdbmsmetainfo                   - Get RDBMS MetaInfo (ConnectionName, DBEngine)
 ```
 
-#### 5.2 Basic RDBMS Instance Management
+#### 6.2 Basic RDBMS Instance Management
 
 ```
 POST   /spider/rdbms                              - Create RDBMS
@@ -156,7 +229,7 @@ GET    /spider/rdbms/{Name}?ConnectionName={conn} - Get RDBMS
 DELETE /spider/rdbms/{Name}                       - Delete RDBMS (requires ConnectionName in body)
 ```
 
-#### 5.3 Database Management Inside an RDBMS Instance
+#### 6.3 Database Management Inside an RDBMS Instance
 
 ```
 GET    /spider/rdbms/{Name}/databases             - List Databases
@@ -164,7 +237,7 @@ POST   /spider/rdbms/{Name}/databases             - Create Database
 DELETE /spider/rdbms/{Name}/databases/{DBName}    - Delete Database
 ```
 
-#### 5.4 Registration and Extended Management for Existing RDBMS
+#### 6.4 Registration and Extended Management for Existing RDBMS
 
 ```
 POST   /spider/regrdbms                        - Register existing CSP RDBMS
@@ -179,9 +252,9 @@ GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
 
 <br>
 
-### 6. Key Request and Response Fields
+### 7. Key Request and Response Fields
 
-#### 6.1 Main Fields in the MetaInfo Response (RDBMSMetaInfo)
+#### 7.1 Main Fields in the MetaInfo Response (RDBMSMetaInfo)
 
 | Field | Description |
 |------|------|
@@ -200,7 +273,7 @@ GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
 | SupportsStorageSizeConfiguration | Whether `StorageSize` can be specified at creation |
 | RequiresSubnet | Whether `SubnetNames` is required at creation |
 | RequiresSecurityGroup | Whether `SecurityGroupNames` is required at creation |
-| SupportsTag | Whether tagging is supported for RDBMS resources (true: AWS, Azure, GCP, Alibaba, Tencent, IBM / false: NCP, NHN, OpenStack) |
+| SupportsTag | Whether tagging is supported for RDBMS resources (true: AWS, Azure, GCP, Alibaba, Tencent, IBM / false: NCP, NHN, OpenStack). Fixed per CSP — the same value applies whether `DBEngine` is `mysql` or `mariadb`. |
 | DataSource (optional) | Marked `"Static"` when the value's source is not a CSP API result<br>Applies to: `SupportedVersions`, `DBInstanceSpecOptions`, `StorageTypeOptions`, `StorageSizeRange`, `StorageSizeRange.Min`, `StorageSizeRange.Max` |
 | DataSourceNotes (optional) | Reason why `DataSource` is `"Static"` |
 
@@ -234,9 +307,9 @@ GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
 }
 ```
 
-In this example, `SupportedVersions` and `DBInstanceSpecOptions` have no entry in `DataSource`, so they are live API values, while `StorageTypeOptions` and `StorageSizeRange` are `"Static"` reference values. See [9. CSP-Specific Notes](#9-csp-specific-notes-metainfo--creation-caveats) for which fields go `Static` for which CSP, and why.
+In this example, `SupportedVersions` and `DBInstanceSpecOptions` have no entry in `DataSource`, so they are live API values, while `StorageTypeOptions` and `StorageSizeRange` are `"Static"` reference values. See [10. CSP-Specific Notes](#10-csp-specific-notes-metainfo--creation-caveats) for which fields go `Static` for which CSP, and why.
 
-#### 6.2 Main Fields in RDBMS Instance Create Request (RDBMSCreateRequest.ReqInfo)
+#### 7.2 Main Fields in RDBMS Instance Create Request (RDBMSCreateRequest.ReqInfo)
 
 | Field | Description | Example |
 |------|------|------|
@@ -257,7 +330,7 @@ In this example, `SupportedVersions` and `DBInstanceSpecOptions` have no entry i
 | BackupRetentionDays | Backup retention days (optional) | 7 |
 | Iops | Provisioned IOPS (used by some storage types) | 3000 |
 
-#### 6.3 Main Fields in RDBMS Instance Get Response (RDBMSInfo)
+#### 7.3 Main Fields in RDBMS Instance Get Response (RDBMSInfo)
 
 | Field | Description |
 |------|------|
@@ -273,7 +346,9 @@ In this example, `SupportedVersions` and `DBInstanceSpecOptions` have no entry i
 
 <br>
 
-### 7. Recommended RDBMS Instance Operation Flow (MySQL examples)
+### 8. Recommended RDBMS Instance Operation Flow
+This flow applies equally to both `mysql` and `mariadb` requests; only the CSP coverage differs.
+
 1. Retrieve RDBMS Meta Information
 - Use `/spider/rdbmsmetainfo` to check supported versions, `StorageTypeOptions`, `RequiresSubnet`, and `RequiresSecurityGroup` for the target CSP.
 - Do not include `StorageType`/`StorageSize` in the create request for a CSP where `SupportsStorageTypeSelection`/`SupportsStorageSizeConfiguration` is `false`.
@@ -301,16 +376,16 @@ In this example, `SupportedVersions` and `DBInstanceSpecOptions` have no entry i
 
 <br>
 
-### 8. API Examples (MySQL, RDBMS instance)
+### 9. API Examples (RDBMS instance)
 
-#### 8.1 Get MetaInfo
+#### 9.1 Get MetaInfo
 
 ```bash
 curl -u admin:your-secure-password -sX GET \
   "http://localhost:1024/spider/rdbmsmetainfo?ConnectionName=aws-config01&DBEngine=mysql" | jq
 ```
 
-#### 8.2 Create MySQL (AWS example)
+#### 9.2 Create MySQL (AWS example)
 
 ```bash
 curl -u admin:your-secure-password -sX POST http://localhost:1024/spider/rdbms \
@@ -333,14 +408,37 @@ curl -u admin:your-secure-password -sX POST http://localhost:1024/spider/rdbms \
   }' | jq
 ```
 
-#### 8.3 Get RDBMS Instance
+#### 9.3 Create MariaDB (AWS example)
+
+```bash
+curl -u admin:your-secure-password -sX POST http://localhost:1024/spider/rdbms \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "ConnectionName": "aws-config01",
+    "ReqInfo": {
+      "Name": "cb-spider-mariadb-test",
+      "VPCName": "vpc-01",
+      "DBEngine": "mariadb",
+      "DBEngineVersion": "10.6",
+      "DBInstanceSpec": "db.t3.medium",
+      "StorageSize": "100",
+      "SubnetNames": ["subnet-01", "subnet-02"],
+      "SecurityGroupNames": ["sg-01"],
+      "MasterUserName": "myadmin",
+      "MasterUserPassword": "Password123!",
+      "PublicAccess": true
+    }
+  }' | jq
+```
+
+#### 9.4 Get RDBMS Instance
 
 ```bash
 curl -u admin:your-secure-password -sX GET \
   "http://localhost:1024/spider/rdbms/cb-spider-mysql-test?ConnectionName=aws-config01" | jq
 ```
 
-#### 8.4 Create, List, and Delete a Database
+#### 9.5 Create, List, and Delete a Database
 
 ```bash
 # Create Database
@@ -372,7 +470,7 @@ curl -u admin:your-secure-password -sX DELETE \
   }' | jq
 ```
 
-#### 8.5 Delete RDBMS Instance
+#### 9.6 Delete RDBMS Instance
 
 ```bash
 curl -u admin:your-secure-password -sX DELETE \
@@ -383,10 +481,10 @@ curl -u admin:your-secure-password -sX DELETE \
 
 <br>
 
-### 9. CSP-Specific Notes (MetaInfo / Creation Caveats)
+### 10. CSP-Specific Notes (MetaInfo / Creation Caveats)
 This section collects the issues that most often trip up API users when customizing an RDBMS create request per CSP. Always check `/spider/rdbmsmetainfo` for the target CSP before building a create request.
 
-#### 9.1 MetaInfo fields returned as fixed values (`DataSource: "Static"`)
+#### 10.1 MetaInfo fields returned as fixed values (`DataSource: "Static"`)
 
 | CSP | Field | Notes |
 |---|---|---|
@@ -395,7 +493,7 @@ This section collects the issues that most often trip up API users when customiz
 | Tencent | StorageTypeOptions | The live query result always has `"local_ssd"` added to it |
 | IBM | DBInstanceSpecOptions | A statically maintained list of host_flavor IDs (no live query API exists) |
 | IBM | StorageTypeOptions | Always `["NA"]` — IBM Cloud Databases has no storage type/media selection via its API |
-| NHN | StorageSizeRange | Always fixed at 20-2048GB |
+| NHN | StorageSizeRange | Always fixed at 20-2048GB — applies to both `mysql` and `mariadb` requests |
 | OpenStack | StorageSizeRange.Min | Always fixed at 1GB |
 | OpenStack | StorageSizeRange.Max | Shown as `-1` when the project has no configured Cinder volume quota (unlimited) — this is a sentinel, not a real numeric upper bound, so don't treat it as one |
 | OpenStack, NCP | DBInstanceSpecOptions | May come back as an empty list (`[]`) if the spec-list API call fails |
@@ -403,15 +501,12 @@ This section collects the issues that most often trip up API users when customiz
 
 Every other CSP/field combination is a live CSP API value.
 
-#### 9.2 MasterUserPassword policy differs per CSP
+#### 10.2 MasterUserPassword policy differs per CSP
 For most CSPs, CB-Spider does not validate the password format itself — it passes the password straight through to the CSP API. Since each CSP enforces its own rules, check the error message (`message` field) returned on a failed create call and adjust the password accordingly.
 
 > Example: a password containing `!` or `@` will fail on IBM, while NCP requires at least one special character.
 
-#### 9.3 AWS requires a Security Group to already exist
-AWS has `RequiresSecurityGroup: true` — a Security Group must already exist in the target VPC before creating an RDBMS instance, and it must be specified via `SecurityGroupNames` in the create request. That's why the [8.2 example](#82-create-mysql-aws-example) above includes `SecurityGroupNames: ["sg-01"]`. Most other CSPs have `RequiresSecurityGroup: false` and can be created without one.
-
-#### 9.4 IBM Cloud Databases: Gen1 / Gen2 platform
+#### 10.3 IBM Cloud Databases: Gen1 / Gen2 platform
 IBM Cloud Databases offers two separate infrastructure platforms per the IBM Cloud console: **Gen1** (original platform, all regions, public + private endpoints) and **Gen2** (newer platform, available only in select regions, private endpoints only). CB-Spider provisions **Gen1 only**.
 
 ---

@@ -4,26 +4,44 @@
 
 ### 1. CB-Spider RDBMS 개요
 - CB-Spider는 여러 CSP의 관리형 RDBMS를 동일한 인터페이스로 제어할 수 있는 기능을 제공합니다.
-- 본 가이드는 현재 MySQL 엔진 예시를 중심으로 다음 기능을 다룹니다.
+- CB-Spider가 제공하는 RDBMS는 MySQL(`DBEngine=mysql`)과 MariaDB(`DBEngine=mariadb`)를 제공합니다. 
+- 본 가이드는 주로 MySQL 엔진(`DBEngine=mysql`)을 중심으로 다음 기능을 기술합니다. 
   - RDBMS 메타정보 조회(지원 버전/스토리지/옵션)
   - RDBMS 인스턴스 생성/조회/삭제
   - RDBMS 인스턴스 내부 데이터베이스 생성/목록/삭제
   - 기존 CSP RDBMS 인스턴스 등록/해제 및 CSP 직접 삭제
-- 표준 SQL 기반의 내부 데이터베이스 관리가 CSP별로 다르게 제공되거나 일관되게 처리되기 어려워, CB-Spider에서는 추상화된 내부 데이터베이스 관리 API를 제공합니다.
+  - ※ 표준 SQL 기반의 내부 데이터베이스 관리를 제공하지 않는 CSP들 존재로 부득이 추상화된 내부 데이터베이스 관리 API를 제공함
 
 #### 1.1 용어 정의
 - RDBMS 메타정보: RDBMS 인스턴스 생성 전에 참고하는 CSP별 지원 정보입니다. (예: 지원 엔진 버전, 스펙, 스토리지 타입, Subnet/보안그룹 요구사항)
 - RDBMS 인스턴스: CSP에 생성되는 관리형 RDBMS 서버 단위 리소스입니다. (예: 하나의 MySQL Managed DB 서버)
 - 데이터베이스(Database): RDBMS 인스턴스 내부에서 생성/삭제되는 논리적 DB 단위입니다.
 
+#### 1.2 CSP별 대상 서비스 및 Console
+CB-Spider가 추상화하는 각 CSP의 실제 관리형 DB 서비스명과 Console 링크입니다. 일부 CSP는 Console이 프로젝트/리전 컨텍스트에 따라 달라져 고정된 딥링크를 제공하지 않으며, 이 경우 로그인 후 메뉴 경로를 안내합니다.
+
+| CSP | MySQL | MariaDB | Console |
+|:---:|:---------------|:-----------------|:--------|
+| AWS | Amazon RDS (MySQL) | Amazon RDS (MariaDB) | [console.aws.amazon.com/rds](https://console.aws.amazon.com/rds/) |
+| Azure | Azure Database for MySQL – Flexible Server | 미지원 | [portal.azure.com](https://portal.azure.com) 로그인 후 "Azure Database for MySQL flexible servers" 검색 |
+| GCP | Cloud SQL for MySQL | 미지원 | [console.cloud.google.com/sql/instances](https://console.cloud.google.com/sql/instances) |
+| Alibaba | ApsaraDB RDS (MySQL) | ApsaraDB RDS (MariaDB) | [rdsnext.console.aliyun.com](https://rdsnext.console.aliyun.com/) (리전별 경로) |
+| Tencent | TencentDB for MySQL | TencentDB for MariaDB (현재 CB-Spider 미지원) | [console.tencentcloud.com/cdb](https://console.tencentcloud.com/cdb) |
+| IBM | IBM Cloud Databases for MySQL (Gen1) | 미지원 | [cloud.ibm.com/databases-overview/resources](https://cloud.ibm.com/databases-overview/resources) |
+| OpenStack | Horizon Database(MySQL) | Horizon Database(MariaDB) | Horizon: `Project → Database → Instances` 메뉴로 접근 |
+| NCP | Cloud DB for MySQL | 미지원 | [console.ncloud.com](https://console.ncloud.com) 로그인 후 `Services → Database → Cloud DB for MySQL` |
+| NHN | RDS for MySQL | RDS for MariaDB | [console.nhncloud.com](https://console.nhncloud.com/) 로그인 후 Project 선택 `Database → RDS for MySQL` / `Database → RDS for MariaDB` |
+
 <br>
 
 ### 2. CB-Spider RDBMS 설정
 - RDBMS 사전 확인: CSP Console에서 관리형 RDBMS 서비스 사용 enable 및 권한 설정 확인 필요
-  - **NHN**: 프로젝트별로 `RDS for MySQL` 활성화 필요
+  - **NHN**: `RDS for MySQL`과 `RDS for MariaDB`는 별도의 서비스로, 프로젝트별로 각각 활성화 필요
 - RDBMS 인증 발급: CSP별 RDBMS 인증 정보 발급
   - 대부분의 CSP는 VM/네트워크 관리에 사용하는 Credential과 동일 (추가 발급 불필요)
-  - **NHN**: RDS 전용 인증 정보가 별도로 필요 — [NHN RDS for MySQL 인증키 발급 가이드](How-to-Obtain-NHN-RDS-MySQL-Access-Keys) 참고
+  - **NHN**: RDS 전용 인증 정보가 별도로 필요 
+    — [NHN RDS for MySQL 인증키 발급 가이드](How-to-Obtain-NHN-RDS-MySQL-Access-Keys) 참고
+    - [NHN RDS for MariaDB 인증키 발급 가이드](How-to-Obtain-NHN-RDS-MariaDB-Access-Keys) 참고
 - RDBMS 인증 등록: CB-Spider Connection의 Credential 정보에 RDBMS 인증 추가 설정 필요
   - 기존 Credential과 동일하여 추가 인증 정보가 불필요한 CSP
     ```
@@ -40,17 +58,18 @@
     [NHN]
         ... 기존 Credential 정보 ...
 
-        {"Key": "User Access Key",   "Value": "XXXX"},
-        {"Key": "Secret Access Key", "Value": "YYYY"},
-        {"Key": "appKey",            "Value": "ZZZZ"}
+        {"Key": "User Access Key",   "Value": "WWWW"},
+        {"Key": "Secret Access Key", "Value": "XXXX"},
+        {"Key": "mysqlAppKey",       "Value": "YYYY"},
+        {"Key": "mariadbAppKey",     "Value": "ZZZZ"}
     ```
 
 <br>
 
 ### 3. RDBMS 인스턴스 생성 구성 요소
-- MySQL RDBMS 인스턴스 생성 시 핵심 입력 항목은 다음과 같습니다.
+- RDBMS 인스턴스 생성 시 핵심 입력 항목은 다음과 같습니다.
   - 기본 식별: Name, ConnectionName
-  - 엔진: DBEngine=mysql, DBEngineVersion
+  - 엔진: `DBEngine=mysql|mariadb`, DBEngineVersion (형식은 CSP별로 다름)
   - 사양/스토리지: DBInstanceSpec, StorageSize, StorageType(선택)
   - 네트워크: VPCName, SubnetNames(일부 CSP 필수), SecurityGroupNames(일부 CSP 필수)
   - 인증: MasterUserName, MasterUserPassword
@@ -119,7 +138,7 @@
 <br>
 
 #### 4.4 RDBMS Tag 관리 검증 (test/tag-test 기준)
-- RDBMS 리소스에 대해 AddTag / ListTag / GetTag / RemoveTag를 검증하는 병렬 테스트 스위트입니다.
+- RDBMS 인스턴스에 대해 AddTag / ListTag / GetTag / RemoveTag를 검증하는 병렬 테스트 스위트입니다.
 - `RDBMSMetaInfo.SupportsTag=true`인 CSP만 대상이며, 나머지 3개 CSP는 제외됩니다.
 - 세부 테스트 절차 및 환경 설정은 다음 문서를 참고하세요: [tag-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/tag-test/README.md)
 
@@ -137,17 +156,72 @@
 
 <br>
 
-### 5. CB-Spider RDBMS 인스턴스 관리 API (MySQL 예시)
-- 아래 API는 /spider 경로를 기준으로 사용합니다.
+### 5. MariaDB 제공 및 검증 현황
+- MariaDB 지원 CSP: AWS, Alibaba, OpenStack, NHN
+  - Tencent: Tencent 문서 상 MariaDB 상품 존재, API 호출시 미제공 에러 메시지 반환(추후 재확인 필요)
+- MariaDB 미지원 CSP: Azure, GCP, IBM, NCP
+
+#### 5.1 기본 기능 검증 (test/rdbms-mariadb-test 기준)
+- 멀티 CSP 병렬 테스트 스크립트에서 MariaDB 생성/조회/삭제를 검증합니다.
+- 기본 테스트 인스턴스명: `cb-spider-mariadb-test`
+- 세부 테스트 절차 및 환경 설정은 다음 문서를 참고하세요: [rdbms-mariadb-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mariadb-test/README.md)
+
+| CSP | MariaDB Version | Spec 예시 | Storage 예시 | 네트워크 비고 |
+|:---:|:--------------|:----------|:-------------|:--------------|
+| AWS | 10.6 (조회 결과는 10.6.27) | db.t3.medium | 100GB | 서로 다른 AZ의 Subnet 2개 필요, SecurityGroup 필요 |
+| Alibaba | 10.6 | mariadb.n2.medium.2c (metainfo 동적 조회, 조회 실패 시 rds.mariadb.s4.large로 폴백) | 20GB | Subnet 필요 |
+| OpenStack | 10.6 | m1.small | 20GB | Subnet 미사용; 현재 Tvove에 MariaDB 미구축 (구축 후 정상 동작 예상) |
+| NHN | `MARIADB_V101118` | m2.c2m4 | 20GB | Subnet 필요 |
+
+
+#### 5.2 CSP별 StorageType 설정 검증 (test/rdbms-mariadb-test/storage-type-test 기준)
+- CSP별로 지정 가능한 StorageType 값을 실제 생성 요청에 넣어 검증하는 병렬 테스트 스위트입니다.
+- 세부 테스트 절차 및 환경 설정은 다음 문서를 참고하세요: [storage-type-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mariadb-test/storage-type-test/README.md)
+
+| CSP | 검증된 StorageType | 비고 |
+|:---:|:--------------------|:-----|
+| AWS | gp2, gp3, io1, io2 | io1/io2는 `Iops` 필드 필수(최소 3000) — MySQL과 동일한 제약 |
+| Alibaba | cloud_essd, cloud_essd2, cloud_essd3 | essd2/essd3는 각각 최소 StorageSize 500GB/1500GB 필요 |
+| OpenStack | \_\_DEFAULT\_\_, RBD | 이 환경에는 MariaDB Trove datastore가 아직 구축되지 않아 현재 `CREATE_ERROR`로 실패 |
+| NHN | General HDD, General SSD | - |
+
+#### 5.3 RDBMS 인스턴스 내부 Database 관리 검증 (test/rdbms-mariadb-test/database-test 기준)
+- 실행 중인 MariaDB 인스턴스 안에서 CreateDatabase / ListDatabases / DeleteDatabase를 검증하는 병렬 테스트 스위트입니다.
+- 세부 테스트 절차 및 환경 설정은 다음 문서를 참고하세요: [database-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mariadb-test/database-test/README.md)
+
+| CSP | 구현 방식 | 비고 |
+|:---:|:---------|:-----|
+| AWS | SQL 직접 실행 | `MasterUserPassword`로 접속해 `CREATE`/`DROP DATABASE` 실행 |
+| Alibaba | CSP 네이티브 API | Alibaba Cloud RDS SDK |
+| OpenStack | CSP 네이티브 API | OpenStack Trove API, 미시험 |
+| NHN | CSP 네이티브 API | MySQL과 동일 |
+
+#### 5.4 RDBMS Tag 관리 검증 (test/rdbms-mariadb-test/tag-test 기준)
+- MariaDB 이스턴스에 대해 AddTag / ListTag / GetTag / RemoveTag를 검증하는 병렬 테스트 스위트입니다.
+- `SupportsTag=true`이면서 MariaDB를 지원하는 CSP만 시험 대상입니다.
+- 세부 테스트 절차 및 환경 설정은 다음 문서를 참고하세요: [tag-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mariadb-test/tag-test/README.md)
+
+| CSP | MariaDB 지원 | SupportsTag | Tag 시험 대상 |
+|:---:|:-----------:|:-----------:|:-------------:|
+| AWS | ✅ | `true` | ✅ |
+| Alibaba | ✅ | `true` | ✅ |
+| OpenStack | ⚠️ (미구축/미시험) | `false` | ❌ (SupportsTag로 제외) |
+| NHN | ✅ | `false` | ❌ (SupportsTag로 제외) |
+
+<br>
+
+### 6. CB-Spider RDBMS 인스턴스 관리 API
+- 아래 API는 /spider 경로를 기준으로 사용하며, `mysql`/`mariadb` 모두에 동일하게 적용되며,
+  — 요청시 `DBEngine` 값만 맞게 지정하면 됩니다.
 - 참고: Swagger 가이드 ([Swagger-Guide](https://github.com/cloud-barista/cb-spider/wiki/Swagger-Guide))
 
-#### 5.1 RDBMS 메타 정보 제공
+#### 6.1 RDBMS 메타 정보 제공
 
 ```
 GET    /spider/rdbmsmetainfo                  - RDBMS MetaInfo (ConnectionName, DBEngine)
 ```
 
-#### 5.2 기본 RDBMS 인스턴스 관리
+#### 6.2 기본 RDBMS 인스턴스 관리
 
 ```
 POST   /spider/rdbms                         - Create RDBMS
@@ -156,7 +230,7 @@ GET    /spider/rdbms/{Name}?ConnectionName={conn} - Get RDBMS
 DELETE /spider/rdbms/{Name}                  - Delete RDBMS (Body에 ConnectionName 필요)
 ```
 
-#### 5.3 RDBMS 인스턴스 내부 데이터베이스 관리
+#### 6.3 RDBMS 인스턴스 내부 데이터베이스 관리
 
 ```
 POST   /spider/rdbms/{Name}/databases            - Create Database
@@ -164,7 +238,7 @@ GET    /spider/rdbms/{Name}/databases            - List Databases
 DELETE /spider/rdbms/{Name}/databases/{DBName}   - Delete Database
 ```
 
-#### 5.4 기존 RDBMS 등록 및 확장 관리
+#### 6.4 기존 RDBMS 등록 및 확장 관리
 
 ```
 POST   /spider/regrdbms                       - Register existing CSP RDBMS
@@ -179,9 +253,9 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 
 <br>
 
-### 6. 요청/응답 주요 필드 규격
+### 7. 요청/응답 주요 필드 규격
 
-#### 6.1 MetaInfo 조회 응답 (RDBMSMetaInfo) 주요 필드
+#### 7.1 MetaInfo 조회 응답 (RDBMSMetaInfo) 주요 필드
 
 | 필드 | 설명 |
 |------|------|
@@ -200,7 +274,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 | SupportsStorageSizeConfiguration | 생성 시 StorageSize를 직접 지정할 수 있는지 여부 |
 | RequiresSubnet | 생성 시 SubnetNames 필수 여부 |
 | RequiresSecurityGroup | 생성 시 SecurityGroupNames 필수 여부 |
-| SupportsTag | 태깅(Tag) 지원 여부 (true: AWS, Azure, GCP, Alibaba, Tencent, IBM / false: NCP, NHN, OpenStack) |
+| SupportsTag | 태깅(Tag) 지원 여부 (true: AWS, Azure, GCP, Alibaba, Tencent, IBM / false: NCP, NHN, OpenStack). CSP별로 고정된 값이며, `DBEngine`이 `mysql`이든 `mariadb`이든 동일하게 적용됩니다. |
 | DataSource (선택) | 정보 소스가 CSP API 결과가 아닌 경우 `"Static"`으로 표시<br>대상: `SupportedVersions`, `DBInstanceSpecOptions`, `StorageTypeOptions`, `StorageSizeRange`, `StorageSizeRange.Min`, `StorageSizeRange.Max` |
 | DataSourceNotes (선택) | `DataSource`가 `"Static"`인 사유 |
 
@@ -234,9 +308,9 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 }
 ```
 
-이 예시에서 `SupportedVersions`/`DBInstanceSpecOptions`는 `DataSource`에 키가 없으므로 실시간 API 값이고, `StorageTypeOptions`/`StorageSizeRange`는 `"Static"`이므로 참고용 고정값임을 알 수 있습니다. CSP별로 어떤 필드가 언제 `Static`이 되는지는 [9. CSP별 특이사항](#9-csp별-특이사항-metainfo--생성-시-주의사항)을 참고하세요.
+이 예시에서 `SupportedVersions`/`DBInstanceSpecOptions`는 `DataSource`에 키가 없으므로 실시간 API 값이고, `StorageTypeOptions`/`StorageSizeRange`는 `"Static"`이므로 참고용 고정값임을 알 수 있습니다. CSP별로 어떤 필드가 언제 `Static`이 되는지는 [10. CSP별 특이사항](#10-csp별-특이사항-metainfo--생성-시-주의사항)을 참고하세요.
 
-#### 6.2 인스턴스 생성 요청 (RDBMSCreateRequest.ReqInfo) 주요 필드
+#### 7.2 인스턴스 생성 요청 (RDBMSCreateRequest.ReqInfo) 주요 필드
 
 | 필드 | 설명 | 예시 |
 |------|------|------|
@@ -257,7 +331,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 | BackupRetentionDays | 백업 보관일(선택) | 7 |
 | Iops | IOPS(일부 타입에서 사용) | 3000 |
 
-#### 6.3 인스턴스 조회 응답 (RDBMSInfo) 주요 필드
+#### 7.3 인스턴스 조회 응답 (RDBMSInfo) 주요 필드
 
 | 필드 | 설명 |
 |------|------|
@@ -273,7 +347,9 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 
 <br>
 
-### 7. RDBMS 인스턴스 운영 절차 (MySQL 예시)
+### 8. RDBMS 인스턴스 운영 절차
+이 절차는 `mysql`/`mariadb` 요청 모두에 동일하게 적용되며, CSP별 지원 범위만 다릅니다.
+
 1. RDBMS 메타정보 조회
 - /spider/rdbmsmetainfo로 CSP별 지원 버전, StorageTypeOptions, RequiresSubnet, RequiresSecurityGroup 확인
 - `SupportsStorageTypeSelection`/`SupportsStorageSizeConfiguration`이 `false`인 CSP에는 생성 요청에 `StorageType`/`StorageSize`를 포함하지 마세요.
@@ -301,16 +377,16 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 
 <br>
 
-### 8. API 호출 예시 (MySQL, RDBMS 인스턴스 기준)
+### 9. API 호출 예시 (RDBMS 인스턴스 기준)
 
-#### 8.1 MetaInfo 조회
+#### 9.1 MetaInfo 조회
 
 ```bash
 curl -u admin:your-secure-password -sX GET \
   "http://localhost:1024/spider/rdbmsmetainfo?ConnectionName=aws-config01&DBEngine=mysql" | jq
 ```
 
-#### 8.2 MySQL 생성 (AWS 예시)
+#### 9.2 MySQL 생성 (AWS 예시)
 
 ```bash
 curl -u admin:your-secure-password -sX POST http://localhost:1024/spider/rdbms \
@@ -333,14 +409,37 @@ curl -u admin:your-secure-password -sX POST http://localhost:1024/spider/rdbms \
   }' | jq
 ```
 
-#### 8.3 RDBMS 인스턴스 단건 조회
+#### 9.3 MariaDB 생성 (AWS 예시)
+
+```bash
+curl -u admin:your-secure-password -sX POST http://localhost:1024/spider/rdbms \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "ConnectionName": "aws-config01",
+    "ReqInfo": {
+      "Name": "cb-spider-mariadb-test",
+      "VPCName": "vpc-01",
+      "DBEngine": "mariadb",
+      "DBEngineVersion": "10.6",
+      "DBInstanceSpec": "db.t3.medium",
+      "StorageSize": "100",
+      "SubnetNames": ["subnet-01", "subnet-02"],
+      "SecurityGroupNames": ["sg-01"],
+      "MasterUserName": "myadmin",
+      "MasterUserPassword": "Password123!",
+      "PublicAccess": true
+    }
+  }' | jq
+```
+
+#### 9.4 RDBMS 인스턴스 단건 조회
 
 ```bash
 curl -u admin:your-secure-password -sX GET \
   "http://localhost:1024/spider/rdbms/cb-spider-mysql-test?ConnectionName=aws-config01" | jq
 ```
 
-#### 8.4 내부 DB 생성/목록/삭제
+#### 9.5 내부 DB 생성/목록/삭제
 
 ```bash
 # Create Database
@@ -372,7 +471,7 @@ curl -u admin:your-secure-password -sX DELETE \
   }' | jq
 ```
 
-#### 8.5 RDBMS 인스턴스 삭제
+#### 9.6 RDBMS 인스턴스 삭제
 
 ```bash
 curl -u admin:your-secure-password -sX DELETE \
@@ -383,10 +482,10 @@ curl -u admin:your-secure-password -sX DELETE \
 
 <br>
 
-### 9. CSP별 특이사항 (MetaInfo / 생성 시 주의사항)
+### 10. CSP별 특이사항 (MetaInfo / 생성 시 주의사항)
 RDBMS 생성 요청을 CSP별로 커스터마이징할 때 실제로 자주 걸리는 이슈들을 정리했습니다. 요청 전에 반드시 `/spider/rdbmsmetainfo`로 대상 CSP의 값을 먼저 확인하는 것을 권장합니다.
 
-#### 9.1 MetaInfo 필드가 고정값(`DataSource: "Static"`)으로 제공되는 경우
+#### 10.1 MetaInfo 필드가 고정값(`DataSource: "Static"`)으로 제공되는 경우
 
 | CSP | 필드 | 내용 |
 |---|---|---|
@@ -395,7 +494,7 @@ RDBMS 생성 요청을 CSP별로 커스터마이징할 때 실제로 자주 걸�
 | Tencent | StorageTypeOptions | 실시간 조회 결과에 `"local_ssd"`가 항상 추가로 포함됨 |
 | IBM | DBInstanceSpecOptions | 정적으로 관리되는 host_flavor ID 목록 (실시간 조회 API 없음) |
 | IBM | StorageTypeOptions | 항상 `["NA"]` — IBM Cloud Databases는 API로 스토리지 타입/미디어를 선택하는 기능 자체가 없음 |
-| NHN | StorageSizeRange | 항상 20-2048GB 고정 |
+| NHN | StorageSizeRange | 항상 20-2048GB 고정 — `mysql`/`mariadb` 요청 모두 동일하게 적용 |
 | OpenStack | StorageSizeRange.Min | 항상 1GB 고정 |
 | OpenStack | StorageSizeRange.Max | 프로젝트에 Cinder 볼륨 쿼터가 설정되어 있지 않으면(무제한) `-1`로 표시 — 실제 상한이 아닌 sentinel 값이므로 그대로 해석하지 말 것 |
 | OpenStack, NCP | DBInstanceSpecOptions | 스펙 조회 API가 실패하면 빈 리스트(`[]`)로 표시될 수 있음 |
@@ -403,15 +502,12 @@ RDBMS 생성 요청을 CSP별로 커스터마이징할 때 실제로 자주 걸�
 
 이 외 CSP·필드 조합은 모두 CSP 실시간 API 값입니다.
 
-#### 9.2 MasterUserPassword 정책은 CSP마다 다릅니다
+#### 10.2 MasterUserPassword 정책은 CSP마다 다릅니다
 CB-Spider는 대부분의 CSP에서 비밀번호 형식을 별도 검증하지 않고 CSP API에 그대로 전달합니다. CSP마다 정책이 다르므로, 생성 실패 시 반환되는 에러 메시지(`message` 필드)를 참고해 비밀번호를 조정하세요.
 
 > 예: IBM에 특수문자(`!`, `@` 등)가 포함된 비밀번호를 보내면 실패하고, 반대로 NCP는 특수문자가 반드시 있어야 합니다.
 
-#### 9.3 AWS는 Security Group 사전 생성이 필요합니다
-AWS는 `RequiresSecurityGroup: true`로, RDBMS 생성 전 대상 VPC에 Security Group이 미리 만들어져 있어야 하고 생성 요청의 `SecurityGroupNames`에 지정해야 합니다. 이 문서의 [8.2 예시](#82-mysql-생성-aws-예시)에서도 `SecurityGroupNames: ["sg-01"]`가 포함되어 있는 이유입니다. 그 외 CSP는 대부분 `RequiresSecurityGroup: false`로, Security Group 없이도 생성 가능합니다.
-
-#### 9.4 IBM Cloud Databases의 Gen1 / Gen2 플랫폼
+#### 10.3 IBM Cloud Databases의 Gen1 / Gen2 플랫폼
 IBM Cloud Databases는 IBM Cloud 콘솔 기준으로 두 개의 별도 인프라 플랫폼을 제공합니다: **Gen1**(기존 플랫폼, 전체 리전, Public+Private 엔드포인트)과 **Gen2**(신규 플랫폼, 일부 리전에서만 제공, Private 엔드포인트만 지원). CB-Spider는 **Gen1만 프로비저닝**합니다.
 
 ---

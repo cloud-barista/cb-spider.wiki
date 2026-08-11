@@ -11,10 +11,10 @@
 
 * #### User Access Key / Secret Access Key 발급
   - NHN Cloud Console → 우측 상단 `계정` → **`API 보안 설정`**
-  - 발급 받은 다음 Key 값을 활용
+  - 발급 받은 다음 Key 값을 활용 (RDS for MariaDB와 공용 Key)
     ```
-    User Access Key:   XXXX
-    Secret Access Key: YYYY
+    User Access Key:   WWWW
+    Secret Access Key: XXXX
     ```
 
 * #### URL / AppKey 발급
@@ -23,5 +23,5 @@
   - 발급 받은 다음 값을 활용
     ```
     URL:    https://kr1-rds-mysql.api.nhncloudservice.com
-    appKey: ZZZZ
+    appKey: YYYY
     ```
