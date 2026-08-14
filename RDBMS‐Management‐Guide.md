@@ -262,7 +262,7 @@ GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
 | SupportedVersions | List of supported engine versions |
 | DBInstanceSpecOptions | List of available instance specs |
 | StorageTypeOptions | List of available storage types |
-| StorageSizeRange | Storage size range (Min/Max, in GB) |
+| StorageSizeRangeGB | Storage size range (Min/Max) in decimal GB (10⁹ bytes). Converted from the CSP's native unit when it is objectively known to be binary (GiB) — see [10.2](#102-storage-size-unit-conversion-storagesizerangegb); left unconverted, with a `DataSourceNotes` caveat, when the native unit can't be confirmed |
 | SupportsHighAvailability | Whether HA can be configured |
 | SupportsBackup | Whether managed automatic backup is supported |
 | BackupRetentionRange | Backup retention range configurable at creation time |
@@ -274,7 +274,7 @@ GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
 | RequiresSubnet | Whether `SubnetNames` is required at creation |
 | RequiresSecurityGroup | Whether `SecurityGroupNames` is required at creation |
 | SupportsTag | Whether tagging is supported for RDBMS resources (true: AWS, Azure, GCP, Alibaba, Tencent, IBM / false: NCP, NHN, OpenStack). Fixed per CSP — the same value applies whether `DBEngine` is `mysql` or `mariadb`. |
-| DataSource (optional) | Marked `"Static"` when the value's source is not a CSP API result<br>Applies to: `SupportedVersions`, `DBInstanceSpecOptions`, `StorageTypeOptions`, `StorageSizeRange`, `StorageSizeRange.Min`, `StorageSizeRange.Max` |
+| DataSource (optional) | Marked `"Static"` when the value's source is not a CSP API result<br>Applies to: `SupportedVersions`, `DBInstanceSpecOptions`, `StorageTypeOptions`, `StorageSizeRangeGB`, `StorageSizeRangeGB.Min`, `StorageSizeRangeGB.Max` |
 | DataSourceNotes (optional) | Reason why `DataSource` is `"Static"` |
 
 **Example response (NCP, MySQL — some fields are Static)**
@@ -285,7 +285,7 @@ GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
   "SupportedVersions": ["8.0.36"],
   "DBInstanceSpecOptions": ["SVR.VDBAS.AMD.STAND.C002.M008.NET.SSD.B050.G003"],
   "StorageTypeOptions": ["NA"],
-  "StorageSizeRange": { "Min": 10, "Max": 6000 },
+  "StorageSizeRangeGB": { "Min": 10, "Max": 6000 },
   "SupportsHighAvailability": true,
   "SupportsBackup": true,
   "SupportsPublicAccess": false,
@@ -298,16 +298,16 @@ GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
   "SupportsTag": false,
   "DataSource": {
     "StorageTypeOptions": "Static",
-    "StorageSizeRange": "Static"
+    "StorageSizeRangeGB": "Static"
   },
   "DataSourceNotes": {
     "StorageTypeOptions": "NCP G3 generation sets storage type (SSD) automatically; not user-selectable or queryable via API.",
-    "StorageSizeRange": "NCP has no storage-size query API; range shown (10-6000GB) is a known approximation, not authoritative."
+    "StorageSizeRangeGB": "NCP has no storage-size query API; range shown (10-6000GB) is a known approximation, not authoritative. No unit conversion is applied because the value is not derived from any CSP-reported unit."
   }
 }
 ```
 
-In this example, `SupportedVersions` and `DBInstanceSpecOptions` have no entry in `DataSource`, so they are live API values, while `StorageTypeOptions` and `StorageSizeRange` are `"Static"` reference values. See [10. CSP-Specific Notes](#10-csp-specific-notes-metainfo--creation-caveats) for which fields go `Static` for which CSP, and why.
+In this example, `SupportedVersions` and `DBInstanceSpecOptions` have no entry in `DataSource`, so they are live API values, while `StorageTypeOptions` and `StorageSizeRangeGB` are `"Static"` reference values. See [10. CSP-Specific Notes](#10-csp-specific-notes-metainfo--creation-caveats) for which fields go `Static` for which CSP, and why.
 
 #### 7.2 Main Fields in RDBMS Instance Create Request (RDBMSCreateRequest.ReqInfo)
 
@@ -489,24 +489,38 @@ This section collects the issues that most often trip up API users when customiz
 | CSP | Field | Notes |
 |---|---|---|
 | Azure | StorageTypeOptions | Always `["NA"]` — Azure sets the storage type automatically; not queryable or selectable via API |
-| GCP | StorageSizeRange.Min | Always fixed at 10GB (only Max comes from the live Cloud SQL Tiers API) |
+| GCP | StorageSizeRangeGB.Min | Always fixed at 10GB (only Max comes from the live Cloud SQL Tiers API) |
 | Tencent | StorageTypeOptions | The live query result always has `"local_ssd"` added to it |
 | IBM | DBInstanceSpecOptions | A statically maintained list of host_flavor IDs (no live query API exists) |
 | IBM | StorageTypeOptions | Always `["NA"]` — IBM Cloud Databases has no storage type/media selection via its API |
-| NHN | StorageSizeRange | Always fixed at 20-2048GB — applies to both `mysql` and `mariadb` requests |
-| OpenStack | StorageSizeRange.Min | Always fixed at 1GB |
-| OpenStack | StorageSizeRange.Max | Shown as `-1` when the project has no configured Cinder volume quota (unlimited) — this is a sentinel, not a real numeric upper bound, so don't treat it as one |
+| NHN | StorageSizeRangeGB | Always fixed at 20-2048GB — applies to both `mysql` and `mariadb` requests |
+| OpenStack | StorageSizeRangeGB.Min | Always fixed at 1GB |
+| OpenStack | StorageSizeRangeGB.Max | Shown as `-1` when the project has no configured Cinder volume quota (unlimited) — this is a sentinel, not a real numeric upper bound, so don't treat it as one |
 | OpenStack, NCP | DBInstanceSpecOptions | May come back as an empty list (`[]`) if the spec-list API call fails |
-| NCP | StorageTypeOptions, StorageSizeRange | Always fixed (`["NA"]`, 10-6000GB for reference only) |
+| NCP | StorageTypeOptions, StorageSizeRangeGB | Always fixed (`["NA"]`, 10-6000GB for reference only) |
 
 Every other CSP/field combination is a live CSP API value.
 
-#### 10.2 MasterUserPassword policy differs per CSP
+#### 10.2 Storage size unit conversion (StorageSizeRangeGB)
+`StorageSizeRangeGB` is always expressed in decimal GB (10⁹ bytes). Since each CSP's underlying API reports storage limits in its own native unit, CB-Spider converts to decimal GB only when that native unit is objectively confirmed to be binary (GiB, 2³⁰ bytes), using a `GiBToGB()` helper; otherwise the value is passed through unconverted.
+
+| CSP | Behavior |
+|---|---|
+| AWS | Converted — RDS documents `MinStorageSize`/`MaxStorageSize` in GiB |
+| Azure | Converted — the flexible-server capability API reports storage in MiB (binary), which CB-Spider derives as GiB before conversion |
+| GCP | `Max` converted (derived from the live Cloud SQL Tiers API's GiB-based disk quota); `Min` is a hardcoded constant with no confirmed native unit, so it is left unconverted |
+| IBM | Converted for this MetaInfo response only — the same raw GiB value is still used unconverted internally for `CreateRDBMS()` request validation |
+| Alibaba | Not converted — `DescribeAvailableClasses`'s storage range is widely documented as already being decimal GB |
+| Tencent | Not converted — `CdbSellConfig`'s `VolumeMin`/`VolumeMax` are documented by Tencent as decimal GB |
+| NCP, NHN | Not converted — these are hardcoded reference approximations, not values reported by a CSP API in any confirmed unit |
+| OpenStack | Not converted — the value is a Cinder project storage quota, not a per-flavor RDBMS storage limit, and Cinder does not document whether its quota is decimal or binary GB |
+
+#### 10.3 MasterUserPassword policy differs per CSP
 For most CSPs, CB-Spider does not validate the password format itself — it passes the password straight through to the CSP API. Since each CSP enforces its own rules, check the error message (`message` field) returned on a failed create call and adjust the password accordingly.
 
 > Example: a password containing `!` or `@` will fail on IBM, while NCP requires at least one special character.
 
-#### 10.3 IBM Cloud Databases: Gen1 / Gen2 platform
+#### 10.4 IBM Cloud Databases: Gen1 / Gen2 platform
 IBM Cloud Databases offers two separate infrastructure platforms per the IBM Cloud console: **Gen1** (original platform, all regions, public + private endpoints) and **Gen2** (newer platform, available only in select regions, private endpoints only). CB-Spider provisions **Gen1 only**.
 
 ---

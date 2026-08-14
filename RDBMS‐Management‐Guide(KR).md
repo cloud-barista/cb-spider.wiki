@@ -263,7 +263,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 | SupportedVersions | 지원하는 엔진 버전 목록 |
 | DBInstanceSpecOptions | 사용 가능한 인스턴스 스펙 목록 |
 | StorageTypeOptions | 사용 가능한 스토리지 타입 목록 |
-| StorageSizeRange | 스토리지 크기 범위(Min/Max, GB) |
+| StorageSizeRangeGB | 스토리지 크기 범위(Min/Max), 10진 GB(10⁹ byte) 단위. CSP의 네이티브 단위가 2진(GiB)임이 객관적으로 확인된 경우에만 변환됨 — [10.2](#102-스토리지-크기-단위-변환-storagesizerangegb) 참고. 네이티브 단위를 확인할 수 없는 경우에는 변환 없이 그대로 제공되며 `DataSourceNotes`에 사유가 표시됨 |
 | SupportsHighAvailability | HA 구성 가능 여부 |
 | SupportsBackup | 자동 백업 지원 여부 |
 | BackupRetentionRange | 생성 시 설정 가능한 백업 보관 기간 범위 |
@@ -275,7 +275,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 | RequiresSubnet | 생성 시 SubnetNames 필수 여부 |
 | RequiresSecurityGroup | 생성 시 SecurityGroupNames 필수 여부 |
 | SupportsTag | 태깅(Tag) 지원 여부 (true: AWS, Azure, GCP, Alibaba, Tencent, IBM / false: NCP, NHN, OpenStack). CSP별로 고정된 값이며, `DBEngine`이 `mysql`이든 `mariadb`이든 동일하게 적용됩니다. |
-| DataSource (선택) | 정보 소스가 CSP API 결과가 아닌 경우 `"Static"`으로 표시<br>대상: `SupportedVersions`, `DBInstanceSpecOptions`, `StorageTypeOptions`, `StorageSizeRange`, `StorageSizeRange.Min`, `StorageSizeRange.Max` |
+| DataSource (선택) | 정보 소스가 CSP API 결과가 아닌 경우 `"Static"`으로 표시<br>대상: `SupportedVersions`, `DBInstanceSpecOptions`, `StorageTypeOptions`, `StorageSizeRangeGB`, `StorageSizeRangeGB.Min`, `StorageSizeRangeGB.Max` |
 | DataSourceNotes (선택) | `DataSource`가 `"Static"`인 사유 |
 
 **예시 응답 (NCP, MySQL — 일부 필드가 Static인 경우)**
@@ -286,7 +286,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
   "SupportedVersions": ["8.0.36"],
   "DBInstanceSpecOptions": ["SVR.VDBAS.AMD.STAND.C002.M008.NET.SSD.B050.G003"],
   "StorageTypeOptions": ["NA"],
-  "StorageSizeRange": { "Min": 10, "Max": 6000 },
+  "StorageSizeRangeGB": { "Min": 10, "Max": 6000 },
   "SupportsHighAvailability": true,
   "SupportsBackup": true,
   "SupportsPublicAccess": false,
@@ -299,16 +299,16 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
   "SupportsTag": false,
   "DataSource": {
     "StorageTypeOptions": "Static",
-    "StorageSizeRange": "Static"
+    "StorageSizeRangeGB": "Static"
   },
   "DataSourceNotes": {
     "StorageTypeOptions": "NCP G3 generation sets storage type (SSD) automatically; not user-selectable or queryable via API.",
-    "StorageSizeRange": "NCP has no storage-size query API; range shown (10-6000GB) is a known approximation, not authoritative."
+    "StorageSizeRangeGB": "NCP has no storage-size query API; range shown (10-6000GB) is a known approximation, not authoritative. No unit conversion is applied because the value is not derived from any CSP-reported unit."
   }
 }
 ```
 
-이 예시에서 `SupportedVersions`/`DBInstanceSpecOptions`는 `DataSource`에 키가 없으므로 실시간 API 값이고, `StorageTypeOptions`/`StorageSizeRange`는 `"Static"`이므로 참고용 고정값임을 알 수 있습니다. CSP별로 어떤 필드가 언제 `Static`이 되는지는 [10. CSP별 특이사항](#10-csp별-특이사항-metainfo--생성-시-주의사항)을 참고하세요.
+이 예시에서 `SupportedVersions`/`DBInstanceSpecOptions`는 `DataSource`에 키가 없으므로 실시간 API 값이고, `StorageTypeOptions`/`StorageSizeRangeGB`는 `"Static"`이므로 참고용 고정값임을 알 수 있습니다. CSP별로 어떤 필드가 언제 `Static`이 되는지는 [10. CSP별 특이사항](#10-csp별-특이사항-metainfo--생성-시-주의사항)을 참고하세요.
 
 #### 7.2 인스턴스 생성 요청 (RDBMSCreateRequest.ReqInfo) 주요 필드
 
@@ -490,24 +490,38 @@ RDBMS 생성 요청을 CSP별로 커스터마이징할 때 실제로 자주 걸�
 | CSP | 필드 | 내용 |
 |---|---|---|
 | Azure | StorageTypeOptions | 항상 `["NA"]` — 스토리지 타입을 Azure가 자동 설정하며 API로 조회/선택 불가 |
-| GCP | StorageSizeRange.Min | 항상 10GB 고정 (Max만 실시간 Cloud SQL Tiers API 값) |
+| GCP | StorageSizeRangeGB.Min | 항상 10GB 고정 (Max만 실시간 Cloud SQL Tiers API 값) |
 | Tencent | StorageTypeOptions | 실시간 조회 결과에 `"local_ssd"`가 항상 추가로 포함됨 |
 | IBM | DBInstanceSpecOptions | 정적으로 관리되는 host_flavor ID 목록 (실시간 조회 API 없음) |
 | IBM | StorageTypeOptions | 항상 `["NA"]` — IBM Cloud Databases는 API로 스토리지 타입/미디어를 선택하는 기능 자체가 없음 |
-| NHN | StorageSizeRange | 항상 20-2048GB 고정 — `mysql`/`mariadb` 요청 모두 동일하게 적용 |
-| OpenStack | StorageSizeRange.Min | 항상 1GB 고정 |
-| OpenStack | StorageSizeRange.Max | 프로젝트에 Cinder 볼륨 쿼터가 설정되어 있지 않으면(무제한) `-1`로 표시 — 실제 상한이 아닌 sentinel 값이므로 그대로 해석하지 말 것 |
+| NHN | StorageSizeRangeGB | 항상 20-2048GB 고정 — `mysql`/`mariadb` 요청 모두 동일하게 적용 |
+| OpenStack | StorageSizeRangeGB.Min | 항상 1GB 고정 |
+| OpenStack | StorageSizeRangeGB.Max | 프로젝트에 Cinder 볼륨 쿼터가 설정되어 있지 않으면(무제한) `-1`로 표시 — 실제 상한이 아닌 sentinel 값이므로 그대로 해석하지 말 것 |
 | OpenStack, NCP | DBInstanceSpecOptions | 스펙 조회 API가 실패하면 빈 리스트(`[]`)로 표시될 수 있음 |
-| NCP | StorageTypeOptions, StorageSizeRange | 항상 고정 (`["NA"]`, 10-6000GB 참고용) |
+| NCP | StorageTypeOptions, StorageSizeRangeGB | 항상 고정 (`["NA"]`, 10-6000GB 참고용) |
 
 이 외 CSP·필드 조합은 모두 CSP 실시간 API 값입니다.
 
-#### 10.2 MasterUserPassword 정책은 CSP마다 다릅니다
+#### 10.2 스토리지 크기 단위 변환 (StorageSizeRangeGB)
+`StorageSizeRangeGB`는 항상 10진 GB(10⁹ byte) 단위로 제공됩니다. CSP마다 내부 API가 스토리지 한도를 서로 다른 네이티브 단위로 반환하기 때문에, CB-Spider는 그 네이티브 단위가 2진(GiB, 2³⁰ byte)임이 객관적으로 확인된 경우에 한해 `GiBToGB()` 헬퍼로 변환하며, 그렇지 않은 경우에는 원본 값을 변환 없이 그대로 전달합니다.
+
+| CSP | 동작 |
+|---|---|
+| AWS | 변환됨 — RDS는 `MinStorageSize`/`MaxStorageSize`를 GiB 단위로 문서화 |
+| Azure | 변환됨 — flexible-server capability API가 스토리지를 MiB(2진) 단위로 반환하며, CB-Spider는 이를 GiB로 환산한 뒤 변환 |
+| GCP | `Max`만 변환됨 (실시간 Cloud SQL Tiers API의 GiB 기반 디스크 쿼터에서 파생) — `Min`은 네이티브 단위가 확인되지 않은 하드코딩 상수라 변환하지 않음 |
+| IBM | 이 MetaInfo 응답에서만 변환됨 — 동일한 원본 GiB 값은 내부 `CreateRDBMS()` 요청 검증 로직에서는 변환 없이 그대로 사용됨 |
+| Alibaba | 변환 안 함 — `DescribeAvailableClasses`의 스토리지 범위는 이미 10진 GB로 문서화되어 있음 |
+| Tencent | 변환 안 함 — `CdbSellConfig`의 `VolumeMin`/`VolumeMax`는 Tencent 문서 상 10진 GB로 명시되어 있음 |
+| NCP, NHN | 변환 안 함 — CSP API가 특정 단위로 반환한 값이 아니라 하드코딩된 참고용 근사치이기 때문 |
+| OpenStack | 변환 안 함 — 이 값은 스펙별 RDBMS 스토리지 한도가 아니라 Cinder 프로젝트 볼륨 쿼터이며, Cinder는 해당 쿼터가 10진/2진 GB 중 어느 쪽인지 문서화하지 않음 |
+
+#### 10.3 MasterUserPassword 정책은 CSP마다 다릅니다
 CB-Spider는 대부분의 CSP에서 비밀번호 형식을 별도 검증하지 않고 CSP API에 그대로 전달합니다. CSP마다 정책이 다르므로, 생성 실패 시 반환되는 에러 메시지(`message` 필드)를 참고해 비밀번호를 조정하세요.
 
 > 예: IBM에 특수문자(`!`, `@` 등)가 포함된 비밀번호를 보내면 실패하고, 반대로 NCP는 특수문자가 반드시 있어야 합니다.
 
-#### 10.3 IBM Cloud Databases의 Gen1 / Gen2 플랫폼
+#### 10.4 IBM Cloud Databases의 Gen1 / Gen2 플랫폼
 IBM Cloud Databases는 IBM Cloud 콘솔 기준으로 두 개의 별도 인프라 플랫폼을 제공합니다: **Gen1**(기존 플랫폼, 전체 리전, Public+Private 엔드포인트)과 **Gen2**(신규 플랫폼, 일부 리전에서만 제공, Private 엔드포인트만 지원). CB-Spider는 **Gen1만 프로비저닝**합니다.
 
 ---
