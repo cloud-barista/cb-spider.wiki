@@ -70,7 +70,7 @@ CB-Spider가 추상화하는 각 CSP의 실제 관리형 DB 서비스명과 Cons
 - RDBMS 인스턴스 생성 시 핵심 입력 항목은 다음과 같습니다.
   - 기본 식별: Name, ConnectionName
   - 엔진: `DBEngine=mysql|mariadb`, DBEngineVersion (형식은 CSP별로 다름)
-  - 사양/스토리지: DBInstanceSpec, StorageSize, StorageType(선택)
+  - 사양/스토리지: DBSpec, StorageSize, StorageType(선택)
   - 네트워크: VPCName, SubnetNames(일부 CSP 필수), SecurityGroupNames(일부 CSP 필수)
   - 인증: MasterUserName, MasterUserPassword
   - 접근/운영 옵션: PublicAccess, HighAvailability, DeletionProtection, BackupRetentionDays
@@ -113,7 +113,7 @@ CB-Spider가 추상화하는 각 CSP의 실제 관리형 DB 서비스명과 Cons
 | OpenStack | \_\_DEFAULT\_\_, RBD | 생성 후 StorageType이 API로 노출되지 않음(Available 여부로만 검증) |
 | NHN | General HDD, General SSD | - |
 | Azure | (선택 불가) | `SupportsStorageTypeSelection=false` — storageSku는 Azure가 자동 설정(read-only) |
-| IBM | (선택 불가) | `SupportsStorageTypeSelection=false` — IBM Cloud Databases는 스토리지 타입/미디어 선택 기능 자체가 없으며, StorageSize와 DBInstanceSpec(host_flavor)만 설정 가능 |
+| IBM | (선택 불가) | `SupportsStorageTypeSelection=false` — IBM Cloud Databases는 스토리지 타입/미디어 선택 기능 자체가 없으며, StorageSize와 DBSpec(host_flavor)만 설정 가능 |
 | NCP | (선택 불가) | `SupportsStorageTypeSelection=false` — G3은 SSD 자동 적용 |
 
 <br>
@@ -261,7 +261,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 |------|------|
 | DBEngine | 요청한 DB 엔진 |
 | SupportedVersions | 지원하는 엔진 버전 목록 |
-| DBInstanceSpecOptions | 사용 가능한 인스턴스 스펙 목록 |
+| DBSpecOptions | 사용 가능한 인스턴스 스펙 목록 |
 | StorageTypeOptions | 사용 가능한 스토리지 타입 목록 |
 | StorageSizeRangeGB | 스토리지 크기 범위(Min/Max), 10진 GB(10⁹ byte) 단위. CSP의 네이티브 단위가 2진(GiB)임이 객관적으로 확인된 경우에만 변환됨 — [10.2](#102-스토리지-크기-단위-변환-storagesizerangegb) 참고. 네이티브 단위를 확인할 수 없는 경우에는 변환 없이 그대로 제공되며 `DataSourceNotes`에 사유가 표시됨 |
 | SupportsHighAvailability | HA 구성 가능 여부 |
@@ -275,7 +275,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 | RequiresSubnet | 생성 시 SubnetNames 필수 여부 |
 | RequiresSecurityGroup | 생성 시 SecurityGroupNames 필수 여부 |
 | SupportsTag | 태깅(Tag) 지원 여부 (true: AWS, Azure, GCP, Alibaba, Tencent, IBM / false: NCP, NHN, OpenStack). CSP별로 고정된 값이며, `DBEngine`이 `mysql`이든 `mariadb`이든 동일하게 적용됩니다. |
-| DataSource (선택) | 정보 소스가 CSP API 결과가 아닌 경우 `"Static"`으로 표시<br>대상: `SupportedVersions`, `DBInstanceSpecOptions`, `StorageTypeOptions`, `StorageSizeRangeGB`, `StorageSizeRangeGB.Min`, `StorageSizeRangeGB.Max` |
+| DataSource (선택) | 정보 소스가 CSP API 결과가 아닌 경우 `"Static"`으로 표시<br>대상: `SupportedVersions`, `DBSpecOptions`, `StorageTypeOptions`, `StorageSizeRangeGB`, `StorageSizeRangeGB.Min`, `StorageSizeRangeGB.Max` |
 | DataSourceNotes (선택) | `DataSource`가 `"Static"`인 사유 |
 
 **예시 응답 (NCP, MySQL — 일부 필드가 Static인 경우)**
@@ -284,7 +284,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 {
   "DBEngine": "mysql",
   "SupportedVersions": ["8.0.36"],
-  "DBInstanceSpecOptions": ["SVR.VDBAS.AMD.STAND.C002.M008.NET.SSD.B050.G003"],
+  "DBSpecOptions": ["SVR.VDBAS.AMD.STAND.C002.M008.NET.SSD.B050.G003"],
   "StorageTypeOptions": ["NA"],
   "StorageSizeRangeGB": { "Min": 10, "Max": 6000 },
   "SupportsHighAvailability": true,
@@ -308,7 +308,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 }
 ```
 
-이 예시에서 `SupportedVersions`/`DBInstanceSpecOptions`는 `DataSource`에 키가 없으므로 실시간 API 값이고, `StorageTypeOptions`/`StorageSizeRangeGB`는 `"Static"`이므로 참고용 고정값임을 알 수 있습니다. CSP별로 어떤 필드가 언제 `Static`이 되는지는 [10. CSP별 특이사항](#10-csp별-특이사항-metainfo--생성-시-주의사항)을 참고하세요.
+이 예시에서 `SupportedVersions`/`DBSpecOptions`는 `DataSource`에 키가 없으므로 실시간 API 값이고, `StorageTypeOptions`/`StorageSizeRangeGB`는 `"Static"`이므로 참고용 고정값임을 알 수 있습니다. CSP별로 어떤 필드가 언제 `Static`이 되는지는 [10. CSP별 특이사항](#10-csp별-특이사항-metainfo--생성-시-주의사항)을 참고하세요.
 
 #### 7.2 인스턴스 생성 요청 (RDBMSCreateRequest.ReqInfo) 주요 필드
 
@@ -318,7 +318,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 | VPCName | 대상 VPC 이름 | vpc-01 |
 | DBEngine | DB 엔진 | mysql |
 | DBEngineVersion | 엔진 버전 | 8.0 |
-| DBInstanceSpec | 인스턴스 스펙 | db.t3.medium |
+| DBSpec | 인스턴스 스펙 | db.t3.medium |
 | StorageSize | 스토리지 크기(GB) | 100 |
 | StorageType | 스토리지 타입(선택) | gp2 |
 | SubnetNames | 서브넷 목록(일부 CSP 필수) | [subnet-01, subnet-02] |
@@ -339,7 +339,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 | Status | Creating/Available/Deleting/Stopped/Error |
 | Endpoint, Port | 데이터베이스 접속 엔드포인트/포트 |
 | DBEngine, DBEngineVersion | 엔진/버전 |
-| DBInstanceSpec | 인스턴스 스펙 |
+| DBSpec | 인스턴스 스펙 |
 | StorageSize, StorageType | 스토리지 용량/타입 |
 | PublicAccess | Public 접근 설정 |
 | VpcIID, SubnetIIDs, SecurityGroupIIDs | 네트워크 식별 정보 |
@@ -356,7 +356,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 - `DataSource`에 `"Static"`으로 표시된 필드는 CSP 실시간 값이 아닌 참고용 고정값/근사값이므로, 정확한 최신 값이 필요하면 CSP 콘솔/CLI로 다시 확인하세요.
 
 2. 생성 요청 구성
-- ReqInfo에 필수 값(Name, DBEngine, DBEngineVersion, DBInstanceSpec, MasterUserName, MasterUserPassword, StorageSize, VPCName) 설정
+- ReqInfo에 필수 값(Name, DBEngine, DBEngineVersion, DBSpec, MasterUserName, MasterUserPassword, StorageSize, VPCName) 설정
 - CSP가 요구하면 SubnetNames/SecurityGroupNames 추가
 
 3. 생성 및 상태 폴링
@@ -398,7 +398,7 @@ curl -u admin:your-secure-password -sX POST http://localhost:1024/spider/rdbms \
       "VPCName": "vpc-01",
       "DBEngine": "mysql",
       "DBEngineVersion": "8.0",
-      "DBInstanceSpec": "db.t3.medium",
+      "DBSpec": "db.t3.medium",
       "StorageSize": "100",
       "SubnetNames": ["subnet-01", "subnet-02"],
       "SecurityGroupNames": ["sg-01"],
@@ -421,7 +421,7 @@ curl -u admin:your-secure-password -sX POST http://localhost:1024/spider/rdbms \
       "VPCName": "vpc-01",
       "DBEngine": "mariadb",
       "DBEngineVersion": "10.6",
-      "DBInstanceSpec": "db.t3.medium",
+      "DBSpec": "db.t3.medium",
       "StorageSize": "100",
       "SubnetNames": ["subnet-01", "subnet-02"],
       "SecurityGroupNames": ["sg-01"],
@@ -492,12 +492,12 @@ RDBMS 생성 요청을 CSP별로 커스터마이징할 때 실제로 자주 걸�
 | Azure | StorageTypeOptions | 항상 `["NA"]` — 스토리지 타입을 Azure가 자동 설정하며 API로 조회/선택 불가 |
 | GCP | StorageSizeRangeGB.Min | 항상 10GB 고정 (Max만 실시간 Cloud SQL Tiers API 값) |
 | Tencent | StorageTypeOptions | 실시간 조회 결과에 `"local_ssd"`가 항상 추가로 포함됨 |
-| IBM | DBInstanceSpecOptions | 정적으로 관리되는 host_flavor ID 목록 (실시간 조회 API 없음) |
+| IBM | DBSpecOptions | 정적으로 관리되는 host_flavor ID 목록 (실시간 조회 API 없음) |
 | IBM | StorageTypeOptions | 항상 `["NA"]` — IBM Cloud Databases는 API로 스토리지 타입/미디어를 선택하는 기능 자체가 없음 |
 | NHN | StorageSizeRangeGB | 항상 20-2048GB 고정 — `mysql`/`mariadb` 요청 모두 동일하게 적용 |
 | OpenStack | StorageSizeRangeGB.Min | 항상 1GB 고정 |
 | OpenStack | StorageSizeRangeGB.Max | 프로젝트에 Cinder 볼륨 쿼터가 설정되어 있지 않으면(무제한) `-1`로 표시 — 실제 상한이 아닌 sentinel 값이므로 그대로 해석하지 말 것 |
-| OpenStack, NCP | DBInstanceSpecOptions | 스펙 조회 API가 실패하면 빈 리스트(`[]`)로 표시될 수 있음 |
+| OpenStack, NCP | DBSpecOptions | 스펙 조회 API가 실패하면 빈 리스트(`[]`)로 표시될 수 있음 |
 | NCP | StorageTypeOptions, StorageSizeRangeGB | 항상 고정 (`["NA"]`, 10-6000GB 참고용) |
 
 이 외 CSP·필드 조합은 모두 CSP 실시간 API 값입니다.

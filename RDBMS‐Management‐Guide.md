@@ -70,7 +70,7 @@ The actual managed-DB service name and Console link for each CSP that CB-Spider 
 - The main input fields for creating an RDBMS instance are:
   - Basic identity: Name, ConnectionName
   - Engine: `DBEngine=mysql|mariadb`, DBEngineVersion (format differs per CSP)
-  - Spec and storage: DBInstanceSpec, StorageSize, StorageType (optional)
+  - Spec and storage: DBSpec, StorageSize, StorageType (optional)
   - Network: VPCName, SubnetNames (required by some CSPs), SecurityGroupNames (required by some CSPs)
   - Authentication: MasterUserName, MasterUserPassword
   - Access and operation options: PublicAccess, HighAvailability, DeletionProtection, BackupRetentionDays
@@ -113,7 +113,7 @@ The actual managed-DB service name and Console link for each CSP that CB-Spider 
 | OpenStack | \_\_DEFAULT\_\_, RBD | StorageType isn't exposed via the API after creation (validated by reaching `Available` instead) |
 | NHN | General HDD, General SSD | - |
 | Azure | (not selectable) | `SupportsStorageTypeSelection=false` — storageSku is set automatically by Azure (read-only) |
-| IBM | (not selectable) | `SupportsStorageTypeSelection=false` — IBM Cloud Databases has no storage type/media selection at all; only StorageSize and DBInstanceSpec (host_flavor) are configurable |
+| IBM | (not selectable) | `SupportsStorageTypeSelection=false` — IBM Cloud Databases has no storage type/media selection at all; only StorageSize and DBSpec (host_flavor) are configurable |
 | NCP | (not selectable) | `SupportsStorageTypeSelection=false` — G3 always applies SSD automatically |
 
 <br>
@@ -260,7 +260,7 @@ GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
 |------|------|
 | DBEngine | Requested DB engine |
 | SupportedVersions | List of supported engine versions |
-| DBInstanceSpecOptions | List of available instance specs |
+| DBSpecOptions | List of available instance specs |
 | StorageTypeOptions | List of available storage types |
 | StorageSizeRangeGB | Storage size range (Min/Max) in decimal GB (10⁹ bytes). Converted from the CSP's native unit when it is objectively known to be binary (GiB) — see [10.2](#102-storage-size-unit-conversion-storagesizerangegb); left unconverted, with a `DataSourceNotes` caveat, when the native unit can't be confirmed |
 | SupportsHighAvailability | Whether HA can be configured |
@@ -274,7 +274,7 @@ GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
 | RequiresSubnet | Whether `SubnetNames` is required at creation |
 | RequiresSecurityGroup | Whether `SecurityGroupNames` is required at creation |
 | SupportsTag | Whether tagging is supported for RDBMS resources (true: AWS, Azure, GCP, Alibaba, Tencent, IBM / false: NCP, NHN, OpenStack). Fixed per CSP — the same value applies whether `DBEngine` is `mysql` or `mariadb`. |
-| DataSource (optional) | Marked `"Static"` when the value's source is not a CSP API result<br>Applies to: `SupportedVersions`, `DBInstanceSpecOptions`, `StorageTypeOptions`, `StorageSizeRangeGB`, `StorageSizeRangeGB.Min`, `StorageSizeRangeGB.Max` |
+| DataSource (optional) | Marked `"Static"` when the value's source is not a CSP API result<br>Applies to: `SupportedVersions`, `DBSpecOptions`, `StorageTypeOptions`, `StorageSizeRangeGB`, `StorageSizeRangeGB.Min`, `StorageSizeRangeGB.Max` |
 | DataSourceNotes (optional) | Reason why `DataSource` is `"Static"` |
 
 **Example response (NCP, MySQL — some fields are Static)**
@@ -283,7 +283,7 @@ GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
 {
   "DBEngine": "mysql",
   "SupportedVersions": ["8.0.36"],
-  "DBInstanceSpecOptions": ["SVR.VDBAS.AMD.STAND.C002.M008.NET.SSD.B050.G003"],
+  "DBSpecOptions": ["SVR.VDBAS.AMD.STAND.C002.M008.NET.SSD.B050.G003"],
   "StorageTypeOptions": ["NA"],
   "StorageSizeRangeGB": { "Min": 10, "Max": 6000 },
   "SupportsHighAvailability": true,
@@ -307,7 +307,7 @@ GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
 }
 ```
 
-In this example, `SupportedVersions` and `DBInstanceSpecOptions` have no entry in `DataSource`, so they are live API values, while `StorageTypeOptions` and `StorageSizeRangeGB` are `"Static"` reference values. See [10. CSP-Specific Notes](#10-csp-specific-notes-metainfo--creation-caveats) for which fields go `Static` for which CSP, and why.
+In this example, `SupportedVersions` and `DBSpecOptions` have no entry in `DataSource`, so they are live API values, while `StorageTypeOptions` and `StorageSizeRangeGB` are `"Static"` reference values. See [10. CSP-Specific Notes](#10-csp-specific-notes-metainfo--creation-caveats) for which fields go `Static` for which CSP, and why.
 
 #### 7.2 Main Fields in RDBMS Instance Create Request (RDBMSCreateRequest.ReqInfo)
 
@@ -317,7 +317,7 @@ In this example, `SupportedVersions` and `DBInstanceSpecOptions` have no entry i
 | VPCName | Target VPC name | vpc-01 |
 | DBEngine | DB engine | mysql |
 | DBEngineVersion | Engine version | 8.0 |
-| DBInstanceSpec | Instance spec | db.t3.medium |
+| DBSpec | Instance spec | db.t3.medium |
 | StorageSize | Storage size (GB) | 100 |
 | StorageType | Storage type (optional) | gp2 |
 | SubnetNames | List of subnets (required by some CSPs) | [subnet-01, subnet-02] |
@@ -338,7 +338,7 @@ In this example, `SupportedVersions` and `DBInstanceSpecOptions` have no entry i
 | Status | Creating/Available/Deleting/Stopped/Error |
 | Endpoint, Port | DB connection endpoint and port |
 | DBEngine, DBEngineVersion | Engine and version |
-| DBInstanceSpec | Instance spec |
+| DBSpec | Instance spec |
 | StorageSize, StorageType | Storage size and type |
 | PublicAccess | Public access setting |
 | VpcIID, SubnetIIDs, SecurityGroupIIDs | Network identity information |
@@ -355,7 +355,7 @@ This flow applies equally to both `mysql` and `mariadb` requests; only the CSP c
 - A field marked `"Static"` in `DataSource` is a reference/fixed value, not a live CSP value — re-check the CSP console/CLI if you need the current authoritative number.
 
 2. Build the Create Request
-- Set the required fields in `ReqInfo`: `Name`, `DBEngine`, `DBEngineVersion`, `DBInstanceSpec`, `MasterUserName`, `MasterUserPassword`, `StorageSize`, and `VPCName`.
+- Set the required fields in `ReqInfo`: `Name`, `DBEngine`, `DBEngineVersion`, `DBSpec`, `MasterUserName`, `MasterUserPassword`, `StorageSize`, and `VPCName`.
 - Add `SubnetNames` and `SecurityGroupNames` if required by the CSP.
 
 3. Create and Poll Status
@@ -397,7 +397,7 @@ curl -u admin:your-secure-password -sX POST http://localhost:1024/spider/rdbms \
       "VPCName": "vpc-01",
       "DBEngine": "mysql",
       "DBEngineVersion": "8.0",
-      "DBInstanceSpec": "db.t3.medium",
+      "DBSpec": "db.t3.medium",
       "StorageSize": "100",
       "SubnetNames": ["subnet-01", "subnet-02"],
       "SecurityGroupNames": ["sg-01"],
@@ -420,7 +420,7 @@ curl -u admin:your-secure-password -sX POST http://localhost:1024/spider/rdbms \
       "VPCName": "vpc-01",
       "DBEngine": "mariadb",
       "DBEngineVersion": "10.6",
-      "DBInstanceSpec": "db.t3.medium",
+      "DBSpec": "db.t3.medium",
       "StorageSize": "100",
       "SubnetNames": ["subnet-01", "subnet-02"],
       "SecurityGroupNames": ["sg-01"],
@@ -491,12 +491,12 @@ This section collects the issues that most often trip up API users when customiz
 | Azure | StorageTypeOptions | Always `["NA"]` — Azure sets the storage type automatically; not queryable or selectable via API |
 | GCP | StorageSizeRangeGB.Min | Always fixed at 10GB (only Max comes from the live Cloud SQL Tiers API) |
 | Tencent | StorageTypeOptions | The live query result always has `"local_ssd"` added to it |
-| IBM | DBInstanceSpecOptions | A statically maintained list of host_flavor IDs (no live query API exists) |
+| IBM | DBSpecOptions | A statically maintained list of host_flavor IDs (no live query API exists) |
 | IBM | StorageTypeOptions | Always `["NA"]` — IBM Cloud Databases has no storage type/media selection via its API |
 | NHN | StorageSizeRangeGB | Always fixed at 20-2048GB — applies to both `mysql` and `mariadb` requests |
 | OpenStack | StorageSizeRangeGB.Min | Always fixed at 1GB |
 | OpenStack | StorageSizeRangeGB.Max | Shown as `-1` when the project has no configured Cinder volume quota (unlimited) — this is a sentinel, not a real numeric upper bound, so don't treat it as one |
-| OpenStack, NCP | DBInstanceSpecOptions | May come back as an empty list (`[]`) if the spec-list API call fails |
+| OpenStack, NCP | DBSpecOptions | May come back as an empty list (`[]`) if the spec-list API call fails |
 | NCP | StorageTypeOptions, StorageSizeRangeGB | Always fixed (`["NA"]`, 10-6000GB for reference only) |
 
 Every other CSP/field combination is a live CSP API value.
