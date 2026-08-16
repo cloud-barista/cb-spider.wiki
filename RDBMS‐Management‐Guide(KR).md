@@ -78,6 +78,11 @@ CB-Spider가 추상화하는 각 CSP의 실제 관리형 DB 서비스명과 Cons
 - 상태 값(RDBMSStatus)
   - Creating, Available, Deleting, Stopped, Error
 
+#### 3.1 DBSpec 정보 조회
+- `DBSpec` 값(예: `db.t3.medium`)은 CB-Spider가 별도의 DB Spec 조회 API(`GET /spider/dbspec`, `GET /spider/dbspec/{Name}`)를 통해 CSP·Region·DBEngine별로 제공하며, 각 DB Spec의 VCpu(Count/ClockGHz), MemSizeMiB, StorageSizeRangeGB(생성 시 요청 가능한 스토리지 크기 범위) 등을 함께 확인할 수 있습니다.
+- RDBMS 인스턴스 생성 전에 이 API로 대상 CSP·Region·DBEngine에서 사용 가능한 DBSpec 목록과 각 스펙의 자원 규모를 먼저 조회하는 것을 권장합니다.
+- 세부 내용(API 규격, 응답 필드, 예시 등)은 [DB Spec Info Guide](DB-Spec-Info-Guide(KR)) 문서를 참고하세요.
+
 <br>
 
 ### 4. MySQL 제공 및 검증 현황
@@ -318,7 +323,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 | VPCName | 대상 VPC 이름 | vpc-01 |
 | DBEngine | DB 엔진 | mysql |
 | DBEngineVersion | 엔진 버전 | 8.0 |
-| DBSpec | 인스턴스 스펙 | db.t3.medium |
+| DBSpec | 인스턴스 스펙 (세부 내용은 [DB Spec Info Guide](DB-Spec-Info-Guide(KR)) 참고) | db.t3.medium |
 | StorageSize | 스토리지 크기(GB) | 100 |
 | StorageType | 스토리지 타입(선택) | gp2 |
 | SubnetNames | 서브넷 목록(일부 CSP 필수) | [subnet-01, subnet-02] |
@@ -339,7 +344,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 | Status | Creating/Available/Deleting/Stopped/Error |
 | Endpoint, Port | 데이터베이스 접속 엔드포인트/포트 |
 | DBEngine, DBEngineVersion | 엔진/버전 |
-| DBSpec | 인스턴스 스펙 |
+| DBSpec | 인스턴스 스펙 (세부 내용은 [DB Spec Info Guide](DB-Spec-Info-Guide(KR)) 참고) |
 | StorageSize, StorageType | 스토리지 용량/타입 |
 | PublicAccess | Public 접근 설정 |
 | VpcIID, SubnetIIDs, SecurityGroupIIDs | 네트워크 식별 정보 |

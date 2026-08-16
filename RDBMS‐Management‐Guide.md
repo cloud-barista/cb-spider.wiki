@@ -78,6 +78,11 @@ The actual managed-DB service name and Console link for each CSP that CB-Spider 
 - RDBMS status values (RDBMSStatus):
   - Creating, Available, Deleting, Stopped, Error
 
+#### 3.1 Looking up DBSpec information
+- The `DBSpec` value (e.g. `db.t3.medium`) is provided per CSP/Region/DBEngine through CB-Spider's dedicated DB Spec lookup API (`GET /spider/dbspec`, `GET /spider/dbspec/{Name}`), which also exposes each DB Spec's VCpu (Count/ClockGHz), MemSizeMiB, and StorageSizeRangeGB (the storage size range you may request when creating an instance with that spec).
+- Before creating an RDBMS instance, it's recommended to first query this API to see which DBSpecs are available for the target CSP/Region/DBEngine and what resources each one provides.
+- For details (API specification, response fields, examples), see the [DB Spec Info Guide](DB-Spec-Info-Guide).
+
 <br>
 
 ### 4. MySQL Coverage and Validation Status
@@ -317,7 +322,7 @@ In this example, `SupportedVersions` and `DBSpecOptions` have no entry in `DataS
 | VPCName | Target VPC name | vpc-01 |
 | DBEngine | DB engine | mysql |
 | DBEngineVersion | Engine version | 8.0 |
-| DBSpec | Instance spec | db.t3.medium |
+| DBSpec | Instance spec (see the [DB Spec Info Guide](DB-Spec-Info-Guide) for details) | db.t3.medium |
 | StorageSize | Storage size (GB) | 100 |
 | StorageType | Storage type (optional) | gp2 |
 | SubnetNames | List of subnets (required by some CSPs) | [subnet-01, subnet-02] |
@@ -338,7 +343,7 @@ In this example, `SupportedVersions` and `DBSpecOptions` have no entry in `DataS
 | Status | Creating/Available/Deleting/Stopped/Error |
 | Endpoint, Port | DB connection endpoint and port |
 | DBEngine, DBEngineVersion | Engine and version |
-| DBSpec | Instance spec |
+| DBSpec | Instance spec (see the [DB Spec Info Guide](DB-Spec-Info-Guide) for details) |
 | StorageSize, StorageType | Storage size and type |
 | PublicAccess | Public access setting |
 | VpcIID, SubnetIIDs, SecurityGroupIIDs | Network identity information |
