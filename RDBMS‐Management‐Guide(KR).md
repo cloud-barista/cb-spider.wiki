@@ -13,8 +13,8 @@
   - ※ 표준 SQL 기반의 내부 데이터베이스 관리를 제공하지 않는 CSP들 존재로 부득이 추상화된 내부 데이터베이스 관리 API를 제공함
 
 #### 1.1 용어 정의
-- DBEngine: 요청 대상 DB 엔진을 지정하는 값입니다. (예: `mysql`, `mariadb`)
-- DBSpec: DB 인스턴스 생성 시 지정하는, CSP별 인스턴스 스펙(클래스/플레이버) 이름입니다. (예: `db.t3.medium`) 세부 내용은 [DB Spec Info Guide](DB-Spec-Info-Guide(KR)) 참고
+- DBEngine: CB-Spider가 지원하는 DB 엔진 종류(`mysql`, `mariadb`)를 구분하는 값으로, RDBMS 메타정보·DBSpec·인스턴스 등 대부분의 API가 이 값으로 대상 엔진을 식별합니다.
+- DBSpec: CB-Spider가 CSP·Region·DBEngine별로 제공하는 DB 인스턴스 스펙 정보입니다. (예: `db.t3.medium`) VCpu, Memory, Storage 크기 범위 등 세부 내용은 [DB Spec Info Guide](DB-Spec-Info-Guide(KR)) 참고
 - RDBMS 인스턴스: CSP에 생성되는 관리형 RDBMS 서버 단위 리소스입니다. (예: 하나의 MySQL Managed DB 서버)
 - 데이터베이스(Database): RDBMS 인스턴스 내부에서 생성/삭제되는 논리적 DB 단위입니다.
 - RDBMS 메타정보: RDBMS 인스턴스 생성 전에 참고하는 CSP별 지원 정보입니다. (예: 지원 엔진 버전, 스펙, 스토리지 타입, Subnet/보안그룹 요구사항)
