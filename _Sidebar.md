@@ -20,6 +20,7 @@
   * [VM Price Info](VM-Price-Info-Guide)
   * [VM Image Info](Public-Image-Info-Guide)
   * [VM Spec Info](VM-Spec-Info-Guide)
+  * [DB Spec Info](DB-Spec-Info-Guide)
   * [VPC/Subnet Management](VPC-Subnet-Management-Guide)
   * [Security Group Management](SecurityGroup-Management-Guide)
   * [KeyPair Management](KeyPair-Management-Guide)
