@@ -13,9 +13,11 @@
   - ※ Because some CSPs don't provide standard SQL-based internal database management, CB-Spider inevitably provides an abstracted internal database management API
 
 #### 1.1 Terminology
-- RDBMS meta information: CSP-specific capability data used before creating an RDBMS instance, such as supported versions, specs, storage options, and network requirements.
+- DBEngine: The value specifying which DB engine to target. (e.g. `mysql`, `mariadb`)
+- DBSpec: The CSP-specific instance spec (class/flavor) name specified when creating a DB instance. (e.g. `db.t3.medium`) See the [DB Spec Info Guide](DB-Spec-Info-Guide) for details.
 - RDBMS instance: A managed database server unit provisioned on a CSP.
 - Database: A logical database unit created and managed inside an RDBMS instance.
+- RDBMS meta information: CSP-specific capability data used before creating an RDBMS instance, such as supported versions, specs, storage options, and network requirements.
 
 #### 1.2 Target Service and Console per CSP
 The actual managed-DB service name and Console link for each CSP that CB-Spider abstracts. For some CSPs the Console varies by project/region context and has no fixed deep link, in which case the login URL plus in-console menu path is shown instead.

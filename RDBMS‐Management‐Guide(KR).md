@@ -13,9 +13,11 @@
   - ※ 표준 SQL 기반의 내부 데이터베이스 관리를 제공하지 않는 CSP들 존재로 부득이 추상화된 내부 데이터베이스 관리 API를 제공함
 
 #### 1.1 용어 정의
-- RDBMS 메타정보: RDBMS 인스턴스 생성 전에 참고하는 CSP별 지원 정보입니다. (예: 지원 엔진 버전, 스펙, 스토리지 타입, Subnet/보안그룹 요구사항)
+- DBEngine: 요청 대상 DB 엔진을 지정하는 값입니다. (예: `mysql`, `mariadb`)
+- DBSpec: DB 인스턴스 생성 시 지정하는, CSP별 인스턴스 스펙(클래스/플레이버) 이름입니다. (예: `db.t3.medium`) 세부 내용은 [DB Spec Info Guide](DB-Spec-Info-Guide(KR)) 참고
 - RDBMS 인스턴스: CSP에 생성되는 관리형 RDBMS 서버 단위 리소스입니다. (예: 하나의 MySQL Managed DB 서버)
 - 데이터베이스(Database): RDBMS 인스턴스 내부에서 생성/삭제되는 논리적 DB 단위입니다.
+- RDBMS 메타정보: RDBMS 인스턴스 생성 전에 참고하는 CSP별 지원 정보입니다. (예: 지원 엔진 버전, 스펙, 스토리지 타입, Subnet/보안그룹 요구사항)
 
 #### 1.2 CSP별 대상 서비스 및 Console
 CB-Spider가 추상화하는 각 CSP의 실제 관리형 DB 서비스명과 Console 링크입니다. 일부 CSP는 Console이 프로젝트/리전 컨텍스트에 따라 달라져 고정된 딥링크를 제공하지 않으며, 이 경우 로그인 후 메뉴 경로를 안내합니다.
