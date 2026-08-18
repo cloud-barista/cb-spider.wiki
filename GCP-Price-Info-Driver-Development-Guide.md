@@ -5,6 +5,26 @@
 ```
 
 ----------------
+### [(2) 방법의 소스 URL 개편 대응: 카테고리 서브페이지 6개로 전환] 2026.08.17.
+
+* **문제 발생**: 2025.08.13에 채택된 (2) 방법의 소스 URL(`https://cloud.google.com/compute/all-pricing?hl=en`)이 Google 측 페이지 개편으로 **301 리다이렉트**되어, 도착 페이지(`https://cloud.google.com/products/compute/pricing?hl=en`)가 실제 가격표 없는 링크/개요 페이지로 바뀌면서 가격 조회가 조용히 빈 값을 반환하는 상태로 고장남.
+  - `fetchPricingData()`의 데이터 크기 체크(100KB 이상)는 새 개요 페이지(약 2MB)도 통과시키지만, 정규식(`reMachine`, `rePriceHour` 등)이 찾는 머신타입/가격 패턴이 그 페이지엔 아예 없어서 매치가 0건이 되는 방식으로 실패함.
+
+* **원인 확인**: 실제 가격 데이터는 개요 페이지에서 링크되는 **6개 카테고리 서브페이지**로 이동되어 있었음(각 서브페이지가 `AF_initDataCallback(...)` JS 블록에 해당 카테고리의 전체 리전 가격 데이터를 그대로 포함):
+  - `https://cloud.google.com/products/compute/pricing/general-purpose?hl=en`
+  - `https://cloud.google.com/products/compute/pricing/compute-optimized?hl=en`
+  - `https://cloud.google.com/products/compute/pricing/memory-optimized?hl=en`
+  - `https://cloud.google.com/products/compute/pricing/storage-optimized?hl=en`
+  - `https://cloud.google.com/products/compute/pricing/accelerator-optimized?hl=en`
+  - `https://cloud.google.com/products/compute/pricing/network-optimized?hl=en`
+  
+
+* **적용한 수정**: 기존 (2) 방법의 파싱 로직(`findBlocksByBrackets`, `reRegion`, `reMachine`, `rePriceHour`, `rePriceDash`)은 새 서브페이지에서도 수정 없이 그대로 동작함을 확인. `fetchPricingData()`가 위 6개 URL을 goroutine으로 병렬 fetch한 뒤 기존 `coalesceByRegionMachine`으로 병합하도록 확장(단일 URL fetch → 6개 URL 병렬 fetch/병합 구조로 변경).
+  - 실측 검증(2026.08.17 기준): 6개 페이지 병합 후 캐시 약 18,471건. 일반 인스턴스(`n1-standard-1`, `n2-standard-4`)/GPU 인스턴스(`a2-highgpu-1g`)/Local SSD 내장 인스턴스(`h4d-highmem-192-lssd`)/신규 network-optimized 인스턴스(`c4n-standard-2` 등) 전부 정상 가격 조회 확인.
+
+------------------
+
+----------------
 ### [다음 (2) 방법으로 개발됨] 2025.08.13.
 
 * **GCP VM 가격 구하는 방법 2가지**
