@@ -177,7 +177,7 @@ CB-Spider가 추상화하는 각 CSP의 실제 관리형 DB 서비스명과 Cons
 |:---:|:--------------|:----------|:-------------|:--------------|
 | AWS | 10.6 (조회 결과는 10.6.27) | db.t3.medium | 100GB | 서로 다른 AZ의 Subnet 2개 필요, SecurityGroup 필요 |
 | Alibaba | 10.6 | mariadb.n2.medium.2c (metainfo 동적 조회, 조회 실패 시 rds.mariadb.s4.large로 폴백) | 20GB | Subnet 필요 |
-| OpenStack | 10.6 | m1.small | 20GB | Subnet 미사용; 현재 Tvove에 MariaDB 미구축 (구축 후 정상 동작 예상) |
+| OpenStack | 10.4 | m1.small | 20GB | Subnet 미사용 |
 | NHN | `MARIADB_V101118` | m2.c2m4 | 20GB | Subnet 필요 |
 
 
@@ -189,7 +189,7 @@ CB-Spider가 추상화하는 각 CSP의 실제 관리형 DB 서비스명과 Cons
 |:---:|:--------------------|:-----|
 | AWS | gp2, gp3, io1, io2 | io1/io2는 `Iops` 필드 필수(최소 3000) — MySQL과 동일한 제약 |
 | Alibaba | cloud_essd, cloud_essd2, cloud_essd3 | essd2/essd3는 각각 최소 StorageSize 500GB/1500GB 필요 |
-| OpenStack | \_\_DEFAULT\_\_, RBD | 이 환경에는 MariaDB Trove datastore가 아직 구축되지 않아 현재 `CREATE_ERROR`로 실패 |
+| OpenStack | \_\_DEFAULT\_\_, RBD | Trove는 생성 후 StorageType을 노출하지 않음 (Available=PASS로 판정) |
 | NHN | General HDD, General SSD | - |
 
 #### 5.3 RDBMS 인스턴스 내부 Database 관리 검증 (test/rdbms-mariadb-test/database-test 기준)
@@ -200,7 +200,7 @@ CB-Spider가 추상화하는 각 CSP의 실제 관리형 DB 서비스명과 Cons
 |:---:|:---------|:-----|
 | AWS | SQL 직접 실행 | `MasterUserPassword`로 접속해 `CREATE`/`DROP DATABASE` 실행 |
 | Alibaba | CSP 네이티브 API | Alibaba Cloud RDS SDK |
-| OpenStack | CSP 네이티브 API | OpenStack Trove API, 미시험 |
+| OpenStack | CSP 네이티브 API | OpenStack Trove API |
 | NHN | CSP 네이티브 API | MySQL과 동일 |
 
 #### 5.4 RDBMS Tag 관리 검증 (test/rdbms-mariadb-test/tag-test 기준)

@@ -177,7 +177,7 @@ The actual managed-DB service name and Console link for each CSP that CB-Spider 
 |:---:|:--------------|:-------------|:----------------|:-------------|
 | AWS | 10.6 (returned as 10.6.27) | db.t3.medium | 100GB | Requires 2 subnets in different AZs, Security Group required |
 | Alibaba | 10.6 | mariadb.n2.medium.2c (queried dynamically from MetaInfo; falls back to rds.mariadb.s4.large if the query fails) | 20GB | Subnet required |
-| OpenStack | 10.6 | m1.small | 20GB | Subnet not used; MariaDB not yet provisioned on Trove (expected to work normally once provisioned) |
+| OpenStack | 10.4 | m1.small | 20GB | Subnet not used |
 | NHN | `MARIADB_V101118` | m2.c2m4 | 20GB | Subnet required |
 
 #### 5.2 Per-CSP StorageType Validation (based on test/rdbms-mariadb-test/storage-type-test)
@@ -188,7 +188,7 @@ The actual managed-DB service name and Console link for each CSP that CB-Spider 
 |:---:|:------------------------------|:------|
 | AWS | gp2, gp3, io1, io2 | io1/io2 require the `Iops` field (min. 3000) — same constraint as MySQL |
 | Alibaba | cloud_essd, cloud_essd2, cloud_essd3 | essd2/essd3 require a minimum StorageSize of 500GB/1500GB respectively |
-| OpenStack | \_\_DEFAULT\_\_, RBD | Currently fails with `CREATE_ERROR` in the tested environment because the MariaDB Trove datastore isn't provisioned yet |
+| OpenStack | \_\_DEFAULT\_\_, RBD | Trove does not expose StorageType after creation (judged as PASS when Available) |
 | NHN | General HDD, General SSD | - |
 
 #### 5.3 Database Management inside RDBMS Instance (based on test/rdbms-mariadb-test/database-test)
@@ -199,7 +199,7 @@ The actual managed-DB service name and Console link for each CSP that CB-Spider 
 |:---:|:--------------|:------|
 | AWS | SQL fallback | Direct SQL (`CREATE`/`DROP DATABASE`) via `MasterUserPassword` |
 | Alibaba | CSP-native API | Alibaba Cloud RDS SDK |
-| OpenStack | CSP-native API | OpenStack Trove API, not tested |
+| OpenStack | CSP-native API | OpenStack Trove API |
 | NHN | CSP-native API | Same as MySQL |
 
 #### 5.4 RDBMS Tag Management (based on test/rdbms-mariadb-test/tag-test)
