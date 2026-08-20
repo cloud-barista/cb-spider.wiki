@@ -23,8 +23,10 @@
 	-- | -- | --
 	RegionZoneHandler | Whether the Driver provides a handler for RegionZone information list | `true`   or `false`
 	PriceInfoHandler | Whether the Driver provides a handler for Price information list | `true`   or `false`
+	QuotaInfoHandler | Whether the Driver provides a handler for Quota information list | `true`   or `false`
 	ImageHandler | Whether the Driver provides a handler for Image information list | `true`   or `false`
 	VMSpecHandler | Whether the Driver provides a handler for VM Spec information list | `true`   or `false`
+	DBSpecHandler | Whether the Driver provides a handler for DB Spec information list | `true`   or `false`
 	ZoneBasedControl | Whether the Driver supports Zone-based Control for resources | `true`   or `false`
 	VPCHandler<br>   VPC_CIDR<br>   SINGLE_VPC<br>   EMULATED_VPC | Whether the Driver provides a handler for VPC control<br>   Whether the Driver provides VPC CIDR information<br>   Whether the Driver provides a single VPC<br>   Whether the Driver emulates VPC for Classic CSP compatibility | `true`   or `false`<br>   `true`   or `false`<br>   `true`   or `false`<br>   `true`   or `false`
 	SecurityHandler | Whether the Driver provides a handler for Security Group control | `true`   or `false`
@@ -32,8 +34,12 @@
 	VMHandler | Whether the Driver provides a handler for VM control | `true`   or `false`
 	DiskHandler | Whether the Driver provides a handler for Disk control | `true`   or `false`
 	MyImageHandler | Whether the Driver provides a handler for MyImage control | `true`   or `false`
+	PublicIPHandler | Whether the Driver provides a handler for PublicIP control | `true`   or `false`
+	NICHandler | Whether the Driver provides a handler for NIC control | `true`   or `false`
 	NLBHandler | Whether the Driver provides a handler for NLB control | `true`   or `false`
 	ClusterHandler | Whether the Driver provides a handler for Cluster control | `true`   or `false`
+	FileSystemHandler | Whether the Driver provides a handler for FileSystem control | `true`   or `false`
+	RDBMSHandler<br>   RDBMSMySQLHandler<br>   RDBMSMariaDBHandler<br>   RDBMSPostgreSQLHandler | Whether the Driver provides a handler for RDBMS control<br>   Whether the Driver supports the MySQL DB engine (`DBEngine=mysql`)<br>   Whether the Driver supports the MariaDB DB engine (`DBEngine=mariadb`)<br>   Whether the Driver supports the PostgreSQL DB engine (`DBEngine=postgresql`) | `true`   or `false`<br>   `true`   or `false`<br>   `true`   or `false`<br>   `true`   or `false`
 	TagHandler | Whether the Driver provides a handler for Tag control | `true`   or `false`
 	TagSupportResourceType | List of resource types supported for tagging by the Driver | `["vpc", "subnet", "vm"]`
 
@@ -48,9 +54,11 @@
 	{
 	      "RegionZoneHandler" : true,
 	      "PriceInfoHandler" : true,
+	      "QuotaInfoHandler" : true,
 	      "ImageHandler" : true,
 	      "VMSpecHandler" : true,
-	      
+	      "DBSpecHandler" : true,
+
 	      "ZoneBasedControl" : true,
 
 	      "VPCHandler" : true,
@@ -63,9 +71,18 @@
 	      "VMHandler" : true,
 	      "DiskHandler" : true,
 	      "MyImageHandler" : true,
+	      "PublicIPHandler" : true,
+	      "NICHandler" : false,
 	      "NLBHandler" : true,
 
 	      "ClusterHandler" : true,
+
+	      "FileSystemHandler" : true,
+
+	      "RDBMSHandler" : true,
+	      "RDBMSMySQLHandler" : true,
+	      "RDBMSMariaDBHandler" : true,
+	      "RDBMSPostgreSQLHandler" : false,
 
 	      "TagHandler" : true,
 	      "TagSupportResourceType" : [
@@ -77,7 +94,9 @@
 	         "nlb",
 	         "disk",
 	         "myimage",
-	         "cluster"
+	         "cluster",
+	         "filesystem",
+	         "rdbms"
 	      ]
 	}
 	```

@@ -2,6 +2,19 @@
 
 > **Language**: [English](RDBMS‐Management‐Guide) | [한국어](#)
 
+---
+
+### ※ CB-Spider Database Infrastructure 제공 개요
+
+- CB-Spider는 멀티 클라우드의 관리형 Database를 제어할 수 있는 동일한 인터페이스를 제공합니다.
+- CB-Spider의 Database(DB)는 RDBMS와 NoSQL로 구분됩니다:
+  - **RDBMS**: MySQL, MariaDB, PostgreSQL 등 — RDBMS 배포 API의 `DBEngine` 값으로 선택
+  - **NoSQL**: MongoDB, Redis, Cassandra 등 — 추후 제공 예정
+- **DBSpec**(Database Spec) 제공: DB 종류와 무관하게 DB 인스턴스 생성 시 필요한 스펙 목록 및 정보(vCPU, Memory 등)를 제공합니다.
+  - 세부 내용: [DB Spec Info Guide](DB-Spec-Info-Guide(KR)) 참고
+
+---
+
 ### 1. CB-Spider RDBMS 개요
 - CB-Spider는 여러 CSP의 관리형 RDBMS를 동일한 인터페이스로 제어할 수 있는 기능을 제공합니다.
 - CB-Spider가 제공하는 RDBMS는 MySQL(`DBEngine=mysql`)과 MariaDB(`DBEngine=mariadb`)를 제공합니다. 

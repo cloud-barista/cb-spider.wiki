@@ -1,9 +1,10 @@
 - ### Supported Computing Infrastructure Resources
-  - **Meta Info**: Region/Zone Info, Quota Info, VM Price Info, VM Image Info, VM Spec Info 
+  - **Meta Info**: Region/Zone Info, Quota Info, VM Price Info, VM Image Info, VM Spec Info, DB Spec Info
   - **Basic Resources**: VPC/Subnet, Security Group, VM KeyPair 
   - **VM Infrastructures**: VM, Disk(Block Storage), MyImage(Snapshot), NLB(Network Load Balancer)
   - **Container Infrastructures**: Cluster(Kubernetes Cluster)
   - **Storage Infrastructures**: Object Storage(S3 API Compatible)
+  - **Database Infrastructures**: RDBMS(MySQL, MariaDB)
  
 - ### Supported Resource Features
   - **Meta Info**
@@ -15,6 +16,7 @@
     | VM Price Info | - | O | O | - |
     | VM Image Info | - | O | O | - |
     | VM Spec Info| - | O | O | - |
+    | DB Spec Info| - | O | O | - |
 
   - **Basic Resources**
 
@@ -68,6 +70,16 @@
       |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
       | Bucket | O | O | O | O |  |
       | Object | O(Upload) | O | O | O | Download, Multipart Upload, <br> Versioning, CORS, PreSigned URL(Download/Upload) |
+
+  - **Database Infrastructure**
+    - RDBMS(`DBEngine=mysql|mariadb`)
+
+      | Resources \ Features| Create | List | Get | Delete |
+      |:---------:|:---------:|:---------:|:---------:|:---------:|
+      | RDBMS Instance | O | O | O | O |
+      | Database(inside RDBMS Instance) | O | O | - | O |
+
+      - For details, refer to the [RDBMS Management Guide](RDBMS‐Management‐Guide) and [DB Spec Info Guide](DB-Spec-Info-Guide).
 
 <br> 
 

@@ -23,8 +23,10 @@
 	-- | -- | --
 	RegionZoneHandler | Driver가 RegionZone 정보 목록을 제공하는 핸들러 제공 여부 | `true`   or `false`
 	PriceInfoHandler | Driver가 Price 정보 목록을 제공하는 핸들러 제공 여부 | `true`   or `false`
+	QuotaInfoHandler | Driver가 Quota 정보 목록을 제공하는 핸들러 제공 여부 | `true`   or `false`
 	ImageHandler | Driver가 Image 정보 목록을 제공하는 핸들러 제공 여부 | `true`   or `false`
 	VMSpecHandler | Driver가 VM Spec 정보 목록을 제공하는 핸들러 제공 여부 | `true`   or `false`
+	DBSpecHandler | Driver가 DB Spec 정보 목록을 제공하는 핸들러 제공 여부 | `true`   or `false`
 	ZoneBasedControl | Driver가 자원들의 Zone-based Control 기능 제공 여부 | `true`   or `false`
 	VPCHandler<br>   VPC_CIDR<br>   SINGLE_VPC<br>   EMULATED_VPC | Driver가 VPC 제어를 제공하는 핸들러 제공 여부<br>	 Driver가 VPC의 CIDR 정보를 제공하는 지 여부<br>   Driver가 단일 VPC를 제공하는 지 여부<br>   Driver가 Classic CSP 호환성을 위한 VPC Emulation 여부 | `true`   or `false`<br>   `true`   or `false`<br>   `true`   or `false`<br>   `true`   or `false`
 	SecurityHandler | Driver가 Security Group 제어를 제공하는 핸들러 제공 여부 | `true`   or `false`
@@ -32,8 +34,12 @@
 	VMHandler | Driver가 VM 제어를 제공하는 핸들러 제공 여부 | `true`   or `false`
 	DiskHandler | Driver가 Disk 제어를 제공하는 핸들러 제공 여부 | `true`   or `false`
 	MyImageHandler | Driver가 MyImage 제어를 제공하는 핸들러 제공 여부 | `true`   or `false`
+	PublicIPHandler | Driver가 PublicIP 제어를 제공하는 핸들러 제공 여부 | `true`   or `false`
+	NICHandler | Driver가 NIC 제어를 제공하는 핸들러 제공 여부 | `true`   or `false`
 	NLBHandler | Driver가 NLB 제어를 제공하는 핸들러 제공 여부 | `true`   or `false`
 	ClusterHandler | Driver가 Cluster 제어를 제공하는 핸들러 제공 여부 | `true`   or `false`
+	FileSystemHandler | Driver가 FileSystem 제어를 제공하는 핸들러 제공 여부 | `true`   or `false`
+	RDBMSHandler<br>   RDBMSMySQLHandler<br>   RDBMSMariaDBHandler<br>   RDBMSPostgreSQLHandler | Driver가 RDBMS 제어를 제공하는 핸들러 제공 여부<br>   Driver가 MySQL DB 엔진(`DBEngine=mysql`)을 지원하는 지 여부<br>   Driver가 MariaDB DB 엔진(`DBEngine=mariadb`)을 지원하는 지 여부<br>   Driver가 PostgreSQL DB 엔진(`DBEngine=postgresql`)을 지원하는 지 여부 | `true`   or `false`<br>   `true`   or `false`<br>   `true`   or `false`<br>   `true`   or `false`
 	TagHandler | Driver가 Tag 제어를 제공하는 핸들러 제공 여부 | `true`   or `false`
 	TagSupportResourceType | Driver가 제공하는 Tag 자원 타입 목록 | `["vpc", "subnet", "vm"]`
 
@@ -48,9 +54,11 @@
 	{
 	      "RegionZoneHandler" : true,
 	      "PriceInfoHandler" : true,
+	      "QuotaInfoHandler" : true,
 	      "ImageHandler" : true,
 	      "VMSpecHandler" : true,
-	      
+	      "DBSpecHandler" : true,
+
 	      "ZoneBasedControl" : true,
 
 	      "VPCHandler" : true,
@@ -63,9 +71,18 @@
 	      "VMHandler" : true,
 	      "DiskHandler" : true,
 	      "MyImageHandler" : true,
+	      "PublicIPHandler" : true,
+	      "NICHandler" : false,
 	      "NLBHandler" : true,
 
 	      "ClusterHandler" : true,
+
+	      "FileSystemHandler" : true,
+
+	      "RDBMSHandler" : true,
+	      "RDBMSMySQLHandler" : true,
+	      "RDBMSMariaDBHandler" : true,
+	      "RDBMSPostgreSQLHandler" : false,
 
 	      "TagHandler" : true,
 	      "TagSupportResourceType" : [
@@ -77,7 +94,9 @@
 	         "nlb",
 	         "disk",
 	         "myimage",
-	         "cluster"
+	         "cluster",
+	         "filesystem",
+	         "rdbms"
 	      ]
 	}
 	```
