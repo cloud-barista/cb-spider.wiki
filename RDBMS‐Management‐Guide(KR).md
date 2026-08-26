@@ -86,7 +86,7 @@ CB-Spider가 추상화하는 각 CSP의 실제 관리형 DB 서비스명과 Cons
   - 기본 식별: Name, ConnectionName
   - 엔진: `DBEngine=mysql|mariadb`, DBEngineVersion (형식은 CSP별로 다름)
   - 사양/스토리지: DBSpec, StorageSize, StorageType(선택)
-  - 네트워크: VPCName, SubnetNames(일부 CSP 필수), SecurityGroupNames(일부 CSP 필수)
+  - 네트워크: VPCName, SubnetNames(일부 CSP 필수), SecurityGroupNames(CSP별 필수 여부·동작이 다름 — [10.5](#105-csp별-securitygroup-요구사용-방식) 참고)
   - 인증: MasterUserName, MasterUserPassword
   - 접근/운영 옵션: PublicAccess, HighAvailability, DeletionProtection, BackupRetentionDays
 
@@ -110,10 +110,10 @@ CB-Spider가 추상화하는 각 CSP의 실제 관리형 DB 서비스명과 Cons
 | CSP | MySQL Version | Spec 예시 | Storage 예시 | 네트워크 비고 |
 |:---:|:--------------|:----------|:-------------|:--------------|
 | AWS | 8.0 | db.t3.medium | 100GB | 서로 다른 AZ의 Subnet 2개 필요, SecurityGroup 필요 |
-| Azure | 8.0.21 | Standard_B1ms | 20GB | Subnet 미사용 |
+| Azure | 8.0.21 | Standard_B1ms | 20GB | PublicAccess=true(기본값)면 Subnet 미사용, false면 Subnet 필요 — [10.7](#107-azure의-subnetnames는-publicaccess에-따라-요구-여부가-달라짐) 참고 |
 | GCP | 8.0 | db-custom-2-8192 | 20GB | Subnet 미사용 |
 | Alibaba | 8.0 | mysql.n4.large.1 | 20GB | Subnet 필요 |
-| Tencent | 8.0 | 8000(MB) | 50GB | Subnet 필요 |
+| Tencent | 8.0 | 8000(MB) | 50GB | Subnet 필요, SecurityGroup 선택 |
 | IBM | 8.4 | multitenant | 30GB | Subnet 미사용 |
 | OpenStack | 5.7.29 | m1.small | 20GB | Subnet 미사용 |
 | NCP | 8.0.36 | SVR.VDBAS... | CSP 관리 | Subnet 필요 |
@@ -293,7 +293,7 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 | SupportsStorageTypeSelection | 생성 시 StorageType을 직접 지정할 수 있는지 여부 |
 | SupportsStorageSizeConfiguration | 생성 시 StorageSize를 직접 지정할 수 있는지 여부 |
 | RequiresSubnet | 생성 시 SubnetNames 필수 여부 |
-| RequiresSecurityGroup | 생성 시 SecurityGroupNames 필수 여부 |
+| RequiresSecurityGroup | 생성 시 SecurityGroupNames 필수 여부 — CSP별 실제 동작은 [10.5](#105-csp별-securitygroup-요구사용-방식) 참고 |
 | SupportsTag | 태깅(Tag) 지원 여부 (true: AWS, Azure, GCP, Alibaba, Tencent, IBM / false: NCP, NHN, OpenStack). CSP별로 고정된 값이며, `DBEngine`이 `mysql`이든 `mariadb`이든 동일하게 적용됩니다. |
 | DataSource (선택) | 정보 소스가 CSP API 결과가 아닌 경우 `"Static"`으로 표시<br>대상: `SupportedVersions`, `DBSpecOptions`, `StorageTypeOptions`, `StorageSizeRangeGB`, `StorageSizeRangeGB.Min`, `StorageSizeRangeGB.Max` |
 | DataSourceNotes (선택) | `DataSource`가 `"Static"`인 사유 |
@@ -341,11 +341,12 @@ GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 | DBSpec | 인스턴스 스펙 (세부 내용은 [DB Spec Info Guide](DB-Spec-Info-Guide(KR)) 참고) | db.t3.medium |
 | StorageSize | 스토리지 크기(GB) | 100 |
 | StorageType | 스토리지 타입(선택) | gp2 |
-| SubnetNames | 서브넷 목록(일부 CSP 필수) | [subnet-01, subnet-02] |
-| SecurityGroupNames | 보안그룹 목록(일부 CSP 필수) | [sg-01] |
+| SubnetNames | 서브넷 목록(일부 CSP 필수; Azure는 [10.7](#107-azure의-subnetnames는-publicaccess에-따라-요구-여부가-달라짐)처럼 PublicAccess에 따라 달라짐) | [subnet-01, subnet-02] |
+| SecurityGroupNames | 보안그룹 목록(일부 CSP 필수, CSP별 동작은 [10.5](#105-csp별-securitygroup-요구사용-방식) 참고) | [sg-01] |
 | MasterUserName | 관리자 계정 | myadmin |
 | MasterUserPassword | 관리자 비밀번호 | Password123! |
 | PublicAccess | Public 접근 여부 | true |
+| NHNAutoOpenDBSecurityGroup | (NHN 전용, 선택) `PublicAccess=true`와 함께 설정 시 전체 개방 DB Security Group을 자동 생성/연결. 세부 내용은 [10.6](#106-nhn-nhnautoopendbsecuritygroup-옵션) 참고 | false |
 | HighAvailability | HA 사용 여부 | false |
 | DeletionProtection | 삭제 보호 여부 | false |
 | BackupRetentionDays | 백업 보관일(선택) | 7 |
@@ -543,5 +544,43 @@ CB-Spider는 대부분의 CSP에서 비밀번호 형식을 별도 검증하지 �
 
 #### 10.4 IBM Cloud Databases의 Gen1 / Gen2 플랫폼
 IBM Cloud Databases는 IBM Cloud 콘솔 기준으로 두 개의 별도 인프라 플랫폼을 제공합니다: **Gen1**(기존 플랫폼, 전체 리전, Public+Private 엔드포인트)과 **Gen2**(신규 플랫폼, 일부 리전에서만 제공, Private 엔드포인트만 지원). CB-Spider는 **Gen1만 프로비저닝**합니다.
+
+#### 10.5 CSP별 SecurityGroup 요구/사용 방식
+생성 요청의 `SecurityGroupNames` 필드는 CSP마다 필수 여부와 실제 동작이 크게 다릅니다. 생성 전에 `RequiresSecurityGroup` 값과 아래 표를 함께 확인하세요.
+
+| CSP | RequiresSecurityGroup | 동작 |
+|---|:---:|---|
+| AWS | `true` | **필수**. VM(EC2)에서 사용하는 것과 동일한 VPC Security Group 리소스를 공유합니다 — `SecurityGroupNames`로 지정한 SG가 그대로 RDS 인스턴스에 연결됩니다. |
+| Tencent | `false` | **선택**. 지정하면 VM(CVM)과 동일한 VPC Security Group 리소스를 공유합니다 — SecurityGroupNames로 지정한 SG가 그대로 RDS 인스턴스에 연결됩니다. |
+| Alibaba, Azure, GCP, IBM, NCP, OpenStack, NHN | `false` | **무시됨**. `SecurityGroupNames`에 어떤 값을 넣어도 드라이버가 이 필드를 참조하지 않아 에러나 로그 없이 조용히 무시됩니다. 이 CSP들에서는 생성 요청에 포함할 필요가 없습니다. |
+
+> **NHN 참고**: NHN Cloud RDS는 실제로 외부 SQL 접근을 위해 VPC Security Group과는 완전히 별개인 "DB Security Group"(RDS 전용 리소스, 별도 API 네임스페이스)이 반드시 필요합니다. 하지만 이는 CB-Spider의 `SecurityGroupNames`로 관리되는 대상이 아니며(위 표처럼 어떤 값을 넣어도 무시됩니다), 대신 **`NHNAutoOpenDBSecurityGroup`이라는 NHN 전용 필드**로 별도 제공됩니다 — 자세한 내용은 [10.6](#106-nhn-nhnautoopendbsecuritygroup-옵션)을 참고하세요.
+
+#### 10.6 NHN `NHNAutoOpenDBSecurityGroup` 옵션
+`RDBMSCreateRequest.ReqInfo.NHNAutoOpenDBSecurityGroup`(bool, 기본값 `false`)은 NHN Cloud RDS 전용 편의 옵션입니다.
+
+- **`true` + `PublicAccess=true`**: CB-Spider가 인스턴스 생성 시 **전체 개방(`0.0.0.0/0`) DB Security Group을 자동 생성**해 인스턴스에 연결합니다. 인스턴스 삭제 시 이 DB Security Group도 함께 자동 삭제됩니다.
+- **`true` + `PublicAccess=false`**: 잘못된 조합으로, 생성 요청이 `NHNAutoOpenDBSecurityGroup requires PublicAccess=true` 에러로 거부됩니다.
+- **설정하지 않음(기본값 `false`)**: DB Security Group을 전혀 만들지 않습니다 — [10.5](#105-csp별-securitygroup-요구사용-방식)의 "무시됨" 동작 그대로이며, 외부 SQL 접속이 필요하면 NHN 콘솔/API에서 직접 DB Security Group을 만들어 연결해야 합니다.
+
+```json
+"ReqInfo": {
+  ...
+  "PublicAccess": true,
+  "NHNAutoOpenDBSecurityGroup": true
+}
+```
+
+> ⚠️ **보안 주의**: 이 옵션으로 생성된 DB Security Group은 인터넷 전체(`0.0.0.0/0`)에서 DB 포트로의 접속을 허용합니다. 마스터 계정 ID/PW만 알면 누구나 접속할 수 있으므로, 빠른 테스트/개발 용도로만 사용하고 운영 환경에서는 NHN 콘솔/API로 특정 CIDR만 허용하는 DB Security Group을 직접 구성하는 것을 권장합니다.
+
+#### 10.7 Azure의 SubnetNames는 PublicAccess에 따라 요구 여부가 달라짐
+Azure Database for MySQL Flexible Server는 `SubnetNames`를 **항상** 사용하는 것이 아니라, `PublicAccess=false`(VPC private 모드)일 때만 사용합니다.
+
+| PublicAccess | SubnetNames |
+|---|---|
+| `true` (기본값) | 무시됨 — 지정해도 사용되지 않음 |
+| `false` | **필수** — 지정하지 않으면 생성 요청이 에러로 거부됨 |
+
+`PublicAccess=false`로 지정한 서브넷은 Azure MySQL Flexible Server 전용으로 위임(delegate)되며, 이후 VM 등 다른 리소스와 공유할 수 없습니다.
 
 ---

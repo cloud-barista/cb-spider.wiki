@@ -86,7 +86,7 @@ The actual managed-DB service name and Console link for each CSP that CB-Spider 
   - Basic identity: Name, ConnectionName
   - Engine: `DBEngine=mysql|mariadb`, DBEngineVersion (format differs per CSP)
   - Spec and storage: DBSpec, StorageSize, StorageType (optional)
-  - Network: VPCName, SubnetNames (required by some CSPs), SecurityGroupNames (required by some CSPs)
+  - Network: VPCName, SubnetNames (required by some CSPs), SecurityGroupNames (requirement and behavior differ by CSP — see [10.5](#105-csp-specific-securitygroup-requirements-and-behavior))
   - Authentication: MasterUserName, MasterUserPassword
   - Access and operation options: PublicAccess, HighAvailability, DeletionProtection, BackupRetentionDays
 
@@ -110,10 +110,10 @@ The actual managed-DB service name and Console link for each CSP that CB-Spider 
 | CSP | MySQL Version | Example Spec | Example Storage | Network Note |
 |:---:|:--------------|:-------------|:----------------|:-------------|
 | AWS | 8.0 | db.t3.medium | 100GB | Requires 2 subnets in different AZs, Security Group required |
-| Azure | 8.0.21 | Standard_B1ms | 20GB | Subnet not used |
+| Azure | 8.0.21 | Standard_B1ms | 20GB | Subnet not used when PublicAccess=true (default), required when false — see [10.7](#107-azures-subnetnames-requirement-depends-on-publicaccess) |
 | GCP | 8.0 | db-custom-2-8192 | 20GB | Subnet not used |
 | Alibaba | 8.0 | mysql.n4.large.1 | 20GB | Subnet required |
-| Tencent | 8.0 | 8000 (MB) | 50GB | Subnet required |
+| Tencent | 8.0 | 8000 (MB) | 50GB | Subnet required, SecurityGroup optional |
 | IBM | 8.4 | multitenant | 30GB | Subnet not used |
 | OpenStack | 5.7.29 | m1.small | 20GB | Subnet not used |
 | NCP | 8.0.36 | SVR.VDBAS... | CSP-managed | Subnet required |
@@ -292,7 +292,7 @@ GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
 | SupportsStorageTypeSelection | Whether `StorageType` can be specified at creation |
 | SupportsStorageSizeConfiguration | Whether `StorageSize` can be specified at creation |
 | RequiresSubnet | Whether `SubnetNames` is required at creation |
-| RequiresSecurityGroup | Whether `SecurityGroupNames` is required at creation |
+| RequiresSecurityGroup | Whether `SecurityGroupNames` is required at creation — see [10.5](#105-csp-specific-securitygroup-requirements-and-behavior) for actual per-CSP behavior |
 | SupportsTag | Whether tagging is supported for RDBMS resources (true: AWS, Azure, GCP, Alibaba, Tencent, IBM / false: NCP, NHN, OpenStack). Fixed per CSP — the same value applies whether `DBEngine` is `mysql` or `mariadb`. |
 | DataSource (optional) | Marked `"Static"` when the value's source is not a CSP API result<br>Applies to: `SupportedVersions`, `DBSpecOptions`, `StorageTypeOptions`, `StorageSizeRangeGB`, `StorageSizeRangeGB.Min`, `StorageSizeRangeGB.Max` |
 | DataSourceNotes (optional) | Reason why `DataSource` is `"Static"` |
@@ -340,11 +340,12 @@ In this example, `SupportedVersions` and `DBSpecOptions` have no entry in `DataS
 | DBSpec | Instance spec (see the [DB Spec Info Guide](DB-Spec-Info-Guide) for details) | db.t3.medium |
 | StorageSize | Storage size (GB) | 100 |
 | StorageType | Storage type (optional) | gp2 |
-| SubnetNames | List of subnets (required by some CSPs) | [subnet-01, subnet-02] |
-| SecurityGroupNames | List of security groups (required by some CSPs) | [sg-01] |
+| SubnetNames | List of subnets (required by some CSPs; for Azure this depends on PublicAccess — see [10.7](#107-azures-subnetnames-requirement-depends-on-publicaccess)) | [subnet-01, subnet-02] |
+| SecurityGroupNames | List of security groups (required by some CSPs; see [10.5](#105-csp-specific-securitygroup-requirements-and-behavior) for actual per-CSP behavior) | [sg-01] |
 | MasterUserName | Admin username | myadmin |
 | MasterUserPassword | Admin password | Password123! |
 | PublicAccess | Whether public access is enabled | true |
+| NHNAutoOpenDBSecurityGroup | (NHN only, optional) when set together with `PublicAccess=true`, auto-creates and attaches a fully-open DB Security Group. See [10.6](#106-nhn-nhnautoopendbsecuritygroup-option) | false |
 | HighAvailability | Whether HA is enabled | false |
 | DeletionProtection | Whether deletion protection is enabled | false |
 | BackupRetentionDays | Backup retention days (optional) | 7 |
@@ -542,5 +543,43 @@ For most CSPs, CB-Spider does not validate the password format itself — it pas
 
 #### 10.4 IBM Cloud Databases: Gen1 / Gen2 platform
 IBM Cloud Databases offers two separate infrastructure platforms per the IBM Cloud console: **Gen1** (original platform, all regions, public + private endpoints) and **Gen2** (newer platform, available only in select regions, private endpoints only). CB-Spider provisions **Gen1 only**.
+
+#### 10.5 CSP-Specific SecurityGroup Requirements and Behavior
+Whether the create request's `SecurityGroupNames` field is required, and what it actually does, varies significantly by CSP. Check both the `RequiresSecurityGroup` MetaInfo field and the table below before creating an instance.
+
+| CSP | RequiresSecurityGroup | Behavior |
+|---|:---:|---|
+| AWS | `true` | **Required.** Shares the same VPC Security Group resource used by VMs (EC2) — the SG(s) named in `SecurityGroupNames` are attached to the RDS instance as-is. |
+| Tencent | `false` | **Optional.** If provided, shares the same VPC Security Group resource used by VMs (CVM) — the SG(s) named in `SecurityGroupNames` are attached to the RDS instance as-is. |
+| Alibaba, Azure, GCP, IBM, NCP, OpenStack, NHN | `false` | **Ignored.** The driver never reads this field, so any value in `SecurityGroupNames` is silently dropped with no error or log. There's no need to include it in the create request for these CSPs. |
+
+> **Note on NHN**: NHN Cloud RDS actually requires a separate "DB Security Group" (an RDS-only resource in its own API namespace, completely distinct from the VPC Security Group) for any external SQL access. This resource is not managed through CB-Spider's `SecurityGroupNames` field — as the table above shows, it's always ignored. Instead, NHN Cloud offers a **dedicated NHN-only field, `NHNAutoOpenDBSecurityGroup`**, for this — see [10.6](#106-nhn-nhnautoopendbsecuritygroup-option).
+
+#### 10.6 NHN `NHNAutoOpenDBSecurityGroup` option
+`RDBMSCreateRequest.ReqInfo.NHNAutoOpenDBSecurityGroup` (bool, default `false`) is an NHN Cloud RDS-only convenience option.
+
+- **`true` + `PublicAccess=true`**: CB-Spider auto-creates a **fully-open (`0.0.0.0/0`) DB Security Group** at instance creation and attaches it to the instance. It is automatically deleted when the instance is deleted.
+- **`true` + `PublicAccess=false`**: an invalid combination — the create request is rejected with `NHNAutoOpenDBSecurityGroup requires PublicAccess=true`.
+- **Not set (default `false`)**: no DB Security Group is created at all — the same "ignored" behavior described in [10.5](#105-csp-specific-securitygroup-requirements-and-behavior). If you need external SQL access, create and attach a DB Security Group yourself via the NHN console/API.
+
+```json
+"ReqInfo": {
+  ...
+  "PublicAccess": true,
+  "NHNAutoOpenDBSecurityGroup": true
+}
+```
+
+> ⚠️ **Security note**: a DB Security Group created via this option allows connections to the DB port from anywhere on the internet (`0.0.0.0/0`) — anyone with the master credentials can connect. Use this only for quick tests/development; for production, configure a DB Security Group restricted to specific CIDRs yourself via the NHN console/API.
+
+#### 10.7 Azure's SubnetNames requirement depends on PublicAccess
+Azure Database for MySQL Flexible Server does not use `SubnetNames` **unconditionally** — it only uses it when `PublicAccess=false` (VPC-private mode).
+
+| PublicAccess | SubnetNames |
+|---|---|
+| `true` (default) | Ignored — has no effect even if provided |
+| `false` | **Required** — omitting it causes the create request to be rejected |
+
+A subnet supplied with `PublicAccess=false` gets delegated exclusively to the Azure MySQL Flexible Server and can no longer be shared with VMs or other resources.
 
 ---
