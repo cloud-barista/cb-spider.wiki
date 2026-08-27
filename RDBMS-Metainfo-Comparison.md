@@ -1,3 +1,7 @@
+##  [Outdated]
+
+---
+
 # MySQL ↔ MariaDB RDBMS MetaInfo 비교
 
 `test/rdbms-mariadb-test`에서 각 CSP에 실제 사용 중인 Connection 설정으로, 동일 커넥션에 대해
