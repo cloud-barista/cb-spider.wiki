@@ -146,7 +146,7 @@ CB-Spider가 추상화하는 각 CSP의 실제 관리형 DB 서비스명과 Cons
 | CSP | 구현 방식 | 비고 |
 |:---:|:---------|:-----|
 | AWS | SQL 직접 실행 | `MasterUserPassword`로 접속해 `CREATE`/`DROP DATABASE` 실행 |
-| Azure | SQL 직접 실행 | `MasterUserPassword`로 접속해 SQL 실행 |
+| Azure | CSP 네이티브 API | Azure MySQL Flexible Server SDK |
 | GCP | CSP 네이티브 API | Google Cloud SQL Admin API |
 | Alibaba | CSP 네이티브 API | Alibaba Cloud RDS SDK |
 | Tencent | CSP 네이티브 API | Tencent Cloud MySQL SDK |
