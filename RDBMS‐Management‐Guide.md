@@ -527,6 +527,7 @@ Every other CSP/field combination is a live CSP API value.
 
 ### StorageSizeRangeGB values reported per CSP
 - Based on RDBMS MetaInfo API runs, driver source analysis, and official CSP documentation
+- ※ `GB (unit unconfirmed, no conversion)` cases are planned for further verification and improvement
 
 | CSP | StorageSizeRangeGB (observed) | How obtained (source analysis) | Unit conversion (source analysis) | DataSource |
 |---|---|---|---|---|
@@ -538,14 +539,13 @@ Every other CSP/field combination is a live CSP API value.
 | IBM | Min: 32, Max: 13194 | API | MiB->GB | API |
 | NCP | Min: 10, Max: 6000 | Static | GB (unit unconfirmed, no conversion) | `StorageSizeRangeGB`: Static |
 | NHN | Min: 20, Max: 2048 | Static | GB (unit unconfirmed, no conversion) | `StorageSizeRangeGB`: Static |
-| OpenStack | Min: 1, Max: -1 | Min: Static / Max: API | Min: GB (unit unconfirmed, no conversion) / Max: GB (unit unconfirmed, no conversion) | `StorageSizeRangeGB`: Static / Min: Static / Max: API |
+| OpenStack | Min: 1, Max: -1 | Min: Static / Max: API | Min: GB (unit unconfirmed, no conversion) / Max: GB (unit unconfirmed, no conversion) | `StorageSizeRangeGB`: Min: Static / Max: API |
 
 > - Source baseline: CB-Spider v0.13.1-4
 > - DataSource: how the value returned by the Spider API was obtained
 >   - Static: a fixed value CB-Spider hardcodes based on documentation analysis, since no API is available
 > - GB (unit unconfirmed, no conversion): the native unit (binary vs. decimal) could not be objectively confirmed
 >   - ⚠️ Alibaba/Tencent: the RDS/CDB API documentation itself only states "GB," but both CSPs state elsewhere — for their other storage services (Alibaba OSS/Block Storage, Tencent's official Free Tier guide) — that "storage is measured in binary units." Since this isn't an explicit statement about RDS, CB-Spider currently exposes the value as-is, unconverted.
->   - `GB (unit unconfirmed, no conversion)` cases are planned for further verification and improvement
 > - OpenStack's Max `DataSource="API"` reflects the common case where a Cinder quota is actually configured. As in this run (`openstack-config01`), when no quota is configured, the driver returns `-1` (an "unlimited" sentinel) for `.Max`.
 
 #### 10.3 MasterUserPassword policy differs per CSP
