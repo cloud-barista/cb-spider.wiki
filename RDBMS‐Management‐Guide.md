@@ -528,6 +528,7 @@ Every other CSP/field combination is a live CSP API value.
 #### StorageSizeRangeGB values reported per CSP
 - Based on RDBMS MetaInfo API runs, driver source analysis, and official CSP documentation
 - ※ `GB (unit unconfirmed, no conversion)` cases are planned for further verification and improvement — related issue: [#1820](https://github.com/cloud-barista/cb-spider/issues/1820)
+
 | CSP | StorageSizeRangeGB (observed) | How obtained (source analysis) | Unit conversion (source analysis) | DataSource |
 |---|---|---|---|---|
 | AWS | Min: 5, Max: 70369 | API | GiB->GB | API |
