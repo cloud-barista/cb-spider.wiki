@@ -526,7 +526,7 @@ RDBMS 생성 요청을 CSP별로 커스터마이징할 때 실제로 자주 걸�
 #### 10.2 스토리지 크기 단위 변환 (StorageSizeRangeGB)
 `StorageSizeRangeGB`는 항상 10진 GB(10⁹ byte) 단위로 제공됩니다. CSP마다 내부 API가 스토리지 한도를 서로 다른 네이티브 단위로 반환하기 때문에, CB-Spider는 그 네이티브 단위가 2진(GiB, 2³⁰ byte)임이 객관적으로 확인된 경우에 한해 `GiBToGB()` 헬퍼로 변환하며, 그렇지 않은 경우에는 원본 값을 변환 없이 그대로 전달합니다.
 
-### CSP별 StorageSizeRangeGB 제공 값 현황
+#### CSP별 StorageSizeRangeGB 제공 값 현황
 - RDBMS MetaInfo API 실행 결과, Driver 소스 및 CSP 공식 문서 기반 분석
 - ※ `GB(확인불가, 변환없음)` 경우 추후 세부 확인 후 개선 예정
 
