@@ -525,7 +525,7 @@ Every other CSP/field combination is a live CSP API value.
 #### 10.2 Storage size unit conversion (StorageSizeRangeGB)
 `StorageSizeRangeGB` is always expressed in decimal GB (10⁹ bytes). Since each CSP's underlying API reports storage limits in its own native unit, CB-Spider converts to decimal GB only when that native unit is objectively confirmed to be binary (GiB, 2³⁰ bytes), using a `GiBToGB()` helper; otherwise the value is passed through unconverted.
 
-### StorageSizeRangeGB values reported per CSP
+#### StorageSizeRangeGB values reported per CSP
 - Based on RDBMS MetaInfo API runs, driver source analysis, and official CSP documentation
 - ※ `GB (unit unconfirmed, no conversion)` cases are planned for further verification and improvement
 
