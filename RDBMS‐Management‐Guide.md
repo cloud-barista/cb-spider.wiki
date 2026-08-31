@@ -525,16 +525,28 @@ Every other CSP/field combination is a live CSP API value.
 #### 10.2 Storage size unit conversion (StorageSizeRangeGB)
 `StorageSizeRangeGB` is always expressed in decimal GB (10⁹ bytes). Since each CSP's underlying API reports storage limits in its own native unit, CB-Spider converts to decimal GB only when that native unit is objectively confirmed to be binary (GiB, 2³⁰ bytes), using a `GiBToGB()` helper; otherwise the value is passed through unconverted.
 
-| CSP | Behavior |
-|---|---|
-| AWS | Converted — RDS documents `MinStorageSize`/`MaxStorageSize` in GiB |
-| Azure | Converted — the flexible-server capability API reports storage in MiB (binary), which CB-Spider derives as GiB before conversion |
-| GCP | `Max` converted (derived from the live Cloud SQL Tiers API's GiB-based disk quota); `Min` is a hardcoded constant with no confirmed native unit, so it is left unconverted |
-| IBM | Converted for this MetaInfo response only — the same raw GiB value is still used unconverted internally for `CreateRDBMS()` request validation |
-| Alibaba | Not converted — `DescribeAvailableClasses`'s storage range is widely documented as already being decimal GB |
-| Tencent | Not converted — `CdbSellConfig`'s `VolumeMin`/`VolumeMax` are documented by Tencent as decimal GB |
-| NCP, NHN | Not converted — these are hardcoded reference approximations, not values reported by a CSP API in any confirmed unit |
-| OpenStack | Not converted — the value is a Cinder project storage quota, not a per-flavor RDBMS storage limit, and Cinder does not document whether its quota is decimal or binary GB |
+### StorageSizeRangeGB values reported per CSP
+- Based on RDBMS MetaInfo API runs, driver source analysis, and official CSP documentation
+
+| CSP | StorageSizeRangeGB (observed) | How obtained (source analysis) | Unit conversion (source analysis) | DataSource |
+|---|---|---|---|---|
+| AWS | Min: 5, Max: 70369 | API | GiB->GB | API |
+| Azure | Min: 21, Max: 35184 | API | MiB->GB | API |
+| GCP | Min: 10, Max: 70369 | Min: Static / Max: API | Min: GB (unit unconfirmed, no conversion) / Max: GiB->GB | `StorageSizeRangeGB`, `.Min`: Static |
+| Alibaba | Min: 5, Max: 64000 | API | GB (unit unconfirmed, no conversion)⚠️ | API |
+| Tencent | Min: 20, Max: 30000 | API | GB (unit unconfirmed, no conversion)⚠️ | API |
+| IBM | Min: 32, Max: 13194 | API | MiB->GB | API |
+| NCP | Min: 10, Max: 6000 | Static | GB (unit unconfirmed, no conversion) | `StorageSizeRangeGB`: Static |
+| NHN | Min: 20, Max: 2048 | Static | GB (unit unconfirmed, no conversion) | `StorageSizeRangeGB`: Static |
+| OpenStack | Min: 1, Max: -1 | Min: Static / Max: API | Min: GB (unit unconfirmed, no conversion) / Max: GB (unit unconfirmed, no conversion) | `StorageSizeRangeGB`: Static / Min: Static / Max: API |
+
+> - Source baseline: CB-Spider v0.13.1-4
+> - DataSource: how the value returned by the Spider API was obtained
+>   - Static: a fixed value CB-Spider hardcodes based on documentation analysis, since no API is available
+> - GB (unit unconfirmed, no conversion): the native unit (binary vs. decimal) could not be objectively confirmed
+>   - ⚠️ Alibaba/Tencent: the RDS/CDB API documentation itself only states "GB," but both CSPs state elsewhere — for their other storage services (Alibaba OSS/Block Storage, Tencent's official Free Tier guide) — that "storage is measured in binary units." Since this isn't an explicit statement about RDS, CB-Spider currently exposes the value as-is, unconverted.
+>   - `GB (unit unconfirmed, no conversion)` cases are planned for further verification and improvement
+> - OpenStack's Max `DataSource="API"` reflects the common case where a Cinder quota is actually configured. As in this run (`openstack-config01`), when no quota is configured, the driver returns `-1` (an "unlimited" sentinel) for `.Max`.
 
 #### 10.3 MasterUserPassword policy differs per CSP
 For most CSPs, CB-Spider does not validate the password format itself — it passes the password straight through to the CSP API. Since each CSP enforces its own rules, check the error message (`message` field) returned on a failed create call and adjust the password accordingly.

@@ -526,16 +526,28 @@ RDBMS 생성 요청을 CSP별로 커스터마이징할 때 실제로 자주 걸�
 #### 10.2 스토리지 크기 단위 변환 (StorageSizeRangeGB)
 `StorageSizeRangeGB`는 항상 10진 GB(10⁹ byte) 단위로 제공됩니다. CSP마다 내부 API가 스토리지 한도를 서로 다른 네이티브 단위로 반환하기 때문에, CB-Spider는 그 네이티브 단위가 2진(GiB, 2³⁰ byte)임이 객관적으로 확인된 경우에 한해 `GiBToGB()` 헬퍼로 변환하며, 그렇지 않은 경우에는 원본 값을 변환 없이 그대로 전달합니다.
 
-| CSP | 동작 |
-|---|---|
-| AWS | 변환됨 — RDS는 `MinStorageSize`/`MaxStorageSize`를 GiB 단위로 문서화 |
-| Azure | 변환됨 — flexible-server capability API가 스토리지를 MiB(2진) 단위로 반환하며, CB-Spider는 이를 GiB로 환산한 뒤 변환 |
-| GCP | `Max`만 변환됨 (실시간 Cloud SQL Tiers API의 GiB 기반 디스크 쿼터에서 파생) — `Min`은 네이티브 단위가 확인되지 않은 하드코딩 상수라 변환하지 않음 |
-| IBM | 이 MetaInfo 응답에서만 변환됨 — 동일한 원본 GiB 값은 내부 `CreateRDBMS()` 요청 검증 로직에서는 변환 없이 그대로 사용됨 |
-| Alibaba | 변환 안 함 — `DescribeAvailableClasses`의 스토리지 범위는 이미 10진 GB로 문서화되어 있음 |
-| Tencent | 변환 안 함 — `CdbSellConfig`의 `VolumeMin`/`VolumeMax`는 Tencent 문서 상 10진 GB로 명시되어 있음 |
-| NCP, NHN | 변환 안 함 — CSP API가 특정 단위로 반환한 값이 아니라 하드코딩된 참고용 근사치이기 때문 |
-| OpenStack | 변환 안 함 — 이 값은 스펙별 RDBMS 스토리지 한도가 아니라 Cinder 프로젝트 볼륨 쿼터이며, Cinder는 해당 쿼터가 10진/2진 GB 중 어느 쪽인지 문서화하지 않음 |
+### CSP별 StorageSizeRangeGB 제공 값 현황
+- RDBMS MetaInfo API 실행 결과, Driver 소스 및 CSP 공식 문서 기반 분석
+
+| CSP | StorageSizeRangeGB (실측) | 획득 방식(소스분석) | 값변환(소스분석) | DataSource |
+|---|---|---|---|---|
+| AWS | Min: 5, Max: 70369 | API | GiB->GB | API |
+| Azure | Min: 21, Max: 35184 | API | MiB->GB | API |
+| GCP | Min: 10, Max: 70369 | Min: Static / Max: API | Min: GB(확인불가, 변환없음) / Max: GiB->GB | `StorageSizeRangeGB`, `.Min`: Static |
+| Alibaba | Min: 5, Max: 64000 | API | GB(확인불가, 변환없음)⚠️ | API |
+| Tencent | Min: 20, Max: 30000 | API | GB(확인불가, 변환없음)⚠️ | API |
+| IBM | Min: 32, Max: 13194 | API | MiB->GB | API |
+| NCP | Min: 10, Max: 6000 | Static | GB(확인불가, 변환없음) | `StorageSizeRangeGB`: Static |
+| NHN | Min: 20, Max: 2048 | Static | GB(확인불가, 변환없음) | `StorageSizeRangeGB`: Static |
+| OpenStack | Min: 1, Max: -1 | Min: Static / Max: API | Min: GB(확인불가, 변환없음) / Max: GB(확인불가, 변환없음) | `StorageSizeRangeGB`: Static / Min: Static / Max: API |
+
+> - 소스 기준: CB-Spider v0.13.1-4
+> - DataSource: Spider API가 제공하는 값을 획득한 방법
+>   - Static: API 미지원으로 문서 분석 기반으로 Spider가 코드에 설정한 고정값
+> - GB(확인불가, 변환없음): 원본 단위(2진/10진)가 객관적으로 확인되지 않은 경우
+>   - ⚠️ Alibaba·Tencent: RDS/CDB API 자체 문서는 "GB"라고만 표기하나, 두 CSP 모두 자사의 다른 스토리지 서비스(Alibaba OSS/Block Storage, Tencent 공식 Free Tier 안내)에서 "스토리지 단위는 2진(binary) 기준"이라고 명시하고 있음. RDS에 대한 명확한 언급이 아니므로, 현재 CB-Spider는 이를 변환 없이 그대로 노출 중임.
+>   - `GB(확인불가, 변환없음)` 경우 추후 세부 확인 후 개선 예정
+> - OpenStack의 Max DataSource="API"는 Cinder 쿼터가 실제로 설정된 일반적인 경우임. 이번 실측(`openstack-config01`)처럼 쿼터가 설정되지 않아 -1(무제한 sentinel)이 반환된 경우, 드라이버 코드는 `.Max`를 `-1`로 제공.
 
 #### 10.3 MasterUserPassword 정책은 CSP마다 다릅니다
 CB-Spider는 대부분의 CSP에서 비밀번호 형식을 별도 검증하지 않고 CSP API에 그대로 전달합니다. CSP마다 정책이 다르므로, 생성 실패 시 반환되는 에러 메시지(`message` 필드)를 참고해 비밀번호를 조정하세요.
