@@ -528,7 +528,7 @@ RDBMS 생성 요청을 CSP별로 커스터마이징할 때 실제로 자주 걸�
 
 #### CSP별 StorageSizeRangeGB 제공 값 현황
 - RDBMS MetaInfo API 실행 결과, Driver 소스 및 CSP 공식 문서 기반 분석
-- ※ `GB(확인불가, 변환없음)` 경우 추후 세부 확인 후 개선 예정
+- ※ `GB(확인불가, 변환없음)` 경우 추후 세부 확인 후 개선 예정 — 관련 이슈: https://github.com/cloud-barista/cb-spider/issues/1820
 
 | CSP | StorageSizeRangeGB (실측) | 획득 방식(소스분석) | 값변환(소스분석) | DataSource |
 |---|---|---|---|---|
