@@ -19,7 +19,7 @@
 
 ```bash
 # Install dependencies
-sudo apt update && sudo apt install -y make gcc snapd git jq
+sudo apt update && sudo apt install -y make gcc libc6-dev snapd git jq
 sudo snap install go --channel=1.23/stable --classic
 go install github.com/swaggo/swag/cmd/swag@latest
 
