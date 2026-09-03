@@ -45,9 +45,10 @@ cd $CBSPIDER_ROOT/bin && ./start.sh
 
 Wait for output:
 ```
-<CB-Spider> Multi-Cloud Unified Interface Framework >> One-Code, Multi-Cloud
-   - AdminWeb: http://localhost:1024/spider/adminweb
-   - Swagger UI: http://localhost:1024/spider/api
+  <CB-Spider> Multi-Cloud Unified Interface Framework >> One-Code, Multi-Cloud
+     - AdminWeb: http://localhost:1024/spider/adminweb
+     - Swagger UI: http://localhost:1024/spider/api
+     - Version: http://localhost:1024/spider/ver
 ```
 
 **Server management commands:**
