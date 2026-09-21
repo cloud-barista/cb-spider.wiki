@@ -146,13 +146,13 @@ The actual managed-DB service name and Console link for each CSP that CB-Spider 
 | CSP | Implementation | Notes |
 |:---:|:--------------|:------|
 | AWS | SQL fallback | Direct SQL (`CREATE`/`DROP DATABASE`) via `MasterUserPassword` |
-| Azure | SQL fallback | Direct SQL via `MasterUserPassword` |
+| Azure | CSP-native API | Azure MySQL Flexible Server SDK |
 | GCP | CSP-native API | Google Cloud SQL Admin API |
 | Alibaba | CSP-native API | Alibaba Cloud RDS SDK |
 | Tencent | CSP-native API | Tencent Cloud MySQL SDK |
 | IBM | SQL fallback | Direct SQL via `MasterUserPassword` |
 | OpenStack | CSP-native API | OpenStack Trove API |
-| NCP | CSP-native API | NCP Cloud MySQL API |
+| NCP | CSP-native API | NCP Cloud MySQL/PostgreSQL API |
 | NHN | CSP-native API | NHN Cloud RDS API |
 
 <br>
