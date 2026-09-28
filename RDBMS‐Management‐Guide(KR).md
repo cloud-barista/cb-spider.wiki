@@ -271,6 +271,15 @@ GET    /spider/countrdbms                     - Count all RDBMS
 GET    /spider/countrdbms/{ConnectionName}    - Count RDBMS by connection
 ```
 
+#### 6.5 RDBMS 클라이언트 보안 접속(TLS) 확인
+
+```
+GET    /spider/rdbms/{Name}/secure-transport  - Get secure transport status (require_secure_transport, TLS 사용 여부, CA 인증서)
+```
+
+- 대상 인스턴스의 `require_secure_transport` 설정값, 실제 TLS 사용 여부, 라이브 캡처한 CA 인증서를 확인할 수 있습니다.
+- `mysql` CLI나 애플리케이션에서 이 인증서로 `VERIFY_CA`/`VERIFY_IDENTITY` 모드로 안전하게 접속하는 방법은 [RDBMS 보안 접속(TLS) 가이드](Guide-to-Secure-Connection-to-CB‐Spider-RDBMS(KR))를 참고하세요.
+
 <br>
 
 ### 7. 요청/응답 주요 필드 규격

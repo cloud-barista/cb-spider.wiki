@@ -1,0 +1,217 @@
+# Guide to Secure Connection to CB-Spider RDBMS
+
+> **Language**: [English](Guide-to-Secure-Connection-to-CB‐Spider-RDBMS) | [한국어](#)
+
+## Overview
+- CB-Spider가 제공하는 CSP의 RDBMS 인스턴스는 CSP마다 TLS(SSL) 지원 여부와 강제 여부(`require_secure_transport`)가 다릅니다.
+- 본 가이드는 CB-Spider가 제공하는 **Secure Transport 상태 확인 API**로 대상 인스턴스의 TLS 상태와 CA 인증서를 얻은 뒤, `mysql` CLI 또는 애플리케이션(Go 등)에서 안전하게 접속하는 방법을 설명합니다.
+- 전체 9개 CSP를 대상으로 한 실측 검증 결과와 상세 원리는 [rdbms-mysql-test/tls-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/tls-test/README.md)를 참고하세요 — 본 가이드는 그 결과를 바탕으로 한 실전 활용 가이드입니다.
+
+### 왜 필요한가
+- `require_secure_transport=ON`인 인스턴스에 평문(`tls=false`)으로 접속하면 연결 자체가 거부됩니다.
+- 반대로 `OFF`인 인스턴스라도 TLS로 접속하는 것이 더 안전하지만, 클라이언트 설정에 따라 "암호화는 되지만 검증은 안 되는"(MITM에 취약한) 상태로 접속하는 경우가 흔합니다.
+- CSP에 따라 자동 생성 인증서에 SAN(Subject Alternative Name)이 없는 경우도 있어(OpenStack, NHN), 완전한 신원(호스트명) 검증이 구조적으로 불가능한 경우도 존재합니다 — 이 경우에도 체인 검증만으로 안전하게 접속하는 방법이 있습니다.
+
+### require_secure_transport 설정 현황과 CB-Spider의 접근 방식
+- `require_secure_transport=ON`으로 설정되어 있으면, 클라이언트는 평문으로 접속할 수 없고 반드시 TLS 접속을 사용하도록 강제됩니다.
+- 하지만 이 설정 자체를 CSP가 사용자에게 노출하고 변경할 수 있게 제공하는지는 CSP·엔진 버전마다 다릅니다. 현재 CB-Spider가 제공하는 CSP 중 일부만 이 설정을 제공합니다:
+  - **IBM**: 이 설정 자체를 제공하지 않으며, 항상 `require_secure_transport=ON` 고정 상태입니다.
+  - **AWS**: 기본값은 `OFF`이지만, 특정 엔진 버전(예: MariaDB 11.8)은 기본값이 `ON`입니다.
+  - **Alibaba, Tencent**: 기본 배포 상태에서 TLS 자체를 제공하지 않아 평문으로만 접속해야 합니다.
+  - CSP의 기본 배포 정책이나 엔진 버전별 정책은 이후 변경될 수 있습니다.
+- 이런 이유로 CB-Spider는 `require_secure_transport` 및 TLS 관련 정보를 **설정(변경)하는 API는 제공하지 않고**, 대상 DB 인스턴스의 TLS 관련 정보를 **조회하는 API만** 제공합니다.
+- 사용자는 이 조회 API로 현재 상태를 먼저 확인한 뒤, 그에 맞는 접속 방식(아래 [클라이언트 연결 옵션](#클라이언트-연결-옵션))을 직접 선택해야 합니다.
+
+---
+
+## Secure Transport 상태 확인 API
+
+CB-Spider는 표준 SQL로 대상 RDBMS 인스턴스의 TLS 설정을 확인하고, 별도의 실제 TLS 핸드셰이크로 CA 인증서를 라이브 캡처하는 API를 제공합니다.
+
+```
+GET /spider/rdbms/{Name}/secure-transport?ConnectionName={ConnectionName}&MasterUserPassword={Password}
+```
+
+### 응답 필드
+
+| 필드 | 설명 |
+|------|------|
+| `Engine` | `mysql`, `mariadb`, `postgres` 중 하나 |
+| `RequireSecureTransport` | (MySQL/MariaDB) `require_secure_transport` 값 — `ON` / `OFF` |
+| `Enforced` | (PostgreSQL) `pg_hba_file_rules` 기반으로 모든 TCP 규칙이 SSL을 요구하는지 여부 |
+| `Rules` | (PostgreSQL) 판정 근거가 된 `pg_hba_file_rules` 원본 행 |
+| `TLSInUse` | 이 진단 연결 자체가 실제로 TLS로 맺어졌는지(실측값) — 인스턴스가 TLS를 아예 지원하지 않으면 `false` |
+| `TLSCipher` | `TLSInUse=true`일 때 협상된 암호 스위트 (예: `ECDHE-RSA-AES128-GCM-SHA256`, `TLS_AES_256_GCM_SHA384`) |
+| `CACertificate` | 라이브 TLS 핸드셰이크로 캡처한 서버 인증서 — `PEM`, `Subject`, `Issuer`, `NotAfter`, `IsSelfSigned` 포함 |
+| `CACertificateError` | `TLSInUse=true`인데 CA 캡처에 실패한 경우의 사유 |
+
+> `CACertificate.PEM`은 서버가 제시하는 체인의 최상단 인증서입니다 — 일부 CSP는 이것이 자체 서명된 루트가 아니라 중간(intermediate) CA일 수 있습니다(`IsSelfSigned`로 구분). 어느 쪽이든 클라이언트의 `--ssl-ca`/`sslrootcert`로 그대로 사용 가능합니다.
+
+### 호출 예시
+
+```bash
+curl -u admin:your-secure-password -sX GET \
+  "http://localhost:1024/spider/rdbms/cb-spider-mysql-test/secure-transport?ConnectionName=aws-config01&MasterUserPassword=Password123!" | jq
+```
+
+**예시 응답 (AWS, TLS 사용 중)**
+```json
+{
+  "Engine": "mysql",
+  "RequireSecureTransport": "OFF",
+  "TLSInUse": true,
+  "TLSCipher": "ECDHE-RSA-AES128-GCM-SHA256",
+  "CACertificate": {
+    "PEM": "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----\n",
+    "Subject": "CN=Amazon RDS us-east-1 CA 2019",
+    "Issuer": "CN=Amazon RDS Root 2019",
+    "NotAfter": "2039-08-22T17:08:50Z",
+    "IsSelfSigned": false
+  }
+}
+```
+
+### CA 인증서를 파일로 저장
+
+```bash
+curl -u admin:your-secure-password -sX GET \
+  "http://localhost:1024/spider/rdbms/cb-spider-mysql-test/secure-transport?ConnectionName=aws-config01&MasterUserPassword=Password123!" \
+  | jq -r '.CACertificate.PEM' > rds-ca.pem
+```
+
+### 흐름도
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant Spider as CB-Spider Server
+    participant DB as RDBMS Instance (CSP)
+
+    Client->>Spider: GET /rdbms/{Name}/secure-transport
+    Spider->>DB: SQL 접속 (SHOW VARIABLES LIKE 'require_secure_transport')
+    DB-->>Spider: require_secure_transport 값
+    Spider->>DB: 별도 TLS 핸드셰이크 (인증서 캡처용)
+    DB-->>Spider: 서버 인증서 체인
+    Spider-->>Client: RequireSecureTransport, TLSInUse, TLSCipher, CACertificate(PEM)
+    Note over Client: rds-ca.pem으로 저장 후<br/>mysql/애플리케이션 클라이언트에 사용
+```
+
+---
+
+## 클라이언트 연결 옵션
+
+CA 인증서를 확보했다면, 클라이언트(`mysql` CLI, 애플리케이션 드라이버)에서 다음 중 하나로 접속합니다. **보안이 약한 것 → 강한 것** 순:
+
+| 옵션 | `mysql` CLI | 설명 | 권장 |
+|---|---|---|---|
+| 평문 | `--ssl-mode=DISABLED` | 암호화 없음. `RequireSecureTransport=ON`이면 접속 자체가 거부됨 | ❌ 비권장 |
+| 암호화만 | `--ssl-mode=REQUIRED` | 암호화되지만 인증서 검증이 전혀 없음 — MITM에 취약 | ⚠️ 개발/테스트 전용 |
+| 체인 검증 | `--ssl-mode=VERIFY_CA --ssl-ca=rds-ca.pem` | 암호화 + CA 신뢰 체인 검증. 호스트명은 확인하지 않음 | ✅ SAN 없는 인증서에도 안전하게 접속 가능 |
+| 완전 검증 | `--ssl-mode=VERIFY_IDENTITY --ssl-ca=rds-ca.pem` | 암호화 + 체인 검증 + 호스트명(SAN) 검증 — 가장 안전 | ✅ **최우선 권장** |
+
+> `VERIFY_IDENTITY`가 항상 되는 것은 아닙니다 — OpenStack Trove, NHN Cloud RDS는 MySQL 자체 자동 생성 인증서를 쓰는데, 여기에는 SAN이 없어 `VERIFY_IDENTITY`가 구조적으로 실패합니다(클라이언트가 아니라 서버 인증서 자체의 한계). 이 경우 `VERIFY_CA`가 실질적으로 사용 가능한 가장 안전한 선택입니다. 자세한 내용은 아래 [CSP별 참고사항](#csp별-참고사항)을 참고하세요.
+
+### go-sql-driver/mysql (Go) 예시
+
+```go
+import (
+    "crypto/tls"
+    "crypto/x509"
+    "database/sql"
+    "github.com/go-sql-driver/mysql"
+)
+
+// 완전 검증 (VERIFY_IDENTITY 상당)
+caPool := x509.NewCertPool()
+caPool.AppendCertsFromPEM(caCertPEM) // secure-transport API로 받은 CACertificate.PEM
+cfg := mysql.NewConfig()
+cfg.User, cfg.Passwd = "myadmin", "Password123!"
+cfg.Net, cfg.Addr = "tcp", "cb-spider-mysql-test.xxx.rds.amazonaws.com:3306"
+cfg.TLS = &tls.Config{RootCAs: caPool, ServerName: "cb-spider-mysql-test.xxx.rds.amazonaws.com"}
+connector, _ := mysql.NewConnector(cfg)
+db := sql.OpenDB(connector)
+```
+
+```go
+// 체인 검증만 (VERIFY_CA 상당) — SAN 없는 인증서에도 안전하게 접속
+cfg.TLS = &tls.Config{
+    InsecureSkipVerify: true, // Go 기본 검증을 끄고 아래에서 직접 검증하기 위함
+    VerifyPeerCertificate: func(rawCerts [][]byte, _ [][]*x509.Certificate) error {
+        cert, err := x509.ParseCertificate(rawCerts[0])
+        if err != nil {
+            return err
+        }
+        _, err = cert.Verify(x509.VerifyOptions{Roots: caPool}) // DNSName 생략 = 호스트명 검사 안 함
+        return err
+    },
+}
+```
+
+> `go-sql-driver/mysql`은 `VERIFY_CA`에 해당하는 내장 DSN 옵션이 없습니다(`tls-verify=ca` 파라미터를 추가하는 PR이 제안됐으나 머지되지 않고 closed됨 — [go-sql-driver/mysql#1742](https://github.com/go-sql-driver/mysql/pull/1742)). 위처럼 `VerifyPeerCertificate` 콜백으로 직접 구현하는 것이 표준적인 방법입니다.
+
+---
+
+## Quick Start
+
+### 1. TLS 상태 및 CA 확인
+
+```bash
+export SPIDER_URL=http://localhost:1024
+export SPIDER_AUTH=admin:change-your-password
+
+curl -u $SPIDER_AUTH -s "$SPIDER_URL/spider/rdbms/cb-spider-mysql-test/secure-transport?ConnectionName=aws-config01&MasterUserPassword=Password123!" \
+  | tee secure-transport.json | jq '{RequireSecureTransport, TLSInUse, TLSCipher}'
+
+jq -r '.CACertificate.PEM' secure-transport.json > rds-ca.pem
+```
+
+### 2. Endpoint 확인
+
+```bash
+curl -u $SPIDER_AUTH -s "$SPIDER_URL/spider/rdbms/cb-spider-mysql-test?ConnectionName=aws-config01" \
+  | jq -r '.Endpoint'
+```
+
+### 3. mysql CLI로 접속 (VERIFY_CA — 가장 실용적인 기본값)
+
+```bash
+mysql -h <Endpoint 호스트> -P 3306 -u myadmin -p \
+  --ssl-mode=VERIFY_CA --ssl-ca=rds-ca.pem
+```
+
+가능하다면 `--ssl-mode=VERIFY_IDENTITY`로 격상해서 시도해보고, SAN 관련 에러(`x509: certificate is not valid for any names...`)가 나오면 `VERIFY_CA`로 되돌리세요 — 위 [클라이언트 연결 옵션](#클라이언트-연결-옵션) 표 참고.
+
+---
+
+## AdminWeb에서 확인하기
+
+- AdminWeb의 RDBMS 관리 페이지는 인스턴스 목록에서 `require_secure_transport` ON/OFF 배지를 바로 보여줍니다.
+- **상세 정보** 버튼을 클릭하면 오버레이 창에서 `TLSInUse`, `TLSCipher`, PostgreSQL의 `pg_hba` 규칙, 그리고 CA 인증서(PEM, Subject/Issuer, 자체 서명 여부)까지 확인 및 복사할 수 있습니다.
+
+---
+
+## CSP별 참고사항
+
+| CSP | require_secure_transport 기본값(관측) | TLS 지원 | 비고 |
+|---|:---:|:---:|---|
+| AWS, GCP, OpenStack, NHN | OFF | 지원 | TLS는 가능하지만 강제는 아님 — 클라이언트가 직접 TLS를 요청해야 함 |
+| Azure, IBM | ON | 지원 | TLS 필수 — 평문 접속은 거부됨 |
+| Alibaba, Tencent, NCP | OFF | **미지원** | 인스턴스 자체가 TLS를 켜지 않은 상태 (Alibaba/Tencent는 CSP 콘솔/API로 별도 활성화 가능) |
+
+> NCP는 기본 사설 엔드포인트로는 인스턴스 생성 직후 외부 접근이 안 됩니다 — NCP 콘솔에서 Public IP 설정 후 약 5분 경과해야 접근 가능하며, 접근 가능해진 뒤에도 TLS 자체는 지원하지 않는 상태입니다.
+
+- **OpenStack Trove / NHN Cloud RDS**: MySQL 자체 자동 생성 인증서를 사용하며, 이 인증서에는 SAN 확장이 없습니다. `VERIFY_IDENTITY`는 구조적으로 실패하지만(`x509: certificate is not valid for any names...`), `VERIFY_CA`는 정상 동작합니다.
+- **GCP Cloud SQL**: Endpoint가 IP 주소일 때 인증서에 IP SAN은 없지만 DNS SAN(`N-<uuid>.<region>.sql.goog`)은 있습니다 — `VERIFY_IDENTITY` 사용 시 호스트명 검증 대상을 IP 대신 이 DNS SAN으로 지정해야 합니다.
+- **Alibaba/Tencent/NCP**: 인스턴스 자체가 TLS를 지원하지 않는 상태입니다. Alibaba는 `rds.ModifyDBInstanceSSL`, Tencent는 `cdb.OpenSSL` CSP 네이티브 API로 활성화할 수 있습니다(CB-Spider는 현재 이 기능을 사용하지 않음). NCP는 해당 기능의 CSP API 지원 여부가 아직 확인되지 않았습니다.
+
+전체 9개 CSP에 대한 실측 검증 결과와 근거는 [tls-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/tls-test/README.md)의 Known Caveats 섹션을 참고하세요.
+
+---
+
+## Security Notes
+
+- 운영 환경에서는 `--ssl-mode=REQUIRED`(암호화만, 검증 없음) 사용을 피하세요 — MITM 공격에 취약합니다.
+- `CACertificate.PEM`은 매 호출마다 라이브 캡처되므로, 인스턴스의 인증서가 교체되면 값이 바뀔 수 있습니다 — 애플리케이션에서 CA를 캐시한다면 주기적으로 재확인하세요.
+- `MasterUserPassword`가 URL 쿼리 파라미터로 전달되므로, 이 API는 반드시 CB-Spider 서버와의 신뢰된 네트워크 경로(TLS로 보호된 관리 채널 등)에서만 호출하세요.
+
+---

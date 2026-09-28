@@ -270,6 +270,15 @@ GET    /spider/countrdbms                      - Count all RDBMS
 GET    /spider/countrdbms/{ConnectionName}     - Count RDBMS by connection
 ```
 
+#### 6.5 Checking Client-Side Secure (TLS) Connection
+
+```
+GET    /spider/rdbms/{Name}/secure-transport   - Get secure transport status (require_secure_transport, TLS in use, CA certificate)
+```
+
+- Reports the target instance's `require_secure_transport` setting, whether TLS is actually in use, and a live-captured CA certificate.
+- For how to connect safely from the `mysql` CLI or an application using this certificate (`VERIFY_CA`/`VERIFY_IDENTITY` modes), see the [Guide to Secure Connection to CB-Spider RDBMS](Guide-to-Secure-Connection-to-CB‐Spider-RDBMS).
+
 <br>
 
 ### 7. Key Request and Response Fields
