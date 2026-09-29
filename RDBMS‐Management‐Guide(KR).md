@@ -399,7 +399,7 @@ GET    /spider/rdbms/{Name}/secure-transport  - Get secure transport status (req
 
 5. 내부 데이터베이스 관리
 - 데이터베이스 목록/생성/삭제 API 활용
-- CSP/드라이버의 내부 구현 경로에 따라 MasterUserPassword를 요청 본문에 추가로 요구할 수 있음
+- CSP/드라이버의 내부 구현 경로에 따라 MasterUserPassword를 추가로 요구할 수 있음 — Create/Delete(POST/DELETE)는 요청 본문(Body), List(GET)는 `X-Master-User-Password` 헤더로 전달
 
 6. 인스턴스 삭제
 - DELETE /spider/rdbms/{Name} 호출 시 Body에 ConnectionName 전달
@@ -484,12 +484,8 @@ curl -u admin:your-secure-password -sX POST \
 
 # List Databases
 curl -u admin:your-secure-password -sX GET \
-  http://localhost:1024/spider/rdbms/cb-spider-mysql-test/databases \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "ConnectionName": "aws-config01",
-    "MasterUserPassword": "Password123!"
-  }' | jq
+  "http://localhost:1024/spider/rdbms/cb-spider-mysql-test/databases?ConnectionName=aws-config01" \
+  -H "X-Master-User-Password: Password123!" | jq
 
 # Delete Database
 curl -u admin:your-secure-password -sX DELETE \

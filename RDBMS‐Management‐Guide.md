@@ -398,7 +398,7 @@ This flow applies equally to both `mysql` and `mariadb` requests; only the CSP c
 
 5. Manage Databases Inside the RDBMS
 - Use the database list/create/delete APIs.
-- Depending on the CSP/driver implementation path, `MasterUserPassword` may additionally be required in the request body.
+- Depending on the CSP/driver implementation path, `MasterUserPassword` may additionally be required — Create/Delete (POST/DELETE) take it in the request body, List (GET) takes it via the `X-Master-User-Password` header.
 
 6. Delete the Instance
 - Call `DELETE /spider/rdbms/{Name}` with `ConnectionName` in the request body.
@@ -483,12 +483,8 @@ curl -u admin:your-secure-password -sX POST \
 
 # List Databases
 curl -u admin:your-secure-password -sX GET \
-  http://localhost:1024/spider/rdbms/cb-spider-mysql-test/databases \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "ConnectionName": "aws-config01",
-    "MasterUserPassword": "Password123!"
-  }' | jq
+  "http://localhost:1024/spider/rdbms/cb-spider-mysql-test/databases?ConnectionName=aws-config01" \
+  -H "X-Master-User-Password: Password123!" | jq
 
 # Delete Database
 curl -u admin:your-secure-password -sX DELETE \

@@ -29,8 +29,11 @@
 CB-Spider provides an API that checks a target RDBMS instance's TLS configuration via standard SQL, and separately captures its CA certificate through a live TLS handshake.
 
 ```
-GET /spider/rdbms/{Name}/secure-transport?ConnectionName={ConnectionName}&MasterUserPassword={Password}
+GET /spider/rdbms/{Name}/secure-transport?ConnectionName={ConnectionName}
+X-Master-User-Password: {Password}
 ```
+
+> `MasterUserPassword` is passed via the `X-Master-User-Password` HTTP header rather than a URL query parameter, to avoid it being logged in plaintext by proxies, web servers, or APM tools that record request URLs.
 
 ### Response Fields
 
@@ -51,7 +54,8 @@ GET /spider/rdbms/{Name}/secure-transport?ConnectionName={ConnectionName}&Master
 
 ```bash
 curl -u admin:your-secure-password -sX GET \
-  "http://localhost:1024/spider/rdbms/cb-spider-mysql-test/secure-transport?ConnectionName=aws-config01&MasterUserPassword=Password123!" | jq
+  "http://localhost:1024/spider/rdbms/cb-spider-mysql-test/secure-transport?ConnectionName=aws-config01" \
+  -H "X-Master-User-Password: Password123!" | jq
 ```
 
 **Example response (AWS, TLS in use)**
@@ -75,7 +79,8 @@ curl -u admin:your-secure-password -sX GET \
 
 ```bash
 curl -u admin:your-secure-password -sX GET \
-  "http://localhost:1024/spider/rdbms/cb-spider-mysql-test/secure-transport?ConnectionName=aws-config01&MasterUserPassword=Password123!" \
+  "http://localhost:1024/spider/rdbms/cb-spider-mysql-test/secure-transport?ConnectionName=aws-config01" \
+  -H "X-Master-User-Password: Password123!" \
   | jq -r '.CACertificate.PEM' > rds-ca.pem
 ```
 
@@ -159,7 +164,8 @@ cfg.TLS = &tls.Config{
 export SPIDER_URL=http://localhost:1024
 export SPIDER_AUTH=admin:change-your-password
 
-curl -u $SPIDER_AUTH -s "$SPIDER_URL/spider/rdbms/cb-spider-mysql-test/secure-transport?ConnectionName=aws-config01&MasterUserPassword=Password123!" \
+curl -u $SPIDER_AUTH -s "$SPIDER_URL/spider/rdbms/cb-spider-mysql-test/secure-transport?ConnectionName=aws-config01" \
+  -H "X-Master-User-Password: Password123!" \
   | tee secure-transport.json | jq '{RequireSecureTransport, TLSInUse, TLSCipher}'
 
 jq -r '.CACertificate.PEM' secure-transport.json > rds-ca.pem
@@ -212,6 +218,6 @@ For the full verification results and rationale across all 9 CSPs, see the Known
 
 - Avoid `--ssl-mode=REQUIRED` (encryption only, no verification) in production — it's vulnerable to MITM attacks.
 - `CACertificate.PEM` is captured live on every call, so its value can change if the instance's certificate is rotated — if your application caches the CA, re-check it periodically.
-- `MasterUserPassword` is passed as a URL query parameter, so only call this API over a trusted network path to the CB-Spider server (e.g. a TLS-protected management channel).
+- `MasterUserPassword` is passed via the `X-Master-User-Password` header rather than a URL query parameter, so it won't appear in plaintext in access logs — but still only call this API over a trusted network path to the CB-Spider server (e.g. a TLS-protected management channel).
 
 ---
