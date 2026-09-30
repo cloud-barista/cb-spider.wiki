@@ -47,8 +47,11 @@ X-Master-User-Password: {Password}
 | `TLSCipher` | Negotiated cipher suite when `TLSInUse=true` (e.g. `ECDHE-RSA-AES128-GCM-SHA256`, `TLS_AES_256_GCM_SHA384`) |
 | `CACertificate` | The server certificate captured via a live TLS handshake — includes `PEM`, `Subject`, `Issuer`, `NotAfter`, `IsSelfSigned` |
 | `CACertificateError` | Reason the CA capture failed despite `TLSInUse=true` |
+| `RecommendedSSLMode` | The strongest SSL mode the client can actually use — `DISABLED` (TLS unsupported) / `VERIFY_CA` (TLS supported but the server certificate has no SAN) / `VERIFY_IDENTITY` (TLS supported and SAN present). Empty string if the CA capture itself failed (see `CACertificateError`) |
 
 > `CACertificate.PEM` is the top-of-chain certificate the server presents — for some CSPs this is an intermediate CA rather than the ultimate self-signed root (distinguished by `IsSelfSigned`). Either way, it's usable as-is for a client's `--ssl-ca` / `sslrootcert`.
+>
+> `RecommendedSSLMode` maps 1:1 to the `--ssl-mode` values in the [Client Connection Options](#client-connection-options) table below — use it directly and you can skip working out which mode fits from that table.
 
 ### Example Call
 
@@ -71,7 +74,26 @@ curl -u admin:your-secure-password -sX GET \
     "Issuer": "CN=Amazon RDS Root 2019",
     "NotAfter": "2039-08-22T17:08:50Z",
     "IsSelfSigned": false
-  }
+  },
+  "RecommendedSSLMode": "VERIFY_IDENTITY"
+}
+```
+
+**Example response (OpenStack/NHN — TLS supported but the server certificate has no SAN)**
+```json
+{
+  "Engine": "mysql",
+  "RequireSecureTransport": "OFF",
+  "TLSInUse": true,
+  "TLSCipher": "ECDHE-RSA-AES256-GCM-SHA384",
+  "CACertificate": {
+    "PEM": "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----\n",
+    "Subject": "CN=MySQL_Server_8.0_Auto_Generated_CA_Certificate",
+    "Issuer": "CN=MySQL_Server_8.0_Auto_Generated_CA_Certificate",
+    "NotAfter": "2034-01-01T00:00:00Z",
+    "IsSelfSigned": true
+  },
+  "RecommendedSSLMode": "VERIFY_CA"
 }
 ```
 
@@ -97,8 +119,9 @@ sequenceDiagram
     DB-->>Spider: require_secure_transport value
     Spider->>DB: Separate TLS handshake (for certificate capture)
     DB-->>Spider: Server certificate chain
-    Spider-->>Client: RequireSecureTransport, TLSInUse, TLSCipher, CACertificate(PEM)
-    Note over Client: Save as rds-ca.pem,<br/>then use with mysql/application client
+    Note over Spider: Check the server (leaf) certificate's SAN<br/>→ determine RecommendedSSLMode
+    Spider-->>Client: RequireSecureTransport, TLSInUse, TLSCipher, CACertificate(PEM), RecommendedSSLMode
+    Note over Client: Save as rds-ca.pem,<br/>then use RecommendedSSLMode as --ssl-mode
 ```
 
 ---
@@ -106,6 +129,8 @@ sequenceDiagram
 ## Client Connection Options
 
 Once you have the CA certificate, connect from the client (`mysql` CLI, application driver) using one of the following, **weakest to strongest security**:
+
+> You don't have to work out which mode fits — just use the `secure-transport` response's `RecommendedSSLMode` value directly as `--ssl-mode` (`DISABLED`/`VERIFY_CA`/`VERIFY_IDENTITY`).
 
 | Option | `mysql` CLI | Description | Recommendation |
 |---|---|---|---|
@@ -166,9 +191,10 @@ export SPIDER_AUTH=admin:change-your-password
 
 curl -u $SPIDER_AUTH -s "$SPIDER_URL/spider/rdbms/cb-spider-mysql-test/secure-transport?ConnectionName=aws-config01" \
   -H "X-Master-User-Password: Password123!" \
-  | tee secure-transport.json | jq '{RequireSecureTransport, TLSInUse, TLSCipher}'
+  | tee secure-transport.json | jq '{RequireSecureTransport, TLSInUse, TLSCipher, RecommendedSSLMode}'
 
 jq -r '.CACertificate.PEM' secure-transport.json > rds-ca.pem
+SSL_MODE=$(jq -r '.RecommendedSSLMode' secure-transport.json)
 ```
 
 ### 2. Look Up the Endpoint
@@ -178,35 +204,35 @@ curl -u $SPIDER_AUTH -s "$SPIDER_URL/spider/rdbms/cb-spider-mysql-test?Connectio
   | jq -r '.Endpoint'
 ```
 
-### 3. Connect with the mysql CLI (VERIFY_CA — the most practical default)
+### 3. Connect with the mysql CLI (using RecommendedSSLMode as-is)
 
 ```bash
 mysql -h <Endpoint host> -P 3306 -u myadmin -p \
-  --ssl-mode=VERIFY_CA --ssl-ca=rds-ca.pem
+  --ssl-mode=$SSL_MODE --ssl-ca=rds-ca.pem
 ```
 
-If possible, try upgrading to `--ssl-mode=VERIFY_IDENTITY`, and fall back to `VERIFY_CA` if you hit a SAN-related error (`x509: certificate is not valid for any names...`) — see the [Client Connection Options](#client-connection-options) table above.
+If `RecommendedSSLMode` came back as `VERIFY_CA`, the server certificate has no SAN (OpenStack/NHN, etc.) — trying `VERIFY_IDENTITY` will always fail with `x509: certificate is not valid for any names...`, so just use `VERIFY_CA` as given. See the [Client Connection Options](#client-connection-options) table above for details.
 
 ---
 
 ## Checking via AdminWeb
 
-- AdminWeb's RDBMS management page shows the `require_secure_transport` ON/OFF badge directly in the instance list.
-- Clicking **Details** opens an overlay showing `TLSInUse`, `TLSCipher`, PostgreSQL's `pg_hba` rules, and the CA certificate itself (PEM, Subject/Issuer, self-signed status) — all copyable.
+- AdminWeb's RDBMS management page shows the `require_secure_transport` ON/OFF badge directly in the instance list, and hovering over the badge shows `RecommendedSSLMode` as a tooltip.
+- Clicking **Details** opens an overlay showing `TLSInUse`, `TLSCipher`, **Recommended SSL Mode** (color-coded: gray = `DISABLED`, orange = `VERIFY_CA`, green = `VERIFY_IDENTITY`), PostgreSQL's `pg_hba` rules, and the CA certificate itself (PEM, Subject/Issuer, self-signed status) — all copyable. When it's `VERIFY_CA`, a note also explains that `VERIFY_IDENTITY` will always fail due to the missing SAN.
 
 ---
 
 ## CSP-Specific Notes
 
-| CSP | Observed `require_secure_transport` default | TLS supported | Notes |
-|---|:---:|:---:|---|
-| AWS, GCP, OpenStack, NHN | OFF | Yes | TLS is available but not enforced — the client must request it explicitly |
-| Azure, IBM | ON | Yes | TLS is mandatory — plaintext connections are rejected |
-| Alibaba, Tencent, NCP | OFF | **No** | The instance itself doesn't have TLS turned on (Alibaba/Tencent can be enabled separately via the CSP console/API) |
+| CSP | Observed `require_secure_transport` default | TLS supported | RecommendedSSLMode | Notes |
+|---|:---:|:---:|:---:|---|
+| AWS, GCP, Azure, IBM | OFF (AWS/GCP) / ON (Azure/IBM) | Yes | `VERIFY_IDENTITY` | Certificate has a SAN — full verification works |
+| OpenStack, NHN | OFF | Yes | `VERIFY_CA` | Certificate has no SAN — only chain verification works |
+| Alibaba, Tencent, NCP | OFF | **No** | `DISABLED` | The instance itself doesn't have TLS turned on (Alibaba/Tencent can be enabled separately via the CSP console/API) |
 
 > NCP's default private endpoint isn't reachable from outside its VPC right after instance creation — enabling a public IP in the NCP console is required, and it takes about 5 minutes to become reachable afterward. Even once reachable, the instance itself still doesn't support TLS.
 
-- **OpenStack Trove / NHN Cloud RDS**: Both use MySQL's own auto-generated certificate, which has no SAN extension. `VERIFY_IDENTITY` fails structurally (`x509: certificate is not valid for any names...`), but `VERIFY_CA` works fine.
+- **OpenStack Trove / NHN Cloud RDS**: Both use MySQL's own auto-generated certificate, which has no SAN extension. `VERIFY_IDENTITY` fails structurally (`x509: certificate is not valid for any names...`), but `VERIFY_CA` works fine — the `secure-transport` API detects this and reports `RecommendedSSLMode: "VERIFY_CA"` directly, so you don't have to hit the error yourself to find out.
 - **GCP Cloud SQL**: When `Endpoint` is an IP address, the certificate has no IP SAN, but it does have a DNS SAN (`N-<uuid>.<region>.sql.goog`) — when using `VERIFY_IDENTITY`, point the hostname verification target at that DNS SAN instead of the IP.
 - **Alibaba/Tencent/NCP**: The instance itself doesn't support TLS. Alibaba's `rds.ModifyDBInstanceSSL` and Tencent's `cdb.OpenSSL` CSP-native APIs can enable it (CB-Spider doesn't currently use this capability); whether NCP's API offers an equivalent hasn't been confirmed.
 

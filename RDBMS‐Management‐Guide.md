@@ -277,6 +277,7 @@ GET    /spider/rdbms/{Name}/secure-transport   - Get secure transport status (re
 ```
 
 - Reports the target instance's `require_secure_transport` setting, whether TLS is actually in use, and a live-captured CA certificate.
+- Also checks the server certificate's Subject Alternative Name (SAN) presence and reports the strongest usable SSL mode directly via `RecommendedSSLMode` (`DISABLED`/`VERIFY_CA`/`VERIFY_IDENTITY`).
 - For how to connect safely from the `mysql` CLI or an application using this certificate (`VERIFY_CA`/`VERIFY_IDENTITY` modes), see the [Guide to Secure Connection to CB-Spider RDBMS](Guide-to-Secure-Connection-to-CB‐Spider-RDBMS).
 
 <br>
