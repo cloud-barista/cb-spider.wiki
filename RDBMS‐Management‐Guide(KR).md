@@ -278,6 +278,7 @@ GET    /spider/rdbms/{Name}/secure-transport  - Get secure transport status (req
 ```
 
 - 대상 인스턴스의 `require_secure_transport` 설정값, 실제 TLS 사용 여부, 라이브 캡처한 CA 인증서를 확인할 수 있습니다.
+- 서버 인증서의 SAN(Subject Alternative Name) 유무까지 확인해, 클라이언트가 실제로 사용 가능한 가장 강한 SSL 모드를 `RecommendedSSLMode`(`DISABLED`/`VERIFY_CA`/`VERIFY_IDENTITY`) 필드로 바로 알려줍니다.
 - `mysql` CLI나 애플리케이션에서 이 인증서로 `VERIFY_CA`/`VERIFY_IDENTITY` 모드로 안전하게 접속하는 방법은 [RDBMS 보안 접속(TLS) 가이드](Guide-to-Secure-Connection-to-CB‐Spider-RDBMS(KR))를 참고하세요.
 
 <br>

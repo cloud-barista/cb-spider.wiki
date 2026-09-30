@@ -47,8 +47,11 @@ X-Master-User-Password: {Password}
 | `TLSCipher` | `TLSInUse=true`일 때 협상된 암호 스위트 (예: `ECDHE-RSA-AES128-GCM-SHA256`, `TLS_AES_256_GCM_SHA384`) |
 | `CACertificate` | 라이브 TLS 핸드셰이크로 캡처한 서버 인증서 — `PEM`, `Subject`, `Issuer`, `NotAfter`, `IsSelfSigned` 포함 |
 | `CACertificateError` | `TLSInUse=true`인데 CA 캡처에 실패한 경우의 사유 |
+| `RecommendedSSLMode` | 클라이언트가 실제로 사용 가능한 가장 강한 SSL 모드 — `DISABLED`(TLS 미지원) / `VERIFY_CA`(TLS 지원하나 서버 인증서에 SAN 없음) / `VERIFY_IDENTITY`(TLS 지원 + SAN 있음). CA 캡처 자체가 실패하면(`CACertificateError` 참고) 빈 문자열 |
 
 > `CACertificate.PEM`은 서버가 제시하는 체인의 최상단 인증서입니다 — 일부 CSP는 이것이 자체 서명된 루트가 아니라 중간(intermediate) CA일 수 있습니다(`IsSelfSigned`로 구분). 어느 쪽이든 클라이언트의 `--ssl-ca`/`sslrootcert`로 그대로 사용 가능합니다.
+>
+> `RecommendedSSLMode`는 아래 [클라이언트 연결 옵션](#클라이언트-연결-옵션) 표의 `--ssl-mode` 값과 1:1로 대응합니다 — 이 값을 그대로 사용하면 아래 표를 직접 따져볼 필요 없이 가장 안전한 모드로 바로 접속할 수 있습니다.
 
 ### 호출 예시
 
@@ -71,7 +74,26 @@ curl -u admin:your-secure-password -sX GET \
     "Issuer": "CN=Amazon RDS Root 2019",
     "NotAfter": "2039-08-22T17:08:50Z",
     "IsSelfSigned": false
-  }
+  },
+  "RecommendedSSLMode": "VERIFY_IDENTITY"
+}
+```
+
+**예시 응답 (OpenStack/NHN — TLS는 지원하나 서버 인증서에 SAN 없음)**
+```json
+{
+  "Engine": "mysql",
+  "RequireSecureTransport": "OFF",
+  "TLSInUse": true,
+  "TLSCipher": "ECDHE-RSA-AES256-GCM-SHA384",
+  "CACertificate": {
+    "PEM": "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----\n",
+    "Subject": "CN=MySQL_Server_8.0_Auto_Generated_CA_Certificate",
+    "Issuer": "CN=MySQL_Server_8.0_Auto_Generated_CA_Certificate",
+    "NotAfter": "2034-01-01T00:00:00Z",
+    "IsSelfSigned": true
+  },
+  "RecommendedSSLMode": "VERIFY_CA"
 }
 ```
 
@@ -97,8 +119,9 @@ sequenceDiagram
     DB-->>Spider: require_secure_transport 값
     Spider->>DB: 별도 TLS 핸드셰이크 (인증서 캡처용)
     DB-->>Spider: 서버 인증서 체인
-    Spider-->>Client: RequireSecureTransport, TLSInUse, TLSCipher, CACertificate(PEM)
-    Note over Client: rds-ca.pem으로 저장 후<br/>mysql/애플리케이션 클라이언트에 사용
+    Note over Spider: 서버(leaf) 인증서의 SAN 유무 확인<br/>→ RecommendedSSLMode 결정
+    Spider-->>Client: RequireSecureTransport, TLSInUse, TLSCipher, CACertificate(PEM), RecommendedSSLMode
+    Note over Client: rds-ca.pem으로 저장 후<br/>RecommendedSSLMode 값을 --ssl-mode로 사용
 ```
 
 ---
@@ -106,6 +129,8 @@ sequenceDiagram
 ## 클라이언트 연결 옵션
 
 CA 인증서를 확보했다면, 클라이언트(`mysql` CLI, 애플리케이션 드라이버)에서 다음 중 하나로 접속합니다. **보안이 약한 것 → 강한 것** 순:
+
+> 어떤 모드를 골라야 할지 직접 판단할 필요 없이, `secure-transport` 응답의 `RecommendedSSLMode` 값을 그대로 `--ssl-mode`에 사용하면 됩니다 (`DISABLED`/`VERIFY_CA`/`VERIFY_IDENTITY`).
 
 | 옵션 | `mysql` CLI | 설명 | 권장 |
 |---|---|---|---|
@@ -166,9 +191,10 @@ export SPIDER_AUTH=admin:change-your-password
 
 curl -u $SPIDER_AUTH -s "$SPIDER_URL/spider/rdbms/cb-spider-mysql-test/secure-transport?ConnectionName=aws-config01" \
   -H "X-Master-User-Password: Password123!" \
-  | tee secure-transport.json | jq '{RequireSecureTransport, TLSInUse, TLSCipher}'
+  | tee secure-transport.json | jq '{RequireSecureTransport, TLSInUse, TLSCipher, RecommendedSSLMode}'
 
 jq -r '.CACertificate.PEM' secure-transport.json > rds-ca.pem
+SSL_MODE=$(jq -r '.RecommendedSSLMode' secure-transport.json)
 ```
 
 ### 2. Endpoint 확인
@@ -178,35 +204,35 @@ curl -u $SPIDER_AUTH -s "$SPIDER_URL/spider/rdbms/cb-spider-mysql-test?Connectio
   | jq -r '.Endpoint'
 ```
 
-### 3. mysql CLI로 접속 (VERIFY_CA — 가장 실용적인 기본값)
+### 3. mysql CLI로 접속 (RecommendedSSLMode 그대로 사용)
 
 ```bash
 mysql -h <Endpoint 호스트> -P 3306 -u myadmin -p \
-  --ssl-mode=VERIFY_CA --ssl-ca=rds-ca.pem
+  --ssl-mode=$SSL_MODE --ssl-ca=rds-ca.pem
 ```
 
-가능하다면 `--ssl-mode=VERIFY_IDENTITY`로 격상해서 시도해보고, SAN 관련 에러(`x509: certificate is not valid for any names...`)가 나오면 `VERIFY_CA`로 되돌리세요 — 위 [클라이언트 연결 옵션](#클라이언트-연결-옵션) 표 참고.
+`RecommendedSSLMode`가 `VERIFY_CA`로 나왔다면 서버 인증서에 SAN이 없다는 뜻입니다(OpenStack/NHN 등) — `VERIFY_IDENTITY`로 접속을 시도하면 `x509: certificate is not valid for any names...` 에러로 항상 실패하니 `VERIFY_CA`를 그대로 사용하세요. 자세한 내용은 위 [클라이언트 연결 옵션](#클라이언트-연결-옵션) 표 참고.
 
 ---
 
 ## AdminWeb에서 확인하기
 
-- AdminWeb의 RDBMS 관리 페이지는 인스턴스 목록에서 `require_secure_transport` ON/OFF 배지를 바로 보여줍니다.
-- **상세 정보** 버튼을 클릭하면 오버레이 창에서 `TLSInUse`, `TLSCipher`, PostgreSQL의 `pg_hba` 규칙, 그리고 CA 인증서(PEM, Subject/Issuer, 자체 서명 여부)까지 확인 및 복사할 수 있습니다.
+- AdminWeb의 RDBMS 관리 페이지는 인스턴스 목록에서 `require_secure_transport` ON/OFF 배지를 바로 보여주며, 배지에 마우스를 올리면 `RecommendedSSLMode`가 툴팁으로 표시됩니다.
+- **상세 정보** 버튼을 클릭하면 오버레이 창에서 `TLSInUse`, `TLSCipher`, **Recommended SSL Mode**(색상으로 구분: 회색=`DISABLED`, 주황=`VERIFY_CA`, 녹색=`VERIFY_IDENTITY`), PostgreSQL의 `pg_hba` 규칙, 그리고 CA 인증서(PEM, Subject/Issuer, 자체 서명 여부)까지 확인 및 복사할 수 있습니다. `VERIFY_CA`인 경우 SAN 부재로 인해 `VERIFY_IDENTITY`가 항상 실패한다는 안내 문구도 함께 표시됩니다.
 
 ---
 
 ## CSP별 참고사항
 
-| CSP | require_secure_transport 기본값(관측) | TLS 지원 | 비고 |
-|---|:---:|:---:|---|
-| AWS, GCP, OpenStack, NHN | OFF | 지원 | TLS는 가능하지만 강제는 아님 — 클라이언트가 직접 TLS를 요청해야 함 |
-| Azure, IBM | ON | 지원 | TLS 필수 — 평문 접속은 거부됨 |
-| Alibaba, Tencent, NCP | OFF | **미지원** | 인스턴스 자체가 TLS를 켜지 않은 상태 (Alibaba/Tencent는 CSP 콘솔/API로 별도 활성화 가능) |
+| CSP | require_secure_transport 기본값(관측) | TLS 지원 | RecommendedSSLMode | 비고 |
+|---|:---:|:---:|:---:|---|
+| AWS, GCP, Azure, IBM | OFF(AWS/GCP) / ON(Azure/IBM) | 지원 | `VERIFY_IDENTITY` | 인증서에 SAN 있음 — 완전 검증 가능 |
+| OpenStack, NHN | OFF | 지원 | `VERIFY_CA` | 인증서에 SAN 없음 — 체인 검증까지만 가능 |
+| Alibaba, Tencent, NCP | OFF | **미지원** | `DISABLED` | 인스턴스 자체가 TLS를 켜지 않은 상태 (Alibaba/Tencent는 CSP 콘솔/API로 별도 활성화 가능) |
 
 > NCP는 기본 사설 엔드포인트로는 인스턴스 생성 직후 외부 접근이 안 됩니다 — NCP 콘솔에서 Public IP 설정 후 약 5분 경과해야 접근 가능하며, 접근 가능해진 뒤에도 TLS 자체는 지원하지 않는 상태입니다.
 
-- **OpenStack Trove / NHN Cloud RDS**: MySQL 자체 자동 생성 인증서를 사용하며, 이 인증서에는 SAN 확장이 없습니다. `VERIFY_IDENTITY`는 구조적으로 실패하지만(`x509: certificate is not valid for any names...`), `VERIFY_CA`는 정상 동작합니다.
+- **OpenStack Trove / NHN Cloud RDS**: MySQL 자체 자동 생성 인증서를 사용하며, 이 인증서에는 SAN 확장이 없습니다. `VERIFY_IDENTITY`는 구조적으로 실패하지만(`x509: certificate is not valid for any names...`), `VERIFY_CA`는 정상 동작합니다 — `secure-transport` API가 이를 감지해 `RecommendedSSLMode: "VERIFY_CA"`로 바로 알려주므로, 직접 에러를 겪어보지 않아도 됩니다.
 - **GCP Cloud SQL**: Endpoint가 IP 주소일 때 인증서에 IP SAN은 없지만 DNS SAN(`N-<uuid>.<region>.sql.goog`)은 있습니다 — `VERIFY_IDENTITY` 사용 시 호스트명 검증 대상을 IP 대신 이 DNS SAN으로 지정해야 합니다.
 - **Alibaba/Tencent/NCP**: 인스턴스 자체가 TLS를 지원하지 않는 상태입니다. Alibaba는 `rds.ModifyDBInstanceSSL`, Tencent는 `cdb.OpenSSL` CSP 네이티브 API로 활성화할 수 있습니다(CB-Spider는 현재 이 기능을 사용하지 않음). NCP는 해당 기능의 CSP API 지원 여부가 아직 확인되지 않았습니다.
 
