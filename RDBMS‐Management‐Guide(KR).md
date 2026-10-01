@@ -145,12 +145,12 @@ CB-Spider가 추상화하는 각 CSP의 실제 관리형 DB 서비스명과 Cons
 
 | CSP | 구현 방식 | 비고 |
 |:---:|:---------|:-----|
-| AWS | SQL 직접 실행 | `MasterUserPassword`로 접속해 `CREATE`/`DROP DATABASE` 실행 |
+| AWS | SQL 직접 실행 | `MasterUserName`/`MasterUserPassword`로 접속해 `CREATE`/`DROP DATABASE` 실행 |
 | Azure | CSP 네이티브 API | Azure MySQL Flexible Server SDK |
 | GCP | CSP 네이티브 API | Google Cloud SQL Admin API |
 | Alibaba | CSP 네이티브 API | Alibaba Cloud RDS SDK |
 | Tencent | CSP 네이티브 API | Tencent Cloud MySQL SDK |
-| IBM | SQL 직접 실행 | `MasterUserPassword`로 접속해 SQL 실행 |
+| IBM | SQL 직접 실행 | `MasterUserName`/`MasterUserPassword`로 접속해 SQL 실행 |
 | OpenStack | CSP 네이티브 API | OpenStack Trove API |
 | NCP | CSP 네이티브 API | NCP Cloud MySQL API |
 | NHN | CSP 네이티브 API | NHN Cloud RDS API |
@@ -211,7 +211,7 @@ CB-Spider가 추상화하는 각 CSP의 실제 관리형 DB 서비스명과 Cons
 
 | CSP | 구현 방식 | 비고 |
 |:---:|:---------|:-----|
-| AWS | SQL 직접 실행 | `MasterUserPassword`로 접속해 `CREATE`/`DROP DATABASE` 실행 |
+| AWS | SQL 직접 실행 | `MasterUserName`/`MasterUserPassword`로 접속해 `CREATE`/`DROP DATABASE` 실행 |
 | Alibaba | CSP 네이티브 API | Alibaba Cloud RDS SDK |
 | OpenStack | CSP 네이티브 API | OpenStack Trove API |
 | NHN | CSP 네이티브 API | MySQL과 동일 |
@@ -400,7 +400,7 @@ GET    /spider/rdbms/{Name}/secure-transport  - Get secure transport status (req
 
 5. 내부 데이터베이스 관리
 - 데이터베이스 목록/생성/삭제 API 활용
-- CSP/드라이버의 내부 구현 경로에 따라 MasterUserPassword를 추가로 요구할 수 있음 — Create/Delete(POST/DELETE)는 요청 본문(Body), List(GET)는 `X-Master-User-Password` 헤더로 전달
+- CSP/드라이버의 내부 구현 경로에 따라 MasterUserName/MasterUserPassword를 추가로 요구할 수 있음(2번 단계에서 설정한 값) — Create/Delete(POST/DELETE)는 요청 본문(Body), List(GET)는 `X-Master-User-Name`/`X-Master-User-Password` 헤더로 전달
 
 6. 인스턴스 삭제
 - DELETE /spider/rdbms/{Name} 호출 시 Body에 ConnectionName 전달
@@ -480,12 +480,14 @@ curl -u admin:your-secure-password -sX POST \
   -d '{
     "ConnectionName": "aws-config01",
     "DatabaseName": "mydb",
+    "MasterUserName": "myadmin",
     "MasterUserPassword": "Password123!"
   }' | jq
 
 # List Databases
 curl -u admin:your-secure-password -sX GET \
   "http://localhost:1024/spider/rdbms/cb-spider-mysql-test/databases?ConnectionName=aws-config01" \
+  -H "X-Master-User-Name: myadmin" \
   -H "X-Master-User-Password: Password123!" | jq
 
 # Delete Database
@@ -494,9 +496,11 @@ curl -u admin:your-secure-password -sX DELETE \
   -H 'Content-Type: application/json' \
   -d '{
     "ConnectionName": "aws-config01",
+    "MasterUserName": "myadmin",
     "MasterUserPassword": "Password123!"
   }' | jq
 ```
+> `MasterUserName`/`MasterUserPassword`는 인스턴스 생성(9.2/9.3) 시 설정한 값입니다.
 
 #### 9.6 RDBMS 인스턴스 삭제
 

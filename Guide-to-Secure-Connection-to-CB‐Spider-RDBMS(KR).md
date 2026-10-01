@@ -30,10 +30,11 @@ CB-Spider는 표준 SQL로 대상 RDBMS 인스턴스의 TLS 설정을 확인하�
 
 ```
 GET /spider/rdbms/{Name}/secure-transport?ConnectionName={ConnectionName}
+X-Master-User-Name: {MasterUserName}
 X-Master-User-Password: {Password}
 ```
 
-> `MasterUserPassword`는 URL 쿼리 파라미터가 아니라 `X-Master-User-Password` HTTP 헤더로 전달합니다 — 프록시/웹서버/APM 도구의 접근 로그에 URL이 평문으로 기록되어 비밀번호가 노출되는 것을 막기 위함입니다.
+> `MasterUserName`/`MasterUserPassword`는 URL 쿼리 파라미터가 아니라 `X-Master-User-Name`/`X-Master-User-Password` HTTP 헤더로 전달합니다 — 프록시/웹서버/APM 도구의 접근 로그에 URL이 평문으로 기록되어 노출되는 것을 막기 위함입니다. 둘 다 필수입니다 — RDBMS 인스턴스 생성 시 설정한 값을 그대로 다시 전달해야 합니다.
 
 ### 응답 필드
 
@@ -58,6 +59,7 @@ X-Master-User-Password: {Password}
 ```bash
 curl -u admin:your-secure-password -sX GET \
   "http://localhost:1024/spider/rdbms/cb-spider-mysql-test/secure-transport?ConnectionName=aws-config01" \
+  -H "X-Master-User-Name: myadmin" \
   -H "X-Master-User-Password: Password123!" | jq
 ```
 
@@ -102,6 +104,7 @@ curl -u admin:your-secure-password -sX GET \
 ```bash
 curl -u admin:your-secure-password -sX GET \
   "http://localhost:1024/spider/rdbms/cb-spider-mysql-test/secure-transport?ConnectionName=aws-config01" \
+  -H "X-Master-User-Name: myadmin" \
   -H "X-Master-User-Password: Password123!" \
   | jq -r '.CACertificate.PEM' > rds-ca.pem
 ```
@@ -190,6 +193,7 @@ export SPIDER_URL=http://localhost:1024
 export SPIDER_AUTH=admin:change-your-password
 
 curl -u $SPIDER_AUTH -s "$SPIDER_URL/spider/rdbms/cb-spider-mysql-test/secure-transport?ConnectionName=aws-config01" \
+  -H "X-Master-User-Name: myadmin" \
   -H "X-Master-User-Password: Password123!" \
   | tee secure-transport.json | jq '{RequireSecureTransport, TLSInUse, TLSCipher, RecommendedSSLMode}'
 
@@ -217,7 +221,7 @@ mysql -h <Endpoint 호스트> -P 3306 -u myadmin -p \
 
 ## AdminWeb에서 확인하기
 
-- AdminWeb의 RDBMS 관리 페이지는 인스턴스 목록에서 `require_secure_transport` ON/OFF 배지를 바로 보여주며, 배지에 마우스를 올리면 `RecommendedSSLMode`가 툴팁으로 표시됩니다.
+- RDBMS 인스턴스의 상세 패널을 열어 **User**와 **Password**(생성 시 설정한 `MasterUserName`/`MasterUserPassword`)를 입력하고 **Connect**를 클릭하세요. 연결에 성공하면 AdminWeb이 자동으로 secure-transport 점검을 실행해 `require_secure_transport` ON/OFF 배지를 보여주며, 배지에 마우스를 올리면 `RecommendedSSLMode`가 툴팁으로 표시됩니다.
 - **상세 정보** 버튼을 클릭하면 오버레이 창에서 `TLSInUse`, `TLSCipher`, **Recommended SSL Mode**(색상으로 구분: 회색=`DISABLED`, 주황=`VERIFY_CA`, 녹색=`VERIFY_IDENTITY`), PostgreSQL의 `pg_hba` 규칙, 그리고 CA 인증서(PEM, Subject/Issuer, 자체 서명 여부)까지 확인 및 복사할 수 있습니다. `VERIFY_CA`인 경우 SAN 부재로 인해 `VERIFY_IDENTITY`가 항상 실패한다는 안내 문구도 함께 표시됩니다.
 
 ---
@@ -244,6 +248,6 @@ mysql -h <Endpoint 호스트> -P 3306 -u myadmin -p \
 
 - 운영 환경에서는 `--ssl-mode=REQUIRED`(암호화만, 검증 없음) 사용을 피하세요 — MITM 공격에 취약합니다.
 - `CACertificate.PEM`은 매 호출마다 라이브 캡처되므로, 인스턴스의 인증서가 교체되면 값이 바뀔 수 있습니다 — 애플리케이션에서 CA를 캐시한다면 주기적으로 재확인하세요.
-- `MasterUserPassword`는 URL 쿼리 파라미터가 아니라 `X-Master-User-Password` 헤더로 전달되어 접근 로그에 평문으로 남지 않지만, 이 API는 여전히 CB-Spider 서버와의 신뢰된 네트워크 경로(TLS로 보호된 관리 채널 등)에서만 호출하세요.
+- `MasterUserName`/`MasterUserPassword`는 URL 쿼리 파라미터가 아니라 `X-Master-User-Name`/`X-Master-User-Password` 헤더로 전달되어 접근 로그에 평문으로 남지 않지만, 이 API는 여전히 CB-Spider 서버와의 신뢰된 네트워크 경로(TLS로 보호된 관리 채널 등)에서만 호출하세요.
 
 ---

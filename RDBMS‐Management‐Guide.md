@@ -145,12 +145,12 @@ The actual managed-DB service name and Console link for each CSP that CB-Spider 
 
 | CSP | Implementation | Notes |
 |:---:|:--------------|:------|
-| AWS | SQL fallback | Direct SQL (`CREATE`/`DROP DATABASE`) via `MasterUserPassword` |
+| AWS | SQL fallback | Direct SQL (`CREATE`/`DROP DATABASE`) via `MasterUserName`/`MasterUserPassword` |
 | Azure | CSP-native API | Azure MySQL Flexible Server SDK |
 | GCP | CSP-native API | Google Cloud SQL Admin API |
 | Alibaba | CSP-native API | Alibaba Cloud RDS SDK |
 | Tencent | CSP-native API | Tencent Cloud MySQL SDK |
-| IBM | SQL fallback | Direct SQL via `MasterUserPassword` |
+| IBM | SQL fallback | Direct SQL via `MasterUserName`/`MasterUserPassword` |
 | OpenStack | CSP-native API | OpenStack Trove API |
 | NCP | CSP-native API | NCP Cloud MySQL/PostgreSQL API |
 | NHN | CSP-native API | NHN Cloud RDS API |
@@ -210,7 +210,7 @@ The actual managed-DB service name and Console link for each CSP that CB-Spider 
 
 | CSP | Implementation | Notes |
 |:---:|:--------------|:------|
-| AWS | SQL fallback | Direct SQL (`CREATE`/`DROP DATABASE`) via `MasterUserPassword` |
+| AWS | SQL fallback | Direct SQL (`CREATE`/`DROP DATABASE`) via `MasterUserName`/`MasterUserPassword` |
 | Alibaba | CSP-native API | Alibaba Cloud RDS SDK |
 | OpenStack | CSP-native API | OpenStack Trove API |
 | NHN | CSP-native API | Same as MySQL |
@@ -399,7 +399,7 @@ This flow applies equally to both `mysql` and `mariadb` requests; only the CSP c
 
 5. Manage Databases Inside the RDBMS
 - Use the database list/create/delete APIs.
-- Depending on the CSP/driver implementation path, `MasterUserPassword` may additionally be required — Create/Delete (POST/DELETE) take it in the request body, List (GET) takes it via the `X-Master-User-Password` header.
+- Depending on the CSP/driver implementation path, `MasterUserName`/`MasterUserPassword` may additionally be required (the ones you set in step 2) — Create/Delete (POST/DELETE) take them in the request body, List (GET) takes them via the `X-Master-User-Name`/`X-Master-User-Password` headers.
 
 6. Delete the Instance
 - Call `DELETE /spider/rdbms/{Name}` with `ConnectionName` in the request body.
@@ -479,12 +479,14 @@ curl -u admin:your-secure-password -sX POST \
   -d '{
     "ConnectionName": "aws-config01",
     "DatabaseName": "mydb",
+    "MasterUserName": "myadmin",
     "MasterUserPassword": "Password123!"
   }' | jq
 
 # List Databases
 curl -u admin:your-secure-password -sX GET \
   "http://localhost:1024/spider/rdbms/cb-spider-mysql-test/databases?ConnectionName=aws-config01" \
+  -H "X-Master-User-Name: myadmin" \
   -H "X-Master-User-Password: Password123!" | jq
 
 # Delete Database
@@ -493,9 +495,11 @@ curl -u admin:your-secure-password -sX DELETE \
   -H 'Content-Type: application/json' \
   -d '{
     "ConnectionName": "aws-config01",
+    "MasterUserName": "myadmin",
     "MasterUserPassword": "Password123!"
   }' | jq
 ```
+> `MasterUserName`/`MasterUserPassword` here are the ones you set when creating the instance (9.2/9.3).
 
 #### 9.6 Delete RDBMS Instance
 

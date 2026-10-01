@@ -30,10 +30,11 @@ CB-Spider provides an API that checks a target RDBMS instance's TLS configuratio
 
 ```
 GET /spider/rdbms/{Name}/secure-transport?ConnectionName={ConnectionName}
+X-Master-User-Name: {MasterUserName}
 X-Master-User-Password: {Password}
 ```
 
-> `MasterUserPassword` is passed via the `X-Master-User-Password` HTTP header rather than a URL query parameter, to avoid it being logged in plaintext by proxies, web servers, or APM tools that record request URLs.
+> `MasterUserName`/`MasterUserPassword` are passed via the `X-Master-User-Name`/`X-Master-User-Password` HTTP headers rather than URL query parameters, to avoid them being logged in plaintext by proxies, web servers, or APM tools that record request URLs. Both are required: supply the same values you set when creating the RDBMS instance.
 
 ### Response Fields
 
@@ -58,6 +59,7 @@ X-Master-User-Password: {Password}
 ```bash
 curl -u admin:your-secure-password -sX GET \
   "http://localhost:1024/spider/rdbms/cb-spider-mysql-test/secure-transport?ConnectionName=aws-config01" \
+  -H "X-Master-User-Name: myadmin" \
   -H "X-Master-User-Password: Password123!" | jq
 ```
 
@@ -102,6 +104,7 @@ curl -u admin:your-secure-password -sX GET \
 ```bash
 curl -u admin:your-secure-password -sX GET \
   "http://localhost:1024/spider/rdbms/cb-spider-mysql-test/secure-transport?ConnectionName=aws-config01" \
+  -H "X-Master-User-Name: myadmin" \
   -H "X-Master-User-Password: Password123!" \
   | jq -r '.CACertificate.PEM' > rds-ca.pem
 ```
@@ -190,6 +193,7 @@ export SPIDER_URL=http://localhost:1024
 export SPIDER_AUTH=admin:change-your-password
 
 curl -u $SPIDER_AUTH -s "$SPIDER_URL/spider/rdbms/cb-spider-mysql-test/secure-transport?ConnectionName=aws-config01" \
+  -H "X-Master-User-Name: myadmin" \
   -H "X-Master-User-Password: Password123!" \
   | tee secure-transport.json | jq '{RequireSecureTransport, TLSInUse, TLSCipher, RecommendedSSLMode}'
 
@@ -217,7 +221,7 @@ If `RecommendedSSLMode` came back as `VERIFY_CA`, the server certificate has no 
 
 ## Checking via AdminWeb
 
-- AdminWeb's RDBMS management page shows the `require_secure_transport` ON/OFF badge directly in the instance list, and hovering over the badge shows `RecommendedSSLMode` as a tooltip.
+- Open an RDBMS instance's detail panel, enter its **User** and **Password** (the `MasterUserName`/`MasterUserPassword` set at creation), then click **Connect**. On success, AdminWeb automatically runs the secure-transport check and shows the `require_secure_transport` ON/OFF badge, with `RecommendedSSLMode` as a tooltip on hover.
 - Clicking **Details** opens an overlay showing `TLSInUse`, `TLSCipher`, **Recommended SSL Mode** (color-coded: gray = `DISABLED`, orange = `VERIFY_CA`, green = `VERIFY_IDENTITY`), PostgreSQL's `pg_hba` rules, and the CA certificate itself (PEM, Subject/Issuer, self-signed status) — all copyable. When it's `VERIFY_CA`, a note also explains that `VERIFY_IDENTITY` will always fail due to the missing SAN.
 
 ---
@@ -244,6 +248,6 @@ For the full verification results and rationale across all 9 CSPs, see the Known
 
 - Avoid `--ssl-mode=REQUIRED` (encryption only, no verification) in production — it's vulnerable to MITM attacks.
 - `CACertificate.PEM` is captured live on every call, so its value can change if the instance's certificate is rotated — if your application caches the CA, re-check it periodically.
-- `MasterUserPassword` is passed via the `X-Master-User-Password` header rather than a URL query parameter, so it won't appear in plaintext in access logs — but still only call this API over a trusted network path to the CB-Spider server (e.g. a TLS-protected management channel).
+- `MasterUserName`/`MasterUserPassword` are passed via the `X-Master-User-Name`/`X-Master-User-Password` headers rather than URL query parameters, so they won't appear in plaintext in access logs — but still only call this API over a trusted network path to the CB-Spider server (e.g. a TLS-protected management channel).
 
 ---
