@@ -327,6 +327,40 @@ POST /spider/rdbms/{Name}/databases   - Accepts optional Charset/Collation field
 - CB-Spider does not validate either value against a fixed list — it passes them straight through to the CSP API or SQL engine, which returns its own error if the value isn't recognized.
 - How each CSP actually applies these values (native API, direct SQL, or a stored procedure) and what preconditions apply (e.g. NHN requires enabling Direct Control beforehand) differ significantly — see the [Guide to Charset and Collation for CB-Spider RDBMS](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS) for full per-CSP behavior, caveats, observed results, and call examples.
 
+**CB-Spider Charset/Collation Support per CSP**
+
+<MySQL>
+
+| CSP | CharSet | Collation | Notes |
+|:---:|:---:|:---:|---|
+| AWS RDS | O | O | |
+| IBM Cloud Databases | O | O | |
+| Azure MySQL Flexible Server | O | O | |
+| GCP Cloud SQL | O | O | |
+| OpenStack Trove | O | O | |
+| Alibaba RDS | O | O | |
+| Tencent CDB | O | O | |
+| NCP Cloud DB | O | O | |
+| NHN RDS | O | O | Available once Direct Control is enabled for the DB instance in the NHN Console |
+
+<MariaDB>
+
+| CSP | CharSet | Collation | Notes |
+|:---:|:---:|:---:|---|
+| AWS RDS | O | O | |
+| Alibaba RDS | O | X | |
+| OpenStack Trove | O | O | |
+| NHN RDS | O | O | Available once Direct Control is enabled for the DB instance in the NHN Console |
+
+> Alibaba RDS (MariaDB) is marked X for Collation because Alibaba's own API documents `CollationName` as MySQL-instances-only, and CB-Spider explicitly rejects it with a clear error on MariaDB instead of silently ignoring it. All other O/X values reflect actual observed results from the charset-test/collation-test suites.
+
+**NHN Console: How to Enable Direct Control**
+
+1. RDS for MySQL (or MariaDB): select the target DB instance → switch to **"Group"** view (reselect it even if it's already showing "Group")
+2. Click **"Edit"** → set **"DB Schema & User Control"**: **"Direct Control"** to **"Enabled"**
+
+> ⚠️ Enabling this grants broad privileges to every currently existing user, and it is irreversible (disabling it again does not revoke privileges already granted). See the NHN notes in the [Guide to Charset and Collation for CB-Spider RDBMS](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS) for details.
+
 <br>
 
 ### 7. Key Request and Response Fields

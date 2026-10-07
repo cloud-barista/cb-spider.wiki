@@ -328,6 +328,40 @@ POST /spider/rdbms/{Name}/databases   - DatabaseName 외 Charset/Collation(선�
 - CB-Spider는 두 값을 고정된 목록으로 검증하지 않고 CSP API 또는 SQL 엔진에 그대로 전달합니다 — 엔진이 인식하지 못하는 값은 엔진 자체 에러로 그대로 반환됩니다.
 - CSP마다 실제 적용 방식(네이티브 API / SQL 직접 실행 / 저장 프로시저)과 전제조건(예: NHN은 콘솔에서 Direct Control 사전 활성화 필요)이 다릅니다 — 자세한 CSP별 동작·제약·실측 결과와 호출 예시는 [RDBMS Database Charset/Collation 가이드](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS(KR))를 참고하세요.
 
+**CSP별 CB-Spider Charset/Collation 제공 현황**
+
+<MySQL>
+
+| CSP | CharSet | Collation | 비고 |
+|:---:|:---:|:---:|---|
+| AWS RDS | O | O | |
+| IBM Cloud Databases | O | O | |
+| Azure MySQL Flexible Server | O | O | |
+| GCP Cloud SQL | O | O | |
+| OpenStack Trove | O | O | |
+| Alibaba RDS | O | O | |
+| Tencent CDB | O | O | |
+| NCP Cloud DB | O | O | |
+| NHN RDS | O | O | NHN Console에서 DB Instance의 Direct Control 활성화시 가능 |
+
+<MariaDB>
+
+| CSP | CharSet | Collation | 비고 |
+|:---:|:---:|:---:|---|
+| AWS RDS | O | O | |
+| Alibaba RDS | O | X | |
+| OpenStack Trove | O | O | |
+| NHN RDS | O | O | NHN Console에서 DB Instance의 Direct Control 활성화시 가능 |
+
+> Alibaba RDS(MariaDB)의 Collation은 공식 API가 "MySQL instances only"로 명시하고 있고 CB-Spider도 이를 명확한 에러로 거부하도록 구현되어 있어 X로 표기했습니다. 그 외 CSP/항목의 O/X는 실측 테스트(charset-test/collation-test) 결과 기준입니다.
+
+**NHN Console: Direct Control 활성화 방법**
+
+1. RDS for MySQL(또는 MariaDB): 대상 DB 인스턴스 선택 → **'그룹'** 보기 선택 ('그룹'으로 표시되어 있어도 다시 한번 선택 필요)
+2. **'수정'** 메뉴 클릭 → **'DB 스키마 & 사용자 제어'**: **'직접 제어'**: **'사용'**으로 설정
+
+> ⚠️ 활성화 시 현재 생성된 모든 사용자에게 광범위한 권한이 부여되며, 비가역적입니다(재비활성화해도 이미 부여된 권한은 자동 회수되지 않음). 자세한 내용은 [RDBMS Database Charset/Collation 가이드](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS(KR))의 NHN 참고사항을 확인하세요.
+
 <br>
 
 ### 7. 요청/응답 주요 필드 규격
