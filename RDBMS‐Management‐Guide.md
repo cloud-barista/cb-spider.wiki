@@ -320,46 +320,53 @@ GET    /spider/rdbms/{Name}/secure-transport   - Get secure transport status (re
 #### 6.6 Specifying Charset/Collation When Creating a Database
 
 ```
-POST /spider/rdbms/{Name}/databases   - Accepts optional Charset/Collation fields alongside DatabaseName
+POST   /spider/rdbms/{Name}/databases         - Create database (DatabaseName + optional: Charset, Collation)
 ```
 
-- The database create request accepts optional `Charset`/`Collation` fields (valid for `mysql`/`mariadb` engines only).
-- CB-Spider does not validate either value against a fixed list — it passes them straight through to the CSP API or SQL engine, which returns its own error if the value isn't recognized.
-- How each CSP actually applies these values (native API, direct SQL, or a stored procedure) and what preconditions apply (e.g. NHN requires enabling Direct Control beforehand) differ significantly — see the [Guide to Charset and Collation for CB-Spider RDBMS](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS) for full per-CSP behavior, caveats, observed results, and call examples.
+- **Applicable engines**: valid for `mysql` and `mariadb` only.
+- **Value validation**: CB-Spider does not validate the values; it passes them straight through to the CSP API or SQL engine.
+  - Values the engine does not recognize are returned as the engine's own error.
+- **Per-CSP differences**: the apply method (native API / direct SQL / stored procedure) and preconditions differ by CSP.
+  - For per-CSP behavior, caveats, observed results, and call examples, see the [Guide to Charset and Collation for CB-Spider RDBMS](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS).
 
-**CB-Spider Charset/Collation Support per CSP**
+**[CB-Spider Charset/Collation Support per CSP]**
 
-<MySQL>
+- **MySQL**
 
-| CSP | CharSet | Collation | Notes |
-|:---:|:---:|:---:|---|
-| AWS RDS | O | O | |
-| IBM Cloud Databases | O | O | |
-| Azure MySQL Flexible Server | O | O | |
-| GCP Cloud SQL | O | O | |
-| OpenStack Trove | O | O | |
-| Alibaba RDS | O | O | |
-| Tencent CDB | O | O | |
-| NCP Cloud DB | O | O | |
-| NHN RDS | O | O | Available once Direct Control is enabled for the DB instance in the NHN Console |
+  | CSP | Charset | Collation | Notes |
+  |:---|:---:|:---:|:---|
+  | AWS RDS | O | O | |
+  | IBM Cloud Databases | O | O | |
+  | Azure MySQL Flexible Server | O | O | |
+  | GCP Cloud SQL | O | O | |
+  | OpenStack Trove | O | O | |
+  | Alibaba RDS | O | O | |
+  | Tencent CDB | O | O | |
+  | NCP Cloud DB | O | O | |
+  | NHN RDS | O | O | Requires Direct Control to be enabled (see below) |
 
-<MariaDB>
+- **MariaDB**
 
-| CSP | CharSet | Collation | Notes |
-|:---:|:---:|:---:|---|
-| AWS RDS | O | O | |
-| Alibaba RDS | O | X | |
-| OpenStack Trove | O | O | |
-| NHN RDS | O | O | Available once Direct Control is enabled for the DB instance in the NHN Console |
+  | CSP | Charset | Collation | Notes |
+  |:---|:---:|:---:|:---|
+  | AWS RDS | O | O | |
+  | Alibaba RDS | O | **X** | Official API limits `CollationName` to "MySQL instances only" |
+  | OpenStack Trove | O | O | |
+  | NHN RDS | O | O | Requires Direct Control to be enabled (see below) |
 
-> Alibaba RDS (MariaDB) is marked X for Collation because Alibaba's own API documents `CollationName` as MySQL-instances-only, and CB-Spider explicitly rejects it with a clear error on MariaDB instead of silently ignoring it. All other O/X values reflect actual observed results from the charset-test/collation-test suites.
+> For Alibaba RDS (MariaDB), CB-Spider explicitly rejects Collation with a clear error instead of silently ignoring it.<br>
+> All other O/X values reflect observed results from the charset-test/collation-test suites.
 
-**NHN Console: How to Enable Direct Control**
+**[NHN RDS: How to Enable Direct Control (NHN Console)]**
 
-1. RDS for MySQL (or MariaDB): select the target DB instance → switch to **"Group"** view (reselect it even if it's already showing "Group")
-2. Click **"Edit"** → set **"DB Schema & User Control"**: **"Direct Control"** to **"Enabled"**
+1. In RDS for MySQL (or MariaDB), select the target DB instance.
+   - Select the "**Group**" view. (Reselect it even if it already shows "Group".)
+2. Click the "**Edit**" menu.
+   - Under "**DB Schema & User Control**", set "**Direct Control**" to "**Enabled**".
 
-> ⚠️ Enabling this grants broad privileges to every currently existing user, and it is irreversible (disabling it again does not revoke privileges already granted). See the NHN notes in the [Guide to Charset and Collation for CB-Spider RDBMS](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS) for details.
+> ⚠️ **Caution**: Enabling this grants broad privileges to every currently existing user, and it cannot be undone.<br>
+> (Disabling it again does not revoke privileges already granted.)<br>
+> See the NHN notes in the [Guide to Charset and Collation for CB-Spider RDBMS](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS) for details.
 
 <br>
 

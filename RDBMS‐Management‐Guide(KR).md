@@ -321,46 +321,53 @@ GET    /spider/rdbms/{Name}/secure-transport  - Get secure transport status (req
 #### 6.6 RDBMS Database 생성 시 Charset/Collation 지정
 
 ```
-POST /spider/rdbms/{Name}/databases   - DatabaseName 외 Charset/Collation(선택) 필드 지정 가능
+POST   /spider/rdbms/{Name}/databases         - Create database (DatabaseName + 선택: Charset, Collation)
 ```
 
-- Database 생성 요청에 `Charset`/`Collation`을 선택적으로 지정할 수 있습니다 (`mysql`/`mariadb` 엔진에서만 유효).
-- CB-Spider는 두 값을 고정된 목록으로 검증하지 않고 CSP API 또는 SQL 엔진에 그대로 전달합니다 — 엔진이 인식하지 못하는 값은 엔진 자체 에러로 그대로 반환됩니다.
-- CSP마다 실제 적용 방식(네이티브 API / SQL 직접 실행 / 저장 프로시저)과 전제조건(예: NHN은 콘솔에서 Direct Control 사전 활성화 필요)이 다릅니다 — 자세한 CSP별 동작·제약·실측 결과와 호출 예시는 [RDBMS Database Charset/Collation 가이드](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS(KR))를 참고하세요.
+- **적용 엔진**: `mysql`, `mariadb`에서만 유효합니다.
+- **값 검증**: CB-Spider는 값을 별도로 검증하지 않고 CSP API 또는 SQL 엔진에 그대로 전달합니다.
+  - 엔진이 인식하지 못하는 값은 엔진 에러가 그대로 반환됩니다.
+- **CSP별 차이**: 적용 방식(네이티브 API / SQL 직접 실행 / 저장 프로시저)과 전제조건이 CSP마다 다릅니다.
+  - CSP별 상세 동작, 제약, 실측 결과, 호출 예시는 [RDBMS Database Charset/Collation 가이드](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS(KR))를 참고하세요.
 
-**CSP별 CB-Spider Charset/Collation 제공 현황**
+**[CSP별 CB-Spider Charset/Collation 제공 현황]**
 
-<MySQL>
+- **MySQL**
 
-| CSP | CharSet | Collation | 비고 |
-|:---:|:---:|:---:|---|
-| AWS RDS | O | O | |
-| IBM Cloud Databases | O | O | |
-| Azure MySQL Flexible Server | O | O | |
-| GCP Cloud SQL | O | O | |
-| OpenStack Trove | O | O | |
-| Alibaba RDS | O | O | |
-| Tencent CDB | O | O | |
-| NCP Cloud DB | O | O | |
-| NHN RDS | O | O | NHN Console에서 DB Instance의 Direct Control 활성화시 가능 |
+  | CSP | Charset | Collation | 비고 |
+  |:---|:---:|:---:|:---|
+  | AWS RDS | O | O | |
+  | IBM Cloud Databases | O | O | |
+  | Azure MySQL Flexible Server | O | O | |
+  | GCP Cloud SQL | O | O | |
+  | OpenStack Trove | O | O | |
+  | Alibaba RDS | O | O | |
+  | Tencent CDB | O | O | |
+  | NCP Cloud DB | O | O | |
+  | NHN RDS | O | O | Direct Control 활성화 필요 (아래 참고) |
 
-<MariaDB>
+- **MariaDB**
 
-| CSP | CharSet | Collation | 비고 |
-|:---:|:---:|:---:|---|
-| AWS RDS | O | O | |
-| Alibaba RDS | O | X | |
-| OpenStack Trove | O | O | |
-| NHN RDS | O | O | NHN Console에서 DB Instance의 Direct Control 활성화시 가능 |
+  | CSP | Charset | Collation | 비고 |
+  |:---|:---:|:---:|:---|
+  | AWS RDS | O | O | |
+  | Alibaba RDS | O | **X** | 공식 API가 Collation을 "MySQL instances only"로 제한 |
+  | OpenStack Trove | O | O | |
+  | NHN RDS | O | O | Direct Control 활성화 필요 (아래 참고) |
 
-> Alibaba RDS(MariaDB)의 Collation은 공식 API가 "MySQL instances only"로 명시하고 있고 CB-Spider도 이를 명확한 에러로 거부하도록 구현되어 있어 X로 표기했습니다. 그 외 CSP/항목의 O/X는 실측 테스트(charset-test/collation-test) 결과 기준입니다.
+> Alibaba RDS(MariaDB)의 Collation은 CB-Spider에서도 명확한 에러로 거부하도록 구현되어 있습니다.<br>
+> 그 외 O/X는 실측 테스트(charset-test/collation-test) 결과 기준입니다.
 
-**NHN Console: Direct Control 활성화 방법**
+**[NHN RDS: Direct Control 활성화 방법 (NHN Console)]**
 
-1. RDS for MySQL(또는 MariaDB): 대상 DB 인스턴스 선택 → **'그룹'** 보기 선택 ('그룹'으로 표시되어 있어도 다시 한번 선택 필요)
-2. **'수정'** 메뉴 클릭 → **'DB 스키마 & 사용자 제어'**: **'직접 제어'**: **'사용'**으로 설정
+1. RDS for MySQL(또는 MariaDB)에서 대상 DB 인스턴스를 선택합니다.
+   - '**그룹**' 보기를 선택합니다. (이미 '그룹'으로 표시되어 있어도 다시 한번 선택 필요)
+2. '**수정**' 메뉴를 클릭합니다.
+   - '**DB 스키마 & 사용자 제어**' → '**직접 제어**'를 '**사용**'으로 설정합니다.
 
-> ⚠️ 활성화 시 현재 생성된 모든 사용자에게 광범위한 권한이 부여되며, 비가역적입니다(재비활성화해도 이미 부여된 권한은 자동 회수되지 않음). 자세한 내용은 [RDBMS Database Charset/Collation 가이드](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS(KR))의 NHN 참고사항을 확인하세요.
+> ⚠️ **주의**: 활성화하면 현재 생성된 모든 사용자에게 광범위한 권한이 부여되며, 되돌릴 수 없습니다.<br>
+> (비활성화해도 이미 부여된 권한은 자동으로 회수되지 않음)<br>
+> 자세한 내용은 [RDBMS Database Charset/Collation 가이드](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS(KR))의 NHN 참고사항을 확인하세요.
 
 <br>
 
