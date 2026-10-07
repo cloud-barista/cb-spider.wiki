@@ -176,6 +176,24 @@ CB-Spider가 추상화하는 각 CSP의 실제 관리형 DB 서비스명과 Cons
 
 <br>
 
+#### 4.5 Database Charset/Collation 설정 검증 (test/rdbms-mysql-test/charset-test, collation-test 기준)
+- RDBMS 인스턴스 내부 Database 생성 시 `Charset`/`Collation`을 선택적으로 지정할 수 있으며, API가 `"created"`를 응답했다고 해서 실제로 그 값이 적용됐다고 보장되지 않는 CSP가 있어 이를 실측(메타데이터 조회 + 실제 데이터 저장/비교)으로 검증하는 병렬 테스트 스위트입니다.
+- CB-Spider는 `Charset`/`Collation` 값을 고정된 목록으로 검증하지 않고 CSP API/SQL 엔진에 그대로 전달합니다 — MySQL/MariaDB가 계속 새로운 charset/collation을 추가하기 때문입니다. 엔진이 인식하지 못하는 값은 엔진 자체 에러로 그대로 반환됩니다.
+- 상세 사용법(API 필드, CSP별 동작 원리, 예시, 주의사항)은 [RDBMS Database Charset/Collation 가이드](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS(KR))를 참고하세요.
+- 세부 테스트 절차는 다음 문서를 참고하세요: [charset-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/charset-test/README.md), [collation-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mysql-test/collation-test/README.md)
+
+| CSP | 제공 방식 | 비고 |
+|:---:|:---------|:-----|
+| Azure, GCP, OpenStack, Alibaba | CSP 네이티브 API | Create Database API 자체가 Charset/Collation 필드를 지원 |
+| Tencent | 네이티브 API(Charset) + SQL(Collation) | Tencent API에는 Collation 필드가 없어, Collation 지정 시 생성 직후 `ALTER DATABASE ... COLLATE ...`를 SQL로 추가 실행 — `MasterUserName`/`MasterUserPassword` 필요 |
+| NCP | SQL 저장 프로시저 | NCP 공식 `sys.ncp_create_db('name','charset','collation')` 저장 프로시저를 SQL로 호출 — `MasterUserName`/`MasterUserPassword` 필요 |
+| NHN | SQL (`CREATE DATABASE`) | NHN 콘솔에서 "DB 스키마 & 사용자 직접 제어"(Direct Control)를 사전에 활성화해야만 동작 — 비활성 상태면 엔진의 권한 거부 에러가 그대로 노출됨 |
+| AWS, IBM | SQL (`CREATE DATABASE`) | CSP 네이티브 Database 관리 API가 없어 SQL로 직접 생성 — `MasterUserName`/`MasterUserPassword` 필요 |
+
+**실측 결과 (2026-10-07, NHN Direct Control 활성화 후)**: 9개 CSP 전체 Charset/Collation 테스트 PASS.
+
+<br>
+
 ### 5. MariaDB 제공 및 검증 현황
 - MariaDB 지원 CSP: AWS, Alibaba, OpenStack, NHN
   - Tencent: Tencent 문서 상 MariaDB 상품 존재, API 호출시 미제공 에러 메시지 반환(추후 재확인 필요)
@@ -230,6 +248,25 @@ CB-Spider가 추상화하는 각 CSP의 실제 관리형 DB 서비스명과 Cons
 
 <br>
 
+#### 5.5 Database Charset/Collation 설정 검증 (test/rdbms-mariadb-test/charset-test, collation-test 기준)
+- MariaDB를 지원하는 4개 CSP(AWS, Alibaba, OpenStack, NHN)를 대상으로 합니다 — 지원 방식은 MySQL과 동일하므로 [4.5](#45-database-charsetcollation-설정-검증-testrdbms-mysql-testcharset-test-collation-test-기준) 표를 참고하세요.
+- 세부 테스트 절차는 다음 문서를 참고하세요: [charset-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mariadb-test/charset-test/README.md), [collation-test README](https://github.com/cloud-barista/cb-spider/blob/master/test/rdbms-mariadb-test/collation-test/README.md)
+
+**알려진 제약: Alibaba MariaDB는 Collation 미지원**
+- Alibaba RDS 공식 문서는 CreateDatabase API의 `CollationName`을 "MySQL instances only"로 명시하고 있으며, 실측 결과 MariaDB 인스턴스에서는 이 값을 지정해도 조용히 무시되고 기본 Collation(`utf8mb4_general_ci`)으로 생성됩니다.
+- CB-Spider는 이를 조용히 무시하는 대신, Alibaba MariaDB 인스턴스에 `Collation`을 지정하면 **명확한 에러를 반환**합니다 — Alibaba MariaDB에서는 `Charset`만 지정하거나 생략하세요.
+
+**실측 결과 (2026-10-07, NHN Direct Control 활성화 후)**
+
+| CSP | Charset-test | Collation-test |
+|:---:|:---:|:---:|
+| AWS | PASS | PASS |
+| Alibaba | PASS | FAIL (의도된 결과 — 위 제약 참고) |
+| OpenStack | PASS | PASS |
+| NHN | PASS | PASS |
+
+<br>
+
 ### 6. CB-Spider RDBMS 인스턴스 관리 API
 - 아래 API는 /spider 경로를 기준으로 사용하며, `mysql`/`mariadb` 모두에 동일하게 적용되며,
   — 요청시 `DBEngine` 값만 맞게 지정하면 됩니다.
@@ -280,6 +317,16 @@ GET    /spider/rdbms/{Name}/secure-transport  - Get secure transport status (req
 - 대상 인스턴스의 `require_secure_transport` 설정값, 실제 TLS 사용 여부, 라이브 캡처한 CA 인증서를 확인할 수 있습니다.
 - 서버 인증서의 SAN(Subject Alternative Name) 유무까지 확인해, 클라이언트가 실제로 사용 가능한 가장 강한 SSL 모드를 `RecommendedSSLMode`(`DISABLED`/`VERIFY_CA`/`VERIFY_IDENTITY`) 필드로 바로 알려줍니다.
 - `mysql` CLI나 애플리케이션에서 이 인증서로 `VERIFY_CA`/`VERIFY_IDENTITY` 모드로 안전하게 접속하는 방법은 [RDBMS 보안 접속(TLS) 가이드](Guide-to-Secure-Connection-to-CB‐Spider-RDBMS(KR))를 참고하세요.
+
+#### 6.6 RDBMS Database 생성 시 Charset/Collation 지정
+
+```
+POST /spider/rdbms/{Name}/databases   - DatabaseName 외 Charset/Collation(선택) 필드 지정 가능
+```
+
+- Database 생성 요청에 `Charset`/`Collation`을 선택적으로 지정할 수 있습니다 (`mysql`/`mariadb` 엔진에서만 유효).
+- CB-Spider는 두 값을 고정된 목록으로 검증하지 않고 CSP API 또는 SQL 엔진에 그대로 전달합니다 — 엔진이 인식하지 못하는 값은 엔진 자체 에러로 그대로 반환됩니다.
+- CSP마다 실제 적용 방식(네이티브 API / SQL 직접 실행 / 저장 프로시저)과 전제조건(예: NHN은 콘솔에서 Direct Control 사전 활성화 필요)이 다릅니다 — 자세한 CSP별 동작·제약·실측 결과와 호출 예시는 [RDBMS Database Charset/Collation 가이드](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS(KR))를 참고하세요.
 
 <br>
 
@@ -501,6 +548,23 @@ curl -u admin:your-secure-password -sX DELETE \
   }' | jq
 ```
 > `MasterUserName`/`MasterUserPassword`는 인스턴스 생성(9.2/9.3) 시 설정한 값입니다.
+
+#### 9.5-1 Charset/Collation을 지정한 Database 생성
+
+```bash
+curl -u admin:your-secure-password -sX POST \
+  http://localhost:1024/spider/rdbms/cb-spider-mysql-test/databases \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "ConnectionName": "aws-config01",
+    "DatabaseName": "mydb",
+    "MasterUserName": "myadmin",
+    "MasterUserPassword": "Password123!",
+    "Charset": "utf8mb4",
+    "Collation": "utf8mb4_unicode_ci"
+  }' | jq
+```
+> `Charset`/`Collation`은 선택 필드이며 `mysql`/`mariadb`에서만 유효합니다. CSP별 실제 적용 방식과 제약사항은 [RDBMS Database Charset/Collation 가이드](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS(KR))를 참고하세요.
 
 #### 9.6 RDBMS 인스턴스 삭제
 
