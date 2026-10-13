@@ -241,7 +241,7 @@ mysql -h <Endpoint 호스트> -P 3306 -u myadmin -p \
 | OpenStack, NHN | OFF | 지원 | `VERIFY_CA` | 인증서에 SAN 없음 — 체인 검증까지만 가능 |
 | Alibaba, Tencent, NCP | OFF | **미지원** | `DISABLED` | 인스턴스 자체가 TLS를 켜지 않은 상태 (Alibaba/Tencent는 CSP 콘솔/API로 별도 활성화 가능) |
 
-> NCP는 기본 사설 엔드포인트로는 인스턴스 생성 직후 외부 접근이 안 됩니다 — NCP 콘솔에서 Public IP 설정 후 약 5분 경과해야 접근 가능하며, 접근 가능해진 뒤에도 TLS 자체는 지원하지 않는 상태입니다.
+> NCP는 Public Domain 할당 API 자체가 없어 CB-Spider가 `PublicAccess=true` 생성 요청을 에러로 거부합니다. 외부 SQL 접속(이 Secure Transport 확인 API 포함)이 필요하면, 먼저 `NCPAutoOpenACG=true`로 생성해 인스턴스의 전용 ACG를 `0.0.0.0/0`으로 열고(세부 내용은 [RDBMS Management Guide](RDBMS‐Management‐Guide(KR)#107-ncp-ncpautoopenacg-옵션) 참고), 이어서 NCP 콘솔에서 Public Domain을 수동 설정해야 합니다 — 설정 후 접근 가능해지기까지 약 5분이 걸리며, 접근 가능해진 뒤에도 TLS 자체는 지원하지 않는 상태입니다.
 
 - **OpenStack Trove / NHN Cloud RDS**: MySQL 자체 자동 생성 인증서를 사용하며, 이 인증서에는 SAN 확장이 없습니다. `VERIFY_IDENTITY`는 구조적으로 실패하지만(`x509: certificate is not valid for any names...`), `VERIFY_CA`는 정상 동작합니다 — `secure-transport` API가 이를 감지해 `RecommendedSSLMode: "VERIFY_CA"`로 바로 알려주므로, 직접 에러를 겪어보지 않아도 됩니다.
 - **GCP Cloud SQL**: Endpoint가 IP 주소일 때 인증서에 IP SAN은 없지만 DNS SAN(`N-<uuid>.<region>.sql.goog`)은 있습니다 — `VERIFY_IDENTITY` 사용 시 호스트명 검증 대상을 IP 대신 이 DNS SAN으로 지정해야 합니다.

@@ -110,13 +110,13 @@ The actual managed-DB service name and Console link for each CSP that CB-Spider 
 | CSP | MySQL Version | Example Spec | Example Storage | Network Note |
 |:---:|:--------------|:-------------|:----------------|:-------------|
 | AWS | 8.0 | db.t3.medium | 100GB | Requires 2 subnets in different AZs, Security Group required |
-| Azure | 8.0.21 | Standard_B1ms | 20GB | Subnet not used when PublicAccess=true (default), required when false — see [10.7](#107-azures-subnetnames-requirement-depends-on-publicaccess) |
+| Azure | 8.0.21 | Standard_B1ms | 20GB | Subnet not used when PublicAccess=true (default), required when false — see [10.8](#108-azures-subnetnames-requirement-depends-on-publicaccess) |
 | GCP | 8.0 | db-custom-2-8192 | 20GB | Subnet not used |
 | Alibaba | 8.0 | mysql.n4.large.1 | 20GB | Subnet required |
 | Tencent | 8.0 | 8000 (MB) | 50GB | Subnet required, SecurityGroup optional |
 | IBM | 8.4 | multitenant | 30GB | Subnet not used |
 | OpenStack | 5.7.29 | m1.small | 20GB | Subnet not used |
-| NCP | 8.0.36 | SVR.VDBAS... | CSP-managed | Subnet required |
+| NCP | 8.0.36 | SVR.VDBAS... | CSP-managed | Subnet required, PublicAccess not supported — see [10.7](#107-ncp-ncpautoopenacg-option) |
 | NHN | MYSQL_V8408 | m2.c2m4 | 20GB | Subnet required |
 
 #### 4.2 Per-CSP StorageType Validation (based on test/storage-type-test)
@@ -294,7 +294,7 @@ POST   /spider/rdbms/{Name}/databases             - Create Database
 DELETE /spider/rdbms/{Name}/databases/{DBName}    - Delete Database
 ```
 
-> ⚠️ On **AWS and IBM**, this entire feature (create/list/delete) does not work on a Private Mode (`PublicAccess=false`) instance — see [10.8](#108-features-unavailable-in-private-mode).
+> ⚠️ On **AWS and IBM**, this entire feature (create/list/delete) does not work on a Private Mode (`PublicAccess=false`) instance — see [10.9](#109-features-unavailable-in-private-mode).
 
 #### 6.4 Registration and Extended Management for Existing RDBMS
 
@@ -319,7 +319,7 @@ GET    /spider/rdbms/{Name}/secure-transport   - Get secure transport status (re
 - Also checks the server certificate's Subject Alternative Name (SAN) presence and reports the strongest usable SSL mode directly via `RecommendedSSLMode` (`DISABLED`/`VERIFY_CA`/`VERIFY_IDENTITY`).
 - For how to connect safely from the `mysql` CLI or an application using this certificate (`VERIFY_CA`/`VERIFY_IDENTITY` modes), see the [Guide to Secure Connection to CB-Spider RDBMS](Guide-to-Secure-Connection-to-CB‐Spider-RDBMS).
 
-> ⚠️ This API does not work on a Private Mode (`PublicAccess=false`) instance — **across all CSPs** — see [10.8](#108-features-unavailable-in-private-mode).
+> ⚠️ This API does not work on a Private Mode (`PublicAccess=false`) instance — **across all CSPs** — see [10.9](#109-features-unavailable-in-private-mode).
 
 #### 6.6 Specifying Charset/Collation When Creating a Database
 
@@ -333,7 +333,7 @@ POST   /spider/rdbms/{Name}/databases         - Create database (DatabaseName + 
 - **Per-CSP differences**: the apply method (native API / direct SQL / stored procedure) and preconditions differ by CSP.
   - For per-CSP behavior, caveats, observed results, and call examples, see the [Guide to Charset and Collation for CB-Spider RDBMS](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS).
 
-> ⚠️ On **Azure, Tencent, NCP, and NHN**, specifying Charset/Collation options does not work on a Private Mode (`PublicAccess=false`) instance (creating with default values still works fine) — see [10.8](#108-features-unavailable-in-private-mode).
+> ⚠️ On **Azure, Tencent, NCP, and NHN**, specifying Charset/Collation options does not work on a Private Mode (`PublicAccess=false`) instance (creating with default values still works fine) — see [10.9](#109-features-unavailable-in-private-mode).
 
 **[CB-Spider Charset/Collation Support per CSP]**
 
@@ -444,11 +444,12 @@ In this example, `SupportedVersions` and `DBSpecOptions` have no entry in `DataS
 | DBSpec | Instance spec (see the [DB Spec Info Guide](DB-Spec-Info-Guide) for details) | db.t3.medium |
 | StorageSize | Storage size (GB) | 100 |
 | StorageType | Storage type (optional) | gp2 |
-| SubnetNames | List of subnets (required by some CSPs; for Azure this depends on PublicAccess — see [10.7](#107-azures-subnetnames-requirement-depends-on-publicaccess)) | [subnet-01, subnet-02] |
+| SubnetNames | List of subnets (required by some CSPs; for Azure this depends on PublicAccess — see [10.8](#108-azures-subnetnames-requirement-depends-on-publicaccess)) | [subnet-01, subnet-02] |
 | SecurityGroupNames | List of security groups (required by some CSPs; see [10.5](#105-csp-specific-securitygroup-requirements-and-behavior) for actual per-CSP behavior) | [sg-01] |
 | MasterUserName | Admin username | myadmin |
 | MasterUserPassword | Admin password | Password123! |
-| PublicAccess | Whether public access is enabled | true |
+| PublicAccess | Whether public access is enabled (not supported on NCP — a request with `true` is rejected with an error; see [10.7](#107-ncp-ncpautoopenacg-option)) | true |
+| NCPAutoOpenACG | (NCP only, optional) auto-adds a `0.0.0.0/0` inbound rule to the instance's auto-created dedicated ACG. See [10.7](#107-ncp-ncpautoopenacg-option) | false |
 | NHNAutoOpenDBSecurityGroup | (NHN only, optional) when set together with `PublicAccess=true`, auto-creates and attaches a fully-open DB Security Group. See [10.6](#106-nhn-nhnautoopendbsecuritygroup-option) | false |
 | HighAvailability | Whether HA is enabled | false |
 | DeletionProtection | Whether deletion protection is enabled | false |
@@ -688,6 +689,8 @@ Whether the create request's `SecurityGroupNames` field is required, and what it
 
 > **Note on NHN**: NHN Cloud RDS actually requires a separate "DB Security Group" (an RDS-only resource in its own API namespace, completely distinct from the VPC Security Group) for any external SQL access. This resource is not managed through CB-Spider's `SecurityGroupNames` field — as the table above shows, it's always ignored. Instead, NHN Cloud offers a **dedicated NHN-only field, `NHNAutoOpenDBSecurityGroup`**, for this — see [10.6](#106-nhn-nhnautoopendbsecuritygroup-option).
 
+> **Note on NCP**: NCP Cloud DB automatically creates a dedicated Access Control Group (ACG) for the instance at creation time. Like NHN's DB Security Group, this ACG is not managed through CB-Spider's `SecurityGroupNames` field either — as the table above shows, it's always ignored. Instead, NCP offers a **dedicated NCP-only field, `NCPAutoOpenACG`**, to add a rule to that ACG — see [10.7](#107-ncp-ncpautoopenacg-option).
+
 #### 10.6 NHN `NHNAutoOpenDBSecurityGroup` option
 `RDBMSCreateRequest.ReqInfo.NHNAutoOpenDBSecurityGroup` (bool, default `false`) is an NHN Cloud RDS-only convenience option.
 
@@ -705,7 +708,26 @@ Whether the create request's `SecurityGroupNames` field is required, and what it
 
 > ⚠️ **Security note**: a DB Security Group created via this option allows connections to the DB port from anywhere on the internet (`0.0.0.0/0`) — anyone with the master credentials can connect. Use this only for quick tests/development; for production, configure a DB Security Group restricted to specific CIDRs yourself via the NHN console/API.
 
-#### 10.7 Azure's SubnetNames requirement depends on PublicAccess
+#### 10.7 NCP `NCPAutoOpenACG` option
+NCP Cloud DB (MySQL/PostgreSQL) **provides no API to assign a Public Domain** — a Public Domain can only be configured via the NCP Console. Because of this, CB-Spider **rejects** a create request with `PublicAccess=true` for NCP outright (`GetMetaInfo`'s `SupportsPublicAccess` is also reported as `false`).
+
+Instead, CB-Spider offers a dedicated NCP Cloud DB-only convenience option, `RDBMSCreateRequest.ReqInfo.NCPAutoOpenACG` (bool, default `false`). Unlike NHN's option, it works independently of `PublicAccess` (since NCP never accepts `PublicAccess=true` in the first place).
+
+- **`true`**: after creating the instance, CB-Spider waits for it to reach "running" state, then **adds a `0.0.0.0/0` → DB port (MySQL: 3306, PostgreSQL: 5432) TCP inbound rule** to the dedicated ACG NCP auto-created for the instance. `GetRDBMS`/`ListRDBMS` re-check whether that rule is still actually present on the ACG every time and report `NCPAutoOpenACG` accordingly (the value is not just echoed back from the create request).
+- **Not set (default `false`)**: no rule is added — the ACG NCP auto-created stays in its default (not externally reachable) state. If external access is needed, add the ACG rule yourself via the NCP console/API.
+- **Caveat**: opening the ACG with `NCPAutoOpenACG=true` **alone does not make the instance reachable from the internet.** Since NCP Cloud DB has no API to assign a Public Domain at all, you must also **manually configure a Public Domain via the NCP Console** after opening the ACG to actually reach the instance from outside the VPC.
+
+```json
+"ReqInfo": {
+  ...
+  "PublicAccess": false,
+  "NCPAutoOpenACG": true
+}
+```
+
+> ⚠️ **Security note**: the ACG rule added by this option allows connections to the DB port from anywhere on the internet (`0.0.0.0/0`) — once a Public Domain is configured, anyone with the master credentials can connect. Use this only for quick tests/development; for production, configure an ACG rule restricted to specific CIDRs yourself via the NCP console/API.
+
+#### 10.8 Azure's SubnetNames requirement depends on PublicAccess
 Azure Database for MySQL Flexible Server does not use `SubnetNames` **unconditionally** — it only uses it when `PublicAccess=false` (VPC-private mode).
 
 | PublicAccess | SubnetNames |
@@ -715,7 +737,7 @@ Azure Database for MySQL Flexible Server does not use `SubnetNames` **unconditio
 
 A subnet supplied with `PublicAccess=false` gets delegated exclusively to the Azure MySQL Flexible Server and can no longer be shared with VMs or other resources.
 
-#### 10.8 Features unavailable in Private Mode
+#### 10.9 Features unavailable in Private Mode
 Some of CB-Spider's RDBMS features work not through a CSP management API, but by having **the CB-Spider server itself connect directly to the target instance over standard SQL/TCP**. If an instance is created in Private Mode (`PublicAccess=false`, no public IP — reachable only on a private network), these features stop working whenever the CB-Spider server has no routing path to that network (e.g. the VPC/VNet) — and there is no CSP-API alternative for any of them (see the reasons below).
 
 | Scope | Feature | Notes |

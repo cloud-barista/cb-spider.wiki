@@ -215,6 +215,7 @@ mysql -h <Endpoint 호스트> -P 3306 -u myadmin -p -e \
 ### NCP
 - NCP Cloud DB for MySQL은 네이티브 API에 Charset/Collation 필드가 없고, 보안 정책상 마스터 계정에 일반 `CREATE DATABASE` SQL 권한도 부여되지 않습니다.
 - 대신 NCP가 공식 제공하는 저장 프로시저 `CALL sys.ncp_create_db('dbname', 'charset', 'collation')`를 CB-Spider가 SQL로 직접 호출합니다 — `Charset`/`Collation` 중 하나라도 지정하면 이 경로를 사용합니다.
+- 이 SQL 호출이 동작하려면 CB-Spider 서버가 인스턴스에 직접 TCP로 접속 가능해야 합니다(아래 [Private Mode에서의 제약](#private-mode에서의-제약) 참고). NCP는 Public Domain 할당 API가 없어 `PublicAccess=true` 생성 요청 자체가 거부되므로, CB-Spider 서버가 같은 VPC 등으로 라우팅 가능하지 않다면 `NCPAutoOpenACG=true`로 생성해 ACG를 연 뒤 NCP 콘솔에서 Public Domain을 수동 설정해야 합니다 — 세부 내용은 [RDBMS Management Guide](RDBMS‐Management‐Guide(KR)#107-ncp-ncpautoopenacg-옵션)를 참고하세요.
 
 ### NHN
 - NHN Cloud RDS는 기본적으로 마스터 계정의 SQL `CREATE DATABASE` 권한을 차단합니다. `Charset`/`Collation`을 지정하려면 **콘솔에서 "DB 스키마 & 사용자 직접 제어"(Direct Control)를 미리 활성화**해야 합니다.

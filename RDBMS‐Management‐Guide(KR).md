@@ -110,13 +110,13 @@ CB-Spider가 추상화하는 각 CSP의 실제 관리형 DB 서비스명과 Cons
 | CSP | MySQL Version | Spec 예시 | Storage 예시 | 네트워크 비고 |
 |:---:|:--------------|:----------|:-------------|:--------------|
 | AWS | 8.0 | db.t3.medium | 100GB | 서로 다른 AZ의 Subnet 2개 필요, SecurityGroup 필요 |
-| Azure | 8.0.21 | Standard_B1ms | 20GB | PublicAccess=true(기본값)면 Subnet 미사용, false면 Subnet 필요 — [10.7](#107-azure의-subnetnames는-publicaccess에-따라-요구-여부가-달라짐) 참고 |
+| Azure | 8.0.21 | Standard_B1ms | 20GB | PublicAccess=true(기본값)면 Subnet 미사용, false면 Subnet 필요 — [10.8](#108-azure의-subnetnames는-publicaccess에-따라-요구-여부가-달라짐) 참고 |
 | GCP | 8.0 | db-custom-2-8192 | 20GB | Subnet 미사용 |
 | Alibaba | 8.0 | mysql.n4.large.1 | 20GB | Subnet 필요 |
 | Tencent | 8.0 | 8000(MB) | 50GB | Subnet 필요, SecurityGroup 선택 |
 | IBM | 8.4 | multitenant | 30GB | Subnet 미사용 |
 | OpenStack | 5.7.29 | m1.small | 20GB | Subnet 미사용 |
-| NCP | 8.0.36 | SVR.VDBAS... | CSP 관리 | Subnet 필요 |
+| NCP | 8.0.36 | SVR.VDBAS... | CSP 관리 | Subnet 필요, PublicAccess 미지원 — [10.7](#107-ncp-ncpautoopenacg-옵션) 참고 |
 | NHN | MYSQL_V8408 | m2.c2m4 | 20GB | Subnet 필요 |
 
 #### 4.2 CSP별 StorageType 설정 검증 (test/storage-type-test 기준)
@@ -295,7 +295,7 @@ GET    /spider/rdbms/{Name}/databases            - List Databases
 DELETE /spider/rdbms/{Name}/databases/{DBName}   - Delete Database
 ```
 
-> ⚠️ **AWS, IBM**은 Private Mode(`PublicAccess=false`) 인스턴스에서 이 기능 전체(생성/목록/삭제)가 동작하지 않습니다 — [10.8](#108-private-mode에서-지원되지-않는-기능) 참고.
+> ⚠️ **AWS, IBM**은 Private Mode(`PublicAccess=false`) 인스턴스에서 이 기능 전체(생성/목록/삭제)가 동작하지 않습니다 — [10.9](#109-private-mode에서-지원되지-않는-기능) 참고.
 
 #### 6.4 기존 RDBMS 등록 및 확장 관리
 
@@ -320,7 +320,7 @@ GET    /spider/rdbms/{Name}/secure-transport  - Get secure transport status (req
 - 서버 인증서의 SAN(Subject Alternative Name) 유무까지 확인해, 클라이언트가 실제로 사용 가능한 가장 강한 SSL 모드를 `RecommendedSSLMode`(`DISABLED`/`VERIFY_CA`/`VERIFY_IDENTITY`) 필드로 바로 알려줍니다.
 - `mysql` CLI나 애플리케이션에서 이 인증서로 `VERIFY_CA`/`VERIFY_IDENTITY` 모드로 안전하게 접속하는 방법은 [RDBMS 보안 접속(TLS) 가이드](Guide-to-Secure-Connection-to-CB‐Spider-RDBMS(KR))를 참고하세요.
 
-> ⚠️ Private Mode(`PublicAccess=false`) 인스턴스에서는 이 API가 **전 CSP 공통으로** 동작하지 않습니다 — [10.8](#108-private-mode에서-지원되지-않는-기능) 참고.
+> ⚠️ Private Mode(`PublicAccess=false`) 인스턴스에서는 이 API가 **전 CSP 공통으로** 동작하지 않습니다 — [10.9](#109-private-mode에서-지원되지-않는-기능) 참고.
 
 #### 6.6 RDBMS Database 생성 시 Charset/Collation 지정
 
@@ -334,7 +334,7 @@ POST   /spider/rdbms/{Name}/databases         - Create database (DatabaseName + 
 - **CSP별 차이**: 적용 방식(네이티브 API / SQL 직접 실행 / 저장 프로시저)과 전제조건이 CSP마다 다릅니다.
   - CSP별 상세 동작, 제약, 실측 결과, 호출 예시는 [RDBMS Database Charset/Collation 가이드](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS(KR))를 참고하세요.
 
-> ⚠️ **Azure, Tencent, NCP, NHN**은 Private Mode(`PublicAccess=false`) 인스턴스에서 Charset/Collation 옵션 지정이 불가합니다(기본값으로 생성하는 것은 정상 동작) — [10.8](#108-private-mode에서-지원되지-않는-기능) 참고.
+> ⚠️ **Azure, Tencent, NCP, NHN**은 Private Mode(`PublicAccess=false`) 인스턴스에서 Charset/Collation 옵션 지정이 불가합니다(기본값으로 생성하는 것은 정상 동작) — [10.9](#109-private-mode에서-지원되지-않는-기능) 참고.
 
 **[CSP별 CB-Spider Charset/Collation 제공 현황]**
 
@@ -445,11 +445,12 @@ POST   /spider/rdbms/{Name}/databases         - Create database (DatabaseName + 
 | DBSpec | 인스턴스 스펙 (세부 내용은 [DB Spec Info Guide](DB-Spec-Info-Guide(KR)) 참고) | db.t3.medium |
 | StorageSize | 스토리지 크기(GB) | 100 |
 | StorageType | 스토리지 타입(선택) | gp2 |
-| SubnetNames | 서브넷 목록(일부 CSP 필수; Azure는 [10.7](#107-azure의-subnetnames는-publicaccess에-따라-요구-여부가-달라짐)처럼 PublicAccess에 따라 달라짐) | [subnet-01, subnet-02] |
+| SubnetNames | 서브넷 목록(일부 CSP 필수; Azure는 [10.8](#108-azure의-subnetnames는-publicaccess에-따라-요구-여부가-달라짐)처럼 PublicAccess에 따라 달라짐) | [subnet-01, subnet-02] |
 | SecurityGroupNames | 보안그룹 목록(일부 CSP 필수, CSP별 동작은 [10.5](#105-csp별-securitygroup-요구사용-방식) 참고) | [sg-01] |
 | MasterUserName | 관리자 계정 | myadmin |
 | MasterUserPassword | 관리자 비밀번호 | Password123! |
-| PublicAccess | Public 접근 여부 | true |
+| PublicAccess | Public 접근 여부 (NCP는 미지원 — `true`로 요청하면 에러 반환. [10.7](#107-ncp-ncpautoopenacg-옵션) 참고) | true |
+| NCPAutoOpenACG | (NCP 전용, 선택) 인스턴스가 자동 생성한 전용 ACG에 `0.0.0.0/0` 인바운드 규칙을 자동 추가. 세부 내용은 [10.7](#107-ncp-ncpautoopenacg-옵션) 참고 | false |
 | NHNAutoOpenDBSecurityGroup | (NHN 전용, 선택) `PublicAccess=true`와 함께 설정 시 전체 개방 DB Security Group을 자동 생성/연결. 세부 내용은 [10.6](#106-nhn-nhnautoopendbsecuritygroup-옵션) 참고 | false |
 | HighAvailability | HA 사용 여부 | false |
 | DeletionProtection | 삭제 보호 여부 | false |
@@ -689,6 +690,8 @@ IBM Cloud Databases는 IBM Cloud 콘솔 기준으로 두 개의 별도 인프라
 
 > **NHN 참고**: NHN Cloud RDS는 실제로 외부 SQL 접근을 위해 VPC Security Group과는 완전히 별개인 "DB Security Group"(RDS 전용 리소스, 별도 API 네임스페이스)이 반드시 필요합니다. 하지만 이는 CB-Spider의 `SecurityGroupNames`로 관리되는 대상이 아니며(위 표처럼 어떤 값을 넣어도 무시됩니다), 대신 **`NHNAutoOpenDBSecurityGroup`이라는 NHN 전용 필드**로 별도 제공됩니다 — 자세한 내용은 [10.6](#106-nhn-nhnautoopendbsecuritygroup-옵션)을 참고하세요.
 
+> **NCP 참고**: NCP Cloud DB는 인스턴스 생성 시 전용 ACG(Access Control Group)를 자동으로 함께 만듭니다. 이 ACG 역시 CB-Spider의 `SecurityGroupNames`로 관리되는 대상이 아니며(위 표처럼 어떤 값을 넣어도 무시됩니다), 대신 **`NCPAutoOpenACG`라는 NCP 전용 필드**로 그 ACG에 규칙을 추가하는 기능을 별도 제공합니다 — 자세한 내용은 [10.7](#107-ncp-ncpautoopenacg-옵션)을 참고하세요.
+
 #### 10.6 NHN `NHNAutoOpenDBSecurityGroup` 옵션
 `RDBMSCreateRequest.ReqInfo.NHNAutoOpenDBSecurityGroup`(bool, 기본값 `false`)은 NHN Cloud RDS 전용 편의 옵션입니다.
 
@@ -706,7 +709,26 @@ IBM Cloud Databases는 IBM Cloud 콘솔 기준으로 두 개의 별도 인프라
 
 > ⚠️ **보안 주의**: 이 옵션으로 생성된 DB Security Group은 인터넷 전체(`0.0.0.0/0`)에서 DB 포트로의 접속을 허용합니다. 마스터 계정 ID/PW만 알면 누구나 접속할 수 있으므로, 빠른 테스트/개발 용도로만 사용하고 운영 환경에서는 NHN 콘솔/API로 특정 CIDR만 허용하는 DB Security Group을 직접 구성하는 것을 권장합니다.
 
-#### 10.7 Azure의 SubnetNames는 PublicAccess에 따라 요구 여부가 달라짐
+#### 10.7 NCP `NCPAutoOpenACG` 옵션
+NCP Cloud DB(MySQL/PostgreSQL)는 **Public Domain 할당을 API로 제공하지 않습니다** — Public Domain 설정은 NCP 콘솔에서만 가능합니다. 이 때문에 CB-Spider는 NCP에 대해 `PublicAccess=true` 생성 요청을 **에러로 거부**합니다(`GetMetaInfo`의 `SupportsPublicAccess`도 `false`로 제공).
+
+대신 `RDBMSCreateRequest.ReqInfo.NCPAutoOpenACG`(bool, 기본값 `false`)라는 NCP Cloud DB 전용 편의 옵션을 제공합니다. NHN의 옵션과 달리 `PublicAccess` 값과 무관하게 독립적으로 동작합니다(NCP는 애초에 `PublicAccess=true`를 받지 않으므로).
+
+- **`true`**: CB-Spider가 인스턴스 생성 후 "running" 상태가 될 때까지 대기한 뒤, NCP가 인스턴스 생성 시 자동으로 만든 전용 ACG에 **`0.0.0.0/0` → DB 포트(MySQL: 3306, PostgreSQL: 5432) TCP 인바운드 규칙을 추가**합니다. `GetRDBMS`/`ListRDBMS` 조회 시에도 해당 규칙이 실제로 ACG에 남아있는지 매번 다시 확인해 `NCPAutoOpenACG` 값을 돌려줍니다(생성 요청값을 그대로 echo하지 않음).
+- **설정하지 않음(기본값 `false`)**: ACG에 아무 규칙도 추가하지 않습니다 — NCP가 자동 생성한 ACG는 기본 상태(외부 비공개) 그대로 남으며, 외부 접속이 필요하면 NCP 콘솔/API에서 직접 ACG 규칙을 추가해야 합니다.
+- **주의**: `NCPAutoOpenACG=true`로 ACG를 열어도 **그 자체만으로는 인터넷에서 접속할 수 없습니다.** NCP Cloud DB는 Public Domain(공인 접속 도메인) 할당 자체가 API로 안 되므로, 실제 외부 접속을 위해서는 ACG 개방 후 **NCP 콘솔에서 별도로 Public Domain을 수동 설정**해야 합니다.
+
+```json
+"ReqInfo": {
+  ...
+  "PublicAccess": false,
+  "NCPAutoOpenACG": true
+}
+```
+
+> ⚠️ **보안 주의**: 이 옵션으로 추가된 ACG 규칙은 인터넷 전체(`0.0.0.0/0`)에서 DB 포트로의 접속을 허용합니다. 마스터 계정 ID/PW만 알면 (Public Domain 설정 이후) 누구나 접속할 수 있으므로, 빠른 테스트/개발 용도로만 사용하고 운영 환경에서는 NCP 콘솔/API로 특정 CIDR만 허용하는 ACG 규칙을 직접 구성하는 것을 권장합니다.
+
+#### 10.8 Azure의 SubnetNames는 PublicAccess에 따라 요구 여부가 달라짐
 Azure Database for MySQL Flexible Server는 `SubnetNames`를 **항상** 사용하는 것이 아니라, `PublicAccess=false`(VPC private 모드)일 때만 사용합니다.
 
 | PublicAccess | SubnetNames |
@@ -716,7 +738,7 @@ Azure Database for MySQL Flexible Server는 `SubnetNames`를 **항상** 사용�
 
 `PublicAccess=false`로 지정한 서브넷은 Azure MySQL Flexible Server 전용으로 위임(delegate)되며, 이후 VM 등 다른 리소스와 공유할 수 없습니다.
 
-#### 10.8 Private Mode에서 지원되지 않는 기능
+#### 10.9 Private Mode에서 지원되지 않는 기능
 CB-Spider가 RDBMS 인스턴스에 제공하는 기능 중 일부는 CSP 관리 API가 아니라 **CB-Spider 서버가 대상 인스턴스에 표준 SQL/TCP로 직접 접속**하는 방식으로 동작합니다. 인스턴스를 Private Mode(`PublicAccess=false`, 공인 IP 없이 사설망에만 존재)로 생성하면, CB-Spider 서버에서 그 네트워크(VPC/VNet 등)로 라우팅 경로가 없는 한 이런 기능들은 동작하지 않습니다 — CSP 관리 API로의 대체도 불가능합니다(사유는 아래 표 참고).
 
 | 영향 범위 | 기능 | 비고 |
