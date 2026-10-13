@@ -92,6 +92,25 @@ flowchart TD
 
 ---
 
+## Private Mode에서의 제약
+
+- 위 표에서 **SQL(또는 SQL 기반 저장 프로시저)**을 쓰는 CSP(Tencent의 Collation 적용, NCP, NHN, AWS/IBM)는 CB-Spider 서버가 대상 인스턴스에 **직접 TCP로 접속**해야 동작합니다.
+- 인스턴스가 Private Mode(`PublicAccess=false`, 공인 IP 없이 사설망에만 존재)이고 CB-Spider 서버에서 그 네트워크로 라우팅 경로가 없다면:
+
+  | CSP | 영향 |
+  |:---:|---|
+  | AWS, IBM | Database 생성 자체가 안 됨(Charset/Collation 지정 여부와 무관 — 이 두 CSP는 애초에 전체 생성 경로가 SQL뿐) |
+  | Tencent | `Charset`만 지정하면 정상 동작, `Collation`까지 지정하면 그 부분만 실패 |
+  | NCP, NHN | `Charset`/`Collation` 중 하나라도 지정하면 실패 — 지정하지 않고 기본값으로 생성하는 것은 정상 동작 |
+  | Azure | `Charset`만 지정하고 `Collation`은 생략한 요청에서만 실패(기본 Collation 자동조회에 SQL 필요) — 둘 다 명시하거나 둘 다 생략하면 영향 없음 |
+  | GCP, OpenStack, Alibaba | 영향 없음 — Charset/Collation 모두 CSP 네이티브 API로 처리 |
+
+- CSP 네이티브 API로의 대체는 불가능합니다 — Tencent는 API 자체에 Collation 필드가 없고, NCP의 공식 우회 수단 자체가 SQL 저장 프로시저이며, NHN의 네이티브 API는 애초에 charset/collation 파라미터를 지원하지 않습니다.
+- 이런 경우에도 Database를 기본값(엔진 기본 Charset/Collation)으로 생성하는 것은 가능합니다 — 명시적으로 원하는 Charset/Collation을 지정하는 옵션만 쓸 수 없습니다.
+- 다른 Private Mode 제약사항 전체 목록(TLS 상태 조회, OpenStack 마스터 권한 등)은 [RDBMS Management Guide](RDBMS‐Management‐Guide(KR))의 "Private Mode에서 지원되지 않는 기능"을 참고하세요.
+
+---
+
 ## 예시
 
 ### Charset만 지정 (Collation은 엔진 기본값 사용)

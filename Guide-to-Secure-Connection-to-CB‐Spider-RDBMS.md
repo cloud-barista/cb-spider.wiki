@@ -22,6 +22,13 @@
 - For this reason, CB-Spider **does not provide an API to set (change) `require_secure_transport` or other TLS-related settings** — it only provides an API to **query** a target instance's TLS-related information.
 - Users are expected to check the current status via that query API first, and then choose the connection method that fits (see [Client Connection Options](#client-connection-options) below).
 
+### Not available in Private Mode
+- This API works by having the CB-Spider server connect **directly to the target instance over standard SQL** (see the [Secure Transport Status API](#secure-transport-status-api) below).
+- So if the instance was created in Private Mode (`PublicAccess=false`, no public IP — reachable only on a private network) and the CB-Spider server has no routing path to that network, this API **does not work, across all 9 CSPs.**
+- There's no CSP management-API alternative, either — some CSPs (AWS parameter groups, Azure configuration, GCP `requireSsl`, IBM's configuration API, etc.) only expose the *configured setting*, whereas what this API actually reports — **whether this specific connection actually negotiated TLS, and with which cipher** — can't be known from any CSP without an actual live connection.
+- To check TLS status on a Private Mode instance, the CB-Spider server itself needs to be somewhere with routing access to that private network (the same VPC/VNet, a VPN, peering, etc.).
+- For the full list of other Private Mode limitations, see "Features unavailable in Private Mode" in the [RDBMS Management Guide](RDBMS‐Management‐Guide).
+
 ---
 
 ## Secure Transport Status API

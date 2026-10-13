@@ -92,6 +92,25 @@ flowchart TD
 
 ---
 
+## Limitations in Private Mode
+
+- In the table above, any CSP that relies on **SQL (or a SQL-based stored procedure)** — Tencent's Collation step, NCP, NHN, and AWS/IBM — requires the CB-Spider server to connect **directly over TCP** to the target instance.
+- If the instance is in Private Mode (`PublicAccess=false`, no public IP — reachable only on a private network) and the CB-Spider server has no routing path to that network:
+
+  | CSP | Impact |
+  |:---:|---|
+  | AWS, IBM | Database creation itself fails entirely (regardless of whether Charset/Collation is requested — these two CSPs' whole creation path is SQL-only to begin with) |
+  | Tencent | `Charset` alone still works; only adding `Collation` fails |
+  | NCP, NHN | Fails whenever `Charset` or `Collation` is given — creating with defaults (neither specified) still works |
+  | Azure | Fails only for a `Charset`-only request with `Collation` omitted (the automatic default-collation lookup needs SQL) — specifying both, or omitting both, is unaffected |
+  | GCP, OpenStack, Alibaba | No impact — Charset/Collation are both handled through the CSP-native API |
+
+- There is no CSP-native API alternative here: Tencent's API simply has no Collation field, NCP's own documented workaround is itself a SQL stored procedure, and NHN's native API doesn't accept charset/collation parameters at all.
+- In all these cases, creating the database with default (engine-default) Charset/Collation still works — only the option to request a specific Charset/Collation is unavailable.
+- For the full list of other Private Mode limitations (TLS status check, OpenStack master-user privileges, etc.), see "Features unavailable in Private Mode" in the [RDBMS Management Guide](RDBMS‐Management‐Guide).
+
+---
+
 ## Examples
 
 ### Charset only (Collation left to the engine's default)

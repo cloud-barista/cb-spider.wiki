@@ -294,6 +294,8 @@ POST   /spider/rdbms/{Name}/databases             - Create Database
 DELETE /spider/rdbms/{Name}/databases/{DBName}    - Delete Database
 ```
 
+> ⚠️ On **AWS and IBM**, this entire feature (create/list/delete) does not work on a Private Mode (`PublicAccess=false`) instance — see [10.8](#108-features-unavailable-in-private-mode).
+
 #### 6.4 Registration and Extended Management for Existing RDBMS
 
 ```
@@ -317,6 +319,8 @@ GET    /spider/rdbms/{Name}/secure-transport   - Get secure transport status (re
 - Also checks the server certificate's Subject Alternative Name (SAN) presence and reports the strongest usable SSL mode directly via `RecommendedSSLMode` (`DISABLED`/`VERIFY_CA`/`VERIFY_IDENTITY`).
 - For how to connect safely from the `mysql` CLI or an application using this certificate (`VERIFY_CA`/`VERIFY_IDENTITY` modes), see the [Guide to Secure Connection to CB-Spider RDBMS](Guide-to-Secure-Connection-to-CB‐Spider-RDBMS).
 
+> ⚠️ This API does not work on a Private Mode (`PublicAccess=false`) instance — **across all CSPs** — see [10.8](#108-features-unavailable-in-private-mode).
+
 #### 6.6 Specifying Charset/Collation When Creating a Database
 
 ```
@@ -328,6 +332,8 @@ POST   /spider/rdbms/{Name}/databases         - Create database (DatabaseName + 
   - Values the engine does not recognize are returned as the engine's own error.
 - **Per-CSP differences**: the apply method (native API / direct SQL / stored procedure) and preconditions differ by CSP.
   - For per-CSP behavior, caveats, observed results, and call examples, see the [Guide to Charset and Collation for CB-Spider RDBMS](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS).
+
+> ⚠️ On **Azure, Tencent, NCP, and NHN**, specifying Charset/Collation options does not work on a Private Mode (`PublicAccess=false`) instance (creating with default values still works fine) — see [10.8](#108-features-unavailable-in-private-mode).
 
 **[CB-Spider Charset/Collation Support per CSP]**
 
@@ -708,5 +714,17 @@ Azure Database for MySQL Flexible Server does not use `SubnetNames` **unconditio
 | `false` | **Required** — omitting it causes the create request to be rejected |
 
 A subnet supplied with `PublicAccess=false` gets delegated exclusively to the Azure MySQL Flexible Server and can no longer be shared with VMs or other resources.
+
+#### 10.8 Features unavailable in Private Mode
+Some of CB-Spider's RDBMS features work not through a CSP management API, but by having **the CB-Spider server itself connect directly to the target instance over standard SQL/TCP**. If an instance is created in Private Mode (`PublicAccess=false`, no public IP — reachable only on a private network), these features stop working whenever the CB-Spider server has no routing path to that network (e.g. the VPC/VNet) — and there is no CSP-API alternative for any of them (see the reasons below).
+
+| Scope | Feature | Notes |
+|---|---|---|
+| All CSPs | Secure-transport (TLS) status check ([6.5](#65-checking-client-side-secure-tls-connection)) | Whether a given connection actually negotiated TLS and which cipher it used can't be determined from any CSP's management API without a live connection |
+| AWS, IBM | Entire internal database create/list/delete ([6.3](#63-database-management-inside-an-rdbms-instance)) | Neither CSP has any native API for managing logical databases — there's no fallback, so the whole feature is blocked |
+| OpenStack | Granting the master user global admin privileges | `CreateRDBMS`/`CreateDatabase` still succeed (both are native Trove API calls), but the step that grants the master user global privileges (`GRANT ALL PRIVILEGES`) is SQL-only and fails — **the database gets created, but the master user ends up unable to access any database at all** |
+| Azure, Tencent, NCP, NHN | Specifying Charset/Collation options on database creation ([6.6](#66-specifying-charsetcollation-when-creating-a-database)) | Creating with default values still works fine — only explicitly specifying Charset/Collation is affected (see the [Guide to Charset and Collation for CB-Spider RDBMS](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS) for the exact per-CSP conditions) |
+
+> All the CSPs above fully support Private Mode — this doesn't mean "Private Mode itself doesn't work," only that **some secondary features** are affected. GCP and Alibaba are unaffected by Private Mode for everything except the TLS status check, since everything else goes through their native CSP APIs.
 
 ---

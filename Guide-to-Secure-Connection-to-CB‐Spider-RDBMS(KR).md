@@ -22,6 +22,13 @@
 - 이런 이유로 CB-Spider는 `require_secure_transport` 및 TLS 관련 정보를 **설정(변경)하는 API는 제공하지 않고**, 대상 DB 인스턴스의 TLS 관련 정보를 **조회하는 API만** 제공합니다.
 - 사용자는 이 조회 API로 현재 상태를 먼저 확인한 뒤, 그에 맞는 접속 방식(아래 [클라이언트 연결 옵션](#클라이언트-연결-옵션))을 직접 선택해야 합니다.
 
+### Private Mode에서는 사용할 수 없음
+- 이 API는 CB-Spider 서버가 대상 RDBMS 인스턴스에 **표준 SQL로 직접 접속**해서 동작합니다(아래 [Secure Transport 상태 확인 API](#secure-transport-상태-확인-api) 참고).
+- 따라서 인스턴스가 Private Mode(`PublicAccess=false`, 공인 IP 없이 사설망에만 존재)로 생성되어 CB-Spider 서버에서 그 네트워크로 라우팅 경로가 없다면, 이 API는 **9개 CSP 공통으로 동작하지 않습니다.**
+- CSP 관리형 API로의 대체도 불가능합니다 — 일부 CSP(AWS 파라미터그룹, Azure configuration, GCP `requireSsl`, IBM configuration API 등)는 "설정값"만 조회할 수 있을 뿐, 이 API가 실제로 확인하는 "**이 연결이 실제로 TLS로 협상됐는지/어떤 cipher를 쓰는지**"는 라이브 접속 없이는 어느 CSP에서도 알 수 없습니다.
+- Private Mode 인스턴스에서 TLS 상태를 확인하려면, CB-Spider 서버가 해당 사설망에 라우팅 가능한 위치(동일 VPC/VNet, VPN, 피어링 등)에 있어야 합니다.
+- 다른 Private Mode 제약사항 전체 목록은 [RDBMS Management Guide](RDBMS‐Management‐Guide(KR))의 "Private Mode에서 지원되지 않는 기능"을 참고하세요.
+
 ---
 
 ## Secure Transport 상태 확인 API

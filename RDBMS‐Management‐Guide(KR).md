@@ -295,6 +295,8 @@ GET    /spider/rdbms/{Name}/databases            - List Databases
 DELETE /spider/rdbms/{Name}/databases/{DBName}   - Delete Database
 ```
 
+> ⚠️ **AWS, IBM**은 Private Mode(`PublicAccess=false`) 인스턴스에서 이 기능 전체(생성/목록/삭제)가 동작하지 않습니다 — [10.8](#108-private-mode에서-지원되지-않는-기능) 참고.
+
 #### 6.4 기존 RDBMS 등록 및 확장 관리
 
 ```
@@ -318,6 +320,8 @@ GET    /spider/rdbms/{Name}/secure-transport  - Get secure transport status (req
 - 서버 인증서의 SAN(Subject Alternative Name) 유무까지 확인해, 클라이언트가 실제로 사용 가능한 가장 강한 SSL 모드를 `RecommendedSSLMode`(`DISABLED`/`VERIFY_CA`/`VERIFY_IDENTITY`) 필드로 바로 알려줍니다.
 - `mysql` CLI나 애플리케이션에서 이 인증서로 `VERIFY_CA`/`VERIFY_IDENTITY` 모드로 안전하게 접속하는 방법은 [RDBMS 보안 접속(TLS) 가이드](Guide-to-Secure-Connection-to-CB‐Spider-RDBMS(KR))를 참고하세요.
 
+> ⚠️ Private Mode(`PublicAccess=false`) 인스턴스에서는 이 API가 **전 CSP 공통으로** 동작하지 않습니다 — [10.8](#108-private-mode에서-지원되지-않는-기능) 참고.
+
 #### 6.6 RDBMS Database 생성 시 Charset/Collation 지정
 
 ```
@@ -329,6 +333,8 @@ POST   /spider/rdbms/{Name}/databases         - Create database (DatabaseName + 
   - 엔진이 인식하지 못하는 값은 엔진 에러가 그대로 반환됩니다.
 - **CSP별 차이**: 적용 방식(네이티브 API / SQL 직접 실행 / 저장 프로시저)과 전제조건이 CSP마다 다릅니다.
   - CSP별 상세 동작, 제약, 실측 결과, 호출 예시는 [RDBMS Database Charset/Collation 가이드](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS(KR))를 참고하세요.
+
+> ⚠️ **Azure, Tencent, NCP, NHN**은 Private Mode(`PublicAccess=false`) 인스턴스에서 Charset/Collation 옵션 지정이 불가합니다(기본값으로 생성하는 것은 정상 동작) — [10.8](#108-private-mode에서-지원되지-않는-기능) 참고.
 
 **[CSP별 CB-Spider Charset/Collation 제공 현황]**
 
@@ -709,5 +715,17 @@ Azure Database for MySQL Flexible Server는 `SubnetNames`를 **항상** 사용�
 | `false` | **필수** — 지정하지 않으면 생성 요청이 에러로 거부됨 |
 
 `PublicAccess=false`로 지정한 서브넷은 Azure MySQL Flexible Server 전용으로 위임(delegate)되며, 이후 VM 등 다른 리소스와 공유할 수 없습니다.
+
+#### 10.8 Private Mode에서 지원되지 않는 기능
+CB-Spider가 RDBMS 인스턴스에 제공하는 기능 중 일부는 CSP 관리 API가 아니라 **CB-Spider 서버가 대상 인스턴스에 표준 SQL/TCP로 직접 접속**하는 방식으로 동작합니다. 인스턴스를 Private Mode(`PublicAccess=false`, 공인 IP 없이 사설망에만 존재)로 생성하면, CB-Spider 서버에서 그 네트워크(VPC/VNet 등)로 라우팅 경로가 없는 한 이런 기능들은 동작하지 않습니다 — CSP 관리 API로의 대체도 불가능합니다(사유는 아래 표 참고).
+
+| 영향 범위 | 기능 | 비고 |
+|---|---|---|
+| 전 CSP 공통 | TLS/보안전송 상태 조회 ([6.5](#65-rdbms-클라이언트-보안-접속tls-확인)) | "실제로 이 연결이 TLS로 협상됐는지/어떤 cipher인지"는 라이브 접속 없이는 어느 CSP의 관리 API로도 확인 불가 |
+| AWS, IBM | 내부 Database 생성/목록/삭제 전체 ([6.3](#63-rdbms-인스턴스-내부-데이터베이스-관리)) | 두 CSP 모두 논리 Database를 다루는 CSP 네이티브 API 자체가 없음 — 대안 없이 기능 전체가 막힘 |
+| OpenStack | 마스터 유저 전역 관리자 권한 부여 | `CreateRDBMS`/`CreateDatabase`는 Trove 네이티브 API라 정상 동작하지만, 마스터 유저에게 전역 권한(`GRANT ALL PRIVILEGES`)을 부여하는 단계만 SQL이라 실패 — **Database는 생성되지만 마스터 유저가 그 어떤 Database에도 접근하지 못하는 상태**로 남음 |
+| Azure, Tencent, NCP, NHN | 내부 Database 생성 시 Charset/Collation 옵션 지정 ([6.6](#66-rdbms-database-생성-시-charsetcollation-지정)) | 옵션 없이 기본값으로 생성하는 것은 정상 동작 — Charset/Collation을 직접 지정하는 경우에만 영향(CSP별 세부 조건은 [RDBMS Database Charset/Collation 가이드](Guide-to-Charset-and-Collation-for-CB‐Spider-RDBMS(KR)) 참고) |
+
+> 위 CSP들은 모두 Private Mode를 정식 지원합니다 — "Private Mode 자체가 안 된다"는 뜻이 아니라 **일부 부가 기능만 영향받는다**는 의미입니다. GCP, Alibaba는 TLS 상태 조회를 제외한 나머지 전부가 CSP 네이티브 API로 처리되어 Private Mode의 영향이 없습니다.
 
 ---
