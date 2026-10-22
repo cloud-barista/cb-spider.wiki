@@ -451,7 +451,7 @@ POST   /spider/rdbms/{Name}/databases         - Create database (DatabaseName + 
 | MasterUserPassword | 관리자 비밀번호 | Password123! |
 | PublicAccess | Public 접근 여부 (NCP는 미지원 — `true`로 요청하면 에러 반환. [10.7](#107-ncp-ncpautoopenacg-옵션) 참고) | true |
 | NCPAutoOpenACG | (NCP 전용, 선택) 인스턴스가 자동 생성한 전용 ACG에 `0.0.0.0/0` 인바운드 규칙을 자동 추가. 세부 내용은 [10.7](#107-ncp-ncpautoopenacg-옵션) 참고 | false |
-| NHNAutoOpenDBSecurityGroup | (NHN 전용, 선택) `PublicAccess=true`와 함께 설정 시 전체 개방 DB Security Group을 자동 생성/연결. 세부 내용은 [10.6](#106-nhn-nhnautoopendbsecuritygroup-옵션) 참고 | false |
+| NHNAutoOpenDBSecurityGroup | (NHN 전용, 선택) `PublicAccess` 값과 무관하게 전체 개방 DB Security Group을 자동 생성/연결. 세부 내용은 [10.6](#106-nhn-nhnautoopendbsecuritygroup-옵션) 참고 | false |
 | HighAvailability | HA 사용 여부 | false |
 | DeletionProtection | 삭제 보호 여부 | false |
 | BackupRetentionDays | 백업 보관일(선택) | 7 |
@@ -695,9 +695,8 @@ IBM Cloud Databases는 IBM Cloud 콘솔 기준으로 두 개의 별도 인프라
 #### 10.6 NHN `NHNAutoOpenDBSecurityGroup` 옵션
 `RDBMSCreateRequest.ReqInfo.NHNAutoOpenDBSecurityGroup`(bool, 기본값 `false`)은 NHN Cloud RDS 전용 편의 옵션입니다.
 
-- **`true` + `PublicAccess=true`**: CB-Spider가 인스턴스 생성 시 **전체 개방(`0.0.0.0/0`) DB Security Group을 자동 생성**해 인스턴스에 연결합니다. 인스턴스 삭제 시 이 DB Security Group도 함께 자동 삭제됩니다.
-- **`true` + `PublicAccess=false`**: 잘못된 조합으로, 생성 요청이 `NHNAutoOpenDBSecurityGroup requires PublicAccess=true` 에러로 거부됩니다.
-- **설정하지 않음(기본값 `false`)**: DB Security Group을 전혀 만들지 않습니다 — [10.5](#105-csp별-securitygroup-요구사용-방식)의 "무시됨" 동작 그대로이며, 외부 SQL 접속이 필요하면 NHN 콘솔/API에서 직접 DB Security Group을 만들어 연결해야 합니다.
+- **`true`**: CB-Spider가 인스턴스 생성 시 **전체 개방(`0.0.0.0/0`) DB Security Group을 자동 생성**해 인스턴스에 연결합니다. 인스턴스 삭제 시 이 DB Security Group도 함께 자동 삭제됩니다. `PublicAccess` 값과 무관하게 동작합니다 — Private Mode(`PublicAccess=false`) 인스턴스는 공인 IP가 없으므로, `0.0.0.0/0` 규칙은 어차피 사설망에서 해당 인스턴스에 도달 가능한 트래픽에만 적용되며, 결과적으로 인터넷이 아니라 사설망 전체에 DB 포트를 여는 효과를 냅니다.
+- **설정하지 않음(기본값 `false`)**: DB Security Group을 전혀 만들지 않습니다 — [10.5](#105-csp별-securitygroup-요구사용-방식)의 "무시됨" 동작 그대로이며, SQL 접속이 필요하면 NHN 콘솔/API에서 직접 DB Security Group을 만들어 연결해야 합니다.
 
 ```json
 "ReqInfo": {
@@ -707,7 +706,7 @@ IBM Cloud Databases는 IBM Cloud 콘솔 기준으로 두 개의 별도 인프라
 }
 ```
 
-> ⚠️ **보안 주의**: 이 옵션으로 생성된 DB Security Group은 인터넷 전체(`0.0.0.0/0`)에서 DB 포트로의 접속을 허용합니다. 마스터 계정 ID/PW만 알면 누구나 접속할 수 있으므로, 빠른 테스트/개발 용도로만 사용하고 운영 환경에서는 NHN 콘솔/API로 특정 CIDR만 허용하는 DB Security Group을 직접 구성하는 것을 권장합니다.
+> ⚠️ **보안 주의**: 이 옵션으로 생성된 DB Security Group은 인스턴스에 도달 가능한 모든 곳에서 DB 포트로의 접속을 허용합니다 — `PublicAccess=true` 인스턴스라면 인터넷 전체(`0.0.0.0/0`)가 해당됩니다. 마스터 계정 ID/PW만 알면 누구나 접속할 수 있으므로, 빠른 테스트/개발 용도로만 사용하고 운영 환경에서는 NHN 콘솔/API로 특정 CIDR만 허용하는 DB Security Group을 직접 구성하는 것을 권장합니다.
 
 #### 10.7 NCP `NCPAutoOpenACG` 옵션
 NCP Cloud DB(MySQL/PostgreSQL)는 **Public Domain 할당을 API로 제공하지 않습니다** — Public Domain 설정은 NCP 콘솔에서만 가능합니다. 이 때문에 CB-Spider는 NCP에 대해 `PublicAccess=true` 생성 요청을 **에러로 거부**합니다(`GetMetaInfo`의 `SupportsPublicAccess`도 `false`로 제공).

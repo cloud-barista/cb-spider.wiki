@@ -450,7 +450,7 @@ In this example, `SupportedVersions` and `DBSpecOptions` have no entry in `DataS
 | MasterUserPassword | Admin password | Password123! |
 | PublicAccess | Whether public access is enabled (not supported on NCP — a request with `true` is rejected with an error; see [10.7](#107-ncp-ncpautoopenacg-option)) | true |
 | NCPAutoOpenACG | (NCP only, optional) auto-adds a `0.0.0.0/0` inbound rule to the instance's auto-created dedicated ACG. See [10.7](#107-ncp-ncpautoopenacg-option) | false |
-| NHNAutoOpenDBSecurityGroup | (NHN only, optional) when set together with `PublicAccess=true`, auto-creates and attaches a fully-open DB Security Group. See [10.6](#106-nhn-nhnautoopendbsecuritygroup-option) | false |
+| NHNAutoOpenDBSecurityGroup | (NHN only, optional) auto-creates and attaches a fully-open DB Security Group, regardless of `PublicAccess`. See [10.6](#106-nhn-nhnautoopendbsecuritygroup-option) | false |
 | HighAvailability | Whether HA is enabled | false |
 | DeletionProtection | Whether deletion protection is enabled | false |
 | BackupRetentionDays | Backup retention days (optional) | 7 |
@@ -694,9 +694,8 @@ Whether the create request's `SecurityGroupNames` field is required, and what it
 #### 10.6 NHN `NHNAutoOpenDBSecurityGroup` option
 `RDBMSCreateRequest.ReqInfo.NHNAutoOpenDBSecurityGroup` (bool, default `false`) is an NHN Cloud RDS-only convenience option.
 
-- **`true` + `PublicAccess=true`**: CB-Spider auto-creates a **fully-open (`0.0.0.0/0`) DB Security Group** at instance creation and attaches it to the instance. It is automatically deleted when the instance is deleted.
-- **`true` + `PublicAccess=false`**: an invalid combination — the create request is rejected with `NHNAutoOpenDBSecurityGroup requires PublicAccess=true`.
-- **Not set (default `false`)**: no DB Security Group is created at all — the same "ignored" behavior described in [10.5](#105-csp-specific-securitygroup-requirements-and-behavior). If you need external SQL access, create and attach a DB Security Group yourself via the NHN console/API.
+- **`true`**: CB-Spider auto-creates a **fully-open (`0.0.0.0/0`) DB Security Group** at instance creation and attaches it to the instance. It is automatically deleted when the instance is deleted. Works regardless of `PublicAccess`: on a Private Mode (`PublicAccess=false`) instance there's no public IP, so the `0.0.0.0/0` rule only ever matches traffic that can already reach the instance's private endpoint — in effect it opens the DB port to the whole private network rather than the internet.
+- **Not set (default `false`)**: no DB Security Group is created at all — the same "ignored" behavior described in [10.5](#105-csp-specific-securitygroup-requirements-and-behavior). If you need SQL access, create and attach a DB Security Group yourself via the NHN console/API.
 
 ```json
 "ReqInfo": {
@@ -706,7 +705,7 @@ Whether the create request's `SecurityGroupNames` field is required, and what it
 }
 ```
 
-> ⚠️ **Security note**: a DB Security Group created via this option allows connections to the DB port from anywhere on the internet (`0.0.0.0/0`) — anyone with the master credentials can connect. Use this only for quick tests/development; for production, configure a DB Security Group restricted to specific CIDRs yourself via the NHN console/API.
+> ⚠️ **Security note**: a DB Security Group created via this option allows connections to the DB port from anywhere reachable to the instance — on a `PublicAccess=true` instance that means the public internet (`0.0.0.0/0`), so anyone with the master credentials can connect. Use this only for quick tests/development; for production, configure a DB Security Group restricted to specific CIDRs yourself via the NHN console/API.
 
 #### 10.7 NCP `NCPAutoOpenACG` option
 NCP Cloud DB (MySQL/PostgreSQL) **provides no API to assign a Public Domain** — a Public Domain can only be configured via the NCP Console. Because of this, CB-Spider **rejects** a create request with `PublicAccess=true` for NCP outright (`GetMetaInfo`'s `SupportsPublicAccess` is also reported as `false`).
