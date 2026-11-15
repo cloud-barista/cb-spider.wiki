@@ -27,6 +27,7 @@
   * [VM Management](VM-Management-Guide)
   * [Disk Management](Disk-Management-Guide)
   * [Network Load Balancer(NLB) Management](Network-Load-Balancer(NLB)-Guide)
+  * [DNS Zone/Record Management (On Hold)](DNS-Zone-Record-Management-(Status-and-Hold-Decision))
   * [Kubernetes Cluster Management](Kubernetes-Cluster-Management-Guide)
     * [Kubeconfig Usage](Guide-to-Using-kubectl-with-CB‐Spider-Kubeconfig)
   * [Object Storage(S3) Management](Object-Storage-and-S3-API-Guide)
