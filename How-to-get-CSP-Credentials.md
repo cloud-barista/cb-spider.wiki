@@ -38,7 +38,8 @@ az login
 
 # (3) Create a service principal and generate credentials
 az ad sp create-for-rbac --name "cb-spider" --role Contributor \
-  --scopes /subscriptions/<your-subscription-id>    <= Must exclude the double quotation marks("") from this line.
+  --scopes /subscriptions/<your-subscription-id>
+# Must exclude the double quotation marks("") from --scopes line.
 ```
 
 The output contains the following fields mapped to CB-Spider keys:
