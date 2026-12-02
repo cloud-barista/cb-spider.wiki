@@ -28,6 +28,7 @@
 - **(생성)** 사용자는 필요 시점에 Data-Disk를 생성할 수 있다.
 - **(부착)** 사용자는 생성한 Data-Disk를 운영 중인 특정 VM에 부착(Attach)하여 VM에서 활용할 수 있다.
   - 또한, VM 생성시에 존재하는 Data-Disk를 부착할 수 있도록 설정할 수도 있다.
+    - 단, MyImage로 VM을 생성하는 경우에는 Data-Disk를 지정할 수 없다. (MyImage에 포함된 Data-Disk가 VM과 함께 자동으로 생성 및 등록됨)
   - 하나의 VM에 여러 개의 Data-Disk 부착이 가능하며, 하나의 Data-Disk는 하나의 VM에만 부착이 가능하다.
 - **(해제)** 사용자는 VM이 소유 중인 Data-Disk를 명시적으로 해제(Detach) 요청하여 회수할 수 있다.
   - VM 삭제 시에는 대상 VM이 소유 중인 Data-Disk가 자동으로 소유 해제된다.
@@ -41,6 +42,7 @@
 - Disk 생성 요청시 Disk 타입과 Size(단위:GB)의 설정이 가능하다.
 - Disk Type을 "default" 또는 ""(빈 문자열)로 지정 시 CSP의 기본 타입이 사용된다.
 - Disk Size를 "default" 또는 ""(빈 문자열)로 지정 시 CSP의 기본 크기가 사용된다.
+- Disk 생성 요청은 생성된 Disk가 사용 가능한(`Available`) 상태가 된 후에 응답하므로, 응답 직후 바로 부착 또는 삭제할 수 있다.
 - ※ CSP별 가능한 Disk Type 및 Size 값 참고
   - [cloudos_meta.yaml](https://github.com/cloud-barista/cb-spider/blob/master/cloud-driver-libs/cloudos_meta.yaml)
 

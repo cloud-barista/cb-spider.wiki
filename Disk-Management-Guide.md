@@ -28,6 +28,7 @@
 - **(Creation)** Users can create Data-Disks at any time as needed.
 - **(Attachment)** Users can attach created Data-Disks to specific running VMs for utilization.
   - Additionally, existing Data-Disks can be configured to be attached during VM creation.
+    - However, Data-Disks cannot be specified when creating a VM from a MyImage. (The Data-Disks included in the MyImage are automatically created and registered with the VM.)
   - Multiple Data-Disks can be attached to one VM, and one Data-Disk can only be attached to one VM.
 - **(Detachment)** Users can explicitly request to detach Data-Disks owned by a VM to reclaim them.
   - When a VM is deleted, Data-Disks owned by the target VM are automatically detached.
@@ -41,6 +42,7 @@
 - When requesting Disk creation, Disk type and Size (unit: GB) can be configured.
 - When Disk Type is specified as "default" or "" (empty string), the CSP's default type is used.
 - When Disk Size is specified as "default" or "" (empty string), the CSP's default size is used.
+- A Disk creation request returns after the new Disk becomes usable (`Available`), so the Disk can be attached or deleted right after the response.
 - **Reference for CSP-specific available Disk Type and Size values**
   - [cloudos_meta.yaml](https://github.com/cloud-barista/cb-spider/blob/master/cloud-driver-libs/cloudos_meta.yaml)
 
