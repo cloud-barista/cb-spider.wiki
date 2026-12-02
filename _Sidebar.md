@@ -57,13 +57,11 @@
   * [CB-Spider Architecture](CB-Spider-Architecture)
   * [CB-Spider Features](CB-Spider-Features)
   * [Lock and Concurrency](https://github.com/cloud-barista/cb-spider/pull/1944)
-
-  * [(IID2-Design) Why and how to upgrade Spider Integrated ID Manager](Why-and-how-to-upgrade-Spider-Integrated-ID-Manager(IID2-Design))
+  
   * [Find Relative Resources](GetSGOwnerVPC()-and-GetVMUsingRS())
   * [How to Get CSP Resource Info with CSP ID](How-to-get-CSP-resources-Info-with-CSP-ID)
-  * [GET-BODY and GET-PARAM History](GET‐BODY-Method-History)
   * [Zone-based Control Guide](Zone‐based-Control-Guide)
-  * [Development reference and Contributor WANTED!!](Development-reference-and-Contributor-WANTED!!)
+
 * Cloud Driver Developer Guide
   * [CB‐Spider Multi‐Cloud Driver Developer Team Skill](CB‐Spider-Multi‐Cloud-Driver-Developer-Team-Skill)
   * [Cloud Driver Developer Guide-WIP](Cloud-Driver-Developer-Guide)
