@@ -583,6 +583,7 @@ Disk 상세 정보 화면에서는 다음 정보가 표시된다:
 - **Attached 상태**: Attached 상태인 Disk는 일반 삭제 불가 (force 옵션 사용 시 가능)
 - **강제 삭제**: force=true 옵션 사용 시 연결된 리소스 검증 없이 강제 삭제됨 (주의!)
 - **Root-Disk**: VM의 Root-Disk는 VM 삭제 시 자동으로 삭제됨
+- **KT Cloud**: KT는 VM을 soft-delete하므로 Root-Disk(`Auto_Created_Booting_Disk`)가 `Attached` 상태로 남고 삭제할 수 없음. 약 8~25시간 후 KT가 자동으로 삭제함.
 
 <br>
 

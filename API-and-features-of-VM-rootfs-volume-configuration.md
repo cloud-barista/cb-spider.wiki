@@ -4,6 +4,7 @@
 - #### 목적: [(E) Rootfs size 설정 제공](https://github.com/cloud-barista/cb-spider/wiki/Major-Bulk-Issue-List)을 위한 공통 API 규격 정의 
 - #### Spider 공식 명칭: Root Disk
 - #### Spider 기능: VM 생성시 Root Disk 선택 및 Size 조절(증가만 가능) / VM 삭제시 Root Disk 자동 삭제
+  - KT Cloud: VM soft-delete로 Root Disk(`Auto_Created_Booting_Disk`)가 `Attached` 상태로 남고 삭제할 수 없음. 약 8~25시간 후 KT가 자동 삭제
 - #### [시험 참고](https://github.com/cloud-barista/cb-spider/issues/536#issuecomment-1075632273)
 - #### 관련 이슈
   - https://github.com/cloud-barista/cb-spider/issues/348
@@ -27,7 +28,7 @@
   | CloudIt       | -     | No      | No          | -      | VMSpec 추가로 가능    |
   | NCP       | Default Type<BR>(Console에서는 SSD도 가능) | No   | No          | -          | 50GB 고정(Linux 경우) |
   | NCP VPC   | Default Type<BR>(VMSpec type에 따라 SSD도 가능) | No   | No          | -          | 50GB 고정(Linux 경우) |
-  | KT Cloud  | Default Type | No<BR>(suspended:Yes) | No          | -          | Suspended 상태에서 조절: API는 제공하지 않음 |
+  | KT Cloud  | Default Type | No<BR>(suspended:Yes) | No          | -          | Suspended 상태에서 조절: API는 제공하지 않음 <br> VM 삭제 후 Root Disk는 약 8~25시간 뒤 KT가 자동 삭제 |
   | NHN Cloud  | General HDD/General SSD | Yes | Yes          | 1000GB          | 단, u2 type VMSpec은 세부 type별로 default로 지정되어있는 local disk size가 적용됨 |
 
 <br>

@@ -583,6 +583,7 @@ The Disk details screen displays the following information:
 - **Attached Status**: Disks in Attached status cannot be deleted normally (possible with force option)
 - **Force Deletion**: Using force=true option forcefully deletes without validating relationships with connected resources (caution!)
 - **Root-Disk**: VM's Root-Disk is automatically deleted when the VM is deleted
+- **KT Cloud**: KT soft-deletes the VM, so its Root-Disk (`Auto_Created_Booting_Disk`) remains `Attached` and cannot be deleted; KT removes it automatically about 8–25 hours later.
 
 <br>
 
