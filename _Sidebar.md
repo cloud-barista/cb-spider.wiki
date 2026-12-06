@@ -56,6 +56,7 @@
   * [CB-Spider Overview](CB-Spider-Overview)
   * [CB-Spider Architecture](CB-Spider-Architecture)
   * [CB-Spider Features](CB-Spider-Features)
+  * [CI/CD Workflow Guide](CI-CD-Workflow-Guide)
   * [Lock and Concurrency](https://github.com/cloud-barista/cb-spider/pull/1944)
   
   * [Find Relative Resources](GetSGOwnerVPC()-and-GetVMUsingRS())
