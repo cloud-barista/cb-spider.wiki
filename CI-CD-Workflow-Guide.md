@@ -102,14 +102,13 @@ it checks all tracked Go files rather than silently skipping them.
 | Go Lint | Advisory `golangci-lint` analysis using `govet`, `staticcheck`, `errcheck`, and `ineffassign` |
 | Source Build | Build the project with `make` |
 | Docker Build and Smoke Test | Build an image, start a container, and check the `/spider/version` REST response |
-| SpiderLib CI | Run library tests and dependency guards, build an external consumer, and check static and dynamic server builds |
+| SpiderLib CI | Run library tests and dependency guards, build an external consumer, and check the static server build |
 | CI Quality Gate | Evaluate the fast checks and the expected results of selected or skipped jobs |
 
 Go versions are selected from the relevant `go.mod` files. Lint uses `CGO_ENABLED=0`
 and the `cb-spider` build tag. SpiderLib checks build the static server with the same
-settings, the dynamic server with `CGO_ENABLED=1` and the `dyna` tag, and driver
-plugins with `CGO_ENABLED=1`. The smoke test uses temporary local authentication
-credentials, not CSP credentials or a MOCK driver.
+settings; they do not validate dynamic mode or driver plugins. The smoke test uses
+temporary local authentication credentials, not CSP credentials or a MOCK driver.
 
 Lint reports issues in changed code when a base revision is available. If no usable
 base exists, it analyzes all code. Unchanged standalone programs in `test` directories
