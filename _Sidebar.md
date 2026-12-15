@@ -50,7 +50,7 @@
     * [Simple/Sample API Guide](Simple-Sample-API-Guide)
     * [Readiness Check Guide](Readiness-Check-Guide)
     * [How to get Image List](How-to-get-Image-List-with-REST-API)
-* **Weekly Multi-Cloud Change Analysis Report (ChatGPT)**
+* **Weekly CSP Changes & Impact** (Codex)
   * [Monitoring Overview](Multi-Cloud-Monitoring-Overview)
   * [Initial Baseline & Gap Analysis](Initial-Baseline-and-Gap-Analysis)
   * [Weekly Reports](Weekly-Multi-Cloud-Reports)

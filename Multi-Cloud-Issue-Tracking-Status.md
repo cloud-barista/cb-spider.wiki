@@ -1,16 +1,18 @@
 # Issue Tracking Status
 
-확인일은 2026-12-15 KST다. 공개 Issue 및 PR을 읽어 [개발 후보](CB-Spider-Development-Candidates)에 연결했다.
+> **Language**: [English](#) | [한국어](Multi-Cloud-Issue-Tracking-Status(KR))
 
-| CSP / 후보 | 기존 항목 | 확인 상태 | 후속 범위 |
+Verified on 2026-12-15 KST. Existing public issues and pull requests are linked to their [development candidates](CB-Spider-Development-Candidates).
+
+| CSP / Candidate | Existing issue or pull request | Verified status | Follow-up |
 |---|---|---|---|
-| AWS · CAM-0001 | [#1118 AWS Go v1 지원 종료](https://github.com/cloud-barista/cb-spider/issues/1118) · [#1885 가속기 스펙](https://github.com/cloud-barista/cb-spider/pull/1885) | Open · Merged | 잔여 VM/디스크/NLB/EKS 및 보조 SDK 범위를 기존 #1118에서 검토 |
-| Alibaba · CAM-0002 | [#1113 Alibaba API/SDK 및 클러스터 네트워크](https://github.com/cloud-barista/cb-spider/pull/1113) | Merged | 선행 작업. 잔여 V1 전환과 RAM 응답 계약 별도 검토 |
-| GCP · RDBMS | [#1993 Cloud SQL Edition/TLS](https://github.com/cloud-barista/cb-spider/pull/1993) · [#1992 RDBMS 삭제 대기](https://github.com/cloud-barista/cb-spider/pull/1992) | Merged · Merged | 강제 유지보수 연결 회복은 별도 운영 과제 |
-| IBM · IAM | [#1777 IAM 캐시](https://github.com/cloud-barista/cb-spider/issues/1777) | Open | 회전 및 캐시 성장 검증 |
-| NCP/NHN · NLB | [#1902 등록 VPC의 NLB](https://github.com/cloud-barista/cb-spider/issues/1902) · [#1936 NHN 응답 VpcIID](https://github.com/cloud-barista/cb-spider/pull/1936) | Open · Merged | 등록된 VPC의 ID 경로를 Open 이슈로 유지 |
-| NHN · CAM-0005 | [#1945 volumev3/Neutron](https://github.com/cloud-barista/cb-spider/pull/1945) · [#1903 이미지 파싱](https://github.com/cloud-barista/cb-spider/issues/1903) | Closed · Closed | #1945가 병합되지 않았고 기준 커밋은 volumev2를 사용한다. 이미지 파싱 회귀 유지 |
-| Tencent · CAM-0008 | [#1381 네트워크 오류 반환](https://github.com/cloud-barista/cb-spider/issues/1381) | Closed | 이전 오류 처리 회귀 활용. TLS/CAM과 별개 |
-| KT · CAM-0009 | [#1834 Classic AssignPublicIP](https://github.com/cloud-barista/cb-spider/pull/1834) | Merged | 기존 Public IP 행위를 API 계약 테스트에 포함 |
+| AWS · CAM-0001 | [#1118 AWS Go SDK v1 end of support](https://github.com/cloud-barista/cb-spider/issues/1118) · [#1885 accelerator specifications](https://github.com/cloud-barista/cb-spider/pull/1885) | Open · Merged | Track remaining VM, disk, NLB, EKS, and auxiliary SDK work in #1118. |
+| Alibaba · CAM-0002 | [#1113 Alibaba API, SDK, and cluster networking](https://github.com/cloud-barista/cb-spider/pull/1113) | Merged | Review remaining V1 migration and RAM response behavior following this earlier work. |
+| GCP · RDBMS | [#1993 Cloud SQL Edition/TLS](https://github.com/cloud-barista/cb-spider/pull/1993) · [#1992 RDBMS deletion waits](https://github.com/cloud-barista/cb-spider/pull/1992) | Merged · Merged | Verify application reconnection during mandatory maintenance as a separate operational check. |
+| IBM · IAM | [#1777 IAM cache](https://github.com/cloud-barista/cb-spider/issues/1777) | Open | Check rotation and cache growth. |
+| NCP/NHN · NLB | [#1902 NLB for registered VPCs](https://github.com/cloud-barista/cb-spider/issues/1902) · [#1936 NHN response VpcIID](https://github.com/cloud-barista/cb-spider/pull/1936) | Open · Merged | Continue tracking registered VPC ID handling in the open issue. |
+| NHN · CAM-0005 | [#1945 volumev3/Neutron](https://github.com/cloud-barista/cb-spider/pull/1945) · [#1903 image parsing](https://github.com/cloud-barista/cb-spider/issues/1903) | Closed · Closed | #1945 closed without merging and the baseline still uses volumev2. Preserve image parsing regression coverage. |
+| Tencent · CAM-0008 | [#1381 network error propagation](https://github.com/cloud-barista/cb-spider/issues/1381) | Closed | Reuse earlier error handling coverage and test TLS/CAM separately. |
+| KT · CAM-0009 | [#1834 Classic AssignPublicIP](https://github.com/cloud-barista/cb-spider/pull/1834) | Merged | Include existing Public IP behavior in the API contract tests. |
 
-[공개 Issues](https://github.com/cloud-barista/cb-spider/issues) · [Pull Requests](https://github.com/cloud-barista/cb-spider/pulls) · [Releases](https://github.com/cloud-barista/cb-spider/releases)
+[Public Issues](https://github.com/cloud-barista/cb-spider/issues) · [Pull Requests](https://github.com/cloud-barista/cb-spider/pulls) · [Releases](https://github.com/cloud-barista/cb-spider/releases)

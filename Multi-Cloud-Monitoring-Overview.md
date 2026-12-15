@@ -1,18 +1,20 @@
 # Multi-Cloud Monitoring Overview
 
-이 Wiki는 AWS, Azure, GCP, Alibaba Cloud, Tencent Cloud, IBM Cloud, NAVER Cloud Platform, NHN Cloud, KT Cloud의 공식 변경을 CB-Spider 구현과 비교한다. 매주 월요일 09:00 KST 예약으로 운영하며 ChatGPT가 작성한다.
+> **Language**: [English](#) | [한국어](Multi-Cloud-Monitoring-Overview(KR))
 
-- [Initial Baseline & Gap Analysis](Initial-Baseline-and-Gap-Analysis)에는 최초 조사일, CB-Spider 기본 브랜치 SHA, 현행 API/Go SDK, 기술 격차를 기록한다.
-- [Weekly Reports](Weekly-Multi-Cloud-Reports)는 직전 7일과 마지막 성공 보고서의 조사 기준일 이후를 함께 다룬다. 누락 기간은 다음 성공 보고서에 포함한다.
-- [API & SDK Deprecation Tracker](API-and-SDK-Deprecation-Tracker)는 지원 종료, 호환성 변경, 임박한 일정과 대응 상태를 유지한다.
-- [CB-Spider Development Candidates](CB-Spider-Development-Candidates)와 [Issue Tracking Status](Multi-Cloud-Issue-Tracking-Status)는 같은 후보 ID 및 기존 공개 이슈 상태를 추적한다.
-- [Official CSP References](Official-CSP-References)는 API 문서, SDK 태그, 보안 및 종료 공지의 출처 목록이다.
+Codex compares official changes from AWS, Azure, GCP, Alibaba Cloud, Tencent Cloud, IBM Cloud, NAVER Cloud Platform, NHN Cloud, and KT Cloud with CB-Spider's current implementation. The scheduled review runs every Monday at 09:00 KST.
 
-공식 발표·적용·종료 날짜, Preview·GA, 정적 코드로 확인한 사실과 운영 영향을 구분한다. 주요 리소스와 운영 인터페이스를 점검하며, 리전별 권한이나 실제 계정에서만 확인되는 값은 확인 한계에 기록한다. 날짜별 주간 페이지와 기존 보고서를 이력으로 보존한다.
+- The [Initial Baseline & Gap Analysis](Initial-Baseline-and-Gap-Analysis) records the first review's cutoff, CB-Spider default branch commit, API and Go SDK versions, and implementation gaps.
+- [Weekly Reports](Weekly-Multi-Cloud-Reports) cover the previous seven days and any additional time since the last successfully published report's cutoff. The next successful report covers any missed period.
+- The [API & SDK Deprecation Tracker](API-and-SDK-Deprecation-Tracker) records sunsets, compatibility changes, upcoming dates, and response status.
+- [CB-Spider Development Candidates](CB-Spider-Development-Candidates) and [Issue Tracking Status](Multi-Cloud-Issue-Tracking-Status) use consistent candidate IDs and track existing public issues.
+- [Official CSP References](Official-CSP-References) lists provider API documentation, SDK tags, and security and retirement notices.
 
-| 우선순위 | 판단 기준 |
+Reports distinguish official announcement, effective, and end-of-support dates, Preview and GA, and verified implementation facts and potential operational impact. Findings that require access to a specific account, permission set, or region are recorded as verification limits. Dated reports are kept for reference. Each page opens in English and links to its Korean counterpart.
+
+| Priority | Criteria |
 |---|---|
-| P0 | 지원 종료된 활성 API/SDK, 즉시 대응이 필요한 보안·서비스 중단 위험 |
-| P1 | 임박한 종료, 주요 호환성 또는 현재 운영 점검이 필요한 항목 |
-| P2 | 신규 기능 및 성능·운영 개선 |
-| P3 | 선택적 기능 또는 장기 검토 |
+| P0 | Active use of an unsupported API or SDK, or an urgent security or service disruption risk |
+| P1 | Approaching retirement, major compatibility change, or an operational issue that needs checking |
+| P2 | New capability, performance improvement, or operational improvement |
+| P3 | Optional improvement or longer-term investigation |
