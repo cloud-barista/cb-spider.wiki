@@ -50,6 +50,16 @@
     * [Simple/Sample API Guide](Simple-Sample-API-Guide)
     * [Readiness Check Guide](Readiness-Check-Guide)
     * [How to get Image List](How-to-get-Image-List-with-REST-API)
+* **Weekly Multi-Cloud Change Analysis Report (ChatGPT)**
+  * [Monitoring Overview](Multi-Cloud-Monitoring-Overview)
+  * [Initial Baseline & Gap Analysis](Initial-Baseline-and-Gap-Analysis)
+  * [Weekly Reports](Weekly-Multi-Cloud-Reports)
+    * [2026](Weekly-Multi-Cloud-Reports#2026)
+      * [2026-12-15 · Initial Baseline](Initial-Baseline-and-Gap-Analysis)
+  * [API & SDK Deprecation Tracker](API-and-SDK-Deprecation-Tracker)
+  * [CB-Spider Development Candidates](CB-Spider-Development-Candidates)
+  * [Issue Tracking Status](Multi-Cloud-Issue-Tracking-Status)
+  * [Official CSP References](Official-CSP-References)
 ---
 * [Tutorials](Tutorials)
 * Developer Guide
@@ -101,15 +111,3 @@
 ***
 * **[For Cloud-Migrator]**
   * [Cloud‐Migrator and CB‐Spider Relationship](Cloud‐Migrator-and-CB‐Spider-Relationship)
-
-***
-* **Weekly Multi-Cloud Change Analysis Report (ChatGPT)**
-  * [Monitoring Overview](Multi-Cloud-Monitoring-Overview)
-  * [Initial Baseline & Gap Analysis](Initial-Baseline-and-Gap-Analysis)
-  * [Weekly Reports](Weekly-Multi-Cloud-Reports)
-    * [2026](Weekly-Multi-Cloud-Reports#2026)
-      * [2026-12-15 · Initial Baseline](Initial-Baseline-and-Gap-Analysis)
-  * [API & SDK Deprecation Tracker](API-and-SDK-Deprecation-Tracker)
-  * [CB-Spider Development Candidates](CB-Spider-Development-Candidates)
-  * [Issue Tracking Status](Multi-Cloud-Issue-Tracking-Status)
-  * [Official CSP References](Official-CSP-References)
