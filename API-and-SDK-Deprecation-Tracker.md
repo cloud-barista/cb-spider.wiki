@@ -2,7 +2,7 @@
 
 > **Language**: [English](#) | [한국어](API-and-SDK-Deprecation-Tracker(KR))
 
-Last checked 2026-12-15 KST. Dates and time zones follow each provider's notice. The impact column describes the relevant product, Kubernetes, SDK, or API scope.
+Tracker updated on 2026-12-21 KST. Dates and time zones follow each provider's notice. The impact column describes the relevant product, Kubernetes, SDK, or API scope.
 
 | ID | CSP | API, SDK, or product | Version or scope in use | Recommended action | Announced | Effective or retirement date | CB-Spider impact | Status | Official source |
 |---|---|---|---|---|---|---|---|---|---|
@@ -23,5 +23,7 @@ Last checked 2026-12-15 KST. Dates and time zones follow each provider's notice.
 | DEP-0015 | NHN | NKS Kubernetes 1.33 | Verify per cluster | Upgrade to a supported combination on 1.34 or newer | Support table | Upgrade-support phase after 2027-01-31 UTC, EOS 2027-11-30 UTC | Verify support transition and 1.33 recreation/upgrade policies | P1 · Approaching | [NKS version policy](https://docs.nhncloud.com/en/Container/NKS/en/version-guide/) |
 | DEP-0016 | GCP | NVIDIA T4/P4 | Production use unverified | Select a suitable G2/L4 or G4 SKU | Provider EOL documentation | 2027-08-01 | VM/GKE provisioning and existing resources will be affected | Tracking | [T4](https://docs.cloud.google.com/compute/docs/eol/t4-eos) · [P4](https://docs.cloud.google.com/compute/docs/eol/p4-eos) |
 | DEP-0017 | Azure | NP-series FPGA VMs | Production use unverified | Migrate to a supported replacement series | 2026-04-02 | 2027-05-31 | Impact applies where the SKU is in use | Tracking | [Azure VM retirements](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/retirements-and-capacity-restrictions) |
+| DEP-0018 | Azure | Azure Linux with OS Guard Preview | Existing AKS node pools | Migrate to a supported node image | Provider node image documentation | New pools and security patches ended 2026-12-10, existing images removed 2027-03-10 | Affected pools can fail to scale, reimage or redeploy | P1 · Check images in use | [AKS node images](https://learn.microsoft.com/en-us/azure/aks/node-images) |
+| DEP-0019 | AWS | Go SDK v2 protocol helper packages | No direct import found in reviewed driver and REST paths | Check helper imports during v2 migration | 2026-12-15 SDK release | Removal date unpublished | Relevant to the AWS v2 migration scope | Monitoring · CAM-0001 | [AWS SDK release](https://github.com/aws/aws-sdk-go-v2/releases/tag/release-2026-12-15) |
 
 NHN still supports Nova v2/Cinder v2 alongside the newer APIs. CAM-0005 tracks that compatibility work. An official end date covering the KT Classic/@D APIs could not be verified. [Initial baseline](Initial-Baseline-and-Gap-Analysis)

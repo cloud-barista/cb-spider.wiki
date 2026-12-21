@@ -6,6 +6,9 @@ Maintained by Codex. First reviewed on 2026-12-15 KST. Provider notices and offi
 
 ## AWS
 
+- [EC2 G7 regional expansion](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-additional-regions/)
+- [Go SDK 12-15 release](https://github.com/aws/aws-sdk-go-v2/releases/tag/release-2026-12-15)
+- [EC2 SG quotas and Route 53 Chile support](https://github.com/aws/aws-sdk-go-v2/releases/tag/release-2026-12-16)
 - [Go SDK v1 end of support](https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-go-v1-on-july-31-2025/)
 - [EC2 Query API version](https://docs.aws.amazon.com/ec2/latest/devguide/Query-Requests.html)
 - [EKS service API version](https://docs.aws.amazon.com/sdk-for-ruby/v2/api/)
@@ -18,6 +21,7 @@ Maintained by Codex. First reviewed on 2026-12-15 KST. Provider notices and offi
 
 ## Microsoft Azure
 
+- [AKS security bulletins](https://learn.microsoft.com/en-us/azure/aks/security-bulletins/overview)
 - [Compute Go SDK changelog](https://github.com/Azure/azure-sdk-for-go/blob/sdk/resourcemanager/compute/armcompute/v9.0.1/sdk/resourcemanager/compute/armcompute/CHANGELOG.md)
 - [Network Go SDK changelog](https://github.com/Azure/azure-sdk-for-go/blob/sdk/resourcemanager/network/armnetwork/v10.0.0/sdk/resourcemanager/network/armnetwork/CHANGELOG.md)
 - [AKS Go SDK tag](https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/containerservice/armcontainerservice/v9.8.0/sdk/resourcemanager/containerservice/armcontainerservice)
@@ -30,6 +34,9 @@ Maintained by Codex. First reviewed on 2026-12-15 KST. Provider notices and offi
 
 ## GCP
 
+- [Hyperdisk sharing](https://docs.cloud.google.com/compute/docs/disks/sharing-disks-between-vms)
+- [CMEK for Compute resources](https://docs.cloud.google.com/compute/docs/disks/customer-managed-encryption)
+- [GKE version release notes](https://docs.cloud.google.com/kubernetes-engine/docs/release-notes)
 - [Go API client v0.319.0](https://github.com/googleapis/google-api-go-client/releases/tag/v0.319.0)
 - [Google Cloud Go module releases](https://github.com/googleapis/google-cloud-go/releases)
 - [Compute Engine REST v1](https://docs.cloud.google.com/compute/docs/reference/rest/v1)
@@ -44,6 +51,8 @@ Maintained by Codex. First reviewed on 2026-12-15 KST. Provider notices and offi
 
 ## Alibaba Cloud
 
+- [ECS quota and limit reference](https://www.alibabacloud.com/help/en/ecs/user-guide/limitations)
+- [Workbench console upgrade notice](https://www.alibabacloud.com/zh/notice/detail?_p_lc=1&id=2297&page-type=8&version=1)
 - [Go SDK V1 end of support](https://www.alibabacloud.com/en/notice/announcing_endofsupport_for_the_alibaba_cloud_v1_golang_sdk_effective_march_1_2025_3d3)
 - [SDK support matrix](https://www.alibabacloud.com/help/en/sdk/product-overview/alibaba-cloud-sdk-version-matrix)
 - [ECS v2 Go SDK](https://github.com/alibabacloud-go/ecs-20140526/tree/v7.11.8)
@@ -64,6 +73,9 @@ Maintained by Codex. First reviewed on 2026-12-15 KST. Provider notices and offi
 
 ## IBM Cloud
 
+- [IBM core SDK release v5.25.5](https://github.com/IBM/go-sdk-core/releases/tag/v5.25.5)
+- [IBM networking SDK release v0.57.0](https://github.com/IBM/networking-go-sdk/releases/tag/v0.57.0)
+- [IKS 1.34 worker changelog](https://paver.cloud.ibm.com/docs/containers?topic=containers-changelog_134)
 - [VPC API version date in SDK v0.82.1](https://github.com/IBM/vpc-go-sdk/blob/v0.82.1/vpcv1/vpc_v1.go)
 - [VPC API version date in SDK v0.93.0](https://github.com/IBM/vpc-go-sdk/blob/v0.93.0/vpcv1/vpc_v1.go)
 - [VPC API changes and upcoming changes by version date](https://cloud.ibm.com/docs/vpc?topic=vpc-api-change-log)
@@ -72,6 +84,8 @@ Maintained by Codex. First reviewed on 2026-12-15 KST. Provider notices and offi
 
 ## NAVER Cloud Platform
 
+- [December public-sector releases](https://guide-gov.ncloud-docs.com/docs/releasenote-20261217)
+- [November commercial releases](https://guide.ncloud-docs.com/release-20261124/docs/releasenote-20261124)
 - [Go SDK v1.6.30–v1.6.32 comparison](https://github.com/NaverCloudPlatform/ncloud-sdk-go-v2/compare/v1.6.30...v1.6.32)
 - [Server VPC createServerInstances v2](https://api.ncloud-docs.com/docs/en/compute-vserver-server-createserverinstances)
 - [NKS Create Cluster API](https://api.ncloud-docs.com/docs/en/nks-createcluster)
@@ -81,6 +95,7 @@ Maintained by Codex. First reviewed on 2026-12-15 KST. Provider notices and offi
 
 ## NHN Cloud
 
+- [Network release notes](https://docs.nhncloud.com/en/Network/Network/en/release-notes/)
 - [Official service APIs](https://docs.nhncloud.com/en/nhncloud/en/public-api/service-api/)
 - [Cloud-Barista NHN Go client v0.0.3](https://github.com/cloud-barista/nhncloud-sdk-go/tree/v0.0.3)
 - [Compute releases](https://docs.nhncloud.com/en/Compute/Compute/en/release-notes/)

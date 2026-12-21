@@ -2,7 +2,7 @@
 
 > **Language**: [English](API-and-SDK-Deprecation-Tracker) | [한국어](#)
 
-최근 확인일은 2026-12-15 KST다. 날짜는 공급자가 공지한 날짜나 시간대를 따른다. 제품/Kubernetes 지원 정책과 SDK/API 종료는 영향 칸에서 구분한다.
+이 목록은 2026-12-21 KST에 갱신했다. 날짜는 공급자가 공지한 날짜나 시간대를 따른다. 제품/Kubernetes 지원 정책과 SDK/API 종료는 영향 칸에서 구분한다.
 
 | ID | CSP | API/SDK/제품 | 현재 사용 버전 또는 적용 범위 | 권장 버전/대응 | 발표일 | 종료·적용일 | CB-Spider 영향 | 대응 상태 | 공식 출처 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -23,5 +23,7 @@
 | DEP-0015 | NHN | NKS Kubernetes 1.33 | 클러스터별 확인 | 1.34 이상 중 지원 조합으로 업그레이드 | 지원표 | 2027-01-31 UTC 이후 업그레이드 지원 단계, 2027-11-30 UTC EOS | 지원 단계 변경 및 1.33 재생성/업그레이드 정책 확인 | P1 · 임박 | [NKS 버전 정책](https://docs.nhncloud.com/en/Container/NKS/en/version-guide/) |
 | DEP-0016 | GCP | NVIDIA T4/P4 | 운영 사용 여부 확인 불가 | 적합한 G2/L4 또는 G4 대체 SKU | 공급자 EOS 문서 | 2027-08-01 | VM/GKE 리소스 생성과 기존 리소스 운영 영향 예정 | 추적 | [T4](https://docs.cloud.google.com/compute/docs/eol/t4-eos) · [P4](https://docs.cloud.google.com/compute/docs/eol/p4-eos) |
 | DEP-0017 | Azure | NP-series FPGA VM | 운영 사용 여부 확인 불가 | 지원 대체 시리즈로 이전 | 2026-04-02 | 2027-05-31 | 해당 SKU가 운영 중일 때 영향 | 추적 | [Azure VM 은퇴 일정](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/retirements-and-capacity-restrictions) |
+| DEP-0018 | Azure | Azure Linux with OS Guard Preview | 기존 AKS 노드 풀 | 지원 노드 이미지로 전환 | 공식 노드 이미지 문서 | 신규 풀·보안 패치 종료 2026-12-10, 기존 이미지 제거 2027-03-10 | 해당 풀의 스케일·reimage·redeploy 영향 | P1 · 사용 이미지 확인 | [AKS 노드 이미지](https://learn.microsoft.com/en-us/azure/aks/node-images) |
+| DEP-0019 | AWS | Go SDK v2 프로토콜 helper 패키지 | 검토한 드라이버·REST에서 직접 import 미확인 | v2 전환 시 deprecated 패키지 의존 확인 | 2026-12-15 SDK 릴리스 | 제거일 미공지 | 향후 v2 전환 범위에서 확인 | 모니터링 · CAM-0001 | [AWS SDK 릴리스](https://github.com/aws/aws-sdk-go-v2/releases/tag/release-2026-12-15) |
 
 NHN Nova v2/Cinder v2는 새 API와 병행 지원이 확인되어 개발 후보 CAM-0005에서 관리한다. KT Classic/@D API의 공통 종료 일정은 공식 자료에서 확인 불가다. [최초 기준선](Initial-Baseline-and-Gap-Analysis(KR))

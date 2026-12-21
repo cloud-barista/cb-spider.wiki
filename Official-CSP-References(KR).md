@@ -6,6 +6,9 @@
 
 ## AWS
 
+- [EC2 G7 리전 확대](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-additional-regions/)
+- [Go SDK 12-15 릴리스](https://github.com/aws/aws-sdk-go-v2/releases/tag/release-2026-12-15)
+- [EC2 SG 한도 및 Route 53 칠레 지원](https://github.com/aws/aws-sdk-go-v2/releases/tag/release-2026-12-16)
 - [Go SDK v1 지원 종료](https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-go-v1-on-july-31-2025/)
 - [EC2 Query API 버전](https://docs.aws.amazon.com/ec2/latest/devguide/Query-Requests.html)
 - [EKS 서비스 API 버전](https://docs.aws.amazon.com/sdk-for-ruby/v2/api/)
@@ -18,6 +21,7 @@
 
 ## Microsoft Azure
 
+- [AKS 보안 공지](https://learn.microsoft.com/en-us/azure/aks/security-bulletins/overview)
 - [Compute Go SDK 변경 이력](https://github.com/Azure/azure-sdk-for-go/blob/sdk/resourcemanager/compute/armcompute/v9.0.1/sdk/resourcemanager/compute/armcompute/CHANGELOG.md)
 - [Network Go SDK 변경 이력](https://github.com/Azure/azure-sdk-for-go/blob/sdk/resourcemanager/network/armnetwork/v10.0.0/sdk/resourcemanager/network/armnetwork/CHANGELOG.md)
 - [AKS Go SDK 태그](https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/containerservice/armcontainerservice/v9.8.0/sdk/resourcemanager/containerservice/armcontainerservice)
@@ -30,6 +34,9 @@
 
 ## GCP
 
+- [Hyperdisk 공유](https://docs.cloud.google.com/compute/docs/disks/sharing-disks-between-vms)
+- [Compute 자원 CMEK](https://docs.cloud.google.com/compute/docs/disks/customer-managed-encryption)
+- [GKE 버전 릴리스](https://docs.cloud.google.com/kubernetes-engine/docs/release-notes)
 - [Go API client v0.319.0](https://github.com/googleapis/google-api-go-client/releases/tag/v0.319.0)
 - [Google Cloud Go 모듈 릴리스](https://github.com/googleapis/google-cloud-go/releases)
 - [Compute Engine REST v1](https://docs.cloud.google.com/compute/docs/reference/rest/v1)
@@ -44,6 +51,8 @@
 
 ## Alibaba Cloud
 
+- [ECS 할당량 문서](https://www.alibabacloud.com/help/en/ecs/user-guide/limitations)
+- [Workbench 콘솔 업그레이드 공지](https://www.alibabacloud.com/zh/notice/detail?_p_lc=1&id=2297&page-type=8&version=1)
 - [Go SDK V1 지원 종료](https://www.alibabacloud.com/en/notice/announcing_endofsupport_for_the_alibaba_cloud_v1_golang_sdk_effective_march_1_2025_3d3)
 - [SDK 지원 매트릭스](https://www.alibabacloud.com/help/en/sdk/product-overview/alibaba-cloud-sdk-version-matrix)
 - [ECS v2 Go SDK](https://github.com/alibabacloud-go/ecs-20140526/tree/v7.11.8)
@@ -64,6 +73,9 @@
 
 ## IBM Cloud
 
+- [IBM core SDK v5.25.5 릴리스](https://github.com/IBM/go-sdk-core/releases/tag/v5.25.5)
+- [IBM networking SDK v0.57.0 릴리스](https://github.com/IBM/networking-go-sdk/releases/tag/v0.57.0)
+- [IKS 1.34 워커 변경 이력](https://paver.cloud.ibm.com/docs/containers?topic=containers-changelog_134)
 - [고정 SDK v0.82.1의 VPC API 날짜](https://github.com/IBM/vpc-go-sdk/blob/v0.82.1/vpcv1/vpc_v1.go)
 - [SDK v0.93.0의 VPC API 날짜](https://github.com/IBM/vpc-go-sdk/blob/v0.93.0/vpcv1/vpc_v1.go)
 - [VPC API 날짜별 변경 및 예정 항목](https://cloud.ibm.com/docs/vpc?topic=vpc-api-change-log)
@@ -72,6 +84,8 @@
 
 ## NAVER Cloud Platform
 
+- [12월 공공 릴리스](https://guide-gov.ncloud-docs.com/docs/releasenote-20261217)
+- [11월 상용 릴리스](https://guide.ncloud-docs.com/release-20261124/docs/releasenote-20261124)
 - [Go SDK v1.6.30~v1.6.32 비교](https://github.com/NaverCloudPlatform/ncloud-sdk-go-v2/compare/v1.6.30...v1.6.32)
 - [Server VPC createServerInstances v2](https://api.ncloud-docs.com/docs/en/compute-vserver-server-createserverinstances)
 - [NKS Create Cluster API](https://api.ncloud-docs.com/docs/en/nks-createcluster)
@@ -81,6 +95,7 @@
 
 ## NHN Cloud
 
+- [Network 릴리스](https://docs.nhncloud.com/en/Network/Network/en/release-notes/)
 - [서비스별 공식 API](https://docs.nhncloud.com/en/nhncloud/en/public-api/service-api/)
 - [CB-Barista NHN Go 클라이언트 v0.0.3](https://github.com/cloud-barista/nhncloud-sdk-go/tree/v0.0.3)
 - [Compute 릴리스](https://docs.nhncloud.com/en/Compute/Compute/en/release-notes/)

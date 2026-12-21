@@ -2,21 +2,24 @@
 
 > **Language**: [English](CB-Spider-Development-Candidates) | [한국어](#)
 
-최초 발견·최근 확인일은 2026-12-15 KST다. 후보 ID는 후속 보고서에서도 유지한다. 기존 관련 작업과 연결된 경우 같은 변경을 신규 이슈로 제안하지 않는다.
+이 목록은 2026-12-21 KST에 갱신했다. 후보 ID는 후속 보고서에서도 유지한다. 기존 관련 작업과 연결된 경우 같은 변경을 신규 이슈로 제안하지 않는다.
 
 | ID | CSP | 기술 영역 | 개발 후보 | 최초 발견일 | 최근 확인일 | 우선순위 | 상태 | 관련 Issue/PR | 근거 |
 |---|---|---|---|---|---|---|---|---|---|
-| CAM-0001 | AWS | SDK | 잔여 Go SDK v1 서비스별 마이그레이션 | 2026-12-15 | 2026-12-15 | P0 | Issue Registered | [#1118](https://github.com/cloud-barista/cb-spider/issues/1118), [#1885](https://github.com/cloud-barista/cb-spider/pull/1885) | [AWS EOL](https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-go-v1-on-july-31-2025/) |
-| CAM-0002 | Alibaba | SDK/IAM | V2 전환 및 기존 ECS Describe 권한 오류 계약 | 2026-12-15 | 2026-12-15 | P0 | New | [#1113](https://github.com/cloud-barista/cb-spider/pull/1113) 관련 선행 작업 | [SDK 지원 매트릭스](https://www.alibabacloud.com/help/en/sdk/product-overview/alibaba-cloud-sdk-version-matrix) · [ECS 권한 공지](https://www.alibabacloud.com/help/en/ecs/announcement-of-changes-to-the-authentication-mechanism-for-alibaba-cloud-ecs-query-type-apis) |
+| CAM-0001 | AWS | SDK | 잔여 Go SDK v1 서비스별 마이그레이션 | 2026-12-15 | 2026-12-21 | P0 | Issue Registered | [#1118](https://github.com/cloud-barista/cb-spider/issues/1118), [#1885](https://github.com/cloud-barista/cb-spider/pull/1885) | [AWS EOL](https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-go-v1-on-july-31-2025/) |
+| CAM-0002 | Alibaba | SDK/IAM | V2 전환 및 기존 ECS Describe 권한 오류 계약 | 2026-12-15 | 2026-12-21 | P0 | New | [#1113](https://github.com/cloud-barista/cb-spider/pull/1113) 관련 선행 작업 | [SDK 지원 매트릭스](https://www.alibabacloud.com/help/en/sdk/product-overview/alibaba-cloud-sdk-version-matrix) · [ECS 권한 공지](https://www.alibabacloud.com/help/en/ecs/announcement-of-changes-to-the-authentication-mechanism-for-alibaba-cloud-ecs-query-type-apis) |
 | CAM-0003 | Azure | Network | ARM 업그레이드의 private subnet과 명시적 egress | 2026-12-15 | 2026-12-15 | P1 | New | 확인 불가 | [Outbound Access](https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access) |
 | CAM-0004 | GCP | TPU | Compute Engine TPU v5e 수명주기 | 2026-12-15 | 2026-12-15 | P2 | New | [#1885](https://github.com/cloud-barista/cb-spider/pull/1885) 스펙 표시 관련 | [TPU in Compute Engine](https://docs.cloud.google.com/tpu/docs/tpus-in-compute-engine) |
 | CAM-0005 | NHN | Compute/Storage | Nova v2.1·Cinder v3 병행 계약 | 2026-12-15 | 2026-12-15 | P2 | New | [#1945](https://github.com/cloud-barista/cb-spider/pull/1945) 닫힌 관련 PR | [Compute](https://docs.nhncloud.com/en/Compute/Compute/en/release-notes/) · [Cinder v3](https://docs.nhncloud.com/en/Storage/Block%20Storage/en/release-notes/) |
-| CAM-0006 | NCP | Kubernetes | NKS 멀티존 LB·Add-on SDK 호환 | 2026-12-15 | 2026-12-15 | P2 | New | [#1902](https://github.com/cloud-barista/cb-spider/issues/1902) 별도 NLB ID 결함 | [공식 SDK 비교](https://github.com/NaverCloudPlatform/ncloud-sdk-go-v2/compare/v1.6.30...v1.6.32) |
+| CAM-0006 | NCP | Kubernetes | NKS 멀티존 LB·Add-on SDK 호환 | 2026-12-15 | 2026-12-21 | P2 | New | [#1902](https://github.com/cloud-barista/cb-spider/issues/1902) 등록 VPC 결함 종료 · [#2023](https://github.com/cloud-barista/cb-spider/pull/2023) | [공식 SDK 비교](https://github.com/NaverCloudPlatform/ncloud-sdk-go-v2/compare/v1.6.30...v1.6.32) |
 | CAM-0007 | IBM | Compute/API | 가속기 스펙과 Zone 표현 및 API 날짜 회귀 | 2026-12-15 | 2026-12-15 | P2 | New | 확인 불가 | [VPC 변경 로그](https://cloud.ibm.com/docs/vpc?topic=vpc-api-change-log) · [Gaudi 등 가속기](https://cloud.ibm.com/docs/vpc?topic=vpc-accelerated-profile-family) |
 | CAM-0008 | Tencent | TLS/IAM | 서울/국제 리전 TLS 및 CVM CAM 권한 계약 | 2026-12-15 | 2026-12-15 | P1 | New | [#1381](https://github.com/cloud-barista/cb-spider/issues/1381) 선행 오류 처리 | [TLS 공지](https://www-sg.tencentcloud.com/announce/detail/101507) · [CAM 공지](https://proxy-hk.tencentcloud.com/document/product/213/69952) |
 | CAM-0009 | KT | 인증/Network/Storage | D1/Classic 카탈로그와 Zone 계약 테스트 | 2026-12-15 | 2026-12-15 | P2 | New | [#1834](https://github.com/cloud-barista/cb-spider/pull/1834) 기존 IP 수정 | [@D API](https://cloud.kt.com/docs/open-api-guide/d/guide/how-to-use/) · [@G API](https://cloud.kt.com/docs/open-api-guide/g/computing/) |
 | CAM-0010 | AWS | Block Storage | EBS Multi-AZ 및 Adaptive Volume 유형 지원 | 2026-12-15 | 2026-12-15 | P2 | New | 확인 불가 | [EBS Multi-AZ 공지](https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-multi-az-volumes/) · [볼륨 유형](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html) |
-| CAM-0011 | 공통 | Security | Go 빌드 툴체인과 HTTP 의존성의 보안 수정 적용 확인 | 2026-12-15 | 2026-12-15 | P1 | New | 확인 불가 | [Go 릴리스](https://go.dev/doc/devel/release#go1.26.12) · [Go 권고](https://pkg.go.dev/vuln/GO-2026-7051) |
+| CAM-0011 | 공통 | Security | Go 빌드 툴체인과 HTTP 의존성의 보안 수정 적용 확인 | 2026-12-15 | 2026-12-21 | P1 | New | 확인 불가 | [Go 릴리스](https://go.dev/doc/devel/release#go1.26.12) · [Go 권고](https://pkg.go.dev/vuln/GO-2026-7051) |
+| CAM-0012 | GCP | Storage | C4D Hyperdisk multi-writer 지원 | 2026-12-21 | 2026-12-21 | P2 | New | 확인 불가 | [공유 디스크](https://docs.cloud.google.com/compute/docs/disks/sharing-disks-between-vms) |
+| CAM-0013 | GCP | Storage/Security | 기존 디스크·스냅샷 CMEK 추가 | 2026-12-21 | 2026-12-21 | P2 | New | 확인 불가 | [Cloud KMS 가이드](https://docs.cloud.google.com/compute/docs/disks/customer-managed-encryption) |
+| CAM-0014 | AWS | Network | 보안 그룹별 규칙 한도 설정 | 2026-12-21 | 2026-12-21 | P2 | New | 확인 불가 | [EC2 SDK 릴리스](https://github.com/aws/aws-sdk-go-v2/releases/tag/release-2026-12-16) |
 
 ## 작업 제안 및 수용 기준
 
@@ -33,5 +36,8 @@
 | CAM-0009 · [KT] Add contract tests for D1 and Classic endpoint selection | D1 토큰·카탈로그 Zone, Classic M2/일반 Zone의 서버/LB 경로를 독립 fixture로 정의. | 인증 만료, 리전 매핑, CIDR, 루트 디스크 자동 정리와 별도 볼륨 수명주기 검증. |
 | CAM-0010 · [AWS] Model EBS Multi-AZ and Adaptive Volume constraints | Multi-AZ gp3/io2와 Adaptive gp3a/io2a를 구분. 필요 요청 속성과 지원 AZ/유형을 정리. | 잘못된 Multi-AZ+Adaptive 조합을 거절. 단일 AZ 디스크·기존 요금 조회·attachment 동작 보존. |
 | CAM-0011 · [Common] Verify patched Go runtime and HTTP dependencies | CI, Docker 및 실제 릴리스 빌드의 툴체인/모듈 버전 파악. Go 1.26 계열은 1.26.12 이상, Echo v4는 4.16.3 이상, x/net은 0.64.0 이상을 검증 후보로 사용. | 바이너리 빌드 정보와 의존성 도달성 확인, REST 인증/프록시/타임아웃 테스트, 컨테이너 헬스체크. |
+| CAM-0012 · [GCP] Support C4D Hyperdisk multi-writer | 선택적 access mode와 다중 attachment 스키마를 검토한다. | 미지원 조합 거절, 기존 단일 연결, 복수 연결 조회·해제 mock 통과. |
+| CAM-0013 · [GCP] Add CMEK to existing disks and snapshots | 대상별 API, 키 위치, IAM 및 상태를 검증하고 명시적 작업으로 설계한다. | 권한·리전 오류, 재시도·완료, 기존 요청 필드 생략을 검증한다. |
+| CAM-0014 · [AWS] Support security group rule quota overrides | EC2 v1 전환 이후 선택적 보안 그룹별 한도 요청을 설계한다. | 한도 생략·설정·초기화, 권한·할당량 오류, 기존 규칙 동작을 검증한다. |
 
 [최초 기준선](Initial-Baseline-and-Gap-Analysis(KR)) · [Issue Tracking Status](Multi-Cloud-Issue-Tracking-Status(KR))
