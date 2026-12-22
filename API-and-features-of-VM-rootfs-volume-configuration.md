@@ -27,7 +27,7 @@
   | OpenStack     | Default Type | Yes    | Yes          | -       | 'Source:Volume Size' 설정은 <br> 'Flavor:Root Disk' 설정을 업데이트함      |
   | CloudIt       | -     | No      | No          | -      | VMSpec 추가로 가능    |
   | NCP       | Default Type<BR>(Console에서는 SSD도 가능) | No   | No          | -          | 50GB 고정(Linux 경우) |
-  | NCP VPC   | Default Type<BR>(VMSpec type에 따라 SSD도 가능) | No   | No          | -          | 50GB 고정(Linux 경우) |
+  | NCP VPC   | CB1/CB2(SSD) | Yes   | Yes          | 2000GB          | KVM VM만 제공 <br> FB1/FB2(HDD)는 root disk로 사용 불가 |
   | KT Cloud  | Default Type | No<BR>(suspended:Yes) | No          | -          | Suspended 상태에서 조절: API는 제공하지 않음 <br> VM 삭제 후 Root Disk는 약 8~25시간 뒤 KT가 자동 삭제 |
   | NHN Cloud  | General HDD/General SSD | Yes | Yes          | 1000GB          | 단, u2 type VMSpec은 세부 type별로 default로 지정되어있는 local disk size가 적용됨 |
 
@@ -126,6 +126,11 @@
 <br>
 
 **[NCP]**
+- (현재) CB-Spider NCP VPC driver는 KVM 기반 VM만 제공함<br>
+  . Root disk: CB1/CB2(SSD) 중 지정, 크기 10~2000GB 지정 가능(API 지원), FB1/FB2(HDD)는 root disk로 사용 불가<br>
+  . 추가 disk: FB1/FB2(HDD, 100~16380GB), CB1/CB2(SSD, 10~16380GB)<br>
+  . 하위 호환으로 'SSD'는 CB1, 'HDD'는 FB1로 처리함<br>
+  . 이하 내용은 이전 세대(XEN) 기준 조사 내용임<br>
 - 관련 API 제공: No(기본 root volume으로 Linux 계열 : 50GB, Windows 서버 : 100GB 제공)<br>
   . Root disk 크기 변경 가능 여부 : 불가(Console, API 모두 미지원)<br>
     <br>

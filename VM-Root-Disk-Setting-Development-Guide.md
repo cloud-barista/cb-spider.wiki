@@ -27,6 +27,7 @@ GCP | Balanced/Extreme/SSD/Standard | Yes | Yes | 64   TB     (SSD:375 GB) | htt
 Alibaba | Ultra/SSD/Enhanced   SSD/Basic | Yes | Yes | - | https://www.alibabacloud.com/help/doc-detail/63440.htm
 Tencent | Premium/SSD     (별도추가가능) | Yes | Yes | 500GB(default) | 추가시 옵션: LOCAL_BASIC/LOCAL_SSD/     CLOUD_BASIC/CLOUD_SSD/CLOUD_PREMIUM
 OpenStack | Default   Type | Yes | Yes | - | 'Source:Volume   Size' 설정은     'Flavor:Root   Disk' 설정을   업데이트함
+NCP | CB1/CB2(SSD) | Yes | Yes | 2000GB | KVM VM만 제공, FB1/FB2(HDD)는 root disk로 사용 불가
 
 <br>
 
@@ -45,7 +46,6 @@ Provider(CloudOS) | Disk Type | Size Controllable | Control API | Max Size | etc
 IBM | Default   Type | No | No | - | Depends   on Image / 100GB 고정 (가능 여부 추가 확인 중)
 CloudIt | - | No | No | - | VMSpec 추가로 조절 가능      (보류:   기본 VMSpec과의 간섭으로 복잡성 유발 예상)
 KT Cloud | Default   Type | No     (suspended:Yes) | No | - | Suspended   상태   조절 가능, Size 조절 API는 제공하지 않음
-NCP | Default   Type | No | No | - | 50GB 고정
 
 ### 2.Root Disk Size 설정 제공을 위한 CSP 적용 방법 분류 및 현황
 
